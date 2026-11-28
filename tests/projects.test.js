@@ -322,6 +322,20 @@ describe.each([
     .filter((p) => p.demo && !p.demo.startsWith("https://"))
     .map((p) => p.demo);
 
+  if (localDemos.length === 0) {
+    // Jest rejects a describe block that has beforeAll()/afterAll() but ends
+    // up with zero test()s inside it (e.g. moreProjects currently has no
+    // local-demo entries), so this branch always registers one real test
+    // rather than letting localDemos.forEach() register nothing. It checks
+    // that the empty result is actually correct — every entry points
+    // elsewhere (GitHub or an external demo) — not just silently empty.
+    test("every entry has a github link or an external demo (no local demo expected)", () => {
+      list.forEach((p) => {
+        expect(Boolean(p.github) || Boolean(p.demo && p.demo.startsWith("https://"))).toBe(true);
+      });
+    });
+  }
+
   localDemos.forEach((demoFile) => {
     test(`contains a link to ${demoFile}`, () => {
       const links = [...pageDoc.querySelectorAll("a")].map((a) => a.getAttribute("href"));
