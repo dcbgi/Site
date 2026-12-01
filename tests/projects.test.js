@@ -568,7 +568,10 @@ describe("home.js QUOTES", () => {
 
 describe("experiences/advent", () => {
   const advent = require("../experiences/advent/script.js");
-  const { CATEGORIES, DAYS, SLOTS, unlockedThrough, storageKey, loadOpened, saveOpened } = advent;
+  const {
+    CATEGORIES, DAYS, SLOTS, TOTAL_WORDS, unlockedThrough, storageKey, loadOpened, saveOpened,
+    loadDone, saveDone, cleanDone, mergeLogs, tallyDone, totalPhrase,
+  } = advent;
 
   test("index.html links shared.css, style.css and script.js with no inline blocks", () => {
     const html = fs.readFileSync(path.join(__dirname, "..", "experiences/advent/index.html"), "utf8");
@@ -647,5 +650,61 @@ describe("experiences/advent", () => {
     expect(loadOpened(2027).size).toBe(0);
     localStorage.setItem(storageKey(2026), "not json");
     expect(loadOpened(2026).size).toBe(0);
+  });
+
+  test("index.html loads cloud.js as a module for Google sync", () => {
+    const html = fs.readFileSync(path.join(__dirname, "..", "experiences/advent/index.html"), "utf8");
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const cloud = doc.querySelector('script[src="cloud.js"]');
+    expect(cloud).not.toBeNull();
+    expect(cloud.getAttribute("type")).toBe("module");
+  });
+
+  test("cloud.js reuses the Bookmarks Firebase config", () => {
+    const src = fs.readFileSync(path.join(__dirname, "..", "experiences/advent/cloud.js"), "utf8");
+    expect(src).toContain('from "../bookmarks/firebase-config.js"');
+  });
+
+  test("every category has recap wording", () => {
+    CATEGORIES.forEach((c) => {
+      expect(Array.isArray(TOTAL_WORDS[c.key])).toBe(true);
+      expect(TOTAL_WORDS[c.key].length).toBe(2);
+    });
+  });
+
+  test("totalPhrase uses singular for 1 and plural otherwise", () => {
+    expect(totalPhrase("draw", 1)).toBe("1 drawing");
+    expect(totalPhrase("draw", 11)).toBe("11 drawings");
+    expect(totalPhrase("journal", 18)).toBe("18 journal entries");
+    expect(totalPhrase("kindness", 6)).toBe("6 kind acts");
+    expect(totalPhrase("cozy", 0)).toBe("0 cozy moments");
+  });
+
+  test("cleanDone drops bad days, unknown categories and duplicates", () => {
+    expect(cleanDone({ 1: ["draw", "draw", "nope"], 0: ["draw"], 25: ["draw"], x: ["draw"], 2: "draw" }))
+      .toEqual({ 1: ["draw"] });
+    expect(cleanDone(null)).toEqual({});
+  });
+
+  test("tallyDone counts multiple categories on the same day", () => {
+    expect(tallyDone({ 1: ["draw", "kindness"], 2: ["draw"], 3: [] }))
+      .toEqual({ draw: 2, journal: 0, write: 0, kindness: 1, cozy: 0 });
+  });
+
+  test("mergeLogs keeps everything from both copies", () => {
+    const merged = mergeLogs(
+      { opened: [1, 2], done: { 1: ["draw"], 2: ["cozy"] } },
+      { opened: [2, 3], done: { 1: ["kindness"], 3: ["journal"] } },
+    );
+    expect(merged.opened).toEqual([1, 2, 3]);
+    expect(merged.done).toEqual({ 1: ["draw", "kindness"], 2: ["cozy"], 3: ["journal"] });
+    expect(mergeLogs({}, {})).toEqual({ opened: [], done: {} });
+  });
+
+  test("done log round-trips through localStorage per year", () => {
+    localStorage.clear();
+    saveDone(2026, { 1: ["draw", "write"] });
+    expect(loadDone(2026)).toEqual({ 1: ["draw", "write"] });
+    expect(loadDone(2027)).toEqual({});
   });
 });

@@ -36,7 +36,7 @@ A personal portfolio website that showcases projects I've built. The entire site
 | `experiences/bookchallenge/` | Shared reading challenge (Firebase) — `index.html`, `style.css`, `script.js`, `firebase-config.js` |
 | `experiences/howsyourday/` | Mood-check mini-app — `index.html`, `style.css`, `script.js` |
 | `experiences/codecracker/` | Break-the-code game — `index.html`, `style.css`, `script.js` |
-| `experiences/advent/` | December advent calendar — `index.html`, `style.css`, `script.js` |
+| `experiences/advent/` | December advent calendar — `index.html`, `style.css`, `script.js`, `cloud.js` (Google sync) |
 | `tests/projects.test.js` | Jest tests for project data schema and rendering logic |
 
 ---
@@ -251,9 +251,30 @@ script.js
   ├── SLOTS[24]     — which day sits in which window (grid column/row)
   ├── unlockedThrough(date) — 0 before December, today's date in Dec, max 24
   ├── loadOpened/saveOpened — opened days in localStorage "advent_opened_<year>"
+  ├── loadDone/saveDone — what you marked done, per day, in localStorage
+  │     "advent_done_<year>" → { "1": ["draw", "kindness"], ... }
   └── initAdvent()  — builds doors; click → door swings open + sparkles →
-        day card where you pick a category to see its prompt.
-        Opened doors stay open (empty, lit window). Locked doors wiggle.
+        day card where you pick a category to see its prompt, and tap
+        "I did this" to log it (any number per day). Opened doors stay open
+        and show a coloured dot per category done. "✨ My December" opens the
+        recap: every logged item flies across the screen, then totals count
+        up ("3 drawings, 4 journal entries…") with a 24-day strip.
+
+cloud.js (module)
+  └── Google sign-in with the SAME Firebase project as Bookmarks
+        (imports ../bookmarks/firebase-config.js). Signed in, the log syncs to
+        Firestore doc adventLogs/{uid}. On sign-in the device log and account
+        log are combined; later changes from other devices win as-is.
+        Signed out (or offline) the log stays in this browser.
+```
+
+**One-time Firestore rule** for the sync (Firebase console → Firestore → Rules,
+next to the bookmarks block):
+
+```
+match /adventLogs/{uid} {
+  allow read, write: if request.auth != null && request.auth.uid == uid;
+}
 ```
 
 Add `?unlock` to the URL to preview every door before its date. To edit a
