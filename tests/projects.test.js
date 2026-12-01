@@ -280,7 +280,7 @@ describe("experiences/bookchallenge/index.html external assets", () => {
 // ─── Navigation / routing ─────────────────────────────────────────────────────
 
 describe("sub-page back links point to index.html", () => {
-  const subPages = ["experiences/codecracker/index.html", "experiences/howsyourday/index.html", "experiences/tvtracker/index.html", "experiences/bookchallenge/index.html", "experiences/bookmarks/index.html"];
+  const subPages = ["experiences/codecracker/index.html", "experiences/howsyourday/index.html", "experiences/tvtracker/index.html", "experiences/bookchallenge/index.html", "experiences/bookmarks/index.html", "experiences/advent/index.html"];
 
   subPages.forEach((page) => {
     describe(page, () => {
@@ -563,3 +563,89 @@ describe("home.js QUOTES", () => {
 });
 
 
+
+// ─── Advent calendar ──────────────────────────────────────────────────────────
+
+describe("experiences/advent", () => {
+  const advent = require("../experiences/advent/script.js");
+  const { CATEGORIES, DAYS, SLOTS, unlockedThrough, storageKey, loadOpened, saveOpened } = advent;
+
+  test("index.html links shared.css, style.css and script.js with no inline blocks", () => {
+    const html = fs.readFileSync(path.join(__dirname, "..", "experiences/advent/index.html"), "utf8");
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const links = [...doc.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute("href"));
+    expect(links).toContain("../../shared.css");
+    expect(links).toContain("style.css");
+    expect([...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src"))).toContain("script.js");
+    expect(doc.querySelectorAll("style").length).toBe(0);
+    expect([...doc.querySelectorAll("script")].filter((s) => !s.getAttribute("src")).length).toBe(0);
+  });
+
+  test("has exactly 24 days", () => {
+    expect(DAYS.length).toBe(24);
+  });
+
+  test("every day has a non-empty prompt for every category", () => {
+    DAYS.forEach((day) => {
+      CATEGORIES.forEach((cat) => {
+        expect(typeof day[cat.key]).toBe("string");
+        expect(day[cat.key].trim().length).toBeGreaterThan(0);
+      });
+    });
+  });
+
+  test("includes draw, journal and write categories", () => {
+    const keys = CATEGORIES.map((c) => c.key);
+    expect(keys).toEqual(expect.arrayContaining(["draw", "journal", "write"]));
+  });
+
+  test("day 1 draw prompt is a frog", () => {
+    expect(DAYS[0].draw.toLowerCase()).toContain("frog");
+  });
+
+  test("no prompt repeats within a category", () => {
+    CATEGORIES.forEach((cat) => {
+      const texts = DAYS.map((d) => d[cat.key]);
+      expect(new Set(texts).size).toBe(texts.length);
+    });
+  });
+
+  test("layout has one slot per day, each day exactly once", () => {
+    expect(SLOTS.length).toBe(24);
+    expect(SLOTS.map((s) => s.day).sort((a, b) => a - b)).toEqual(Array.from({ length: 24 }, (_, i) => i + 1));
+  });
+
+  test("layout fills the 4x8 facade with no overlaps or gaps", () => {
+    const span = (v) => {
+      const [a, b] = v.split("/").map((x) => parseInt(x, 10));
+      return b ? [a, b] : [a, a + 1];
+    };
+    const cells = new Set();
+    SLOTS.forEach((s) => {
+      const [c0, c1] = span(s.col);
+      const [r0, r1] = span(s.row);
+      for (let c = c0; c < c1; c++) for (let r = r0; r < r1; r++) {
+        const k = `${c},${r}`;
+        expect(cells.has(k)).toBe(false);
+        cells.add(k);
+      }
+    });
+    expect(cells.size).toBe(32);
+  });
+
+  test("unlockedThrough: nothing before December, up to today in December, capped at 24", () => {
+    expect(unlockedThrough(new Date(2026, 10, 30))).toBe(0);
+    expect(unlockedThrough(new Date(2026, 11, 1))).toBe(1);
+    expect(unlockedThrough(new Date(2026, 11, 13))).toBe(13);
+    expect(unlockedThrough(new Date(2026, 11, 25))).toBe(24);
+  });
+
+  test("opened days round-trip through localStorage per year", () => {
+    localStorage.clear();
+    saveOpened(2026, new Set([3, 1]));
+    expect([...loadOpened(2026)].sort()).toEqual([1, 3]);
+    expect(loadOpened(2027).size).toBe(0);
+    localStorage.setItem(storageKey(2026), "not json");
+    expect(loadOpened(2026).size).toBe(0);
+  });
+});

@@ -14,6 +14,7 @@ A personal portfolio website that showcases projects I've built. The entire site
    - [Book Challenge](#book-challenge-experiencesbookchallengeindexhtml--stylecss--scriptjs--firebase-configjs)
    - [Code Cracker](#code-cracker-experiencescodecrackerindexhtml--stylecss--scriptjs)
    - [How's Your Day?](#hows-your-day-experienceshowsyourdayindexhtml--stylecss--scriptjs)
+   - [Advent Calendar](#advent-calendar-experiencesadventindexhtml--stylecss--scriptjs)
 3. [Adding a New Project](#adding-a-new-project)
 4. [Running Locally](#running-locally)
 5. [Testing](#testing)
@@ -35,6 +36,7 @@ A personal portfolio website that showcases projects I've built. The entire site
 | `experiences/bookchallenge/` | Shared reading challenge (Firebase) — `index.html`, `style.css`, `script.js`, `firebase-config.js` |
 | `experiences/howsyourday/` | Mood-check mini-app — `index.html`, `style.css`, `script.js` |
 | `experiences/codecracker/` | Break-the-code game — `index.html`, `style.css`, `script.js` |
+| `experiences/advent/` | December advent calendar — `index.html`, `style.css`, `script.js` |
 | `tests/projects.test.js` | Jest tests for project data schema and rendering logic |
 
 ---
@@ -234,6 +236,29 @@ Browser loads experiences/howsyourday/index.html
         │
         └── Footer year stamp
 ```
+
+---
+
+### Advent Calendar (`experiences/advent/index.html` + `style.css` + `script.js`)
+
+A one-screen advent calendar drawn as a little shop. 24 doors (Dec 1–24),
+shuffled across a 4×8 facade of mixed-size windows. No backend.
+
+```
+script.js
+  ├── CATEGORIES[]  — draw, journal, write, kindness, cozy (label, icon, colour)
+  ├── DAYS[24]      — one fixed prompt per category per day (index 0 = Dec 1)
+  ├── SLOTS[24]     — which day sits in which window (grid column/row)
+  ├── unlockedThrough(date) — 0 before December, today's date in Dec, max 24
+  ├── loadOpened/saveOpened — opened days in localStorage "advent_opened_<year>"
+  └── initAdvent()  — builds doors; click → door swings open + sparkles →
+        day card where you pick a category to see its prompt.
+        Opened doors stay open (empty, lit window). Locked doors wiggle.
+```
+
+Add `?unlock` to the URL to preview every door before its date. To edit a
+prompt, change the matching entry in `DAYS`; to add a category, add it to
+`CATEGORIES` and give every day a prompt under the same key.
 
 ---
 

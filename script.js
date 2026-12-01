@@ -50,6 +50,13 @@ const projects = [
     demo: "experiences/bookmarks/index.html",
   },
   {
+    title: "Advent Calendar",
+    icon: "🎄",
+    desc: "Open one door a day from December 1 to 24 — pick draw, journal, write, kindness, or cozy and get that day's prompt.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    demo: "experiences/advent/index.html",
+  },
+  {
     title: "Personal Profile Site",
     icon: "🌐",
     desc: "This website — a personal profile and project showcase built with vanilla HTML, CSS and JavaScript.",
