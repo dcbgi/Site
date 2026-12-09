@@ -28,8 +28,10 @@
 /* ── Page frame: exactly one screen ─────────────────────────────────────────── */
 html, body { height: 100%; }
 body {
+  height: 100vh;      /* fallback for browsers without dvh */
   height: 100dvh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;   /* safety net: if anything ever doesn't fit, you can still scroll to it */
   display: flex;
   flex-direction: column;
   background:
@@ -67,25 +69,29 @@ body {
   position: absolute;
   top: -5vh;
   color: #fff;
-  animation-name: fall, sway;
-  animation-timing-function: linear, ease-in-out;
-  animation-iteration-count: infinite, infinite;
-  animation-direction: normal, alternate;
+  will-change: transform;
+  animation: fall linear infinite;
 }
-@keyframes fall { to { top: 105vh; } }
-@keyframes sway {
-  from { transform: translateX(-12px); }
-  to   { transform: translateX(12px); }
+@keyframes fall {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(12px, 27.5vh, 0); }
+  50%  { transform: translate3d(-12px, 55vh, 0); }
+  75%  { transform: translate3d(12px, 82.5vh, 0); }
+  100% { transform: translate3d(0, 110vh, 0); }
 }
 
 /* ── Building ───────────────────────────────────────────────────────────────── */
 .building {
-  height: 100%;
-  aspect-ratio: 0.6;
-  max-width: 100%;
+  /* script.js sets the exact width/height from the space available (fitBuilding).
+     These values are only the starting point before it runs. */
+  height: calc(100vh - 90px);
+  width: min(calc(100vw - 32px), calc((100vh - 90px) * 0.6));
+  min-height: 0;
+  flex: none;
   display: grid;
   grid-template-rows: auto 1fr auto auto;
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .45));
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
 }
 
 /* Roof with snow and twinkling lights */
@@ -163,6 +169,8 @@ body {
   padding: 0;
   border: none;
   background: none;
+  -webkit-appearance: none;
+  appearance: none;
   cursor: pointer;
   font: inherit;
   color: inherit;
@@ -185,7 +193,9 @@ body {
   background: var(--cream-2);
   perspective: 600px;
   container-type: size;
-  overflow: visible;
+  /* Keeps a swung-open door inside its own window so it can never cover a
+     neighbouring door (Safari in particular draws the rotated door large). */
+  overflow: hidden;
 }
 .slot.wide .frame { border-radius: 16px 16px 6px 6px / 30% 30% 6px 6px; }
 
@@ -286,8 +296,8 @@ body {
 /* Open doors: swung all the way, window empty and glowing */
 .slot.open .inside { opacity: 1; }
 .slot.open .leaves { pointer-events: none; }
-.slot.open .leaf { transform: rotateY(-100deg); filter: brightness(.7); }
-.slot.wide.open .leaf.right { transform: rotateY(100deg); }
+.slot.open .leaf { transform: rotateY(-76deg); filter: brightness(.75); }
+.slot.wide.open .leaf.right { transform: rotateY(76deg); }
 .slot.open .num { opacity: 0; transition: opacity .15s .3s; }
 .slot.opening .frame { animation: bump .5s ease; }
 @keyframes bump {
@@ -424,6 +434,7 @@ body {
   place-items: center;
   padding: 16px;
   background: rgba(8, 12, 30, .55);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   opacity: 0;
   transition: opacity .25s ease;

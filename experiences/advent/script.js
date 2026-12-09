@@ -277,6 +277,7 @@ function initAdvent() {
   // Snow + roof lights
   buildSnow(reduceMotion);
   buildLights();
+  fitBuilding();
 
   // Doors
   SLOTS.forEach((slot, i) => {
@@ -424,6 +425,28 @@ function initAdvent() {
   }
 }
 
+// Sizes the building to fill the space under the navbar, keeping its tall
+// shop shape (width = 0.6 × height), shrinking further if the window is narrow.
+// Done in JS rather than CSS aspect-ratio because Safari sizes that
+// combination inconsistently.
+function fitBuilding() {
+  const stage = document.querySelector(".stage");
+  const building = document.querySelector(".building");
+  if (!stage || !building) return;
+  const fit = () => {
+    const cs = getComputedStyle(stage);
+    const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = Math.max(320, availH);
+    const w = Math.min(availW, h * 0.6);
+    building.style.height = `${Math.round(h)}px`;
+    building.style.width = `${Math.round(w)}px`;
+  };
+  fit();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(fit).observe(stage);
+  else window.addEventListener("resize", fit);
+}
+
 // Sparkle burst out of a door when it opens
 function burst(el, reduceMotion) {
   if (reduceMotion) return;
@@ -457,8 +480,8 @@ function buildSnow(reduceMotion) {
     f.textContent = i % 3 === 0 ? "❄" : "•";
     f.style.left = `${Math.random() * 100}%`;
     f.style.fontSize = `${6 + Math.random() * 12}px`;
-    f.style.animationDuration = `${8 + Math.random() * 10}s, ${3 + Math.random() * 3}s`;
-    f.style.animationDelay = `${-Math.random() * 18}s, ${-Math.random() * 3}s`;
+    f.style.animationDuration = `${8 + Math.random() * 10}s`;
+    f.style.animationDelay = `${-Math.random() * 18}s`;
     f.style.opacity = `${0.4 + Math.random() * 0.6}`;
     snow.appendChild(f);
   }
