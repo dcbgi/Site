@@ -1,7 +1,11 @@
 // ─── Advent Calendar ─────────────────────────────────────────────────────────
 // 24 doors, one per day of December up to Christmas Eve. Opening a door shows
 // a card where you pick a category; each category has one fixed prompt per day.
-// Doors you've opened stay open (remembered in this browser's localStorage).
+// Doors you've opened stay open, and tapping "I did this" logs a category as
+// done for that day (any number per day). The log is kept in this browser and
+// also packed into a short code in the page link (#log=…), so a bookmarked or
+// copied link carries your log to another device or restores it. No accounts.
+// The "My December" recap parades everything you did, then shows totals.
 // Doors for days that haven't arrived yet are locked. Add ?unlock to the URL
 // to preview every door regardless of the date.
 
@@ -228,23 +232,45 @@ const DOOR_COLORS = ["red", "green", "gold", "teal", "pink", "plum"];
 const NUM_FONTS = ["f-xmas", "f-serif", "f-round"];
 const LIGHT_COLORS = ["#ff4d5e", "#ffd23f", "#3ddc84", "#4cc9f0", "#ff8fd1"];
 
+// How each category reads in the recap totals ("11 drawings").
+const TOTAL_WORDS = {
+  draw:     ["drawing", "drawings"],
+  journal:  ["journal entry", "journal entries"],
+  write:    ["big question", "big questions"],
+  kindness: ["kind act", "kind acts"],
+  cozy:     ["cozy moment", "cozy moments"],
+};
+
 // ─── Date logic ──────────────────────────────────────────────────────────────
-// Returns the highest day number that may be opened on `now` (0 = none).
-// Before December nothing is open; Dec 1–24 opens up to today; from the 25th
-// through year end everything is open.
-function unlockedThrough(now = new Date()) {
-  if (now.getMonth() !== 11) return 0;
-  return Math.min(now.getDate(), 24);
-}
-
+// Which December the page shows: in November and December it's this year's;
+// from January through October it's last year's, so your recap is still
+// there after New Year.
 function calendarYear(now = new Date()) {
-  return now.getFullYear();
+  return now.getMonth() >= 10 ? now.getFullYear() : now.getFullYear() - 1;
 }
 
-// ─── Storage ─────────────────────────────────────────────────────────────────
-// Opened days are kept per year, so next December starts fresh.
+// Highest day number that may be opened in December of `year` (0 = none).
+// Before that December nothing is open; Dec 1–24 opens up to today; once
+// it's past Christmas Eve everything is open.
+function unlockedThrough(now = new Date(), year = now.getFullYear()) {
+  const y = now.getFullYear();
+  if (y < year || (y === year && now.getMonth() < 11)) return 0;
+  if (y === year) return Math.min(now.getDate(), 24);
+  return 24;
+}
+
+// ─── Log state ───────────────────────────────────────────────────────────────
+// Two things are remembered per year:
+//   opened — which doors have been opened             e.g. [1, 2, 5]
+//   done   — which categories you marked as done, per day
+//            e.g. { "1": ["draw", "kindness"], "2": ["journal"] }
+// They're saved in this browser (localStorage) and mirrored into the page
+// link as a short code — see encodeLog / decodeLog below.
 function storageKey(year) {
   return `advent_opened_${year}`;
+}
+function doneKey(year) {
+  return `advent_done_${year}`;
 }
 
 function loadOpened(year) {
@@ -263,16 +289,159 @@ function saveOpened(year, set) {
   } catch (e) { /* storage unavailable — doors just won't be remembered */ }
 }
 
+// Keeps only real day numbers (1–24) and known category keys.
+function cleanDone(obj) {
+  const valid = new Set(CATEGORIES.map((c) => c.key));
+  const out = {};
+  if (!obj || typeof obj !== "object") return out;
+  Object.keys(obj).forEach((k) => {
+    const day = Number(k);
+    if (!Number.isInteger(day) || day < 1 || day > 24 || !Array.isArray(obj[k])) return;
+    const cats = [...new Set(obj[k].filter((c) => valid.has(c)))];
+    out[day] = cats;
+  });
+  return out;
+}
+
+function loadDone(year) {
+  try {
+    const raw = localStorage.getItem(doneKey(year));
+    return cleanDone(raw ? JSON.parse(raw) : {});
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveDone(year, done) {
+  try {
+    localStorage.setItem(doneKey(year), JSON.stringify(done));
+  } catch (e) { /* storage unavailable */ }
+}
+
+// Combines two copies of the log (e.g. this device + your account): anything
+// opened or marked done in either copy is kept.
+function mergeLogs(a, b) {
+  const opened = [...new Set([...(a.opened || []), ...(b.opened || [])])]
+    .filter((n) => Number.isInteger(n) && n >= 1 && n <= 24)
+    .sort((x, y) => x - y);
+  const da = cleanDone(a.done);
+  const db = cleanDone(b.done);
+  const done = {};
+  new Set([...Object.keys(da), ...Object.keys(db)]).forEach((day) => {
+    const order = CATEGORIES.map((c) => c.key);
+    const cats = [...new Set([...(da[day] || []), ...(db[day] || [])])]
+      .sort((x, y) => order.indexOf(x) - order.indexOf(y));
+    done[day] = cats;
+  });
+  return { opened, done };
+}
+
+// Counts done items per category: { draw: 3, journal: 5, ... }
+function tallyDone(done) {
+  const totals = {};
+  CATEGORIES.forEach((c) => { totals[c.key] = 0; });
+  Object.values(cleanDone(done)).forEach((cats) => {
+    cats.forEach((k) => { totals[k] += 1; });
+  });
+  return totals;
+}
+
+// "1 drawing" / "11 drawings"
+function totalPhrase(key, n) {
+  const [one, many] = TOTAL_WORDS[key] || [key, key];
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+// ─── Log in a link ───────────────────────────────────────────────────────────
+// The whole log is 24 "opened" bits + 24×5 "done" bits = 144 bits = 18 bytes,
+// written as 24 URL-safe characters. The link looks like
+//   …/advent/index.html#log=2026.1Q7f2kX9aP0mZ…
+// "2026" is the year, "1" is the format version. Category order in the code
+// follows CATEGORIES, so don't reorder categories (adding new ones at the end
+// would need a new version).
+const LOG_VERSION = "1";
+
+function toBase64Url(bytes) {
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fromBase64Url(str) {
+  const b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+  return Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+function encodeLog(log) {
+  const bytes = new Array(18).fill(0);
+  const set = (bit) => { bytes[bit >> 3] |= 1 << (bit & 7); };
+  (log.opened || []).forEach((day) => {
+    if (Number.isInteger(day) && day >= 1 && day <= 24) set(day - 1);
+  });
+  const done = cleanDone(log.done);
+  Object.keys(done).forEach((day) => {
+    done[day].forEach((key) => {
+      const i = CATEGORIES.findIndex((c) => c.key === key);
+      if (i >= 0) set(24 + (Number(day) - 1) * 5 + i);
+    });
+  });
+  return LOG_VERSION + toBase64Url(bytes);
+}
+
+function decodeLog(code) {
+  if (typeof code !== "string" || code[0] !== LOG_VERSION) return null;
+  let bytes;
+  try { bytes = fromBase64Url(code.slice(1)); } catch (e) { return null; }
+  if (bytes.length !== 18) return null;
+  const get = (bit) => (bytes[bit >> 3] >> (bit & 7)) & 1;
+  const opened = [];
+  const done = {};
+  for (let day = 1; day <= 24; day++) {
+    if (get(day - 1)) opened.push(day);
+    const cats = CATEGORIES.filter((c, i) => get(24 + (day - 1) * 5 + i)).map((c) => c.key);
+    if (cats.length) done[day] = cats;
+  }
+  return { opened, done };
+}
+
+// Reads "#log=2026.1xxxx" → { year, log } (or null if there's no valid code)
+function readLogHash(hash) {
+  const m = /^#?log=(\d{4})\.([A-Za-z0-9_-]+)$/.exec(hash || "");
+  if (!m) return null;
+  const log = decodeLog(m[2]);
+  return log ? { year: Number(m[1]), log } : null;
+}
+
+function logHash(year, log) {
+  return `#log=${year}.${encodeLog(log)}`;
+}
+
 // ─── Page ────────────────────────────────────────────────────────────────────
 function initAdvent() {
   const doorsEl = document.getElementById("doors");
   if (!doorsEl) return;
 
   const preview = new URLSearchParams(location.search).has("unlock");
-  const year = calendarYear();
-  const limit = preview ? 24 : unlockedThrough();
-  const opened = loadOpened(year);
+  // A log link (#log=YEAR.code) opens that year's December; otherwise the
+  // current one. The link's log is combined with anything already saved here.
+  const fromLink = readLogHash(location.hash);
+  const year = fromLink ? fromLink.year : calendarYear();
+  const limit = preview ? 24 : unlockedThrough(new Date(), year);
+  let opened = loadOpened(year);
+  let done = loadDone(year);
+  if (fromLink) {
+    const merged = mergeLogs({ opened: [...opened], done }, fromLink.log);
+    opened = new Set(merged.opened);
+    done = merged.done;
+    saveOpened(year, opened);
+    saveDone(year, done);
+  }
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const catByKey = Object.fromEntries(CATEGORIES.map((c) => [c.key, c]));
+  const now = new Date();
+  const todayDay = now.getFullYear() === year && now.getMonth() === 11 && now.getDate() <= 24 ? now.getDate() : 0;
+  updateLink();
 
   // Snow + roof lights
   buildSnow(reduceMotion);
@@ -280,6 +449,7 @@ function initAdvent() {
   fitBuilding();
 
   // Doors
+  const doorByDay = {};
   SLOTS.forEach((slot, i) => {
     const day = slot.day;
     const isWide = slot.col.includes("/");
@@ -289,7 +459,7 @@ function initAdvent() {
     btn.style.gridColumn = slot.col;
     btn.style.gridRow = slot.row;
     btn.dataset.day = day;
-    if (day === unlockedThrough() && !preview) btn.classList.add("today");
+    if (day === todayDay && !preview) btn.classList.add("today");
 
     const numFont = NUM_FONTS[(day * 7) % NUM_FONTS.length];
     const leaves = isWide
@@ -299,24 +469,55 @@ function initAdvent() {
     btn.innerHTML = `
       <span class="sill" aria-hidden="true"></span>
       <span class="frame">
-        <span class="inside" aria-hidden="true"></span>
+        <span class="inside" aria-hidden="true"><span class="dots"></span></span>
         <span class="leaves" aria-hidden="true">${leaves}</span>
       </span>`;
 
-    updateDoorState(btn, day, opened, limit);
     btn.addEventListener("click", () => onDoorClick(btn, day));
     doorsEl.appendChild(btn);
+    doorByDay[day] = btn;
   });
+  renderAllDoors();
 
-  function updateDoorState(btn, day, openedSet, max) {
-    const isOpen = openedSet.has(day);
-    const isLocked = day > max;
+  function renderAllDoors() {
+    SLOTS.forEach(({ day }) => renderDoor(day));
+  }
+
+  function renderDoor(day) {
+    const btn = doorByDay[day];
+    const isOpen = opened.has(day);
+    const isLocked = day > limit;
+    const cats = done[day] || [];
     btn.classList.toggle("open", isOpen);
     btn.classList.toggle("locked", isLocked && !isOpen);
-    btn.setAttribute(
-      "aria-label",
-      `December ${day}` + (isOpen ? ", opened" : isLocked ? ", not yet" : ", ready to open")
-    );
+    btn.querySelector(".dots").innerHTML = cats
+      .map((k) => `<span class="dot" style="--dot:${catByKey[k].color}"></span>`)
+      .join("");
+    let label = `December ${day}` + (isOpen ? ", opened" : isLocked ? ", not yet" : ", ready to open");
+    if (cats.length) label += `, done: ${cats.map((k) => catByKey[k].label).join(", ")}`;
+    btn.setAttribute("aria-label", label);
+  }
+
+  function persist() {
+    saveOpened(year, opened);
+    saveDone(year, done);
+    updateLink();
+  }
+
+  // Keeps the address bar's link in step with the log, so bookmarking the
+  // page (or adding it to a home screen) saves the log with it.
+  function myLink() {
+    const url = new URL(location.href);
+    url.search = preview ? "?unlock" : "";
+    url.hash = logHash(year, getLog());
+    return url.toString();
+  }
+  function updateLink() {
+    try { history.replaceState(null, "", myLink()); } catch (e) { /* ignore */ }
+  }
+
+  function getLog() {
+    return { opened: [...opened].sort((a, b) => a - b), done: JSON.parse(JSON.stringify(done)) };
   }
 
   function onDoorClick(btn, day) {
@@ -324,7 +525,7 @@ function initAdvent() {
       btn.classList.remove("shake");
       void btn.offsetWidth; // restart animation
       btn.classList.add("shake");
-      const wait = limit === 0 && new Date().getMonth() !== 11
+      const wait = limit === 0
         ? `Opens December ${day} 🎄`
         : `No peeking! Opens December ${day} ⭐`;
       showToast(wait);
@@ -337,9 +538,9 @@ function initAdvent() {
     }
 
     opened.add(day);
-    saveOpened(year, opened);
+    persist();
     btn.classList.add("opening");
-    updateDoorState(btn, day, opened, limit);
+    renderDoor(day);
     burst(btn, reduceMotion);
     setTimeout(() => {
       btn.classList.remove("opening");
@@ -347,16 +548,32 @@ function initAdvent() {
     }, reduceMotion ? 50 : 950);
   }
 
-  // ── Modal ──
+  // ── Day card ──
   const modal = document.getElementById("modal");
   const card = document.getElementById("card");
   const catsEl = document.getElementById("cats");
   const promptEl = document.getElementById("prompt");
   const hintEl = document.getElementById("card-hint");
+  const saveNote = document.getElementById("save-note");
   let lastFocus = null;
+  let cardDay = null;
+
+  function isDone(day, key) {
+    return (done[day] || []).includes(key);
+  }
+
+  function setDone(day, key, value) {
+    const cats = new Set(done[day] || []);
+    if (value) cats.add(key); else cats.delete(key);
+    const order = CATEGORIES.map((c) => c.key);
+    done[day] = [...cats].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    persist();
+    renderDoor(day);
+  }
 
   function openCard(day) {
     const entry = DAYS[day - 1];
+    cardDay = day;
     lastFocus = document.activeElement;
     document.getElementById("modal-kicker").textContent = `December ${day}`;
     document.getElementById("modal-title").textContent = `Day ${day}`;
@@ -364,19 +581,22 @@ function initAdvent() {
     promptEl.innerHTML = "";
     promptEl.className = "prompt";
     card.style.removeProperty("--cat");
+    updateSaveNote();
 
     catsEl.innerHTML = "";
     CATEGORIES.forEach((cat) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "cat";
+      b.dataset.key = cat.key;
       b.style.setProperty("--cat", cat.color);
       b.setAttribute("aria-pressed", "false");
-      b.innerHTML = `<span class="cat-icon" aria-hidden="true">${cat.icon}</span><span>${cat.label}</span>`;
+      b.innerHTML = `<span class="cat-icon" aria-hidden="true">${cat.icon}</span><span>${cat.label}</span><span class="cat-check" aria-hidden="true">✓</span>`;
+      b.classList.toggle("is-done", isDone(day, cat.key));
       b.addEventListener("click", () => {
         catsEl.querySelectorAll(".cat").forEach((x) => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
-        showPrompt(cat, entry[cat.key]);
+        showPrompt(day, cat, entry[cat.key]);
       });
       catsEl.appendChild(b);
     });
@@ -386,7 +606,7 @@ function initAdvent() {
     catsEl.querySelector(".cat").focus();
   }
 
-  function showPrompt(cat, text) {
+  function showPrompt(day, cat, text) {
     hintEl.hidden = true;
     card.style.setProperty("--cat", cat.color);
     promptEl.className = "prompt";
@@ -399,19 +619,210 @@ function initAdvent() {
     const body = document.createElement("p");
     body.className = "prompt-text";
     body.textContent = text;
-    promptEl.append(label, body);
+
+    const doneBtn = document.createElement("button");
+    doneBtn.type = "button";
+    doneBtn.className = "done-btn";
+    const paint = () => {
+      const on = isDone(day, cat.key);
+      doneBtn.classList.toggle("on", on);
+      doneBtn.setAttribute("aria-pressed", String(on));
+      doneBtn.textContent = on ? "✓ Done!" : "I did this";
+      const chip = catsEl.querySelector(`.cat[data-key="${cat.key}"]`);
+      if (chip) chip.classList.toggle("is-done", on);
+    };
+    doneBtn.addEventListener("click", () => {
+      const now = !isDone(day, cat.key);
+      setDone(day, cat.key, now);
+      paint();
+      if (now) {
+        doneBtn.classList.remove("pop");
+        void doneBtn.offsetWidth;
+        doneBtn.classList.add("pop");
+        burst(doneBtn, reduceMotion, 12);
+      }
+    });
+    paint();
+
+    promptEl.append(label, body, doneBtn);
+  }
+
+  function updateSaveNote() {
+    saveNote.textContent = "Saved on this device · copy your link from ✨ My December to keep it safe";
   }
 
   function closeCard() {
     modal.classList.remove("show");
     setTimeout(() => { modal.hidden = true; }, 250);
+    cardDay = null;
     if (lastFocus) lastFocus.focus();
   }
 
   document.getElementById("card-close").addEventListener("click", closeCard);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeCard(); });
+
+  // ── Recap ──
+  const recap = document.getElementById("recap");
+  const parade = document.getElementById("parade");
+  const totalsWrap = document.getElementById("recap-totals");
+  const recapBtn = document.getElementById("recap-btn");
+  let paradeTimers = [];
+
+  // After Christmas Eve the recap button sparkles to say "your month is done"
+  if (unlockedThrough(now, year) === 24 && !todayDay) recapBtn.classList.add("ready");
+
+  recapBtn.addEventListener("click", openRecap);
+  document.getElementById("recap-close").addEventListener("click", closeRecap);
+  document.getElementById("recap-skip").addEventListener("click", showTotals);
+  document.getElementById("recap-replay").addEventListener("click", openRecap);
+  document.getElementById("recap-copy").addEventListener("click", copyLink);
+
+  function copyLink() {
+    const link = myLink();
+    const ok = () => showToast("Link copied — bookmark it or send it to yourself");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(ok, () => fallbackCopy(link, ok));
+    } else {
+      fallbackCopy(link, ok);
+    }
+  }
+  function fallbackCopy(link, ok) {
+    const ta = document.createElement("textarea");
+    ta.value = link;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); ok(); }
+    catch (e) { window.prompt("Copy your link:", link); }
+    ta.remove();
+  }
+
+  function doneItems() {
+    const items = [];
+    for (let day = 1; day <= 24; day++) {
+      (done[day] || []).forEach((k) => items.push({ day, cat: catByKey[k], text: DAYS[day - 1][k] }));
+    }
+    return items;
+  }
+
+  function openRecap() {
+    clearParade();
+    recap.hidden = false;
+    recap.classList.remove("totals-in");
+    requestAnimationFrame(() => recap.classList.add("show"));
+    document.getElementById("recap-year").textContent = `December ${year}`;
+
+    const items = doneItems();
+    if (!items.length || reduceMotion) {
+      showTotals();
+      return;
+    }
+    recap.classList.add("parading");
+    // Every completed item flies across the screen; the whole parade stays
+    // under ~9 seconds however many items there are.
+    const gap = Math.max(110, Math.min(550, 8000 / items.length));
+    const lanes = 5;
+    items.forEach((it, i) => {
+      paradeTimers.push(setTimeout(() => {
+        const el = document.createElement("div");
+        el.className = "float";
+        el.style.setProperty("--cat", it.cat.color);
+        el.style.top = `${12 + (i % lanes) * (72 / lanes) + Math.random() * 4}%`;
+        el.style.animationDuration = `${2.6 + Math.random() * 0.8}s`;
+        const d = document.createElement("span");
+        d.className = "float-day";
+        d.textContent = `Dec ${it.day}`;
+        const t = document.createElement("span");
+        t.className = "float-text";
+        t.textContent = `${it.cat.icon} ${it.text}`;
+        el.append(d, t);
+        parade.appendChild(el);
+        el.addEventListener("animationend", () => el.remove());
+      }, i * gap));
+    });
+    paradeTimers.push(setTimeout(showTotals, items.length * gap + 2600));
+  }
+
+  function clearParade() {
+    paradeTimers.forEach(clearTimeout);
+    paradeTimers = [];
+    parade.innerHTML = "";
+  }
+
+  function showTotals() {
+    clearParade();
+    recap.classList.remove("parading");
+    const totals = tallyDone(done);
+    const items = doneItems();
+    totalsWrap.innerHTML = "";
+
+    const grand = document.getElementById("recap-grand");
+    grand.textContent = items.length
+      ? `${items.length} thing${items.length === 1 ? "" : "s"} done across ${Object.values(done).filter((c) => c.length).length} days`
+      : "Nothing checked off yet — open a door and tap “I did this”.";
+
+    CATEGORIES.forEach((cat, i) => {
+      const tile = document.createElement("div");
+      tile.className = "total";
+      tile.style.setProperty("--cat", cat.color);
+      tile.style.animationDelay = `${i * 0.12}s`;
+      const icon = document.createElement("span");
+      icon.className = "total-icon";
+      icon.textContent = cat.icon;
+      const num = document.createElement("span");
+      num.className = "total-num";
+      num.textContent = "0";
+      const word = document.createElement("span");
+      word.className = "total-word";
+      word.textContent = totalPhrase(cat.key, totals[cat.key]).replace(/^\d+ /, "");
+      tile.append(icon, num, word);
+      totalsWrap.appendChild(tile);
+      countUp(num, totals[cat.key], reduceMotion ? 0 : 900 + i * 120);
+    });
+
+    document.getElementById("recap-sentence").textContent = items.length
+      ? CATEGORIES.filter((c) => totals[c.key]).map((c) => totalPhrase(c.key, totals[c.key])).join(", ")
+      : "";
+
+    // Little 24-day strip: each day shows a dot per category done
+    const strip = document.getElementById("recap-days");
+    strip.innerHTML = "";
+    for (let day = 1; day <= 24; day++) {
+      const cell = document.createElement("div");
+      cell.className = "day-cell" + ((done[day] || []).length ? " has" : "");
+      cell.title = (done[day] || []).map((k) => catByKey[k].label).join(", ");
+      cell.innerHTML = `<span class="day-n">${day}</span><span class="day-dots">${(done[day] || [])
+        .map((k) => `<i style="--dot:${catByKey[k].color}"></i>`).join("")}</span>`;
+      strip.appendChild(cell);
+    }
+
+    recap.classList.add("totals-in");
+  }
+
+  function countUp(el, target, ms) {
+    if (!ms || !target) { el.textContent = String(target); return; }
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / ms);
+      el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function closeRecap() {
+    clearParade();
+    recap.classList.remove("show");
+    setTimeout(() => { recap.hidden = true; }, 250);
+    recapBtn.focus();
+  }
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) closeCard();
+    if (e.key !== "Escape") return;
+    if (!recap.hidden) closeRecap();
+    else if (!modal.hidden) closeCard();
   });
 
   // ── Toast ──
@@ -423,6 +834,7 @@ function initAdvent() {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
   }
+
 }
 
 // Sizes the building to fill the space under the navbar, keeping its tall
@@ -447,18 +859,18 @@ function fitBuilding() {
   else window.addEventListener("resize", fit);
 }
 
-// Sparkle burst out of a door when it opens
-function burst(el, reduceMotion) {
+// Sparkle burst out of an element (a door opening, a "done" tap)
+function burst(el, reduceMotion, count = 22) {
   if (reduceMotion) return;
   const r = el.getBoundingClientRect();
   const cx = r.left + r.width / 2;
   const cy = r.top + r.height / 2;
   const glyphs = ["✦", "★", "❄", "•", "✧"];
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "spark";
     s.textContent = glyphs[i % glyphs.length];
-    const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.4;
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
     const dist = 50 + Math.random() * 80;
     s.style.left = `${cx}px`;
     s.style.top = `${cy}px`;
@@ -504,5 +916,9 @@ if (typeof document !== "undefined") {
 
 // ─── Test exports (Node / Jest only) ─────────────────────────────────────────
 if (typeof module !== "undefined") {
-  module.exports = { CATEGORIES, DAYS, SLOTS, unlockedThrough, storageKey, loadOpened, saveOpened };
+  module.exports = {
+    CATEGORIES, DAYS, SLOTS, TOTAL_WORDS, unlockedThrough, calendarYear, storageKey, loadOpened, saveOpened,
+    doneKey, loadDone, saveDone, cleanDone, mergeLogs, tallyDone, totalPhrase,
+    encodeLog, decodeLog, readLogHash, logHash,
+  };
 }
