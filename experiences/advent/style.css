@@ -193,7 +193,9 @@ body {
   background: var(--cream-2);
   perspective: 600px;
   container-type: size;
-  overflow: visible;
+  /* Keeps a swung-open door inside its own window so it can never cover a
+     neighbouring door (Safari in particular draws the rotated door large). */
+  overflow: hidden;
 }
 .slot.wide .frame { border-radius: 16px 16px 6px 6px / 30% 30% 6px 6px; }
 
@@ -294,8 +296,8 @@ body {
 /* Open doors: swung all the way, window empty and glowing */
 .slot.open .inside { opacity: 1; }
 .slot.open .leaves { pointer-events: none; }
-.slot.open .leaf { transform: rotateY(-100deg); filter: brightness(.7); }
-.slot.wide.open .leaf.right { transform: rotateY(100deg); }
+.slot.open .leaf { transform: rotateY(-76deg); filter: brightness(.75); }
+.slot.wide.open .leaf.right { transform: rotateY(76deg); }
 .slot.open .num { opacity: 0; transition: opacity .15s .3s; }
 .slot.opening .frame { animation: bump .5s ease; }
 @keyframes bump {
