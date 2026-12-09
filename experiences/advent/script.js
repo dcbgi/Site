@@ -1,10 +1,7 @@
 // ─── Advent Calendar ─────────────────────────────────────────────────────────
 // 24 doors, one per day of December up to Christmas Eve. Opening a door shows
 // a card where you pick a category; each category has one fixed prompt per day.
-// Doors you've opened stay open, and tapping "I did this" logs a category as
-// done for that day (any number per day). The log is kept in this browser and,
-// when signed in with Google, synced to your account by cloud.js. The
-// "My December" recap parades everything you did, then shows totals.
+// Doors you've opened stay open (remembered in this browser's localStorage).
 // Doors for days that haven't arrived yet are locked. Add ?unlock to the URL
 // to preview every door regardless of the date.
 
@@ -231,15 +228,6 @@ const DOOR_COLORS = ["red", "green", "gold", "teal", "pink", "plum"];
 const NUM_FONTS = ["f-xmas", "f-serif", "f-round"];
 const LIGHT_COLORS = ["#ff4d5e", "#ffd23f", "#3ddc84", "#4cc9f0", "#ff8fd1"];
 
-// How each category reads in the recap totals ("11 drawings").
-const TOTAL_WORDS = {
-  draw:     ["drawing", "drawings"],
-  journal:  ["journal entry", "journal entries"],
-  write:    ["big question", "big questions"],
-  kindness: ["kind act", "kind acts"],
-  cozy:     ["cozy moment", "cozy moments"],
-};
-
 // ─── Date logic ──────────────────────────────────────────────────────────────
 // Returns the highest day number that may be opened on `now` (0 = none).
 // Before December nothing is open; Dec 1–24 opens up to today; from the 25th
@@ -253,18 +241,10 @@ function calendarYear(now = new Date()) {
   return now.getFullYear();
 }
 
-// ─── Log state ───────────────────────────────────────────────────────────────
-// Two things are remembered per year:
-//   opened — which doors have been opened             e.g. [1, 2, 5]
-//   done   — which categories you marked as done, per day
-//            e.g. { "1": ["draw", "kindness"], "2": ["journal"] }
-// They're always saved in this browser (localStorage). When you're signed in
-// with Google, cloud.js also syncs them to your account in Firestore.
+// ─── Storage ─────────────────────────────────────────────────────────────────
+// Opened days are kept per year, so next December starts fresh.
 function storageKey(year) {
   return `advent_opened_${year}`;
-}
-function doneKey(year) {
-  return `advent_done_${year}`;
 }
 
 function loadOpened(year) {
@@ -283,69 +263,6 @@ function saveOpened(year, set) {
   } catch (e) { /* storage unavailable — doors just won't be remembered */ }
 }
 
-// Keeps only real day numbers (1–24) and known category keys.
-function cleanDone(obj) {
-  const valid = new Set(CATEGORIES.map((c) => c.key));
-  const out = {};
-  if (!obj || typeof obj !== "object") return out;
-  Object.keys(obj).forEach((k) => {
-    const day = Number(k);
-    if (!Number.isInteger(day) || day < 1 || day > 24 || !Array.isArray(obj[k])) return;
-    const cats = [...new Set(obj[k].filter((c) => valid.has(c)))];
-    out[day] = cats;
-  });
-  return out;
-}
-
-function loadDone(year) {
-  try {
-    const raw = localStorage.getItem(doneKey(year));
-    return cleanDone(raw ? JSON.parse(raw) : {});
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveDone(year, done) {
-  try {
-    localStorage.setItem(doneKey(year), JSON.stringify(done));
-  } catch (e) { /* storage unavailable */ }
-}
-
-// Combines two copies of the log (e.g. this device + your account): anything
-// opened or marked done in either copy is kept.
-function mergeLogs(a, b) {
-  const opened = [...new Set([...(a.opened || []), ...(b.opened || [])])]
-    .filter((n) => Number.isInteger(n) && n >= 1 && n <= 24)
-    .sort((x, y) => x - y);
-  const da = cleanDone(a.done);
-  const db = cleanDone(b.done);
-  const done = {};
-  new Set([...Object.keys(da), ...Object.keys(db)]).forEach((day) => {
-    const order = CATEGORIES.map((c) => c.key);
-    const cats = [...new Set([...(da[day] || []), ...(db[day] || [])])]
-      .sort((x, y) => order.indexOf(x) - order.indexOf(y));
-    done[day] = cats;
-  });
-  return { opened, done };
-}
-
-// Counts done items per category: { draw: 3, journal: 5, ... }
-function tallyDone(done) {
-  const totals = {};
-  CATEGORIES.forEach((c) => { totals[c.key] = 0; });
-  Object.values(cleanDone(done)).forEach((cats) => {
-    cats.forEach((k) => { totals[k] += 1; });
-  });
-  return totals;
-}
-
-// "1 drawing" / "11 drawings"
-function totalPhrase(key, n) {
-  const [one, many] = TOTAL_WORDS[key] || [key, key];
-  return `${n} ${n === 1 ? one : many}`;
-}
-
 // ─── Page ────────────────────────────────────────────────────────────────────
 function initAdvent() {
   const doorsEl = document.getElementById("doors");
@@ -354,12 +271,8 @@ function initAdvent() {
   const preview = new URLSearchParams(location.search).has("unlock");
   const year = calendarYear();
   const limit = preview ? 24 : unlockedThrough();
-  let opened = loadOpened(year);
-  let done = loadDone(year);
+  const opened = loadOpened(year);
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const catByKey = Object.fromEntries(CATEGORIES.map((c) => [c.key, c]));
-  const changeListeners = [];
-  let signedIn = false;
 
   // Snow + roof lights
   buildSnow(reduceMotion);
@@ -367,7 +280,6 @@ function initAdvent() {
   fitBuilding();
 
   // Doors
-  const doorByDay = {};
   SLOTS.forEach((slot, i) => {
     const day = slot.day;
     const isWide = slot.col.includes("/");
@@ -387,44 +299,24 @@ function initAdvent() {
     btn.innerHTML = `
       <span class="sill" aria-hidden="true"></span>
       <span class="frame">
-        <span class="inside" aria-hidden="true"><span class="dots"></span></span>
+        <span class="inside" aria-hidden="true"></span>
         <span class="leaves" aria-hidden="true">${leaves}</span>
       </span>`;
 
+    updateDoorState(btn, day, opened, limit);
     btn.addEventListener("click", () => onDoorClick(btn, day));
     doorsEl.appendChild(btn);
-    doorByDay[day] = btn;
   });
-  renderAllDoors();
 
-  function renderAllDoors() {
-    SLOTS.forEach(({ day }) => renderDoor(day));
-  }
-
-  function renderDoor(day) {
-    const btn = doorByDay[day];
-    const isOpen = opened.has(day);
-    const isLocked = day > limit;
-    const cats = done[day] || [];
+  function updateDoorState(btn, day, openedSet, max) {
+    const isOpen = openedSet.has(day);
+    const isLocked = day > max;
     btn.classList.toggle("open", isOpen);
     btn.classList.toggle("locked", isLocked && !isOpen);
-    btn.querySelector(".dots").innerHTML = cats
-      .map((k) => `<span class="dot" style="--dot:${catByKey[k].color}"></span>`)
-      .join("");
-    let label = `December ${day}` + (isOpen ? ", opened" : isLocked ? ", not yet" : ", ready to open");
-    if (cats.length) label += `, done: ${cats.map((k) => catByKey[k].label).join(", ")}`;
-    btn.setAttribute("aria-label", label);
-  }
-
-  function persist() {
-    saveOpened(year, opened);
-    saveDone(year, done);
-    const snapshot = getLog();
-    changeListeners.forEach((fn) => { try { fn(snapshot); } catch (e) { /* ignore */ } });
-  }
-
-  function getLog() {
-    return { opened: [...opened].sort((a, b) => a - b), done: JSON.parse(JSON.stringify(done)) };
+    btn.setAttribute(
+      "aria-label",
+      `December ${day}` + (isOpen ? ", opened" : isLocked ? ", not yet" : ", ready to open")
+    );
   }
 
   function onDoorClick(btn, day) {
@@ -445,9 +337,9 @@ function initAdvent() {
     }
 
     opened.add(day);
-    persist();
+    saveOpened(year, opened);
     btn.classList.add("opening");
-    renderDoor(day);
+    updateDoorState(btn, day, opened, limit);
     burst(btn, reduceMotion);
     setTimeout(() => {
       btn.classList.remove("opening");
@@ -455,32 +347,16 @@ function initAdvent() {
     }, reduceMotion ? 50 : 950);
   }
 
-  // ── Day card ──
+  // ── Modal ──
   const modal = document.getElementById("modal");
   const card = document.getElementById("card");
   const catsEl = document.getElementById("cats");
   const promptEl = document.getElementById("prompt");
   const hintEl = document.getElementById("card-hint");
-  const saveNote = document.getElementById("save-note");
   let lastFocus = null;
-  let cardDay = null;
-
-  function isDone(day, key) {
-    return (done[day] || []).includes(key);
-  }
-
-  function setDone(day, key, value) {
-    const cats = new Set(done[day] || []);
-    if (value) cats.add(key); else cats.delete(key);
-    const order = CATEGORIES.map((c) => c.key);
-    done[day] = [...cats].sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    persist();
-    renderDoor(day);
-  }
 
   function openCard(day) {
     const entry = DAYS[day - 1];
-    cardDay = day;
     lastFocus = document.activeElement;
     document.getElementById("modal-kicker").textContent = `December ${day}`;
     document.getElementById("modal-title").textContent = `Day ${day}`;
@@ -488,22 +364,19 @@ function initAdvent() {
     promptEl.innerHTML = "";
     promptEl.className = "prompt";
     card.style.removeProperty("--cat");
-    updateSaveNote();
 
     catsEl.innerHTML = "";
     CATEGORIES.forEach((cat) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "cat";
-      b.dataset.key = cat.key;
       b.style.setProperty("--cat", cat.color);
       b.setAttribute("aria-pressed", "false");
-      b.innerHTML = `<span class="cat-icon" aria-hidden="true">${cat.icon}</span><span>${cat.label}</span><span class="cat-check" aria-hidden="true">✓</span>`;
-      b.classList.toggle("is-done", isDone(day, cat.key));
+      b.innerHTML = `<span class="cat-icon" aria-hidden="true">${cat.icon}</span><span>${cat.label}</span>`;
       b.addEventListener("click", () => {
         catsEl.querySelectorAll(".cat").forEach((x) => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
-        showPrompt(day, cat, entry[cat.key]);
+        showPrompt(cat, entry[cat.key]);
       });
       catsEl.appendChild(b);
     });
@@ -513,7 +386,7 @@ function initAdvent() {
     catsEl.querySelector(".cat").focus();
   }
 
-  function showPrompt(day, cat, text) {
+  function showPrompt(cat, text) {
     hintEl.hidden = true;
     card.style.setProperty("--cat", cat.color);
     promptEl.className = "prompt";
@@ -526,189 +399,19 @@ function initAdvent() {
     const body = document.createElement("p");
     body.className = "prompt-text";
     body.textContent = text;
-
-    const doneBtn = document.createElement("button");
-    doneBtn.type = "button";
-    doneBtn.className = "done-btn";
-    const paint = () => {
-      const on = isDone(day, cat.key);
-      doneBtn.classList.toggle("on", on);
-      doneBtn.setAttribute("aria-pressed", String(on));
-      doneBtn.textContent = on ? "✓ Done!" : "I did this";
-      const chip = catsEl.querySelector(`.cat[data-key="${cat.key}"]`);
-      if (chip) chip.classList.toggle("is-done", on);
-    };
-    doneBtn.addEventListener("click", () => {
-      const now = !isDone(day, cat.key);
-      setDone(day, cat.key, now);
-      paint();
-      if (now) {
-        doneBtn.classList.remove("pop");
-        void doneBtn.offsetWidth;
-        doneBtn.classList.add("pop");
-        burst(doneBtn, reduceMotion, 12);
-      }
-    });
-    paint();
-
-    promptEl.append(label, body, doneBtn);
-  }
-
-  function updateSaveNote() {
-    saveNote.textContent = signedIn
-      ? "Saved to your Google account"
-      : "Saved on this device · sign in (top right) to keep it everywhere";
+    promptEl.append(label, body);
   }
 
   function closeCard() {
     modal.classList.remove("show");
     setTimeout(() => { modal.hidden = true; }, 250);
-    cardDay = null;
     if (lastFocus) lastFocus.focus();
   }
 
   document.getElementById("card-close").addEventListener("click", closeCard);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeCard(); });
-
-  // ── Recap ──
-  const recap = document.getElementById("recap");
-  const parade = document.getElementById("parade");
-  const totalsWrap = document.getElementById("recap-totals");
-  const recapBtn = document.getElementById("recap-btn");
-  let paradeTimers = [];
-
-  // After Christmas Eve the recap button sparkles to say "your month is done"
-  if (new Date().getMonth() === 11 && new Date().getDate() >= 25) recapBtn.classList.add("ready");
-
-  recapBtn.addEventListener("click", openRecap);
-  document.getElementById("recap-close").addEventListener("click", closeRecap);
-  document.getElementById("recap-skip").addEventListener("click", showTotals);
-  document.getElementById("recap-replay").addEventListener("click", openRecap);
-
-  function doneItems() {
-    const items = [];
-    for (let day = 1; day <= 24; day++) {
-      (done[day] || []).forEach((k) => items.push({ day, cat: catByKey[k], text: DAYS[day - 1][k] }));
-    }
-    return items;
-  }
-
-  function openRecap() {
-    clearParade();
-    recap.hidden = false;
-    recap.classList.remove("totals-in");
-    requestAnimationFrame(() => recap.classList.add("show"));
-    document.getElementById("recap-year").textContent = `December ${year}`;
-
-    const items = doneItems();
-    if (!items.length || reduceMotion) {
-      showTotals();
-      return;
-    }
-    recap.classList.add("parading");
-    // Every completed item flies across the screen; the whole parade stays
-    // under ~9 seconds however many items there are.
-    const gap = Math.max(110, Math.min(550, 8000 / items.length));
-    const lanes = 5;
-    items.forEach((it, i) => {
-      paradeTimers.push(setTimeout(() => {
-        const el = document.createElement("div");
-        el.className = "float";
-        el.style.setProperty("--cat", it.cat.color);
-        el.style.top = `${12 + (i % lanes) * (72 / lanes) + Math.random() * 4}%`;
-        el.style.animationDuration = `${2.6 + Math.random() * 0.8}s`;
-        const d = document.createElement("span");
-        d.className = "float-day";
-        d.textContent = `Dec ${it.day}`;
-        const t = document.createElement("span");
-        t.className = "float-text";
-        t.textContent = `${it.cat.icon} ${it.text}`;
-        el.append(d, t);
-        parade.appendChild(el);
-        el.addEventListener("animationend", () => el.remove());
-      }, i * gap));
-    });
-    paradeTimers.push(setTimeout(showTotals, items.length * gap + 2600));
-  }
-
-  function clearParade() {
-    paradeTimers.forEach(clearTimeout);
-    paradeTimers = [];
-    parade.innerHTML = "";
-  }
-
-  function showTotals() {
-    clearParade();
-    recap.classList.remove("parading");
-    const totals = tallyDone(done);
-    const items = doneItems();
-    totalsWrap.innerHTML = "";
-
-    const grand = document.getElementById("recap-grand");
-    grand.textContent = items.length
-      ? `${items.length} thing${items.length === 1 ? "" : "s"} done across ${Object.values(done).filter((c) => c.length).length} days`
-      : "Nothing checked off yet — open a door and tap “I did this”.";
-
-    CATEGORIES.forEach((cat, i) => {
-      const tile = document.createElement("div");
-      tile.className = "total";
-      tile.style.setProperty("--cat", cat.color);
-      tile.style.animationDelay = `${i * 0.12}s`;
-      const icon = document.createElement("span");
-      icon.className = "total-icon";
-      icon.textContent = cat.icon;
-      const num = document.createElement("span");
-      num.className = "total-num";
-      num.textContent = "0";
-      const word = document.createElement("span");
-      word.className = "total-word";
-      word.textContent = totalPhrase(cat.key, totals[cat.key]).replace(/^\d+ /, "");
-      tile.append(icon, num, word);
-      totalsWrap.appendChild(tile);
-      countUp(num, totals[cat.key], reduceMotion ? 0 : 900 + i * 120);
-    });
-
-    document.getElementById("recap-sentence").textContent = items.length
-      ? CATEGORIES.filter((c) => totals[c.key]).map((c) => totalPhrase(c.key, totals[c.key])).join(", ")
-      : "";
-
-    // Little 24-day strip: each day shows a dot per category done
-    const strip = document.getElementById("recap-days");
-    strip.innerHTML = "";
-    for (let day = 1; day <= 24; day++) {
-      const cell = document.createElement("div");
-      cell.className = "day-cell" + ((done[day] || []).length ? " has" : "");
-      cell.title = (done[day] || []).map((k) => catByKey[k].label).join(", ");
-      cell.innerHTML = `<span class="day-n">${day}</span><span class="day-dots">${(done[day] || [])
-        .map((k) => `<i style="--dot:${catByKey[k].color}"></i>`).join("")}</span>`;
-      strip.appendChild(cell);
-    }
-
-    recap.classList.add("totals-in");
-  }
-
-  function countUp(el, target, ms) {
-    if (!ms || !target) { el.textContent = String(target); return; }
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, (now - start) / ms);
-      el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  function closeRecap() {
-    clearParade();
-    recap.classList.remove("show");
-    setTimeout(() => { recap.hidden = true; }, 250);
-    recapBtn.focus();
-  }
-
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    if (!recap.hidden) closeRecap();
-    else if (!modal.hidden) closeCard();
+    if (e.key === "Escape" && !modal.hidden) closeCard();
   });
 
   // ── Toast ──
@@ -720,56 +423,6 @@ function initAdvent() {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
   }
-
-  // ── Hooks for cloud.js (Google sign-in sync) ──
-  window.Advent = {
-    year,
-    getLog,
-    onChange(fn) { changeListeners.push(fn); },
-    // Merge a log from your account into this device's log, redraw, and
-    // return the combined result so it can be written back.
-    applyRemote(remote) {
-      const merged = mergeLogs(getLog(), remote || {});
-      opened = new Set(merged.opened);
-      done = merged.done;
-      saveOpened(year, opened);
-      saveDone(year, done);
-      renderAllDoors();
-      if (cardDay) {
-        catsEl.querySelectorAll(".cat").forEach((chip) => {
-          chip.classList.toggle("is-done", isDone(cardDay, chip.dataset.key));
-        });
-      }
-      return merged;
-    },
-    // Later updates from your account (e.g. made on another device) win as-is,
-    // so un-checking something on your phone also un-checks it here.
-    replaceWith(remote) {
-      opened = new Set(mergeLogs({}, remote || {}).opened);
-      done = cleanDone((remote || {}).done);
-      saveOpened(year, opened);
-      saveDone(year, done);
-      renderAllDoors();
-      if (cardDay) {
-        catsEl.querySelectorAll(".cat").forEach((chip) => {
-          chip.classList.toggle("is-done", isDone(cardDay, chip.dataset.key));
-        });
-        const btn = promptEl.querySelector(".done-btn");
-        const active = catsEl.querySelector('.cat[aria-pressed="true"]');
-        if (btn && active) {
-          const on = isDone(cardDay, active.dataset.key);
-          btn.classList.toggle("on", on);
-          btn.textContent = on ? "✓ Done!" : "I did this";
-        }
-      }
-    },
-    setSignedIn(v) {
-      signedIn = Boolean(v);
-      updateSaveNote();
-    },
-    toast: showToast,
-  };
-  document.dispatchEvent(new Event("advent:ready"));
 }
 
 // Sizes the building to fill the space under the navbar, keeping its tall
@@ -794,18 +447,18 @@ function fitBuilding() {
   else window.addEventListener("resize", fit);
 }
 
-// Sparkle burst out of an element (a door opening, a "done" tap)
-function burst(el, reduceMotion, count = 22) {
+// Sparkle burst out of a door when it opens
+function burst(el, reduceMotion) {
   if (reduceMotion) return;
   const r = el.getBoundingClientRect();
   const cx = r.left + r.width / 2;
   const cy = r.top + r.height / 2;
   const glyphs = ["✦", "★", "❄", "•", "✧"];
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < 22; i++) {
     const s = document.createElement("span");
     s.className = "spark";
     s.textContent = glyphs[i % glyphs.length];
-    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+    const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.4;
     const dist = 50 + Math.random() * 80;
     s.style.left = `${cx}px`;
     s.style.top = `${cy}px`;
@@ -851,8 +504,5 @@ if (typeof document !== "undefined") {
 
 // ─── Test exports (Node / Jest only) ─────────────────────────────────────────
 if (typeof module !== "undefined") {
-  module.exports = {
-    CATEGORIES, DAYS, SLOTS, TOTAL_WORDS, unlockedThrough, storageKey, loadOpened, saveOpened,
-    doneKey, loadDone, saveDone, cleanDone, mergeLogs, tallyDone, totalPhrase,
-  };
+  module.exports = { CATEGORIES, DAYS, SLOTS, unlockedThrough, storageKey, loadOpened, saveOpened };
 }
