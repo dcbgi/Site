@@ -568,7 +568,11 @@ describe("home.js QUOTES", () => {
 
 describe("experiences/advent", () => {
   const advent = require("../experiences/advent/script.js");
-  const { CATEGORIES, DAYS, SLOTS, unlockedThrough, storageKey, loadOpened, saveOpened } = advent;
+  const {
+    CATEGORIES, DAYS, SLOTS, TOTAL_WORDS, unlockedThrough, calendarYear, storageKey, loadOpened, saveOpened,
+    loadDone, saveDone, cleanDone, mergeLogs, tallyDone, totalPhrase,
+    encodeLog, decodeLog, readLogHash, logHash,
+  } = advent;
 
   test("index.html links shared.css, style.css and script.js with no inline blocks", () => {
     const html = fs.readFileSync(path.join(__dirname, "..", "experiences/advent/index.html"), "utf8");
@@ -647,5 +651,98 @@ describe("experiences/advent", () => {
     expect(loadOpened(2027).size).toBe(0);
     localStorage.setItem(storageKey(2026), "not json");
     expect(loadOpened(2026).size).toBe(0);
+  });
+
+  test("no Firebase / sign-in: no cloud.js and no Firebase imports", () => {
+    expect(fs.existsSync(path.join(__dirname, "..", "experiences/advent/cloud.js"))).toBe(false);
+    const html = fs.readFileSync(path.join(__dirname, "..", "experiences/advent/index.html"), "utf8");
+    const js = fs.readFileSync(path.join(__dirname, "..", "experiences/advent/script.js"), "utf8");
+    expect(html).not.toMatch(/firebase|cloud\.js|auth-btn/i);
+    expect(js).not.toMatch(/firebase/i);
+  });
+
+  test("log code round-trips opened doors and done categories", () => {
+    const log = { opened: [1, 2, 9, 24], done: { 1: ["draw", "kindness"], 9: ["journal"], 24: ["draw", "journal", "write", "kindness", "cozy"] } };
+    const code = encodeLog(log);
+    expect(code).toMatch(/^1[A-Za-z0-9_-]{24}$/);
+    expect(decodeLog(code)).toEqual(log);
+  });
+
+  test("an empty log and a full log both round-trip", () => {
+    expect(decodeLog(encodeLog({ opened: [], done: {} }))).toEqual({ opened: [], done: {} });
+    const all = { opened: Array.from({ length: 24 }, (_, i) => i + 1), done: {} };
+    for (let d = 1; d <= 24; d++) all.done[d] = CATEGORIES.map((c) => c.key);
+    expect(decodeLog(encodeLog(all))).toEqual(all);
+  });
+
+  test("bad codes are rejected instead of crashing", () => {
+    expect(decodeLog("")).toBeNull();
+    expect(decodeLog("9AAAA")).toBeNull();
+    expect(decodeLog("1abc")).toBeNull();
+    expect(decodeLog("1!!!!!!!!!!!!!!!!!!!!!!!!")).toBeNull();
+    expect(readLogHash("#something-else")).toBeNull();
+  });
+
+  test("link hash carries the year and the log", () => {
+    const log = { opened: [3], done: { 3: ["cozy"] } };
+    const hash = logHash(2026, log);
+    expect(hash.startsWith("#log=2026.1")).toBe(true);
+    expect(readLogHash(hash)).toEqual({ year: 2026, log });
+  });
+
+  test("calendarYear: Nov–Dec is this year, Jan–Oct is last December", () => {
+    expect(calendarYear(new Date(2026, 11, 9))).toBe(2026);
+    expect(calendarYear(new Date(2026, 10, 30))).toBe(2026);
+    expect(calendarYear(new Date(2027, 0, 5))).toBe(2026);
+    expect(calendarYear(new Date(2027, 9, 31))).toBe(2026);
+  });
+
+  test("unlockedThrough: a past December stays fully open for the recap", () => {
+    expect(unlockedThrough(new Date(2027, 0, 5), 2026)).toBe(24);
+    expect(unlockedThrough(new Date(2026, 11, 9), 2026)).toBe(9);
+    expect(unlockedThrough(new Date(2026, 10, 9), 2026)).toBe(0);
+  });
+
+  test("every category has recap wording", () => {
+    CATEGORIES.forEach((c) => {
+      expect(Array.isArray(TOTAL_WORDS[c.key])).toBe(true);
+      expect(TOTAL_WORDS[c.key].length).toBe(2);
+    });
+  });
+
+  test("totalPhrase uses singular for 1 and plural otherwise", () => {
+    expect(totalPhrase("draw", 1)).toBe("1 drawing");
+    expect(totalPhrase("draw", 11)).toBe("11 drawings");
+    expect(totalPhrase("journal", 18)).toBe("18 journal entries");
+    expect(totalPhrase("kindness", 6)).toBe("6 kind acts");
+    expect(totalPhrase("cozy", 0)).toBe("0 cozy moments");
+  });
+
+  test("cleanDone drops bad days, unknown categories and duplicates", () => {
+    expect(cleanDone({ 1: ["draw", "draw", "nope"], 0: ["draw"], 25: ["draw"], x: ["draw"], 2: "draw" }))
+      .toEqual({ 1: ["draw"] });
+    expect(cleanDone(null)).toEqual({});
+  });
+
+  test("tallyDone counts multiple categories on the same day", () => {
+    expect(tallyDone({ 1: ["draw", "kindness"], 2: ["draw"], 3: [] }))
+      .toEqual({ draw: 2, journal: 0, write: 0, kindness: 1, cozy: 0 });
+  });
+
+  test("mergeLogs keeps everything from both copies", () => {
+    const merged = mergeLogs(
+      { opened: [1, 2], done: { 1: ["draw"], 2: ["cozy"] } },
+      { opened: [2, 3], done: { 1: ["kindness"], 3: ["journal"] } },
+    );
+    expect(merged.opened).toEqual([1, 2, 3]);
+    expect(merged.done).toEqual({ 1: ["draw", "kindness"], 2: ["cozy"], 3: ["journal"] });
+    expect(mergeLogs({}, {})).toEqual({ opened: [], done: {} });
+  });
+
+  test("done log round-trips through localStorage per year", () => {
+    localStorage.clear();
+    saveDone(2026, { 1: ["draw", "write"] });
+    expect(loadDone(2026)).toEqual({ 1: ["draw", "write"] });
+    expect(loadDone(2027)).toEqual({});
   });
 });

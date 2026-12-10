@@ -251,9 +251,21 @@ script.js
   ├── SLOTS[24]     — which day sits in which window (grid column/row)
   ├── unlockedThrough(date) — 0 before December, today's date in Dec, max 24
   ├── loadOpened/saveOpened — opened days in localStorage "advent_opened_<year>"
+  ├── loadDone/saveDone — what you marked done, per day, in localStorage
+  │     "advent_done_<year>" → { "1": ["draw", "kindness"], ... }
   └── initAdvent()  — builds doors; click → door swings open + sparkles →
-        day card where you pick a category to see its prompt.
-        Opened doors stay open (empty, lit window). Locked doors wiggle.
+        day card where you pick a category to see its prompt, and tap
+        "I did this" to log it (any number per day). Opened doors stay open
+        and show a coloured dot per category done. "✨ My December" opens the
+        recap: every logged item flies across the screen, then totals count
+        up ("3 drawings, 4 journal entries…") with a 24-day strip.
+
+Log in a link
+  └── encodeLog/decodeLog pack the whole log (24 opened bits + 24×5 done bits
+        = 18 bytes) into 24 URL-safe characters. The address bar is kept as
+        …/advent/index.html#log=<year>.1<code>, so bookmarking the page saves
+        the log with it. Opening a log link merges it into this device's log.
+        "Copy my link" on the recap copies it. No accounts, no backend.
 ```
 
 Add `?unlock` to the URL to preview every door before its date. To edit a
