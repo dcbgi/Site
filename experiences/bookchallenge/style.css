@@ -338,3 +338,22 @@ footer {
   .log-table td.col-actions { justify-content: flex-end; }
   .log-table td.col-actions::before { content: none; }
 }
+
+/* ── Year picker & entry filter ─────────────────────────────────────────────── */
+.year-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.year-picker .form-input { width: auto; }
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.filter-row .form-input { width: auto; min-width: 12rem; }

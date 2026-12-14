@@ -57,6 +57,20 @@ function actualBooksFor(readerName, entries) {
 
 var showAdjusted = false; // Toggled by the "Show adjusted score" checkbox
 
+// ── Challenge years ───────────────────────────────────────────────────────
+// Each reader and entry carries a `year`. Anything saved before years existed
+// has none and belongs to the original 2026 challenge. The page opens on the
+// current calendar year, so a new year starts with an empty board; earlier
+// years stay viewable from the year picker.
+var LEGACY_YEAR = 2026;
+var CURRENT_YEAR = new Date().getFullYear();
+var selectedYear = CURRENT_YEAR;
+var readerFilter = ""; // "" = everyone
+
+function yearOf(doc) {
+  return typeof doc.year === "number" ? doc.year : LEGACY_YEAR;
+}
+
 // ── Firebase init ─────────────────────────────────────────────────────────
 var configIsPlaceholder = Object.keys(firebaseConfig).some(function (key) {
   return String(firebaseConfig[key]).indexOf("REPLACE_WITH_YOUR") === 0;
@@ -64,8 +78,10 @@ var configIsPlaceholder = Object.keys(firebaseConfig).some(function (key) {
 
 var app, db, auth;
 var currentUid = null;
-var readers = [];   // [{ id, name, goalBooks, creatorUid }]
-var entries = [];   // [{ id, readerName, title, pages, loggedAt, creatorUid }]
+var allReaders = []; // [{ id, name, goalBooks, year, creatorUid }] across every year
+var allEntries = []; // [{ id, readerName, title, pages, year, loggedAt, creatorUid }] across every year
+var readers = [];    // allReaders for selectedYear
+var entries = [];    // allEntries for selectedYear
 
 function showBanner(text, kind) {
   var el = document.getElementById("status-banner");
@@ -111,16 +127,15 @@ if (configIsPlaceholder) {
     });
 
     onSnapshot(collection(db, "readers"), function (snap) {
-      readers = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
-      populateReaderSelect();
-      renderAll();
+      allReaders = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+      refresh();
     }, function (err) {
       showBanner("⚠️ Couldn't load readers: " + err.message, "error");
     });
 
     onSnapshot(query(collection(db, "entries"), orderBy("loggedAt", "desc")), function (snap) {
-      entries = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
-      renderAll();
+      allEntries = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+      refresh();
     }, function (err) {
       showBanner("⚠️ Couldn't load entries: " + err.message, "error");
     });
@@ -130,6 +145,48 @@ if (configIsPlaceholder) {
 }
 
 // ── Rendering ─────────────────────────────────────────────────────────────
+// Re-slices the data for the selected year, then redraws everything.
+function refresh() {
+  readers = allReaders.filter(function (r) { return yearOf(r) === selectedYear; });
+  entries = allEntries.filter(function (e) { return yearOf(e) === selectedYear; });
+  if (readerFilter && !readers.some(function (r) { return r.name === readerFilter; })) readerFilter = "";
+  populateYearSelect();
+  populateReaderSelect();
+  populateFilterSelect();
+  renderYearLabels();
+  renderAll();
+}
+
+function renderYearLabels() {
+  document.getElementById("header-year").textContent = selectedYear;
+  document.querySelectorAll(".year-label").forEach(function (el) { el.textContent = selectedYear; });
+  document.title = selectedYear + " Book Challenge – dcbgi";
+}
+
+function populateYearSelect() {
+  var years = [CURRENT_YEAR, selectedYear];
+  allReaders.concat(allEntries).forEach(function (d) { years.push(yearOf(d)); });
+  years = years
+    .filter(function (y, i) { return years.indexOf(y) === i; })
+    .sort(function (a, b) { return b - a; });
+  document.getElementById("select-year").innerHTML = years.map(function (y) {
+    return '<option value="' + y + '"' + (y === selectedYear ? " selected" : "") + ">" + y + "</option>";
+  }).join("");
+}
+
+function populateFilterSelect() {
+  var html = '<option value="">Everyone</option>';
+  readers
+    .slice()
+    .sort(function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); })
+    .forEach(function (r) {
+      html += '<option value="' + esc(r.name) + '">' + esc(r.name) + "</option>";
+    });
+  var select = document.getElementById("filter-reader");
+  select.innerHTML = html;
+  select.value = readerFilter;
+}
+
 function renderAll() {
   renderScoreboard();
   renderReadersTable();
@@ -217,14 +274,20 @@ function renderReadersTable() {
 }
 
 function renderLogTable() {
-  var baseline = computeBaseline(entries);
-  document.getElementById("entry-count").textContent = entries.length;
+  var baseline = computeBaseline(entries); // Baseline always uses everyone's entries for the year
+  var shown = readerFilter
+    ? entries.filter(function (e) { return e.readerName === readerFilter; })
+    : entries;
+  document.getElementById("entry-count").textContent = shown.length;
+  document.getElementById("log-empty-text").textContent = readerFilter
+    ? readerFilter + " hasn't logged any books in " + selectedYear + " yet."
+    : "No books logged in " + selectedYear + " yet — add one above!";
 
   var tbody = document.getElementById("log-tbody");
   var table = document.getElementById("log-table");
   var emptyState = document.getElementById("log-empty-state");
 
-  if (entries.length === 0) {
+  if (shown.length === 0) {
     tbody.innerHTML = "";
     table.style.display = "none";
     emptyState.style.display = "flex";
@@ -233,7 +296,7 @@ function renderLogTable() {
   table.style.display = "";
   emptyState.style.display = "none";
 
-  tbody.innerHTML = entries.map(function (e) {
+  tbody.innerHTML = shown.map(function (e) {
     var credit = bookCredit(e.pages, baseline);
     var canDelete = currentUid && e.creatorUid === currentUid;
     return (
@@ -280,11 +343,11 @@ document.getElementById("reader-form").addEventListener("submit", function (e) {
   if (!name) { nameEl.focus(); return; }
   if (!goal || goal < 1) { goalEl.focus(); return; }
   if (readers.some(function (r) { return r.name.toLowerCase() === name.toLowerCase(); })) {
-    showBanner("⚠️ " + name + " is already on the list.", "warn");
+    showBanner("⚠️ " + name + " is already on the " + selectedYear + " list.", "warn");
     return;
   }
 
-  addDoc(collection(db, "readers"), { name: name, goalBooks: goal, creatorUid: currentUid })
+  addDoc(collection(db, "readers"), { name: name, goalBooks: goal, year: selectedYear, creatorUid: currentUid })
     .catch(function (err) { showBanner("⚠️ Couldn't add reader: " + err.message, "error"); });
 
   nameEl.value = "";
@@ -328,6 +391,7 @@ document.getElementById("log-entry-form").addEventListener("submit", function (e
     readerName: readerName,
     title: title,
     pages: pages,
+    year: selectedYear,
     loggedAt: serverTimestamp(),
     creatorUid: currentUid,
   }).catch(function (err) { showBanner("⚠️ Couldn't log book: " + err.message, "error"); });
@@ -345,6 +409,19 @@ document.getElementById("log-tbody").addEventListener("click", function (e) {
 
   deleteDoc(doc(db, "entries", btn.dataset.entryId))
     .catch(function (err) { showBanner("⚠️ Couldn't delete entry: " + err.message, "error"); });
+});
+
+// ── Switch challenge year ─────────────────────────────────────────────────
+document.getElementById("select-year").addEventListener("change", function (e) {
+  selectedYear = parseInt(e.target.value, 10);
+  readerFilter = "";
+  refresh();
+});
+
+// ── Filter entries by reader ───────────────────────────────────────────────
+document.getElementById("filter-reader").addEventListener("change", function (e) {
+  readerFilter = e.target.value;
+  renderLogTable();
 });
 
 // ── Toggle the Adjusted metric ─────────────────────────────────────────────

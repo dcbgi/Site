@@ -17,15 +17,19 @@
   <main>
 
     <div class="page-header">
-      <h1>📚 <span class="accent">Book Challenge</span></h1>
+      <h1>📚 <span class="accent"><span id="header-year">2026</span> Book Challenge</span></h1>
       <p>A shared reading challenge — log books, track pages, and see the scoreboard</p>
+      <label class="year-picker" for="select-year">
+        Challenge year
+        <select class="form-input" id="select-year"></select>
+      </label>
     </div>
 
     <div class="banner" id="status-banner" role="status"></div>
 
     <div class="panel" id="scoreboard-panel">
       <div class="panel-title">
-        🏆 Scoreboard
+        🏆 <span class="year-label"></span> Scoreboard
         <span class="badge" id="baseline-badge">…</span>
       </div>
       <label class="toggle-row">
@@ -40,7 +44,7 @@
     </div>
 
     <div class="panel" id="readers-panel">
-      <div class="panel-title">Readers &amp; Goals</div>
+      <div class="panel-title"><span class="year-label"></span> Readers &amp; Goals</div>
       <form class="log-entry-form" id="reader-form" autocomplete="off">
         <div class="form-field">
           <label class="form-label" for="input-reader-name">Name</label>
@@ -71,7 +75,7 @@
     </div>
 
     <div class="panel" id="add-panel">
-      <div class="panel-title">Log a Book</div>
+      <div class="panel-title">Log a Book for <span class="year-label"></span></div>
       <form class="log-entry-form" id="log-entry-form" autocomplete="off">
         <div class="form-field">
           <label class="form-label" for="input-reader">Reader</label>
@@ -93,8 +97,14 @@
 
     <div class="panel" id="log-panel">
       <div class="panel-title">
-        All Entries
+        <span class="year-label"></span> Entries
         <span class="badge" id="entry-count">0</span>
+      </div>
+      <div class="filter-row">
+        <label class="form-label" for="filter-reader">Show entries for</label>
+        <select class="form-input" id="filter-reader">
+          <option value="">Everyone</option>
+        </select>
       </div>
       <div class="table-scroll">
         <table class="log-table" id="log-table">
@@ -113,7 +123,7 @@
       </div>
       <div class="empty-state" id="log-empty-state" style="display:none;">
         <div class="empty-icon">📭</div>
-        <p>No books logged yet — add one above!</p>
+        <p id="log-empty-text">No books logged yet — add one above!</p>
       </div>
     </div>
 
