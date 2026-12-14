@@ -13,7 +13,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/fireba
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-check.js";
 import {
   getFirestore, collection, addDoc, deleteDoc, doc, updateDoc,
-  onSnapshot, query, orderBy, serverTimestamp,
+  onSnapshot, query, orderBy,
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 import { firebaseConfig, recaptchaSiteKey } from "./firebase-config.js";
@@ -176,13 +176,33 @@ function renderYearLabels() {
   document.querySelectorAll(".year-label").forEach(function (el) { el.textContent = selectedYear; });
   document.title = selectedYear + " Book Challenge – dcbgi";
 
+  renderLogYearNote();
+}
+
+// Tells the person when the date they picked puts the book in a different
+// year from the one they're looking at.
+function renderLogYearNote() {
   var note = document.getElementById("log-year-note");
-  if (selectedYear === CURRENT_YEAR) {
+  var picked = parseDateInput(document.getElementById("input-date").value);
+  if (!picked || picked.getFullYear() === selectedYear) {
     note.style.display = "none";
   } else {
-    note.textContent = "You're viewing " + selectedYear + ". Books count toward the year they're logged, so anything logged now goes to " + CURRENT_YEAR + ".";
+    note.textContent = "You're viewing " + selectedYear + ". This book will count toward " + picked.getFullYear() + ", the year of the date you picked.";
     note.style.display = "";
   }
+}
+
+// "yyyy-mm-dd" from a date input → a local Date at noon (noon keeps the
+// calendar day the same in every timezone), or null if blank/invalid.
+function parseDateInput(value) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
+}
+
+function toDateInputValue(d) {
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 }
 
 function populateYearSelect() {
@@ -426,16 +446,19 @@ document.getElementById("log-entry-form").addEventListener("submit", function (e
   var readerName = readerEl.value;
   var title = titleEl.value.trim();
   var pages = parseInt(pagesEl.value, 10);
+  var dateEl = document.getElementById("input-date");
+  var loggedDate = parseDateInput(dateEl.value);
 
   if (!readerName) { readerEl.focus(); return; }
   if (!title) { titleEl.focus(); return; }
   if (!pages || pages < 1) { pagesEl.focus(); return; }
+  if (!loggedDate) { dateEl.focus(); return; }
 
   addDoc(collection(db, "entries"), {
     readerName: readerName,
     title: title,
     pages: pages,
-    loggedAt: serverTimestamp(),
+    loggedAt: loggedDate, // Saved by Firestore as a Timestamp
     creatorUid: currentUid,
   }).catch(function (err) { showBanner("⚠️ Couldn't log book: " + err.message, "error"); });
 
@@ -453,6 +476,11 @@ document.getElementById("log-tbody").addEventListener("click", function (e) {
   deleteDoc(doc(db, "entries", btn.dataset.entryId))
     .catch(function (err) { showBanner("⚠️ Couldn't delete entry: " + err.message, "error"); });
 });
+
+// ── Date picker: defaults to today ────────────────────────────────────────
+var dateInput = document.getElementById("input-date");
+dateInput.value = toDateInputValue(new Date());
+dateInput.addEventListener("input", renderLogYearNote);
 
 // ── Switch challenge year ─────────────────────────────────────────────────
 document.getElementById("select-year").addEventListener("change", function (e) {

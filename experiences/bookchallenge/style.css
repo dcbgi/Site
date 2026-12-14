@@ -131,6 +131,7 @@ main {
 }
 .form-field-sm { flex: 0 1 120px; min-width: 100px; }
 .form-field-wide { flex: 2 1 220px; }
+.form-field-date { flex: 0 1 170px; min-width: 150px; }
 .form-label {
   font-size: 0.75rem;
   color: var(--text-muted);
