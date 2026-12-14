@@ -58,17 +58,34 @@ function actualBooksFor(readerName, entries) {
 var showAdjusted = false; // Toggled by the "Show adjusted score" checkbox
 
 // ── Challenge years ───────────────────────────────────────────────────────
-// Each reader and entry carries a `year`. Anything saved before years existed
-// has none and belongs to the original 2026 challenge. The page opens on the
-// current calendar year, so a new year starts with an empty board; earlier
-// years stay viewable from the year picker.
+// An entry belongs to the year it was logged in. Readers carry over from year
+// to year, but each year has its own goal, stored in the reader's `goals` map
+// ({ "2027": 20, ... }). Readers saved before goals went per-year only have
+// `goalBooks`, which was their 2026 goal. The page opens on the current
+// calendar year; earlier years stay viewable from the year picker.
 var LEGACY_YEAR = 2026;
 var CURRENT_YEAR = new Date().getFullYear();
 var selectedYear = CURRENT_YEAR;
 var readerFilter = ""; // "" = everyone
 
-function yearOf(doc) {
-  return typeof doc.year === "number" ? doc.year : LEGACY_YEAR;
+function entryYear(e) {
+  if (!e.loggedAt) return CURRENT_YEAR; // Server timestamp not written back yet
+  var d = e.loggedAt.toDate ? e.loggedAt.toDate() : new Date(e.loggedAt);
+  return d.getFullYear();
+}
+
+// The reader's goal for a year, or null if they haven't set one.
+function goalFor(reader, year) {
+  if (reader.goals) {
+    var g = reader.goals[String(year)];
+    return typeof g === "number" && g > 0 ? g : null;
+  }
+  return year === LEGACY_YEAR && reader.goalBooks > 0 ? reader.goalBooks : null;
+}
+
+function goalYearsOf(reader) {
+  if (reader.goals) return Object.keys(reader.goals).map(Number);
+  return reader.goalBooks > 0 ? [LEGACY_YEAR] : [];
 }
 
 // ── Firebase init ─────────────────────────────────────────────────────────
@@ -78,10 +95,9 @@ var configIsPlaceholder = Object.keys(firebaseConfig).some(function (key) {
 
 var app, db, auth;
 var currentUid = null;
-var allReaders = []; // [{ id, name, goalBooks, year, creatorUid }] across every year
-var allEntries = []; // [{ id, readerName, title, pages, year, loggedAt, creatorUid }] across every year
-var readers = [];    // allReaders for selectedYear
-var entries = [];    // allEntries for selectedYear
+var readers = [];    // [{ id, name, goalBooks, goals, creatorUid }] — every reader, all years
+var allEntries = []; // [{ id, readerName, title, pages, loggedAt, creatorUid }] across every year
+var entries = [];    // allEntries logged in selectedYear
 
 function showBanner(text, kind) {
   var el = document.getElementById("status-banner");
@@ -127,7 +143,7 @@ if (configIsPlaceholder) {
     });
 
     onSnapshot(collection(db, "readers"), function (snap) {
-      allReaders = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+      readers = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
       refresh();
     }, function (err) {
       showBanner("⚠️ Couldn't load readers: " + err.message, "error");
@@ -147,9 +163,7 @@ if (configIsPlaceholder) {
 // ── Rendering ─────────────────────────────────────────────────────────────
 // Re-slices the data for the selected year, then redraws everything.
 function refresh() {
-  readers = allReaders.filter(function (r) { return yearOf(r) === selectedYear; });
-  entries = allEntries.filter(function (e) { return yearOf(e) === selectedYear; });
-  if (readerFilter && !readers.some(function (r) { return r.name === readerFilter; })) readerFilter = "";
+  entries = allEntries.filter(function (e) { return entryYear(e) === selectedYear; });
   populateYearSelect();
   populateReaderSelect();
   populateFilterSelect();
@@ -161,11 +175,20 @@ function renderYearLabels() {
   document.getElementById("header-year").textContent = selectedYear;
   document.querySelectorAll(".year-label").forEach(function (el) { el.textContent = selectedYear; });
   document.title = selectedYear + " Book Challenge – dcbgi";
+
+  var note = document.getElementById("log-year-note");
+  if (selectedYear === CURRENT_YEAR) {
+    note.style.display = "none";
+  } else {
+    note.textContent = "You're viewing " + selectedYear + ". Books count toward the year they're logged, so anything logged now goes to " + CURRENT_YEAR + ".";
+    note.style.display = "";
+  }
 }
 
 function populateYearSelect() {
-  var years = [CURRENT_YEAR, selectedYear];
-  allReaders.concat(allEntries).forEach(function (d) { years.push(yearOf(d)); });
+  var years = [CURRENT_YEAR, selectedYear, LEGACY_YEAR];
+  allEntries.forEach(function (e) { years.push(entryYear(e)); });
+  readers.forEach(function (r) { years = years.concat(goalYearsOf(r)); });
   years = years
     .filter(function (y, i) { return years.indexOf(y) === i; })
     .sort(function (a, b) { return b - a; });
@@ -201,20 +224,26 @@ function renderScoreboard() {
   var list = document.getElementById("scoreboard-list");
   var emptyState = document.getElementById("scoreboard-empty-state");
 
-  if (readers.length === 0) {
+  // A reader is in this year's challenge if they set a goal for it or logged a book in it.
+  var inYear = readers.filter(function (r) {
+    return goalFor(r, selectedYear) !== null || actualBooksFor(r.name, entries) > 0;
+  });
+
+  if (inYear.length === 0) {
     list.innerHTML = "";
     emptyState.style.display = "flex";
     return;
   }
   emptyState.style.display = "none";
 
-  var ranked = readers
+  var ranked = inYear
     .map(function (r) {
+      var goal = goalFor(r, selectedYear);
       var actual = actualBooksFor(r.name, entries);
       var adjusted = totalCreditsFor(r.name, entries, baseline);
-      var actualPct = r.goalBooks > 0 ? Math.min(100, (actual / r.goalBooks) * 100) : 0;
-      var adjustedPct = r.goalBooks > 0 ? Math.min(100, (adjusted / r.goalBooks) * 100) : 0;
-      return { reader: r, actual: actual, adjusted: adjusted, actualPct: actualPct, adjustedPct: adjustedPct };
+      var actualPct = goal ? Math.min(100, (actual / goal) * 100) : 0;
+      var adjustedPct = goal ? Math.min(100, (adjusted / goal) * 100) : 0;
+      return { reader: r, goal: goal, actual: actual, adjusted: adjusted, actualPct: actualPct, adjustedPct: adjustedPct };
     })
     .sort(function (a, b) { return b.adjustedPct - a.adjustedPct; });
 
@@ -224,15 +253,15 @@ function renderScoreboard() {
         '<div class="score-row-top">' +
           '<span><span class="score-rank">#' + (i + 1) + "</span>" +
           '<span class="score-name">' + esc(row.reader.name) + "</span></span>" +
-          '<span class="score-goal">Goal: ' + esc(row.reader.goalBooks) + " books</span>" +
+          '<span class="score-goal">' + (row.goal ? "Goal: " + row.goal + " books" : "No " + selectedYear + " goal set") + "</span>" +
         "</div>" +
         '<div class="score-metric">' +
-          '<span class="score-metric-label"><span class="metric-name">Actual</span><span>' + row.actual + " / " + row.reader.goalBooks + " books (" + Math.round(row.actualPct) + "%)</span></span>" +
+          '<span class="score-metric-label"><span class="metric-name">Actual</span><span>' + row.actual + " / " + (row.goal || "–") + " books (" + Math.round(row.actualPct) + "%)</span></span>" +
           '<div class="progress-track"><div class="progress-fill' + (row.actualPct >= 100 ? " complete" : "") + '" style="width:' + row.actualPct + '%"></div></div>' +
         "</div>" +
         (showAdjusted
           ? '<div class="score-metric">' +
-              '<span class="score-metric-label"><span class="metric-name">Adjusted</span><span>' + row.adjusted.toFixed(1) + " / " + row.reader.goalBooks + " books (" + Math.round(row.adjustedPct) + "%)</span></span>" +
+              '<span class="score-metric-label"><span class="metric-name">Adjusted</span><span>' + row.adjusted.toFixed(1) + " / " + (row.goal || "–") + " books (" + Math.round(row.adjustedPct) + "%)</span></span>" +
               '<div class="progress-track"><div class="progress-fill adjusted' + (row.adjustedPct >= 100 ? " complete" : "") + '" style="width:' + row.adjustedPct + '%"></div></div>' +
             "</div>"
           : "") +
@@ -263,7 +292,7 @@ function renderReadersTable() {
         '<tr data-reader-id="' + esc(r.id) + '">' +
           '<td data-label="Name"><span class="cell-name">' + esc(r.name) + "</span></td>" +
           '<td data-label="Goal">' +
-            '<input class="form-input goal-input" type="number" min="1" max="999" value="' + esc(r.goalBooks) + '" data-reader-id="' + esc(r.id) + '" style="max-width:6rem" />' +
+            '<input class="form-input goal-input" type="number" min="1" max="999" placeholder="Not set" value="' + esc(goalFor(r, selectedYear) || "") + '" data-reader-id="' + esc(r.id) + '" style="max-width:6rem" />' +
           "</td>" +
           '<td class="col-actions" data-label="">' +
             '<button class="btn btn-sm btn-primary save-goal-btn" data-reader-id="' + esc(r.id) + '">Save</button>' +
@@ -343,11 +372,14 @@ document.getElementById("reader-form").addEventListener("submit", function (e) {
   if (!name) { nameEl.focus(); return; }
   if (!goal || goal < 1) { goalEl.focus(); return; }
   if (readers.some(function (r) { return r.name.toLowerCase() === name.toLowerCase(); })) {
-    showBanner("⚠️ " + name + " is already on the " + selectedYear + " list.", "warn");
+    showBanner("⚠️ " + name + " is already a reader — set their " + selectedYear + " goal in the table below.", "warn");
     return;
   }
 
-  addDoc(collection(db, "readers"), { name: name, goalBooks: goal, year: selectedYear, creatorUid: currentUid })
+  var goals = {};
+  goals[String(selectedYear)] = goal;
+  // goalBooks is still written because the Firestore rules require it on create.
+  addDoc(collection(db, "readers"), { name: name, goalBooks: goal, goals: goals, creatorUid: currentUid })
     .catch(function (err) { showBanner("⚠️ Couldn't add reader: " + err.message, "error"); });
 
   nameEl.value = "";
@@ -366,7 +398,19 @@ document.getElementById("readers-tbody").addEventListener("click", function (e) 
   var goal = parseInt(input.value, 10);
   if (!goal || goal < 1) { input.focus(); return; }
 
-  updateDoc(doc(db, "readers", readerId), { goalBooks: goal })
+  var reader = readers.find(function (r) { return r.id === readerId; });
+  var update = {};
+  if (reader && !reader.goals) {
+    // First per-year goal for an older reader: move their existing goal
+    // under 2026 so it isn't lost.
+    var goals = {};
+    if (reader.goalBooks > 0) goals[String(LEGACY_YEAR)] = reader.goalBooks;
+    goals[String(selectedYear)] = goal;
+    update.goals = goals;
+  } else {
+    update["goals." + selectedYear] = goal;
+  }
+  updateDoc(doc(db, "readers", readerId), update)
     .catch(function (err) { showBanner("⚠️ Couldn't update goal: " + err.message, "error"); });
 });
 
@@ -391,7 +435,6 @@ document.getElementById("log-entry-form").addEventListener("submit", function (e
     readerName: readerName,
     title: title,
     pages: pages,
-    year: selectedYear,
     loggedAt: serverTimestamp(),
     creatorUid: currentUid,
   }).catch(function (err) { showBanner("⚠️ Couldn't log book: " + err.message, "error"); });
