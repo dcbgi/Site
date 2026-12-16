@@ -13,7 +13,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/fireba
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-check.js";
 import {
   getFirestore, collection, addDoc, deleteDoc, doc, updateDoc,
-  onSnapshot, query, orderBy,
+  onSnapshot, query, orderBy, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 import { firebaseConfig, recaptchaSiteKey } from "./firebase-config.js";
@@ -58,7 +58,10 @@ function actualBooksFor(readerName, entries) {
 var showAdjusted = false; // Toggled by the "Show adjusted score" checkbox
 
 // ── Challenge years ───────────────────────────────────────────────────────
-// An entry belongs to the year it was logged in. Readers carry over from year
+// Entries from 2027 on carry a `dateRead` picked by the person, plus the
+// automatic `loggedAt` time they were entered. An entry belongs to the year
+// of its date read; entries from before date read existed (the 2026 ones)
+// only have `loggedAt`, so they go by that and are left as they were. Readers carry over from year
 // to year, but each year has its own goal, stored in the reader's `goals` map
 // ({ "2027": 20, ... }). Readers saved before goals went per-year only have
 // `goalBooks`, which was their 2026 goal. The page opens on the current
@@ -68,10 +71,14 @@ var CURRENT_YEAR = new Date().getFullYear();
 var selectedYear = CURRENT_YEAR;
 var readerFilter = ""; // "" = everyone
 
+function toJsDate(ts) {
+  return ts.toDate ? ts.toDate() : new Date(ts);
+}
+
 function entryYear(e) {
+  if (e.dateRead) return toJsDate(e.dateRead).getFullYear();
   if (!e.loggedAt) return CURRENT_YEAR; // Server timestamp not written back yet
-  var d = e.loggedAt.toDate ? e.loggedAt.toDate() : new Date(e.loggedAt);
-  return d.getFullYear();
+  return toJsDate(e.loggedAt).getFullYear();
 }
 
 // The reader's goal for a year, or null if they haven't set one.
@@ -96,7 +103,7 @@ var configIsPlaceholder = Object.keys(firebaseConfig).some(function (key) {
 var app, db, auth;
 var currentUid = null;
 var readers = [];    // [{ id, name, goalBooks, goals, creatorUid }] — every reader, all years
-var allEntries = []; // [{ id, readerName, title, pages, loggedAt, creatorUid }] across every year
+var allEntries = []; // [{ id, readerName, title, pages, dateRead?, loggedAt, creatorUid }] across every year
 var entries = [];    // allEntries logged in selectedYear
 
 function showBanner(text, kind) {
@@ -187,7 +194,7 @@ function renderLogYearNote() {
   if (!picked || picked.getFullYear() === selectedYear) {
     note.style.display = "none";
   } else {
-    note.textContent = "You're viewing " + selectedYear + ". This book will count toward " + picked.getFullYear() + ", the year of the date you picked.";
+    note.textContent = "You're viewing " + selectedYear + ". This book will count toward " + picked.getFullYear() + ", the year of its date read.";
     note.style.display = "";
   }
 }
@@ -350,6 +357,11 @@ function renderLogTable() {
   table.style.display = "";
   emptyState.style.display = "none";
 
+  // The Date Read column only appears when some listed entry has one, so
+  // 2026 (which predates it) looks the way it always did.
+  var anyDateRead = shown.some(function (e) { return e.dateRead; });
+  table.querySelector("th.col-date-read").style.display = anyDateRead ? "" : "none";
+
   tbody.innerHTML = shown.map(function (e) {
     var credit = bookCredit(e.pages, baseline);
     var canDelete = currentUid && e.creatorUid === currentUid;
@@ -359,6 +371,9 @@ function renderLogTable() {
         '<td data-label="Book">' + esc(e.title) + "</td>" +
         '<td data-label="Pages"><span class="cell-pill">' + esc(e.pages) + "</span></td>" +
         '<td data-label="Book Credit"><span class="cell-pill">' + credit.toFixed(2) + "</span></td>" +
+        (anyDateRead
+          ? '<td class="col-date-read" data-label="Date Read"><span class="cell-date">' + (e.dateRead ? fmtDate(e.dateRead) : "–") + "</span></td>"
+          : "") +
         '<td data-label="Logged"><span class="cell-date">' + fmtDate(e.loggedAt) + "</span></td>" +
         '<td class="col-actions" data-label="">' +
           (canDelete
@@ -452,18 +467,19 @@ document.getElementById("log-entry-form").addEventListener("submit", function (e
   var title = titleEl.value.trim();
   var pages = parseInt(pagesEl.value, 10);
   var dateEl = document.getElementById("input-date");
-  var loggedDate = parseDateInput(dateEl.value);
+  var dateRead = parseDateInput(dateEl.value);
 
   if (!readerName) { readerEl.focus(); return; }
   if (!title) { titleEl.focus(); return; }
   if (!pages || pages < 1) { pagesEl.focus(); return; }
-  if (!loggedDate) { dateEl.focus(); return; }
+  if (!dateRead) { dateEl.focus(); return; }
 
   addDoc(collection(db, "entries"), {
     readerName: readerName,
     title: title,
     pages: pages,
-    loggedAt: loggedDate, // Saved by Firestore as a Timestamp
+    dateRead: dateRead,          // Picked by the person; saved by Firestore as a Timestamp
+    loggedAt: serverTimestamp(), // When it was entered
     creatorUid: currentUid,
   }).catch(function (err) { showBanner("⚠️ Couldn't log book: " + err.message, "error"); });
 
