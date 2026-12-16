@@ -205,15 +205,20 @@ function toDateInputValue(d) {
   return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 }
 
+// Shows every year from 2026 through next year (so next year's goals can be
+// set ahead of time), plus any other year that has entries or goals.
 function populateYearSelect() {
-  var years = [CURRENT_YEAR, selectedYear, LEGACY_YEAR];
+  var years = [selectedYear];
+  for (var y = LEGACY_YEAR; y <= CURRENT_YEAR + 1; y++) years.push(y);
   allEntries.forEach(function (e) { years.push(entryYear(e)); });
   readers.forEach(function (r) { years = years.concat(goalYearsOf(r)); });
   years = years
     .filter(function (y, i) { return years.indexOf(y) === i; })
-    .sort(function (a, b) { return b - a; });
-  document.getElementById("select-year").innerHTML = years.map(function (y) {
-    return '<option value="' + y + '"' + (y === selectedYear ? " selected" : "") + ">" + y + "</option>";
+    .sort(function (a, b) { return a - b; });
+  document.getElementById("year-toggle").innerHTML = years.map(function (y) {
+    var on = y === selectedYear;
+    return '<button type="button" class="year-option' + (on ? " active" : "") + '" role="radio"' +
+      ' aria-checked="' + on + '" data-year="' + y + '">' + y + "</button>";
   }).join("");
 }
 
@@ -483,8 +488,10 @@ dateInput.value = toDateInputValue(new Date());
 dateInput.addEventListener("input", renderLogYearNote);
 
 // ── Switch challenge year ─────────────────────────────────────────────────
-document.getElementById("select-year").addEventListener("change", function (e) {
-  selectedYear = parseInt(e.target.value, 10);
+document.getElementById("year-toggle").addEventListener("click", function (e) {
+  var btn = e.target.closest(".year-option");
+  if (!btn) return;
+  selectedYear = parseInt(btn.dataset.year, 10);
   readerFilter = "";
   refresh();
 });

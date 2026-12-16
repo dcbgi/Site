@@ -19,10 +19,10 @@
     <div class="page-header">
       <h1>📚 <span class="accent"><span id="header-year">2026</span> Book Challenge</span></h1>
       <p>A shared reading challenge — log books, track pages, and see the scoreboard</p>
-      <label class="year-picker" for="select-year">
-        Challenge year
-        <select class="form-input" id="select-year"></select>
-      </label>
+      <div class="year-picker">
+        <span class="year-picker-label" id="year-picker-label">Challenge year</span>
+        <div class="year-toggle" id="year-toggle" role="radiogroup" aria-labelledby="year-picker-label"></div>
+      </div>
     </div>
 
     <div class="banner" id="status-banner" role="status"></div>
