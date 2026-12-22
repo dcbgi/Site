@@ -26,10 +26,12 @@ function esc(str) {
   return String(str).replace(/[&<>"']/g, function (c) { return map[c]; });
 }
 
-function fmtDate(ts) {
+function fmtDate(ts, utc) {
   if (!ts) return "just now";
   var d = ts.toDate ? ts.toDate() : new Date(ts);
-  return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  var opts = { month: "short", day: "numeric", year: "numeric" };
+  if (utc) opts.timeZone = "UTC";
+  return d.toLocaleDateString(undefined, opts);
 }
 
 // ── Scoring ───────────────────────────────────────────────────────────────
@@ -76,7 +78,7 @@ function toJsDate(ts) {
 }
 
 function entryYear(e) {
-  if (e.dateRead) return toJsDate(e.dateRead).getFullYear();
+  if (e.dateRead) return toJsDate(e.dateRead).getUTCFullYear(); // See parseDateInput
   if (!e.loggedAt) return CURRENT_YEAR; // Server timestamp not written back yet
   return toJsDate(e.loggedAt).getFullYear();
 }
@@ -191,20 +193,22 @@ function renderYearLabels() {
 function renderLogYearNote() {
   var note = document.getElementById("log-year-note");
   var picked = parseDateInput(document.getElementById("input-date").value);
-  if (!picked || picked.getFullYear() === selectedYear) {
+  if (!picked || picked.getUTCFullYear() === selectedYear) {
     note.style.display = "none";
   } else {
-    note.textContent = "You're viewing " + selectedYear + ". This book will count toward " + picked.getFullYear() + ", the year of its date read.";
+    note.textContent = "You're viewing " + selectedYear + ". This book will count toward " + picked.getUTCFullYear() + ", the year of its date read.";
     note.style.display = "";
   }
 }
 
-// "yyyy-mm-dd" from a date input → a local Date at noon (noon keeps the
-// calendar day the same in every timezone), or null if blank/invalid.
+// "yyyy-mm-dd" from a date input → noon UTC on that day, or null if
+// blank/invalid. A date read is a calendar day, not a moment, so it's stored
+// and read back in UTC: everyone sees the same day (and year) whatever
+// their time zone.
 function parseDateInput(value) {
   var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
   if (!m) return null;
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
+  return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12));
 }
 
 function toDateInputValue(d) {
@@ -372,7 +376,7 @@ function renderLogTable() {
         '<td data-label="Pages"><span class="cell-pill">' + esc(e.pages) + "</span></td>" +
         '<td data-label="Book Credit"><span class="cell-pill">' + credit.toFixed(2) + "</span></td>" +
         (anyDateRead
-          ? '<td class="col-date-read" data-label="Date Read"><span class="cell-date">' + (e.dateRead ? fmtDate(e.dateRead) : "–") + "</span></td>"
+          ? '<td class="col-date-read" data-label="Date Read"><span class="cell-date">' + (e.dateRead ? fmtDate(e.dateRead, true) : "–") + "</span></td>"
           : "") +
         '<td data-label="Logged"><span class="cell-date">' + fmtDate(e.loggedAt) + "</span></td>" +
         '<td class="col-actions" data-label="">' +
