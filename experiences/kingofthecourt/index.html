@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chicago 1885 — courting life sim prototype</title>
+<title>Chicago — courting life sim prototype</title>
 <meta name="claude:search" content="A playable prototype of a Gilded Age life and courting simulation set in 1880s Chicago. The player taps places on an illustrated city map, works jobs through mini-games, earns money, and courts women through conversation trials with hidden effects and d20 skill checks. Parchment-and-ink period styling with cameo portraits, a notebook, and an ending slideshow of the player's life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -155,7 +155,7 @@ function newState(bg){
     rep:0,inj:0,laudN:0,gamN:0,hook:{laud:false,gam:false},missedRent:0,inv:{},dates:[],jobs:{},
     women:Object.fromEntries(ALLW.map(k=>[k,W()])),roster:[...ALLW].sort(()=>Math.random()-.5).slice(0,3+Math.floor(Math.random()*5)),flags:{},over:false};
 }
-const wd=()=>S.day%7, season=()=>Math.floor(S.day/7)%4, year=()=>1885+Math.floor(S.day/28), age=()=>S.startAge+Math.floor(S.day/28);
+const wd=()=>S.day%7, season=()=>Math.floor(S.day/7)%4, year=()=>(S.startYear||1885)+Math.floor(S.day/28), age=()=>S.startAge+Math.floor(S.day/28);
 const hungry=()=>!S.board&&S.food<=0;
 const hpPen=()=>S.health<25?2:S.health<50?1:0;
 const dirtPen=()=>S.clean<25?2:S.clean<50?1:0;
@@ -439,7 +439,7 @@ function actions(id){
   if(LOC[id].hood){const now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk===S.blk).map(d=>d.who);for(const who of LOC[id].hood)if(courting(who)&&!now.includes(who))add(`Call on ${WOMEN[who].first}`,'',false,'You’re not expected today.',null);if(id!=='prairie'&&!LOC[id].hood.some(courting))add('Walk the streets','',false,'Nothing for you here right now.',null)}
   const job=(k,why,label,sub,n,mg)=>{
     const qban=S.ban[k]&&S.ban[k]>S.day;
-    if(!S.hired[k]&&qban&&S.flags['quit_'+k]){add(`${TITLE[k]} — won't rehire you`,'',false,`You quit here. They won't take you back for ${S.ban[k]-S.day} more day${S.ban[k]-S.day>1?'s':''} (until ${SEAS[Math.floor(S.ban[k]/7)%4]} ${1885+Math.floor(S.ban[k]/28)}).`,null);return}
+    if(!S.hired[k]&&qban&&S.flags['quit_'+k]){add(`${TITLE[k]} — won't rehire you`,'',false,`You quit here. They won't take you back for ${S.ban[k]-S.day} more day${S.ban[k]-S.day>1?'s':''} (until ${SEAS[Math.floor(S.ban[k]/7)%4]} ${(S.startYear||1885)+Math.floor(S.ban[k]/28)}).`,null);return}
     if(VARIANT==='A'&&!S.hired[k]){
       const o=S.open[k]&&S.open[k]>=S.day,need=k==='smithy'&&sk('str')<3?'The smith wants a striker with Strength 3.':'';
       add(o?`Take the job: ${TITLE[k]}`:`${TITLE[k]} — not hiring`,o?`Help wanted · expected ${lc(EXPECT[k])} · ${sub}`:'',o&&!need,o?need:'No help wanted right now.',()=>{hire(k);closeOv()});return}
@@ -1991,8 +1991,8 @@ function render(){
 /* ---------- title ---------- */
 function title(){
   const sv=load(),u=unlocks();
-  openOv(`<div class="title"><h1>Chicago, 1885</h1><p class="sub">A courting life · ${VARIANT==='A'?'prototype A':'prototype B: job interviews'} (working title)</p>
-   <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${1885+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
+  openOv(`<div class="title"><h1>Chicago</h1><p class="sub">A courting life · ${VARIANT==='A'?'prototype A':'prototype B: job interviews'} (working title)</p>
+   <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${(sv.startYear||1885)+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
    <button class="act" id="n1">New life: the broke laborer<small>$3 and a strong back.</small></button>
    <button class="act" id="n2" ${u.clerk?'':'disabled'}>New life: the clerk with savings<small>${u.clerk?'$25 saved, quick with numbers.':'Unlocked by marrying once.'}</small></button></div>
    <p class="muted">Tap places on the map to work, shop and court. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry, which makes everything harder. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p>
@@ -2000,7 +2000,7 @@ function title(){
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);closeOv()};
   $('#n1').onclick=()=>begin('broke');$('#n2').onclick=()=>begin('clerk');
 }
-function begin(bg){S=newState(bg);save();closeOv();toast(bg==='clerk'?'Spring 1885. You have $25 saved and a room in a West Side boarding house.':'Spring 1885. You arrive in Chicago with $3 and 3 days of food. Rent is $2, due every Sunday.')}
+function begin(bg){S=newState(bg);S.startYear=1885+Math.floor(Math.random()*6);save();closeOv();toast(bg==='clerk'?`Spring ${S.startYear}. You have $25 saved and a room in a West Side boarding house.`:`Spring ${S.startYear}. You arrive in Chicago with $3 and 3 days of food. Rent is $2, due every Sunday.`)}
 
 function weekly(){
   if(!S||S.over||ovOpen)return;
