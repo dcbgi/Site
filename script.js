@@ -57,6 +57,13 @@ const projects = [
     demo: "experiences/advent/index.html",
   },
   {
+    title: "King of the Court",
+    icon: "🎩",
+    desc: "A courting life sim set in 1885 Chicago — work, save, and court your way through the seasons on an engraved city map.",
+    tags: ["HTML", "CSS", "JavaScript", "Game"],
+    demo: "experiences/kingofthecourt/index.html",
+  },
+  {
     title: "Personal Profile Site",
     icon: "🌐",
     desc: "This website — a personal profile and project showcase built with vanilla HTML, CSS and JavaScript.",
