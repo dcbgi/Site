@@ -1,0 +1,88 @@
+/* TUNING — every adjustable number and formula weight in one place.
+   (spec) = agreed in the design spec. (draft) = picked to make v2 run; see
+   docs/OPEN_DECISIONS.txt → V2 DRAFTS. Code refers to these by name. */
+const TUNING={
+  skills:{
+    startMin:1, startMax:3,            // (spec) random whole number at start
+    oddsMin:1, oddsMax:10,             // (spec) Odds, fixed for life
+    max:10,
+    yearlyGain:.25,                    // (existing) every skill, each new game year
+    checkSuccessGain:.25               // (existing) skill used in a passed conversation check
+  },
+  /* Skill gained per shift: [main number × your score (0–1), + base].
+     Designer 2026-12-25: Might and Acumen main numbers lowered by 0.1 (docks .3, forge .35, telegraph .3, trade .12 per right call); clerk Acumen and Charisma unchanged. */
+  jobGain:{
+    dock:{mig:[.2,.1]}, smithy:{mig:[.25,.1]}, telegraph:{acu:[.2,.1]},
+    clerk:{cha:[.25,.08], acu:[.1,0]}, bartend:{cha:[.25,.08], hum:[0,.08]},
+    trade:{acu:[.02,.1]}               // trade: per right call, not score
+  },
+  growth:{                             // (draft unless noted)
+    activity:.15,                      // (approved default) gymnastics, sparring, pool, lectures
+    pairShare:1/3,                     // (spec) paired skill gets a third
+    exerciseStamina:.1,                // stroll, park walk, park date, gym
+    physicalShiftStamina:.03,          // docks, forge, fights
+    dangerousShiftNerve:.03,           // (designer) each shift at a dangerous job: docks, forge, fights
+    saloonVisitHumor:.05,
+    paperHumor:.03,
+    theaterHumor:.05, theaterComicHumor:.1
+  },
+  rolls:{
+    die:{min:1,max:10},                // (spec) skill dice d1–d10
+    nerveLandingScale:10               // (spec) good × (1 + dN/10), bad × (1 − dN/10)
+  },
+  health:{                             // (draft) per night
+    rest:6, hungry:-12, dirty:-2, cold:-12, overwork:-10, heavy:-4,
+    noDayOff:-3, noDayOffAfter:7, laudanum:-3,
+    overworkShifts:3,
+    staminaBase:1.25, staminaPerPoint:.05   // losses × (base − perPoint × Stamina)
+  },
+  injury:{
+    baseRisk:{dock:.05,smithy:.05,brawl:.05},  // (draft) the spec's example rate
+    doublingHealth:23.3,               // (spec) risk doubles every ~23 Health lost
+    cap:.95,                           // (spec)
+    sufferExtra:.10,                   // (spec, revisit)
+    healthPerSeverity:10,              // (spec)
+    laudanumCost:.4,                   // (existing)
+    addictionPerDose:.2                // (existing) chance = this × doses taken
+  },
+  turner:{                             // (draft) admission
+    priceConcert:.25, priceShow:.1, priceDance:.25, priceLecture:.1, priceFree:0
+  },
+  amateur:{base:.5},                   // (draft) gain = activity × (base + score)
+  pool:{price:.1},                     // (draft)
+  brawl:{dc:14, winMin:1.2, winMax:3.6, lose:.4},   // (draft)
+  library:{
+    loanDays:7,                        // (spec)
+    sessionsMin:2, sessionsMax:5,      // (spec)
+    gainMin:.25, gainMax:.45,          // (spec) Acumen; (draft) same for a skill book's skill
+    lateFeePerDay:.01                  // (spec); one book out at a time (draft, built into library.js)
+  },
+  encounters:{
+    chance:.075,                       // (spec)
+    dc:{easy:6, normal:10, hard:14},   // (draft) d20 + skill + Nerve
+    oddsDc:{easy:12, normal:16, hard:20},   // (draft) d20 + Nerve + Odds die
+    repSmall:.15, repBig:.30           // (designer)
+  },
+  luck:{faroVoid:24, racesWin:26, tradeHalve:24},   // (draft) d20 + Nerve + Odds die
+  gambling:{nerveGain:.15, habitPerGame:.05},   // (existing) per night at the tables
+  prestige:{
+    respectWeight:.5, earningsWeight:.5,   // (draft) Prestige = r×Respect + e×middle earnings
+    outOfFavor:-1                          // (draft)
+  },
+  notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like
+  courtship:{                          // (draft)
+    keptDate:.5, outingScale:.5, outingMax:1.5, giftScale:.5, giftMax:2,
+    remembered:.5, missedDate:-1.5, couldntPay:-3, seenWithAnother:-1, rumor:-.5
+  },
+  // answer values (spec): perfect 1.5, good 1, neutral 0, bad −1 — written on each answer as e:
+  firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10
+  herAnswer:{standingWeight:2, elopePerStanding:.15},   // (designer) her life = (wealth + 2×standing)/3; elope bar = needed + standing×0.15
+  liking:{attraction:.6, courtship:.4},   // (designer) her overall view of you, 0–10
+  unlock:{refuse:1, call:2, level5:3, level6:3.5, level8:5, level10:6},   // (designer) liking needed; refuse = below this she won't see you again
+  howItWent:{delighted:3, warmly:2, pleasant:.5, cooled:-1},     // (designer) total of the four values in one conversation
+  reputation:{start:5, poor:3, good:6,  // (designer) 0–10; below poor = poor, good and up = good
+    fired:-2, seenKissing:-1, seenCourtingAnother:-1, seenWithActress:-1, bribe:-.5},
+  favor:{start:5, cold:3, warm:6},      // (designer) her family's favor, 0–10; + first impression on the first call
+  parents:{lowMoneyLove:4},             // (designer) a family that cares little about money: love for money ≤ this
+  elope:{repLoss:-2}                   // (draft)
+};

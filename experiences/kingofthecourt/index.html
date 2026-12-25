@@ -350,7 +350,7 @@ function endDay(){
   if(S.day%7===0){S.miss={};const i=Math.round(S.bank*100)/10000;if(i>0){S.bank+=i;toast(`The bank paid ${fmt(i)} interest.`)}toast(`${SEAS[season()]} ${year()} begins.`);if(season()===2)toast('Autumn. Winter is a week away, and your room has no heat without coal.');if(season()===3&&!S.coal)toast('Winter. Without coal, every night will cost you health.')}
   if(holiday())toast(`Today is ${holiday()}. Most businesses are closed.`);
   if(S.money>10&&rnd()<.05){const l=Math.round(S.money*30)/100;S.money-=l;toast(`A pickpocket on the streetcar took ${fmt(l)} from you.`)}
-  if(year()!==oldY){for(const k in S.sk)gain(k,.25);toast(`A year has passed. You are ${age()}. Every skill improves a little with experience.`)}
+  if(year()!==oldY){for(const k in S.sk)gain(k,.25);toast(`A year has passed. You are ${age()}.`)}
   for(const id in S.women){const w=S.women[id];if(w.met&&w.dates>=1&&!w.gone&&S.day-w.last>21){w.gone=true;addNote(w,'gone',`She accepted another man's proposal. I waited too long.`);toast(`${WOMEN[id].first} is engaged to another man.`)}}
   if(S.roster.every(k=>S.women[k].gone)){S.over=true;setTimeout(()=>ending('alone'),300)}
 }
@@ -417,7 +417,7 @@ const hireChance=k=>HIRE[k][season()]*(S.flags.badRec>S.day?.5:1);
 const WEEKLY=['smithy','telegraph','clerk'];
 const lc=s=>s[0].toLowerCase()+s.slice(1);
 const TITLE={dock:'Dock laborer',smithy:'Blacksmith’s striker',telegraph:'Telegraph operator',clerk:'Shop clerk',bartend:'Bartender'};
-const EXPECT={dock:'Monday to Saturday, morning and afternoon (not in winter)',smithy:'Monday to Saturday, morning and afternoon',telegraph:'One shift a day, Monday to Saturday',clerk:'Monday to Saturday afternoons',bartend:'Friday and Saturday evenings'};
+const EXPECT={dock:'Monday to Saturday, morning and afternoon (not in winter)',smithy:'Monday to Saturday, morning and afternoon',telegraph:'One shift a day, Monday to Saturday: morning, afternoon or evening',clerk:'Monday to Saturday afternoons',bartend:'Friday and Saturday evenings'};
 const expected=k=>{const w=wd(),hol=!!holiday();if(k==='bartend')return w===4||w===5;if(w===6)return false;if(k==='telegraph')return true;if(hol)return false;if(k==='dock')return season()!==3;return true};
 function hire(k){delete S.flags['quit_'+k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${TITLE[k]}. Expected: ${lc(EXPECT[k])}.`)}
 const CLOTHES=[[0,'Work clothes',0,''],[1,'A Sunday suit',8,'Respectable. Helps with first impressions and charm (+1 to Charisma checks).'],[2,'A tailored suit',25,'Sharp and expensive (+2 to Charisma checks). Some women love it; some think it\'s showing off.']];
@@ -490,8 +490,8 @@ function actions(id){
     add('Buy a week of coal','70¢ · 7 nights of heat in winter',S.money>=.7&&!cw,cw||'You need 70¢.',()=>{S.money-=.7;S.coal+=7;toast(`Coal for ${S.coal} nights.`);closeOv()});
     add('Buy a month of coal','$2.50 · 28 nights of heat in winter',S.money>=2.5&&!cw,cw||'You need $2.50.',()=>{S.money-=2.5;S.coal+=28;toast(`Coal for ${S.coal} nights.`);closeOv()});
   }
-  if(id==='turner'){const why=wd()!==2||b!==2?'Dances are on Wednesday evenings.':S.money<.25?'You need 25¢.':'';add('Go to the dance','25¢ · takes the evening',!why,why,()=>{const m=womanAt('turner')[0];S.money-=.25;advance(1);gain('cha',.1);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{toast('You dance until your feet ache. Charisma improves a little.');closeOv()}})}
-  if(id==='lecture'){const why=wd()!==3||b!==2?'Lectures are on Thursday evenings.':S.money<.1?'You need 10¢.':'';add('Attend the lecture','10¢ · takes the evening',!why,why,()=>{S.money-=.1;advance(1);gain('kno',.15);toast('A lecture on electricity. Knowledge improves a little.');closeOv()})}
+  if(id==='turner'){const why=wd()!==2||b!==2?'Dances are on Wednesday evenings.':S.money<.25?'You need 25¢.':'';add('Go to the dance','25¢ · takes the evening',!why,why,()=>{const m=womanAt('turner')[0];S.money-=.25;advance(1);gain('cha',.1);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{toast('You dance until your feet ache.');closeOv()}})}
+  if(id==='lecture'){const why=wd()!==3||b!==2?'Lectures are on Thursday evenings.':S.money<.1?'You need 10¢.':'';add('Attend the lecture','10¢ · takes the evening',!why,why,()=>{S.money-=.1;advance(1);gain('kno',.15);toast('A lecture on electricity.');closeOv()})}
   if(id==='ice'){const why=b===0||b===3?'Opens at noon.':S.money<.1?'You need 10¢.':'';add('A dish of ice cream','10¢ · takes this part of the day',!why,why,()=>{const m=womanAt('ice')[0];S.money-=.1;advance(1);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{toast('Strawberry ice. Worth every cent.');closeOv()}})}
   if(id==='races'){const why=s===3?'No racing in winter.':wd()!==5||b!==1?'Races run on Saturday afternoons.':S.money<.25?'You need at least 25¢.':'';add('Bet on the races','Saturday afternoon · gambling · builds Nerve',!why,why,()=>mgRaces())}
   if(id==='theater'){const why=wd()!==5||b!==2?'Shows are on Saturday evenings.':S.money<.5?'You need 50¢.':'';add('See the show','50¢ · takes the evening',!why,why,()=>{const m=womanAt('theater')[0];S.money-=.5;advance(1);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{toast('Jugglers, a tenor, a dog act. You laugh more than you expected.');closeOv()}})}
@@ -558,7 +558,7 @@ function payout(job,q,pay,gains){
   const grade=q>=.85?'Excellent work.':q>=.6?'Solid work.':q>=.3?'A rough shift.':'A poor showing.';
   let injured=false;
   if((job==='dock'||job==='smithy')&&rnd()<(S.health<25?.18:.08)){injured=true;S.inj=3;S.health=Math.max(0,S.health-25)}
-  openOv(`<h2>${grade}</h2><p class="big2">${weekly?`Earned ${fmt(pay)}`:`Paid ${fmt(pay)}`}</p>${weekly?`<p class="muted">Added to your wages, paid Saturday evening. Owed so far: ${fmt(S.owed[job])}.</p>`:''}<p class="muted">${gains.map(([k])=>SK[k]+' improves.').join(' ')}</p>${injured?`<p class="react">You wrenched your back on the last lift. No heavy work for 3 days, and no work means no pay.</p>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);
+  openOv(`<h2>${grade}</h2><p class="big2">${weekly?`Earned ${fmt(pay)}`:`Paid ${fmt(pay)}`}</p>${weekly?`<p class="muted">Added to your wages, paid Saturday evening. Owed so far: ${fmt(S.owed[job])}.</p>`:''}${injured?`<p class="react">You wrenched your back on the last lift. No heavy work for 3 days, and no work means no pay.</p>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);
   $('#cont').onclick=()=>{injured?injuryChoice():closeOv()};
 }
 function injuryChoice(){
@@ -623,7 +623,7 @@ function mgTrade(){
   mgShell('The Board of Trade',`You stake ${fmt(stake)} on three pieces of news. For each one, buy (bet the price rises), sell short (bet it falls), or pass. Not every source tells the truth. You have a few seconds per headline.`,()=>{
     let i=0,pl=0,right=0,raf;
     const round=()=>{
-      if(i>=3){S.money+=pl;S.jobs.trade=(S.jobs.trade||0)+1;gain('wit',.12*right+.1);advance(1);openOv(`<h2>The closing bell</h2><p class="big2">${pl>=0?'Up':'Down'} ${fmt(Math.abs(pl))}</p><p class="muted">Wit improves.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=closeOv;return}
+      if(i>=3){S.money+=pl;S.jobs.trade=(S.jobs.trade||0)+1;gain('wit',.12*right+.1);advance(1);openOv(`<h2>The closing bell</h2><p class="big2">${pl>=0?'Up':'Down'} ${fmt(Math.abs(pl))}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=closeOv;return}
       const nw=NEWS[Math.floor(Math.random()*3)],src=SRC[Math.floor(Math.random()*4)],truthUp=Math.random()<.5,saysUp=Math.random()<src[1]?truthUp:!truthUp,mv=.1+Math.random()*.15;
       const hint=sk('wit')>=3?(src[1]>=.7?' You trust this source.':' You doubt this source.'):'';
       const T=7+sk('wit'),t0=performance.now();
@@ -680,7 +680,7 @@ function mgFaro(){
       else log=`Loser ${R[l]}, winner ${R[w]}. Your bet stands.`;
       if(turns>=6||S.money<.25)return quit();draw()};
     $('#quit').onclick=quit};
-  const quit=()=>{S.gamN++;gain('ner',.15);if(!S.hook.gam&&rnd()<.05*S.gamN){S.hook.gam=true}advance(1);openOv(`<h2>You leave the saloon</h2><p class="big2">${net>=0?'Up':'Down'} ${fmt(Math.abs(net))} tonight</p><p class="muted">Nerve improves.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=closeOv};
+  const quit=()=>{S.gamN++;gain('ner',.15);if(!S.hook.gam&&rnd()<.05*S.gamN){S.hook.gam=true}advance(1);openOv(`<h2>You leave the saloon</h2><p class="big2">${net>=0?'Up':'Down'} ${fmt(Math.abs(net))} tonight</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=closeOv};
   draw();
 }
 
@@ -1991,7 +1991,7 @@ function render(){
 /* ---------- title ---------- */
 function title(){
   const sv=load(),u=unlocks();
-  openOv(`<div class="title"><h1>Chicago</h1><p class="sub">A courting life · ${VARIANT==='A'?'prototype A':'prototype B: job interviews'} (working title)</p>
+  openOv(`<div class="title"><h1>Chicago</h1><p class="sub">A courting life · ${VARIANT==='A'?'prototype A':'prototype B: job interviews'} (working title)</p>${VARIANT==='A'?'<div style="display:inline-flex;border:1px solid #a67c2e;border-radius:999px;overflow:hidden;margin:6px 0 10px;font-size:14px"><span style="padding:4px 18px;background:#a67c2e;color:#fff;font-weight:600">v1</span><a href="v2/" style="padding:4px 18px;color:#a67c2e;text-decoration:none">v2</a></div>':''}
    <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${(sv.startYear||1885)+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
    <button class="act" id="n1">New life: the broke laborer<small>$3 and a strong back.</small></button>
    <button class="act" id="n2" ${u.clerk?'':'disabled'}>New life: the clerk with savings<small>${u.clerk?'$25 saved, quick with numbers.':'Unlocked by marrying once.'}</small></button></div>
