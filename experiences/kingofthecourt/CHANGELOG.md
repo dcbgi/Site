@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: library, city directory and store counter (merged without a pull request)
 
 - Library: the kinds of book are one row you swipe sideways, and books you've finished are marked “✓ Read”.
 - City directory: places are grouped by type of venue.
