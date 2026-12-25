@@ -31,6 +31,6 @@ function endDay(){
   if(holiday())toast(`Today is ${holiday()}. Most businesses are closed.`);
   if(S.money>10&&rnd()<.05){const l=Math.round(S.money*30)/100;S.money-=l;toast(`A pickpocket on the streetcar took ${fmt(l)} from you.`)}
   if(year()!==oldY){for(const k in S.sk)gain(k,TUNING.skills.yearlyGain);newYear();toast(`A year has passed. You are ${age()}.`)}
-  for(const id in S.women){const w=S.women[id];if(w.met&&w.dates>=1&&!w.gone&&S.day-w.last>21){w.gone=true;addNote(w,'gone',`She accepted another man's proposal. I waited too long.`);toast(`${WOMEN[id].first} is engaged to another man.`)}}
+  for(const id in S.women){const w=S.women[id];if(w.met&&w.dates>=1&&!w.gone&&S.day-w.last>21){w.gone=true;addNote(w,'gone',`She accepted another man's proposal. I waited too long.`);hear(`${WOMEN[id].name} is engaged to another man.`);toast(`${WOMEN[id].first} is engaged to another man.`)}}
   if(S.roster.every(k=>S.women[k].gone)){S.over=true;setTimeout(()=>ending('alone'),300)}
 }

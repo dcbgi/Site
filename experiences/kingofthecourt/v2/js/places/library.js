@@ -18,13 +18,16 @@ onPlace('library',add=>{
     add(`Return ${CATALOG[S.loan.i].title}`,`${S.loan.done}/${S.loan.need} read${late?` · ${late} day${late>1?'s':''} late, ${Math.round(fee*100)}¢`:''} · no time taken`,S.money>=fee,`You need ${Math.round(fee*100)}¢ for the late fee.`,()=>{
       S.money-=fee;const unfinished=S.loan.done<S.loan.need;S.loan=null;toast(unfinished?'Returned. Your place in it is lost.':'Returned.');openLoc('library')});
   }
-  add('Browse the shelves','Free to borrow · one week',!S.loan,'You already have a book out. One at a time.',libraryShelves);
+  add('Browse the shelves','Free to borrow · one week',!S.loan,'You already have a book out. One at a time.',()=>libraryShelves());
 });
 
-function libraryShelves(){
+/* One tab per kind of book: university books by subject, then the rest. */
+function libraryShelves(tab){
   const on=CATALOG.map((b,i)=>[b,i]).filter(([b])=>b.year<=year());
-  const grp=[['uni','University books'],['skill','Self-improvement'],['pop','Popular reading']];
-  openOv(`<h2>The shelves</h2>${grp.map(([k,h])=>`<h3>${h}</h3><div class="opts">${on.filter(([b])=>b.kind===k).map(([b,i])=>`<button data-b="${i}">${b.title}<small class="muted"> — ${b.author||'—'}${b.major?' · '+b.major:''}</small></button>`).join('')}</div>`).join('')}<div class="row"><button id="cl">Back</button></div>`);
+  const kind=b=>b.kind==='uni'?b.major:b.kind==='skill'?'Self-improvement':'Popular';
+  const tabs=[...new Set(on.map(([b])=>kind(b)))];if(!tabs.includes(tab))tab=tabs[0];
+  openOv(`<h2>The shelves</h2><div class="tabs nbt">${tabs.map(t=>`<button data-t="${t}" class="${t===tab?'sel':''}">${t}</button>`).join('')}</div><div class="opts">${on.filter(([b])=>kind(b)===tab).map(([b,i])=>`<button data-b="${i}">${b.title}${b.author?`<small class="muted"> — ${b.author}</small>`:''}</button>`).join('')}</div><div class="row"><button id="cl">Back</button></div>`);
+  $('#ovc').querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>libraryShelves(el.dataset.t));
   $('#ovc').querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>{const i=+el.dataset.b;S.loan={i,due:S.day+LIB.loanDays,need:bookLen(i),done:0};toast(`Borrowed ${CATALOG[i].title}. Due back ${WD[(S.day+LIB.loanDays)%7]} next week.`);openLoc('library')});
   $('#cl').onclick=()=>openLoc('library');
 }

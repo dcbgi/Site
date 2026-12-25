@@ -64,10 +64,14 @@ function turnerEventAction(add,ev){
   add(`Attend: ${ev.n}`,`${ev.c?fmt(ev.c):'Free'} · takes this part of the day`,!why,why,()=>{S.money-=ev.c;advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
 }
 
-function turnerBill(){
-  const ev=turnerWeek(),rows=[0,1,2,3,4,5].map(d=>{
+/* The week's bill, one line per day. */
+function turnerRows(){
+  const ev=turnerWeek();return [0,1,2,3,4,5].map(d=>{
     const e=TURNER_FIXED[d]?TURNER_FIXED[d]:{...TURNER_POOL[ev[d].k],blk:ev[d].blk};
-    return `<li><b>${WD[d]}</b> ${BL[e.blk].toLowerCase()}: ${e.n}</li>`}).join('');
+    return `<b>${WD[d]}</b> ${BL[e.blk].toLowerCase()}: ${e.n}`});
+}
+function turnerBill(){
+  const rows=turnerRows().map(r=>`<li>${r}</li>`).join('');S.turnerRead=Math.floor(S.day/7);
   openOv(`<h2>Turner Hall — this week</h2><ul class="notes">${rows}<li><b>Sunday</b>: closed</li></ul><p class="muted">The gymnasium is open whenever the hall is, except during the class and the exhibitions.</p><div class="row"><button class="pri" id="cl">Back</button></div>`);
   $('#cl').onclick=()=>openLoc('turner');
 }

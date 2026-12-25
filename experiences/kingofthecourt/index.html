@@ -366,7 +366,7 @@ function endDay(){
   if(holiday())toast(`Today is ${holiday()}. Most businesses are closed.`);
   if(S.money>10&&rnd()<.05){const l=Math.round(S.money*30)/100;S.money-=l;toast(`A pickpocket on the streetcar took ${fmt(l)} from you.`)}
   if(year()!==oldY){for(const k in S.sk)gain(k,.25);toast(`A year has passed. You are ${age()}.`)}
-  for(const id in S.women){const w=S.women[id];if(w.met&&w.dates>=1&&!w.gone&&S.day-w.last>21){w.gone=true;addNote(w,'gone',`She accepted another man's proposal. I waited too long.`);toast(`${WOMEN[id].first} is engaged to another man.`)}}
+  for(const id in S.women){const w=S.women[id];if(w.met&&w.dates>=1&&!w.gone&&S.day-w.last>21){w.gone=true;addNote(w,'gone',`She accepted another man's proposal. I waited too long.`);hear(`${WOMEN[id].name} is engaged to another man.`);toast(`${WOMEN[id].first} is engaged to another man.`)}}
   if(S.roster.every(k=>S.women[k].gone)){S.over=true;setTimeout(()=>ending('alone'),300)}
 }
 
@@ -647,7 +647,7 @@ function mgTrade(){
       const hint='';
       const T=7+sk('wit'),t0=performance.now();
       openOv(`<h2>${nw[0]}</h2><div class="timer"><b id="tm" style="width:100%"></b></div><p class="say">“${saysUp?nw[1]:nw[2]}”</p><p class="muted">From ${src[0]}.${hint}</p><div class="row"><button class="pri" id="buy">Buy</button><button id="sell">Sell short</button><button id="pass">Pass</button></div>`);
-      const res=pos=>{cancelAnimationFrame(raf);const g=pos*(truthUp?1:-1)*mv*stake;pl+=g;if(pos&&g>0)right++;i++;
+      const res=pos=>{cancelAnimationFrame(raf);const g=pos*(truthUp?1:-1)*mv*stake;pl+=g;if(pos&&g>0)right++;i++;hear(`Board of Trade: ${truthUp?nw[1]:nw[2]}.`);
         openOv(`<h2>${nw[0]}</h2><p>The truth: ${truthUp?nw[1]:nw[2]}. The price ${truthUp?'rises':'falls'} ${Math.round(mv*100)}%.</p><p class="big2">${pos?(g>=0?'+':'−')+fmt(Math.abs(g)):'You stayed out.'}</p><div class="row"><button class="pri" id="cont">Next</button></div>`);$('#cont').onclick=round};
       $('#buy').onclick=()=>res(1);$('#sell').onclick=()=>res(-1);$('#pass').onclick=()=>res(0);
       const loop=t=>{const f=1-(t-t0)/1000/T;const e=$('#tm');if(!e)return;e.style.width=Math.max(0,f)*100+'%';if(f<=0)return res(0);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
@@ -2044,7 +2044,10 @@ const NEWS={
 };
 /* The paper as printed on a given day. */
 const paperOn=d=>{const y=(S.startYear||1885)+Math.floor(d/28),s=Math.floor(d/7)%4,l=NEWS[y]||[];return {y,s,head:l.filter(n=>n[0]===s).map(n=>n[1]),talk:l.filter(n=>n[0]===-1).map(n=>n[1])}};
-/* Four tabs: My life (you, your dates and work), Current events (the last paper you bought),
+/* News you pick up while playing; shown at the top of Current events. */
+function hear(t){S.heard=[{day:S.day,t},...(S.heard||[]).filter(h=>h.t!==t)].slice(0,8)}
+/* Four tabs: My life (you, your dates and work), Current events (what you've learned in
+   the game first, then the real-life news in the last paper you bought),
    Cards (one per woman you've met; tap to open hers) and City directory.
    What the top bar always shows (money, health, food, coal, age) isn't repeated. */
 function notebook(tab='life',who){
@@ -2062,11 +2065,10 @@ function notebook(tab='life',who){
     +fold(sec('Carrying',Object.entries(S.inv).filter(([,n])=>n>0).map(([g,n])=>GIFTS[g].n+(n>1?' ×'+n:''))))
     +fold(sec('Work so far',[...Object.entries(S.jobs).filter(([,n])=>n>0).map(([j,n])=>`Worked ${DID[j]||j} ${n} time${n>1?'s':''}.`),...(S.flags.fired||[])]))],
    now:['Current events',()=>{
-    if(!Number.isInteger(S.paper))return '<p class="muted">Buy a paper from the newsboy, at the bakery or the State Street store, to see the news.</p>';
-    const P=paperOn(S.paper),today=S.paper===S.day;
-    return `<p class="mast">${today?'Today’s paper':'Your last paper'}<small>${WD[S.paper%7]} · ${SEAS[P.s]} ${P.y}</small></p>`
-     +sec('News',P.head)+sec('Talk of the town',P.talk)
-     +(today?sec('Help wanted',Object.keys(S.open).filter(k=>!S.hired[k]&&S.open[k]>=S.day).map(k=>`<b>${TITLE[k]}</b> wanted at ${JNAME[k]}.`),'Nothing today.'):'<p class="muted">Buy today’s paper for the help-wanted ads.</p>')}],
+    const has=Number.isInteger(S.paper),today=has&&S.paper===S.day,P=has&&paperOn(S.paper);
+    return (today?sec('Help wanted',Object.keys(S.open).filter(k=>!S.hired[k]&&S.open[k]>=S.day).map(k=>`<b>${TITLE[k]}</b> wanted at ${JNAME[k]}.`),'Nothing today.'):sec('Help wanted',[],'Buy today’s paper for the ads, at the bakery or the State Street store.'))
+     +sec('Heard around town',(S.heard||[]).map(h=>`${h.t} <small class="muted">${h.day===S.day?'Today':`${WD[h.day%7]}, ${SEAS[Math.floor(h.day/7)%4]} ${(S.startYear||1885)+Math.floor(h.day/28)}`}</small>`),'Nothing yet.')
+     +(has?`<p class="mast">${today?'In today’s paper':'In your last paper'}<small>${WD[S.paper%7]} · ${SEAS[P.s]} ${P.y}</small></p>`+sec('News',P.head)+sec('Talk of the town',P.talk):'')}],
    cards:['Cards',()=>{const k=who,w=S.women[k];
     if(w)return `<button id="allc">← All cards</button><div class="wc1">${portrait(k)}<div><h3>${WOMEN[k].name}</h3><p class="muted">${status(w)}</p></div></div><ul class="notes">${w.notes.map(n=>`<li>${n.t}</li>`).join('')}</ul>`;
     const met=Object.keys(S.women).filter(x=>S.women[x].met);

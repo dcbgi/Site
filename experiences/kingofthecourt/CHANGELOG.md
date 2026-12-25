@@ -13,7 +13,8 @@ Newest first.
 - Telegraph: the keys answer when your finger goes down and light up at once; fast tapping on buttons no longer zooms the page.
 - Menu button: saves and goes to the title screen; Continue picks the life back up. The title screen links back to the site's home page.
 - The game fits the screen without scrolling: the bottom buttons are Notebook, Wait and Home, sized to the space under the map, and the map takes the space that's left. The greyed-out note moved to the title screen.
-- Notebook: four tabs (My life, Current events, Cards, City directory). Women are cards you tap to open. Current events is the last paper you bought: the season's Chicago news (from `docs/year_reference.md`), the talk of the year, and that day's help-wanted ads. My life's sections open and close, and it no longer repeats what the top bar shows.
+- Notebook: four tabs (My life, Current events, Cards, City directory). Women are cards you tap to open. Current events starts with what you learn in the game (help wanted from today's paper, the Turner Hall bill once read [v2], news heard while playing); the real-life news for the season (from `docs/year_reference.md`) is below it, from the last paper you bought. My life's sections open and close, and it no longer repeats what the top bar shows.
+- Library shelves have a tab for each kind of book (v2; v1 has no library).
 
 ### Repo
 - Deleted the first playthrough review (`tests/playthroughs/REVIEW.md`) at the designer's request.
