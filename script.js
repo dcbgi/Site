@@ -61,7 +61,7 @@ const projects = [
     icon: "🎩",
     desc: "A courting life sim set in 1885 Chicago — work, save, and court your way through the seasons on an engraved city map.",
     tags: ["HTML", "CSS", "JavaScript", "Game"],
-    demo: "experiences/kingofthecourt/index.html",
+    demo: "experiences/kingofthecourt/v2/index.html",
   },
   {
     title: "Personal Profile Site",

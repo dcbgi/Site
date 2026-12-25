@@ -37,7 +37,7 @@ A personal portfolio website that showcases projects I've built. The entire site
 | `experiences/howsyourday/` | Mood-check mini-app — `index.html`, `style.css`, `script.js` |
 | `experiences/codecracker/` | Break-the-code game — `index.html`, `style.css`, `script.js` |
 | `experiences/advent/` | December advent calendar — `index.html`, `style.css`, `script.js` |
-| `experiences/kingofthecourt/` | King of the Court, an 1885 Chicago courting life sim — one self-contained `index.html` |
+| `experiences/kingofthecourt/` | King of the Court, an 1885 Chicago courting life sim — the game is in `v2/`; `index.html` only forwards old links there |
 | `tests/projects.test.js` | Jest tests for project data schema and rendering logic |
 
 ---

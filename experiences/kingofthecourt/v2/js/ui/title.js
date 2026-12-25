@@ -1,7 +1,7 @@
 /* ---------- title ---------- */
 function title(){
   const sv=load(),u=unlocks();
-  openOv(`<div class="title"><h1>Chicago</h1><p class="sub">A courting life · v2 (in progress)</p><div style="display:inline-flex;border:1px solid #a67c2e;border-radius:999px;overflow:hidden;margin:6px 0 10px;font-size:14px"><a href="../" style="padding:4px 18px;color:#a67c2e;text-decoration:none">v1</a><span style="padding:4px 18px;background:#a67c2e;color:#fff;font-weight:600">v2</span></div>
+  openOv(`<div class="title"><h1>Chicago</h1><p class="sub">A courting life · v2 (in progress)</p>
    <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${(sv.startYear||1885)+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
    <button class="act" id="n1">New life: the broke laborer<small>$3 and a strong back.</small></button>
    <button class="act" id="n2" ${u.clerk?'':'disabled'}>New life: the clerk with savings<small>${u.clerk?'$25 saved, quick with numbers.':'Unlocked by marrying once.'}</small></button></div>

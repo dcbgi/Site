@@ -4,6 +4,8 @@ Newest first.
 
 ## Not merged yet — King of the Court: conversations make sense in every branch; telegraph keys
 
+- Removed v1 and the v1 | v2 toggle. The hub tile opens v2, and the old v1 address forwards to it.
+
 ### v1 and v2
 - Conversations no longer refer to things that weren't said or didn't happen (e.g. Nora's "talk like a duchess").
 - On outings, women only bring up topics that fit being out with you; shop, bakery and coal-yard scenes stay where they belong.
