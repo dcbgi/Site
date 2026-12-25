@@ -6,6 +6,7 @@ Newest first.
 
 - Library: the kinds of book are one row you swipe sideways, and books you've finished are marked “✓ Read”.
 - City directory: places are grouped by type of venue.
+- Store counter: 50¢ and $1 have their own row above 1¢, 5¢, 10¢ and 25¢, with bigger numbers and coin colors.
 
 ## King of the Court: title screen shows the name, Chicago and the year (merged without a pull request)
 

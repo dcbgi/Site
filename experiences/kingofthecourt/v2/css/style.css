@@ -118,6 +118,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .keys button{font-size:30px;min-height:70px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .keys button.down{background:var(--brass);color:#1b1512;transform:scale(.97)}
+.till{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;margin-top:12px}
+.till button{min-height:64px;padding:4px;font-size:24px;font-weight:700;color:#1b1512;border:2px solid #0004;background:#c9ccd0}
+.till .c50,.till .c100{grid-column:span 2;font-size:28px}
+.till .c100{background:#dcb14e}.till .c1{background:#c57a4a}
+.till button:active{transform:scale(.96);filter:brightness(1.15)}
 .coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
 .cards button{padding:6px 0;font-family:"Playfair Display",serif;font-size:18px}
