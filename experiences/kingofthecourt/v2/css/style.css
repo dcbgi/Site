@@ -79,6 +79,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .tabs button{min-height:38px;padding:4px 12px}
 .tabs .sel{background:var(--ink);color:var(--bg)}
+/* one row of tabs, swiped sideways */
+.swipe{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
+.swipe::-webkit-scrollbar{display:none}.swipe button{flex:none;touch-action:pan-x}
+.readmk{display:block;color:var(--brass);font-weight:600}
 .nbt{display:grid;grid-template-columns:repeat(4,1fr)}
 .nbt button{padding:4px 2px;font-size:14px;line-height:1.15;min-height:46px}
 .nbh{margin-top:16px}

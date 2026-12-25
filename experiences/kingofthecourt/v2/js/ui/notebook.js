@@ -1,6 +1,8 @@
 /* ---------- notebook ---------- */
 /* News you pick up while playing; shown at the top of Current events. */
 function hear(t){S.heard=[{day:S.day,t},...(S.heard||[]).filter(h=>h.t!==t)].slice(0,8)}
+/* City directory sections. Every place in LOC belongs to exactly one. */
+const DIRECTORY=[['Shops',['store','bakery','tailor','coal']],['Work and business',['docks','smithy','telegraph','bank','trade']],['Entertainment',['opera','theater','turner','saloon','ice']],['Parks and outdoors',['park','beer','races']],['Learning',['library','lecture']],['Homes',['home','bridgeport','nearnorth','prairie']]];
 /* Four tabs: My life (you, your dates and work), Current events (what you've learned in
    the game first, then the real-life news in the last paper you bought),
    Cards (one per woman you've met; tap to open hers) and City directory.
@@ -30,7 +32,8 @@ function notebook(tab='life',who){
     if(w)return `<button id="allc">← All cards</button><div class="wc1">${portrait(k)}<div><h3>${WOMEN[k].name}</h3><p class="muted">${status(w)}</p></div></div><ul class="notes">${w.notes.filter(n=>!n.hide).map(n=>`<li>${n.t}</li>`).join('')}</ul>`+(sk('acu')>=TUNING.notes.giftsFrom?sec("Gifts she'd like",Object.keys(GIFTS).filter(g=>!GIFTS[g].nogift&&giftScore(k,g)>0).map(g=>GIFTS[g].n),'None that I know of.'):'');
     const met=Object.keys(S.women).filter(x=>S.women[x].met);
     return met.length?`<div class="wcards">${met.map(x=>`<button data-w="${x}" class="${S.women[x].gone?'gone':''}">${portrait(x)}<b>${WOMEN[x].name}</b><small>${status(S.women[x])}</small></button>`).join('')}</div>`:'<p class="muted">You haven’t met anyone yet.</p>'}],
-   city:['City directory',()=>`<p class="muted">Fills in as you visit. Morning 7–12 · Afternoon 12–6 · Evening 6–10.</p><ul class="notes">${Object.keys(LOC).filter(k=>S.visited[k]).map(k=>`<li><b>${LOC[k].n}</b> — ${HOURS[k]}</li>`).join('')||'<li>Nowhere yet.</li>'}</ul>`]
+   city:['City directory',()=>{const seen=DIRECTORY.map(([h,ids])=>sec(h,ids.filter(k=>S.visited[k]).map(k=>`<b>${LOC[k].n}</b> — ${HOURS[k]}`))).join('');
+    return `<p class="muted">Fills in as you visit. Morning 7–12 · Afternoon 12–6 · Evening 6–10.</p>${seen||'<ul class="notes"><li>Nowhere yet.</li></ul>'}`}]
   };
   openOv(`<h2>Notebook</h2><div class="tabs nbt">${Object.keys(TABS).map(t=>`<button data-t="${t}" class="${tab===t?'sel':''}">${TABS[t][0]}</button>`).join('')}</div>${TABS[tab][1]()}<div class="row"><button class="pri" id="cl">Close</button></div>`);
   $('#ovc').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>notebook(b.dataset.t));
