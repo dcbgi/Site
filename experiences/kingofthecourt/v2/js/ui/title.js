@@ -1,7 +1,12 @@
 /* ---------- title ---------- */
+/* The title shows the saved life's year, or the year a new life will start in. */
+let nextStart=null;
 function title(){
   const sv=load(),u=unlocks();
-  openOv(`<div class="title"><h1>Chicago</h1><p class="sub">A courting life</p>
+  nextStart=1885+Math.floor(Math.random()*6);
+  const yr=sv&&!sv.over?(sv.startYear||1885)+Math.floor(sv.day/28):nextStart;
+  if(!S){const d=sv&&!sv.over?sv.day:0;$('#hDate').textContent=`${WD[d%7]} · ${SEAS[Math.floor(d/7)%4]} ${yr}`}
+  openOv(`<div class="title"><h1>King of the Court</h1><p class="sub">Chicago, ${yr}</p>
    <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${(sv.startYear||1885)+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
    <button class="act" id="n1">New life: the broke laborer<small>$3 and a strong back.</small></button>
    <button class="act" id="n2" ${u.clerk?'':'disabled'}>New life: the clerk with savings<small>${u.clerk?'$25 saved, quick with numbers.':'Unlocked by marrying once.'}</small></button></div>
@@ -9,7 +14,7 @@ function title(){
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);closeOv()};
   $('#n1').onclick=()=>begin('broke');$('#n2').onclick=()=>begin('clerk');
 }
-function begin(bg){S=newState(bg);S.startYear=1885+Math.floor(Math.random()*6);newYear();save();closeOv();toast(bg==='clerk'?`Spring ${S.startYear}. You have $25 saved and a room in a West Side boarding house.`:`Spring ${S.startYear}. You arrive in Chicago with $3 and 3 days of food. Rent is $2, due every Sunday.`)}
+function begin(bg){S=newState(bg);S.startYear=nextStart;newYear();save();closeOv();toast(bg==='clerk'?`Spring ${S.startYear}. You have $25 saved and a room in a West Side boarding house.`:`Spring ${S.startYear}. You arrive in Chicago with $3 and 3 days of food. Rent is $2, due every Sunday.`)}
 
 function weekly(){
   if(!S||S.over||ovOpen)return;

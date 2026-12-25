@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- Title screen reads “King of the Court” and “Chicago,” with the in-game year: the saved life's, or the one a new life will start in.
+
 ## King of the Court: v2 labels removed (merged without a pull request)
 
 - Removed the “v2 (in progress)” label from the title screen and “v2 (testing)” from the browser tab.
