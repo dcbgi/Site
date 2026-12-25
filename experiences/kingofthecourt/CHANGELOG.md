@@ -2,9 +2,9 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: v2 labels removed (merged without a pull request)
 
-- Title screen: removed the “v2 (in progress)” label.
+- Removed the “v2 (in progress)” label from the title screen and “v2 (testing)” from the browser tab.
 
 ## King of the Court: notebook tabs, no scrolling, encounter fixes, v1 removed (merged without a pull request)
 
