@@ -56,7 +56,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #pills{display:flex;justify-content:space-between;padding:6px 16px 0}
 #pills button{flex:none;min-height:34px;padding:2px 14px;font-size:14px;border-radius:99px;background:var(--pa);color:var(--mut);border-color:var(--mut)}
 #bar{display:flex;gap:8px;padding:8px 16px 10px}
-#bar button{flex:1;min-height:38px;padding:4px;line-height:1.2}
+/* As tall as the space under the map allows (top bar 160 + pills and padding 58), 44–64px. */
+#bar button{flex:1;min-height:clamp(44px,calc(100dvh - min(100vw,720px) - 220px),64px);padding:4px;font-size:18px;line-height:1.2}
 #toasts{position:fixed;top:92px;left:50%;transform:translateX(-50%);width:min(92vw,520px);display:flex;flex-direction:column;gap:6px;z-index:40;pointer-events:none}
 .toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:15px;box-shadow:0 4px 14px #0005;animation:tin .25s}
 @keyframes tin{from{opacity:0;transform:translateY(-6px)}}

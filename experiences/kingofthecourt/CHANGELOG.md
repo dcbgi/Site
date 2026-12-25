@@ -12,7 +12,7 @@ Newest first.
 - Proposal lines no longer say yes before the answer is decided.
 - Telegraph: the keys answer when your finger goes down and light up at once; fast tapping on buttons no longer zooms the page.
 - Menu button: saves and goes to the title screen; Continue picks the life back up. The title screen links back to the site's home page.
-- The game fits the screen without scrolling: the bottom buttons keep their look but are shorter ("Go home & sleep" is now "Home"), and the map takes the space that's left. The greyed-out note moved to the title screen.
+- The game fits the screen without scrolling: the bottom buttons are Notebook, Wait and Home, sized to the space under the map, and the map takes the space that's left. The greyed-out note moved to the title screen.
 
 ### Repo
 - Deleted the first playthrough review (`tests/playthroughs/REVIEW.md`) at the designer's request.
