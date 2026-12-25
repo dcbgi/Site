@@ -106,6 +106,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .nbt{display:grid;grid-template-columns:repeat(4,1fr)}
 .nbt button{padding:4px 2px;font-size:14px;line-height:1.15;min-height:46px}
 .nbh{margin-top:16px}
+.skg{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:15px}.skg .skl{grid-template-columns:5em minmax(0,1fr) 1.2em;gap:6px}
+#ovc details{border-top:1px solid var(--line);margin-top:8px}#ovc summary{cursor:pointer;padding:9px 0 5px;font:700 17px/1.2 "Playfair Display",Georgia,serif}#ovc details .notes{margin:4px 0 8px}
+.mast{font:900 22px/1.2 "Playfair Display",Georgia,serif;text-align:center;border-block:3px double var(--line);padding:8px 0;margin:14px 0 0}.mast small{display:block;font:400 14px/1.5 "Source Serif 4",Georgia,serif;color:var(--mut)}
 .wcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .wcards button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;background:var(--bg);border-color:var(--line);text-align:center;line-height:1.25}
 .wcards small{color:var(--mut)}.wcards .gone{opacity:.55}
@@ -468,7 +471,7 @@ function actions(id){
   if(id==='docks'){const why=(S.inj>0&&S.hired.dock?`Your back is hurt. No heavy work for ${S.inj} more day${S.inj>1?'s':''}.`:'')||closedDay()||(s===3?'The river is frozen. No ships until spring.':'')||(b!==0?'The foreman only hires at dawn.':'');job('dock',why,'Load freight','Morning & afternoon · timing game · pays $0.80–1.60',2,mgDock)}
   if(id==='smithy'){const why=(S.inj>0&&S.hired.smithy?`Your back is hurt. No heavy work for ${S.inj} more day${S.inj>1?'s':''}.`:'')||closedDay()||(b!==0?'The forge is lit at dawn. Come in the morning.':'');job('smithy',why,'Work the forge','Morning & afternoon · precision game · pays $1.10–2.40',2,mgForge)}
   if(id==='telegraph'){const why=closedSun();job('telegraph',why,'Telegraph shift','This part of the day · Morse rhythm game · pays $0.35–0.80',1,mgMorse)}
-  const paper=closed=>{if(VARIANT!=='A')return;const y=year(),c=y<1888?.02:y<1919?.01:y<1937?.02:y<1947?.03:.05,ct=Math.round(c*100)+'¢',have=S.paper===S.day;add('Buy a paper from the newsboy',ct+' · today’s help-wanted ads, kept in your notebook · no time taken',!closed&&!have&&S.money>=c,closed||(have?'You already have today’s paper.':'You need '+ct+'.'),()=>{S.money=Math.round((S.money-c)*100)/100;S.paper=S.day;toast('Bought today’s paper.');closeOv()})};
+  const paper=closed=>{if(VARIANT!=='A')return;const y=year(),c=y<1888?.02:y<1919?.01:y<1937?.02:y<1947?.03:.05,ct=Math.round(c*100)+'¢',have=S.paper===S.day;add('Buy a paper from the newsboy',ct+' · today’s news and help-wanted ads, kept in your notebook · no time taken',!closed&&!have&&S.money>=c,closed||(have?'You already have today’s paper.':'You need '+ct+'.'),()=>{S.money=Math.round((S.money-c)*100)/100;S.paper=S.day;toast('Bought today’s paper.');closeOv()})};
   if(id==='store'){
     const why=closedDay()||(b!==1?'Clerks are hired for the afternoon rush.':'');job('clerk',why,'Clerk shift','Afternoon · make change against the clock · pays $0.45–1.00',1,mgClerk);
     const sw=closedDay()||(b===2?'The store is closed for the night.':'');
@@ -1981,22 +1984,89 @@ function ending(kind,id){
 }
 
 /* ---------- notebook ---------- */
-/* Four tabs: My life (who you are), Current events (what's going on now),
+/* What's in the paper (source: docs/year_reference.md). NEWS[year] is a list of
+   [season, text]: 0 spring, 1 summer, 2 autumn, 3 winter, or -1 for the talk of
+   the whole year. A game year starts in spring, so a January or February event
+   sits in the winter of the year before. Written as the papers knew it then. */
+const NEWS={
+ 1885:[[0,'The Board of Trade opens its new building on LaSalle Street.'],[2,'The Home Insurance Building is finished, ten stories on a metal frame.'],[-1,'Tall buildings on iron and steel frames are changing downtown.']],
+ 1886:[[0,'A bomb is thrown at a labor rally in Haymarket Square. Policemen and civilians are dead.'],[-1,'The eight-hour day, strikes, and fear of anarchists.']],
+ 1887:[[0,'Mr. Sears moves his mail-order watch business to Chicago.'],[2,'Four of the Haymarket defendants are hanged.'],[-1,'The Haymarket case divides the city.']],
+ 1888:[[-1,'The great Auditorium Building is going up.'],[-1,'Cable cars are spreading across the city.']],
+ 1889:[[1,'Chicago annexes Lake View, Hyde Park and other towns.'],[2,'Miss Addams and Miss Starr open Hull House on Halsted Street.'],[3,'The Auditorium opens its doors.'],[-1,'Settlement houses and reform.']],
+ 1890:[[0,"Chicago is chosen to host the World's Fair."],[2,'The census counts more than a million people in Chicago.'],[-1,"Chicago is now America's second city."]],
+ 1891:[[2,'The new Chicago Orchestra gives its first concerts.'],[-1,'Work on the fairgrounds begins in Jackson Park.']],
+ 1892:[[1,'The first elevated railway opens on the South Side.'],[2,'The new University of Chicago holds its first classes.'],[-1,'Elevated railways, and the fair to come.']],
+ 1893:[[0,"The World's Columbian Exposition opens in Jackson Park."],[1,'Banks fail as panic spreads across the country.'],[1,"Crowds line up for Mr. Ferris's great wheel."],[2,'Mayor Carter Harrison is shot dead at his home.'],[-1,'The White City, and hard times outside it.']],
+ 1894:[[0,'Workers strike at the Pullman car works.'],[1,'Federal troops enter the city as the Pullman strike stops the railroads.'],[-1,'Hard times and unrest on the railroads.']],
+ 1895:[[2,'Motor cars race through the snow for the Times-Herald prize, the first such race in America.'],[-1,'The bicycle craze, and the first automobiles.']],
+ 1896:[[1,'Mr. Bryan stirs the Democratic convention in Chicago with his “Cross of Gold” speech.'],[-1,'Free silver against gold.']],
+ 1897:[[2,'The Union Loop elevated is completed downtown.'],[-1,'Gold in the Klondike.']],
+ 1898:[[0,'The United States is at war with Spain.'],[1,'The fighting with Spain ends.'],[-1,'Flags everywhere, and business picking up.']],
+ 1899:[[3,'The Sanitary and Ship Canal opens, and the Chicago River runs backward.'],[-1,'The Sanitary and Ship Canal nears completion.']],
+ 1900:[[-1,'Cleaner water, and a new century.']],
+ 1901:[[2,'President McKinley is shot in Buffalo and dies. Mr. Roosevelt is President.'],[-1,'The new century gets underway.']],
+ 1902:[[-1,'Telephones are spreading into homes and businesses.']],
+ 1903:[[3,'Fire at the Iroquois Theater kills about 600.'],[-1,'Telephones, and the first motor cars on the avenues.']],
+ 1904:[[-1,'Theaters are inspected after the Iroquois fire.'],[-1,'Automobiles are appearing on Chicago streets.']],
+ 1905:[[1,'The Industrial Workers of the World is founded in Chicago.'],[-1,'Radical labor.']],
+ 1906:[[0,"Mr. Sinclair's “The Jungle” has the whole country talking about the stockyards."],[1,'Congress passes the Pure Food and Drug Act and the Meat Inspection Act.'],[2,'The White Sox beat the Cubs in an all-Chicago World Series.'],[-1,'Food and drug reform.']],
+ 1907:[[2,'Panic: runs on the banks in New York and beyond.'],[-1,'Tight money.']],
+ 1908:[[2,'The Cubs win the World Series.'],[-1,'Baseball.']],
+ 1909:[[1,"Mr. Burnham's Plan of Chicago is published."],[-1,'Plans for the lakefront.']],
+ 1910:[[1,'The Flexner Report condemns weak medical schools.'],[-1,'Medical schools are closing or reforming.']],
+ 1911:[[-1,'Motion pictures, many of them made in Chicago.']],
+ 1912:[[1,'The Progressives, the “Bull Moose” party, hold their convention in Chicago.'],[-1,'Reform politics.']],
+ 1913:[[-1,'Automobiles are replacing horses.']],
+ 1914:[[0,'Weeghman Park, a new ball park, opens on the North Side.'],[1,'War breaks out in Europe.'],[3,'Congress passes the Harrison Narcotics Act.'],[-1,'Automobiles, ball parks and picture shows.']],
+ 1915:[[1,'The steamer Eastland rolls over in the Chicago River. More than 800 are dead.'],[-1,'War orders from Europe keep the factories busy.']],
+ 1916:[[1,'Municipal Pier opens on the lakefront.'],[-1,'Black families are moving north to Chicago in great numbers.']],
+ 1917:[[0,'The United States enters the war.'],[-1,'The draft, and war work.']],
+ 1918:[[2,'Influenza sweeps the city.'],[2,'The war is over.'],[-1,'Doctors and druggists are badly needed.']],
+ 1919:[[1,'Race riot in Chicago: days of killing and fires on the South Side.'],[2,'The White Sox lose the World Series. Some whisper the games were thrown.'],[3,'Prohibition begins.'],[-1,'Unrest after the war.']],
+ 1920:[[0,'The Michigan Avenue Bridge opens.'],[1,'Women win the vote.'],[-1,'Saloons close, and speakeasies open.']],
+ 1921:[[-1,'Bootlegging gangs.']],
+ 1922:[[-1,'Radio.']],
+ 1923:[[-1,'Jazz in Chicago.']],
+ 1924:[[1,'Leopold and Loeb go before the judge for murder.'],[-1,'Gangs and bootleggers.']],
+ 1925:[[-1,'Al Capone is the name on everyone’s lips.']],
+ 1926:[[-1,'Prizefighting is now legal in Illinois.']],
+ 1927:[[2,'Tunney beats Dempsey at Soldier Field after a “long count.”'],[-1,'Boxing.']],
+ 1928:[[3,'Seven men are gunned down in a Clark Street garage on St. Valentine’s Day.'],[-1,'The stock market keeps climbing.']],
+ 1929:[[2,'The stock market crashes.'],[-1,'Stocks, and gangland.']],
+ 1930:[[-1,'Men out of work, and banks failing.']],
+ 1931:[[2,'Al Capone is convicted of tax evasion.'],[-1,'Hard times deepen.']],
+ 1932:[[1,'Both parties hold their conventions in Chicago. The Democrats nominate Franklin Roosevelt.'],[3,'Mayor Cermak is shot in Miami.'],[-1,'Hard times.']],
+ 1933:[[0,'The Century of Progress fair opens on the lakefront.'],[3,'Prohibition ends.'],[-1,'The New Deal.']],
+ 1934:[[1,'John Dillinger is killed outside the Biograph Theater.'],[-1,'New Deal work programs.']],
+ 1935:[[-1,'New Deal building projects.']],1936:[[-1,'New Deal building projects.']],1937:[[-1,'Hard times linger.']],1938:[[-1,'Hard times linger.']],
+ 1939:[[2,'War begins in Europe.'],[-1,'Hard times linger.']],1940:[[-1,'The war in Europe.']]
+};
+/* The paper as printed on a given day. */
+const paperOn=d=>{const y=(S.startYear||1885)+Math.floor(d/28),s=Math.floor(d/7)%4,l=NEWS[y]||[];return {y,s,head:l.filter(n=>n[0]===s).map(n=>n[1]),talk:l.filter(n=>n[0]===-1).map(n=>n[1])}};
+/* Four tabs: My life (you, your dates and work), Current events (the last paper you bought),
    Cards (one per woman you've met; tap to open hers) and City directory.
    What the top bar always shows (money, health, food, coal, age) isn't repeated. */
 function notebook(tab='life',who){
   if(S.over)return;
   const sec=(h,items,none)=>{const l=items.filter(Boolean);return l.length||none?`<h3 class="nbh">${h}</h3><ul class="notes">${(l.length?l:[none]).map(x=>`<li>${x}</li>`).join('')}</ul>`:''};
+  /* A section that opens and closes; pass 1 to start it open. */
+  const fold=(h,open)=>h&&h.replace(/^<h3 class="nbh">(.*?)<\/h3>/,`<details${open?' open':''}><summary>$1</summary>`)+'</details>';
   const DID={dock:'the docks',smithy:'the forge',telegraph:'the telegraph',clerk:'the store counter',trade:'the trading floor',bartend:'behind the bar'};
   const status=w=>w.gone?'Lost to another man.':w.dates?`Courting · ${w.dates} outing${w.dates>1?'s':''}`:'Acquaintance';
   const TABS={
-   life:['My life',()=>Object.keys(SK).map(k=>`<div class="skl"><span>${SK[k]}</span><i><b style="width:${S.sk[k]*10}%"></b></i><span>${sk(k)}</span></div>`).join('')
-    +sec('Me',[`Wearing: ${CLOTHES[S.clothes||0][1].toLowerCase()}, ${S.clean>=50?'clean':S.clean>=25?'grubby':'filthy'}.`,S.inj&&'Injured back.',S.hook.laud&&'I need the laudanum every night now.',S.hook.gam&&'The faro tables are hard to walk past.',`Lodging: ${S.board?'room and board, $3.25 a week':'room only, $2.00 a week'}.`])
-    +sec('Carrying',Object.entries(S.inv).filter(([,n])=>n>0).map(([g,n])=>GIFTS[g].n+(n>1?' ×'+n:'')))
-    +sec('Work so far',[...Object.entries(S.jobs).filter(([,n])=>n>0).map(([j,n])=>`Worked ${DID[j]||j} ${n} time${n>1?'s':''}.`),...(S.flags.fired||[])])],
-   now:['Current events',()=>sec('Dates',[...S.dates].sort((a,b)=>a.day-b.day||a.blk-b.blk).map(d=>`<b>${WOMEN[d.who].first}</b>: ${d.label} (${WD[d.day%7]}${d.day===S.day?', today':''}). Show up at ${LOC[HOME[d.who]].n}.`),'None set.')
-    +sec('Work',[...Object.keys(S.hired).map(k=>`<b>${TITLE[k]}</b> at ${JNAME[k]}. Expected: ${EXPECT[k]}.${VARIANT==='A'&&S.miss[k]?` Missed ${S.miss[k]} shift${S.miss[k]>1?'s':''} this season (one more and you're out).`:''}`),...Object.keys(S.owed).filter(k=>S.owed[k]>0).map(k=>`Wages owed as ${lc(TITLE[k])}: ${fmt(S.owed[k])} (paid Saturday).`)],'Unemployed.')
-    +(VARIANT==='A'&&S.paper===S.day?sec("Help wanted (today's paper)",Object.keys(S.open).filter(k=>!S.hired[k]&&S.open[k]>=S.day).map(k=>`<b>${TITLE[k]}</b> wanted at ${JNAME[k]}.`),'Nothing today.'):'')],
+   life:['My life',()=>'<div class="skg">'+Object.keys(SK).map(k=>`<div class="skl"><span>${SK[k]}</span><i><b style="width:${S.sk[k]*10}%"></b></i><span>${sk(k)}</span></div>`).join('')+'</div>'
+    +fold(sec('Dates',[...S.dates].sort((a,b)=>a.day-b.day||a.blk-b.blk).map(d=>`<b>${WOMEN[d.who].first}</b>: ${d.label} (${WD[d.day%7]}${d.day===S.day?', today':''}). Show up at ${LOC[HOME[d.who]].n}.`),'None set.'),1)
+    +fold(sec('Work',[...Object.keys(S.hired).map(k=>`<b>${TITLE[k]}</b> at ${JNAME[k]}. Expected: ${EXPECT[k]}.${VARIANT==='A'&&S.miss[k]?` Missed ${S.miss[k]} shift${S.miss[k]>1?'s':''} this season (one more and you're out).`:''}`),...Object.keys(S.owed).filter(k=>S.owed[k]>0).map(k=>`Wages owed as ${lc(TITLE[k])}: ${fmt(S.owed[k])} (paid Saturday).`)],'Unemployed.'))
+    +fold(sec('Me',[`Wearing: ${CLOTHES[S.clothes||0][1].toLowerCase()}, ${S.clean>=50?'clean':S.clean>=25?'grubby':'filthy'}.`,S.inj&&'Injured back.',S.hook.laud&&'I need the laudanum every night now.',S.hook.gam&&'The faro tables are hard to walk past.',`Lodging: ${S.board?'room and board, $3.25 a week':'room only, $2.00 a week'}.`]))
+    +fold(sec('Carrying',Object.entries(S.inv).filter(([,n])=>n>0).map(([g,n])=>GIFTS[g].n+(n>1?' ×'+n:''))))
+    +fold(sec('Work so far',[...Object.entries(S.jobs).filter(([,n])=>n>0).map(([j,n])=>`Worked ${DID[j]||j} ${n} time${n>1?'s':''}.`),...(S.flags.fired||[])]))],
+   now:['Current events',()=>{
+    if(!Number.isInteger(S.paper))return '<p class="muted">Buy a paper from the newsboy, at the bakery or the State Street store, to see the news.</p>';
+    const P=paperOn(S.paper),today=S.paper===S.day;
+    return `<p class="mast">${today?'Today’s paper':'Your last paper'}<small>${WD[S.paper%7]} · ${SEAS[P.s]} ${P.y}</small></p>`
+     +sec('News',P.head)+sec('Talk of the town',P.talk)
+     +(today?sec('Help wanted',Object.keys(S.open).filter(k=>!S.hired[k]&&S.open[k]>=S.day).map(k=>`<b>${TITLE[k]}</b> wanted at ${JNAME[k]}.`),'Nothing today.'):'<p class="muted">Buy today’s paper for the help-wanted ads.</p>')}],
    cards:['Cards',()=>{const k=who,w=S.women[k];
     if(w)return `<button id="allc">← All cards</button><div class="wc1">${portrait(k)}<div><h3>${WOMEN[k].name}</h3><p class="muted">${status(w)}</p></div></div><ul class="notes">${w.notes.map(n=>`<li>${n.t}</li>`).join('')}</ul>`;
     const met=Object.keys(S.women).filter(x=>S.women[x].met);
