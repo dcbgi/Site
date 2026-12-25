@@ -80,6 +80,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .tabs button{min-height:38px;padding:4px 12px}
 .tabs .sel{background:var(--ink);color:var(--bg)}
+.nbt{display:grid;grid-template-columns:repeat(4,1fr)}
+.nbt button{padding:4px 2px;font-size:14px;line-height:1.15;min-height:46px}
+.nbh{margin-top:16px}
+.wcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wcards button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;background:var(--bg);border-color:var(--line);text-align:center;line-height:1.25}
+.wcards small{color:var(--mut)}.wcards .gone{opacity:.55}
+#allc{min-height:36px;padding:4px 12px;font-size:14px}
+.wc1{display:flex;align-items:center;gap:14px;margin-top:12px}.wc1 p{margin:4px 0 0}
 .skl{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:8px;align-items:center;margin:4px 0}
 .skl i{display:block;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .skl i b{display:block;height:100%;background:var(--brass)}
