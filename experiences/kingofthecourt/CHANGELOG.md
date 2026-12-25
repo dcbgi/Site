@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: title screen shows the name, Chicago and the year (merged without a pull request)
 
 - Title screen reads “King of the Court” and “Chicago,” with the in-game year: the saved life's, or the one a new life will start in.
 
