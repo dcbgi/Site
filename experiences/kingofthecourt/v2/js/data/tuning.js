@@ -12,7 +12,7 @@ const TUNING={
   /* Skill gained per shift: [main number × your score (0–1), + base].
      Designer 2026-12-25: Might and Acumen main numbers lowered by 0.1 (docks .3, forge .35, telegraph .3, trade .12 per right call); clerk Acumen and Charisma unchanged. */
   jobGain:{
-    dock:{mig:[.2,.1]}, smithy:{mig:[.25,.1]}, telegraph:{acu:[.2,.1]},
+    dock:{mig:[.2,.1]}, smithy:{mig:[.25,.1]}, telegraph:{acu:[.07,.03]},   // (designer) a perfect telegraph shift gives .1
     clerk:{cha:[.25,.08], acu:[.1,0]}, bartend:{cha:[.25,.08], hum:[0,.08]},
     trade:{acu:[.02,.1]}               // trade: per right call, not score
   },

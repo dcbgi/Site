@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- A perfect telegraph shift raises Acumen by 0.1, down from 0.3 (0.07 × score + 0.03).
+
 ## King of the Court: library, city directory and store counter (merged without a pull request)
 
 - Library: the kinds of book are one row you swipe sideways, and books you've finished are marked “✓ Read”.
