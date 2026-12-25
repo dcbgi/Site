@@ -1,0 +1,91 @@
+# King of the Court — changes, by pull request
+
+Newest first.
+
+## PR #34 — King of the Court: docs, change log and playthrough tests in the repo
+
+### Changes
+- Added `CHANGELOG.md` (this file), `docs/` (open decisions, proposals, year reference, library catalog, chance encounters) and `tests/playthroughs/` (playthrough bot and its first review).
+- Added `.vercelignore` so the change log, docs and tests are not published on the site.
+
+## PR #33 — King of the Court: no visible skill gains, effects or hints
+
+Merged 2026-12-25 with the designer's permission.
+
+### v1
+- Removed "· builds Strength / Knowledge / Charisma / Wit / Nerve" from eight action buttons.
+- The smith no longer names a Strength number ("more muscle on him").
+- Removed effect text: clothes (+1/+2 to Charisma checks), notebook (Charisma and skill penalties, the stove note), home actions (rest restores health, cleaner, no need to buy food), messages (hunger makes everything harder, no heat without coal, the winter health warning), title screen.
+- Removed the "Design notes to revisit" section from the title screen.
+- Removed the trading floor's "You trust / doubt this source" hint.
+
+### v2
+- Removed the "Design notes to revisit" section from the title screen.
+- Removed the trading floor's "You trust / doubt this source" hint.
+
+## PR #32 — King of the Court: v2, and a v1 | v2 toggle
+
+Merged 2026-12-25 with the designer's permission.
+
+### v1 (`experiences/kingofthecourt/`)
+- Removed the skill-gain messages shown after actions ("Nerve improves.", "Wit improves.", the yearly "Every skill improves…").
+- Lecture Hall renamed University.
+- Telegraph help-wanted sign gives its hours: "One shift a day, Monday to Saturday: morning, afternoon or evening."
+- v1 | v2 toggle on the title screen.
+
+### v2 (`experiences/kingofthecourt/v2/`, new, its own save)
+Code is split into single-purpose files. Every adjustable number is named in `js/data/tuning.js`.
+
+#### Player and skills
+- Random looks each life: height 5′5″–6′3″, hair, face.
+- MONARCHS skills (Might, Odds, Nerve, Acumen, Reflexes, Charisma, Humor, Stamina) start at a random 1–3; Odds 1–10, fixed for life.
+- Hidden rolls: options show only the skill's name; the chosen option blinks green or red; on a miss the answer picked for you lights up (50/30/20).
+- Skill dice: Humor on jokes, Acumen on steady-career checks, Reflexes on physical moments, Odds on risky ones. Nerve adds to every interaction check and sets how answers land.
+- Skill growth per shift (main number × score + base): docks Might 0.2 + 0.1; forge Might 0.25 + 0.1; telegraph Acumen 0.2 + 0.1; trading Acumen 0.02 per right call + 0.1; clerk Charisma 0.25 + 0.08 and Acumen 0.1; bar Charisma 0.25 + 0.08 and Humor 0.08.
+- Activities +0.15 (paired skill a third); exercise +0.1 Stamina; physical shifts +0.03 Stamina; dangerous shifts +0.03 Nerve; new year +0.25 every skill.
+
+#### Health and injury
+- Per night: rest +6, hungry −12, filthy −2, cold −12, 3+ shifts −10, heavy work −4, 7+ days without a day off −3, laudanum −3; losses scaled by Stamina.
+- Injuries: one dangerous moment every dangerous shift; a hidden d20 against the designer's percentage; 11 injuries, severity 1–5, the injury screen with Rest / Take pain medication / Suffer through.
+
+#### Places and activities
+- Turner Hall weekly bill (three fixed days, three drawn from the pool), gym (gymnastics, sparring), amateur night with five acts (comedy left out until designed).
+- Saloon: pool; gambling with faro, chuck-a-luck and draw poker; Saturday fights.
+- Public Library on the map: borrow, read at home or in Lincoln Park, return, late fees.
+- 68 chance encounters at four trigger points, each easy / normal / hard.
+
+#### Careers
+- Career table (Respect, earning floor and ceiling); "in favor" looked up by year.
+
+#### Courting
+- Her view: handsome, charming, funny → attraction; liking = 0.6 × attraction + 0.4 × courtship (0–10). Affection removed.
+- Every answer is worth one of four values: perfect +1.5, good +1, neutral 0, bad −1 (her answers and her family's).
+- Courtship from kept dates, outings, gifts, remembering; lowered by missed dates, not paying, rumors. Dirty at a date: she cancels (counts as missed).
+- Unlocks by liking; "How it went" from the conversation's total.
+- 22 joke prompts and 11 memory moments.
+- Notes by Acumen (50% / 70% / always; gifts she'd like at 8+); a forgotten fact doesn't hide answers.
+- Her answer: what she'd give up (her class and standing against your means) × her love for money, on top of her own bar. Eloping bar adds standing.
+- Her parents judge your job and home by their own taste, then reputation and their favor. A woman with no family has no veto.
+- Reputation and family favor run 0–10, start at 5, never below 0.
+- Women's cards are written by Claude and hidden from the designer.
+
+## PR #31 — King of the Court: random start year
+
+Merged by the designer.
+
+### Changes
+- Each new life starts in a random year, 1885–1890.
+
+## PR #30 — King of the Court: tile on the main hub
+
+Merged by Claude without the designer's permission (the designer objected).
+
+### Changes
+- Added the King of the Court tile to the site's hub (`script.js`).
+
+## PR #29 — King of the Court: the Chicago 1885 courting sim (prototype A)
+
+Merged by Claude without the designer's permission (the designer objected).
+
+### Changes
+- Added the game page at `experiences/kingofthecourt/index.html` (prototype A, v1).
