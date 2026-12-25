@@ -1,8 +1,9 @@
 /* ---------- Greta ---------- */
 function gretaMeet(){
+  let chased;
   const w=S.women.greta;w.met=true;addNote(w,'where','Works her family\'s bakery on the North Side, mornings, Monday to Saturday.');
   runScene('greta',[
-   Math.random()<.5?{learn:["fritz", "Her little brother Fritz is always in trouble."],txt:"You step into the bakery just as a young woman chases a small boy out the back door with a broom. She turns, flour on her nose, broom still raised. “We're open. What do you want?”",opts:[
+   (chased=Math.random()<.5)?{learn:["fritz", "Her little brother Fritz is always in trouble."],txt:"You step into the bakery just as a young woman chases a small boy out the back door with a broom. She turns, flour on her nose, broom still raised. “We're open. What do you want?”",opts:[
      {t:'“Whatever won’t get me chased out with a broom.”',e:1,r:"She lowers the broom. Her mouth twitches. “Rye, then.”"},
      {t:'“Rye, please.”',e:1,r:"“Rye.” She leans the broom against the wall. “Sensible.”"},
      {t:'Point out the flour on her nose.',chk:['ner',11],e:1,r:"She swipes at it, glaring — then laughs at herself."},
@@ -11,7 +12,7 @@ function gretaMeet(){
      {t:'“The cheapest loaf you’ve got.”',e:0,r:"“Honest. That's the day-old.” She wraps it without comment."},
      {t:'“I came for the bread, but I’ll stay for the conversation.”',chk:['cha',11],e:1.5,r:"She snorts — but she's grinning. “Bold. Fine. Stay a minute.”"},
      {t:'“Do you bake all this yourself?”',e:1,note:['four','Bakes from four in the morning. Her father takes the credit.'],r:"“Since four this morning. My father takes the credit.”"}]},
-   {learn:["fritz", "Her little brother Fritz is always in trouble."],txt:"A boy darts in and swipes a roll. She cuffs him without looking. “Fritz! Pay or work.” She turns back to you. “Brothers. You have any?”",opts:[
+   {learn:["fritz", "Her little brother Fritz is always in trouble."],txt:(chased?"The boy darts back in":"A boy darts in")+" and swipes a roll. She cuffs him without looking. “Fritz! Pay or work.” She turns back to you. “Brothers. You have any?”",opts:[
      {t:'“Three sisters. I know the feeling.”',e:1,r:"“Then you know they eat everything.”"},
      {t:'“No. Just me.”',e:0,r:"“Lucky. Or lonely.” She shrugs."},
      {t:'“Charge him interest.”',chk:['hum',12],e:1.5,r:"“Interest!” She points a floury finger at you. “You sound like a Board of Trade man.” She's laughing."},
@@ -27,7 +28,7 @@ const G_TOPICS=[
    {t:'“It’s the best bread in Chicago.”',e:-1,r:"“Mm. Flattery doesn't get you a discount.”"},
    {t:'“I’m surveying the city’s bakeries. You’re winning.”',chk:['hum',11],e:1,r:"“Winning! Write that on a sign for me.”"},
    {t:'“I came to see you.”',e:0,r:"She pauses mid-knead. “...Did you.” Back to the dough."}]},
- {learn:["brothers", "Two little brothers, Fritz and Karl. She’s half sister, half mother to them."],txt:"Fritz is sulking on a flour sack in the corner. Greta rolls her eyes. “Papa caught him stealing sugar. Again.”",opts:[
+ {learn:["brothers", "Two little brothers, Fritz and Karl. She’s half sister, half mother to them."],txt:"Fritz is sulking on a flour sack in the corner, little Karl beside him. Greta rolls her eyes. “Papa caught him stealing sugar. Again.”",opts:[
    {t:'Sit down next to Fritz and ask him about it.',e:1,note:['brothers','Softens when I’m kind to her little brothers.'],r:"Fritz tells you the whole tragic saga. Greta watches you over the counter, arms folded, almost smiling."},
    {t:'Make Fritz laugh until he forgets he’s sulking.',chk:['hum',11],e:1.5,note:['brothers','Softens when I’m kind to her little brothers.'],r:"Fritz is howling. Greta throws a dishrag at both of you."},
    {t:'“He’ll grow out of it.”',e:1,r:"“He'd better. Sugar costs money.”"},
@@ -42,15 +43,15 @@ const G_TOPICS=[
    {t:'“It happens to everyone.”',e:1,r:"“Not to me.” But her shoulders drop a little."},
    {t:'“They don’t look so bad.”',e:-1,r:"“They're charcoal. Don't lie to me.”"},
    {t:'Tease her: “So the great Greta Hoffmann is human.”',chk:['ner',11],e:1.5,r:"She points a wooden spoon at you. Then she laughs, really laughs."}]},
- {learn:["sings", "Hums old German songs while she works."],txt:"She's humming under her breath while she shapes loaves. Some old German song.",opts:[
+ {out:"She's humming under her breath. Some old German song.",learn:["sings", "Hums old German songs while she works."],txt:"She's humming under her breath while she shapes loaves. Some old German song.",opts:[
    {t:'Hum along, badly.',e:1,r:"She winces, then grins. “Terrible. Keep going.”"},
    {t:'“What’s the song?”',e:1,note:['sings','Sings with the German singing society on Sundays.'],r:"“Ach, an old one. I sing with the society on Sundays.” She goes a little pink."},
-   {t:'Name the song.',chk:['acu',12],e:1.5,note:['sings','Sings with the German singing society on Sundays.'],r:"Her hands stop. “You know it?” For a moment she looks at you completely differently."},
+   {t:'Name the song.',chk:['acu',12],e:1.5,note:['sings','Sings with the German singing society on Sundays.'],r:"She stops short. “You know it?” For a moment she looks at you completely differently."},
    {t:'“You sing?”',e:0,r:"“Everyone sings. Not everyone admits it.”"}]},
- {learn:["honest", "Wants honest opinions on her baking. Hates flattery."],txt:"She slides a heel of bread across the counter. “Caraway rye. New recipe. Honest opinion.”",opts:[
+ {out:"She unwraps a heel of bread from her bag and hands it to you. “Caraway rye. New recipe. Honest opinion.”",learn:["honest", "Wants honest opinions on her baking. Hates flattery."],txt:"She slides a heel of bread across the counter. “Caraway rye. New recipe. Honest opinion.”",opts:[
    {t:'“Delicious.”',e:-1,r:"“That's not an opinion, that's a word.”"},
    {t:'“Good — but it could use more salt.”',e:1,note:['honest','Wants honest opinions on her baking. Hates flattery.'],r:"She tastes it. Frowns. “...You're right. Damn.”"},
-   {t:'“Better than your father’s.”',chk:['ner',12],e:1.5,r:"She glances at the back room, then grins like a thief. “Don't you dare say that louder.”"},
+   {t:'“Better than your father’s.”',chk:['ner',12],e:1.5,r:"She glances over her shoulder, then grins like a thief. “Don't you dare say that louder.”"},
    {t:'“I don’t really like caraway.”',e:-1,r:"“Then you have no taste. Next.”"}]}
 ];
 const N_TOPICS=[
@@ -68,11 +69,11 @@ const N_TOPICS=[
    {t:'“Don’t let her get to you.”',e:1,r:"“She doesn't. Much.”"},
    {t:'Do your own impression of the lady.',chk:['cha',12],e:1.5,r:"Nora has to hide behind a display of muffs."},
    {t:'“The customer’s always right.”',e:-1,r:"“Spoken like a man who's never stood here for ten hours.”"}]},
- {learn:["hat", "Saving for the feathered hat in the front window."],txt:"She catches you looking at the front window. “The feathered hat? I'm saving for it. Don't laugh.”",opts:[
+ {out:"“You know the feathered hat in the front window at the store?” Nora says. “I'm saving for it. Don't laugh.”",learn:["hat", "Saving for the feathered hat in the front window."],txt:"She catches you looking at the front window. “The feathered hat? I'm saving for it. Don't laugh.”",opts:[
    {t:'“It was made for you.”',e:1,note:['hat','Saving for the feathered hat in the front window.'],r:"She glows. “Was it? I think so too.”"},
    {t:'“How long have you been saving?”',e:1,note:['hat','Saving for the feathered hat in the front window.'],r:"“Since Easter. Two more months, if Mam doesn't need it.”"},
    {t:'“That’s a lot of feathers.”',e:-1,r:"“It's exactly the right amount of feathers.”"},
-   {t:'“The bird would want you to have it.”',chk:['hum',11],e:1.5,note:['hat','Saving for the feathered hat in the front window.'],r:"She laughs so hard the floorwalker looks over."}]},
+   {t:'“The bird would want you to have it.”',chk:['hum',11],e:1.5,note:['hat','Saving for the feathered hat in the front window.'],r:"She laughs so hard that people look over."}]},
  {learn:["ambition", "Good at running things. Wants more than the glove counter."],txt:"She's showing a new girl how to fold gloves, bossing her kindly but completely.",opts:[
    {t:'“You’ll be running this place in a year.”',e:1.5,note:['ambition','Wants to rise. Lit up when I said she could run the store.'],r:"She blinks. “...Do you think so?” She stands a little straighter."},
    {t:'“Teach me too.”',e:1,r:"She does. You are hopeless at it."},
@@ -83,22 +84,31 @@ const N_TOPICS=[
    {t:'“I’ll come back when it’s quieter.”',e:1,r:"She mouths <i>thank you</i> over a customer's shoulder."},
    {t:'Keep chatting anyway.',e:-1,r:"The floorwalker glares. So does Nora."},
    {t:'Buy something small to help her sales count.',req:()=>S.money>=.5,e:1,fx:()=>{S.money-=.5},r:"She rings it up with a wink. “Every sale counts.”"}]},
- {learn:["society", "Reads the society pages every day. Knows every rich family in Chicago."],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
+ {out:1,learn:["society", "Reads the society pages every day. Knows every rich family in Chicago."],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
    {t:'“Tell me.”',e:1,note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"She does, in thrilling detail, down to the color of the punch."},
    {t:'Mention a detail she missed.',chk:['acu',11],e:1.5,note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"“No! The SECOND daughter?” She grabs your sleeve."},
    {t:'“I don’t read the society pages.”',e:-1,r:"“Then what DO you read?”"},
    {t:'“Waste of good ink.”',e:-1,r:"Her face closes. “Some of us like to dream, you know.”"}]}
 ];
-function pickTopic(id,list){
-  S.seen=S.seen||{};const seen=S.seen[id]=S.seen[id]||[];const w=S.women[id];
-  const ok=list.map((t,i)=>i).filter(i=>!list[i].when||list[i].when(w));
-  let free=ok.filter(i=>!seen.includes(i));
-  if(!free.length){seen.length=0;free=ok}
-  const k=free[Math.floor(Math.random()*free.length)];seen.push(k);return list[k];
+/* A topic is set where you usually meet her. It can also come up on an outing
+   only if it's marked `out`: 1 if the opening works anywhere, or a string with
+   the opening to use instead. `no` lists outings it doesn't fit; options marked
+   `here` only make sense at the usual place. No fitting topic: the stage is skipped. */
+function pickTopic(id,list,venue){
+  S.seen=S.seen||{};const w=S.women[id],key=t=>t.txt.slice(0,60);
+  const ok=list.filter(t=>(!t.when||t.when(w))&&(!venue||(t.out&&!(t.no||[]).includes(venue))));
+  if(!ok.length)return null;
+  let seen=S.seen[id]||[],free=ok.filter(t=>!seen.includes(key(t)));
+  if(!free.length){const ks=ok.map(key);seen=seen.filter(k=>!ks.includes(k));free=ok}
+  const t=free[Math.floor(Math.random()*free.length)];S.seen[id]=[...seen,key(t)];
+  return venue?{...t,txt:typeof t.out==='string'?t.out:t.txt,opts:t.opts.filter(o=>!o.here)}:t;
 }
+/* Once you've called at her home, asking again means asking her out. */
+const askLine=(id,t)=>S.women[id].called?'“Will you come out with me?”':t;
+const askReply=w=>w.canAsk?'“Yes. When?”':'“Not just now.”';
 function gretaRepeat(){
   runScene('greta',[pickTopic('greta',G_TOPICS),{txt:"“Papa's in the back. So — what are you after?”",opts:[
-     {t:'“Might I call on you this Sunday?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":"“Ask me again when I know your name properly.”"},
+     {t:askLine('greta','“Might I call on you this Sunday?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":"“Ask me again when I know your name properly.”"},
      {t:'“Just the rye.”',e:0,r:"“Just the rye.” She almost sounds disappointed."}]}
   ],()=>afterCasual('greta'));
 }
@@ -173,7 +183,7 @@ function gretaOut(venue){
     if(hasNote(w,'opera')&&!S.flags.gOpera)return {txt:"You mention, carefully, that you saw a Lohengrin stub in her mirror.",opts:[
       {t:'“If you ever wanted to go again, I’d take you.”',chk:['cha',13],adv:'opera',e:1.5,fx:()=>{S.flags.gOpera=1},note:['operayes','Snuck into Lohengrin at sixteen. She cried the whole third act. Would love to go again.'],r:"Very quietly: “I snuck in. I was sixteen. I cried the whole third act.” She doesn't look at you. “Yes. I'd like that.”"},
       {t:'“What did you love about it?”',e:1,fx:w=>{S.flags.gOpera=1},r:w=>likes(w,'level8')?"“The swan. The music. All of it.” Then, embarrassed: “Don't tell Papa.”":"She changes the subject. Not yet."},
-      {t:'Tease her about rich people pretending to cry.',e:-1,r:"Her face shuts like a door."}]};
+      {t:'Tease her about it.',e:-1,r:"Her face shuts like a door."}]};
     return {txt:"“Tell me something about your week,” she says. “And make it interesting.”",opts:[
       {t:'Tell her about the worst crate you ever lifted.',req:()=>S.jobs.dock>0,e:1,r:"She laughs at the right parts."},
       {t:'Tell her about a deal you won on the trading floor.',req:()=>S.jobs.trade>0,e:-1,r:"“Mm. Gambling with a necktie on.”"},

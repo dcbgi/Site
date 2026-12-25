@@ -3,6 +3,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
+button,.keys,.morse,.code{touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--pa);padding:8px 14px}
 button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -99,7 +100,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .morse span.cur{color:var(--acc);text-decoration:underline}
 .code{text-align:center;font-size:28px;letter-spacing:8px;min-height:40px}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.keys button{font-size:30px;min-height:70px}
+.keys button{font-size:30px;min-height:70px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.keys button.down{background:var(--brass);color:#1b1512;transform:scale(.97)}
 .coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
 .cards button{padding:6px 0;font-family:"Playfair Display",serif;font-size:18px}

@@ -8,7 +8,11 @@ function mgMorse(){
     const draw=()=>{const w=words[wi];$('#wd').innerHTML=[...w].map((c,i)=>`<span class="${i===li?'cur':''}">${c}</span>`).join('');$('#cd').textContent=MC[w[li]].replace(/\./g,'·').replace(/-/g,'—');$('#bf').textContent='Sent: '+(buf.replace(/\./g,'·').replace(/-/g,'—')||' ')+` · word ${wi+1} of 3`};
     const end=()=>{cancelAnimationFrame(raf);const q=Math.max(0,done/3-Math.min(.4,miss*.04));advance(1);payout('telegraph',q,.35+.45*q,shiftGains('telegraph',q))};
     const tap=s=>{const code=MC[words[wi][li]];buf+=s;if(!code.startsWith(buf)){buf='';miss++;$('#cd').style.color='var(--acc)';setTimeout(()=>{const e=$('#cd');if(e)e.style.color=''},250)}else if(buf===code){buf='';li++;if(li>=words[wi].length){done++;wi++;li=0;if(wi>=3)return end()}}draw()};
-    $('#dot').onclick=()=>tap('.');$('#dash').onclick=()=>tap('-');draw();
+    /* Keys answer on finger-down, not on release, and light up at once. A click with detail 0 is the keyboard. */
+    for(const [b,c] of [['#dot','.'],['#dash','-']]){const k=$(b);
+      k.onpointerdown=e=>{e.preventDefault();k.classList.add('down');setTimeout(()=>k.classList.remove('down'),110);tap(c)};
+      k.onclick=e=>{if(e.detail===0)tap(c)};k.oncontextmenu=e=>e.preventDefault()}
+    draw();
     const loop=t=>{const f=1-(t-t0)/1000/T;const e=$('#tm');if(!e)return;e.style.width=Math.max(0,f)*100+'%';if(f<=0)return end();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
   });
 }

@@ -1,20 +1,20 @@
 /* ---------- Vivienne ---------- */
 const V_TOPICS=[
- {learn:["music","Plays piano. Hears every wrong note."],txt:"The soprano cracks a high note. Vivienne's mouth twitches.",opts:[
+ {out:1,no:["park","ice","dawn","lecture","dance","dig","races","show"],learn:["music","Plays piano. Hears every wrong note."],txt:"The soprano cracks a high note. Vivienne's mouth twitches. “I play piano,” she says. “One hears these things.”",opts:[
    {t:'“Painful.”',e:1,r:"“Mm.”"},
    {t:'“She’s been flat since the second act.”',chk:['acu',12],e:1.5,r:"Vivienne turns her head a fraction. “...Yes. She has.”"},
    {t:'“I thought it was lovely.”',e:-1,r:"“Did you.”"},
-   {t:'“Do you sing?”',e:1,r:"“Piano. Badly, I'm told. By my mother.”"}]},
+   {t:'“Do you sing?”',e:1,r:"“No. And I play badly, I'm told. By my mother.”"}]},
  {learn:["ashfordmother","Her mother is cutting, loud, and obsessed with money."],txt:"In the box behind her, Mrs. Ashford is holding court, loudly, on a rival family's ruin.",opts:[
    {t:'“Your mother is... formidable.”',e:1,r:"“That's the kind word for it.”"},
    {t:'Laugh along with Mrs. Ashford’s story.',e:-1,r:"Vivienne's face goes perfectly blank."},
    {t:'Quietly change the subject for her.',chk:['acu',12],e:1.5,r:"She lets out a breath she seems to have been holding all evening."},
    {t:'“Ruin can happen to anyone.”',e:1,r:"Something flickers in her eyes. Gone too fast to read."}]},
- {learn:["poetry","Carries a slim book of poetry to the opera and reads it in the intermissions."],txt:"She has a slim book of poetry in her lap, closed, held like a secret.",opts:[
+ {out:"She's carrying a slim book of poetry, closed, held like a secret.",when:w=>!hasNote(w,'rossetti'),learn:["poetry","Carries a slim book of poetry with her, held like a secret."],txt:"She has a slim book of poetry in her lap, closed, held like a secret.",opts:[
    {t:'“What are you reading?”',e:1,r:"“Nothing.”"},
    {t:'Name the poet from the cover’s tooling.',chk:['acu',13],e:1.5,note:['rossetti','Loves Christina Rossetti. Nobody else knows.'],r:"Her hand closes over the book. “Rossetti. How did you—” She stops. For the first time, she looks at you like a person."},
    {t:'“Poetry’s for schoolgirls.”',e:-1,r:"“Then I'm a schoolgirl.” Ice."},
-   {t:'Say nothing. Let her read.',e:1,r:"She reads. After a while she tilts the book so you can see the page too."}]},
+   {t:'Say nothing. Let her read.',e:1,r:"After a while she opens it, and tilts it so you can see the page too."}]},
  {learn:["failing","The Ashford money is in railroad stock that's been falling all season. Her family is in trouble."],txt:"Her father is talking railroads in the corridor. The stock he names is one you know: Lake Shore, falling all season.",opts:[
    {t:'Tell Vivienne quietly what you know.',chk:['ner',13],e:1.5,r:"She doesn't look surprised. She looks relieved that someone finally said it out loud."},
    {t:'Say nothing.',e:0,r:"You keep it to yourself. For now."},
@@ -27,7 +27,7 @@ function vivMeet(){
   runScene('vivienne',[
    {learn:["ashford","Vivienne Ashford of Prairie Avenue. Very rich, very still, very sharp."],txt:S.flags.vivIntro?"At the intermission, you mention Eleanor Price's name at the Ashford box. A dark-haired young woman turns and looks at you the way a jeweler looks at paste.":"At the intermission, in your best suit, you manage to be in the corridor outside the Ashford box. A dark-haired young woman looks at you the way a jeweler looks at paste.",opts:[
      {t:'“A pleasure, Miss Ashford.”',e:0,r:"“Is it.”"},
-     {t:'“The swan is the second-loveliest thing in this building.”',chk:['cha',13],e:-1,r:"“Is that the line you use in the cheap seats?” Flattery is not the way."},
+     {t:'“You are the loveliest thing in this building.”',chk:['cha',13],e:-1,r:"“Is that the line you use in the cheap seats?” Flattery is not the way."},
      {t:'“You don’t seem to be enjoying the opera.”',chk:['acu',12],e:1.5,r:"A long pause. “...No one has ever noticed that.”"},
      {t:'Ask what she really thinks of the performance.',e:1,r:"“The soprano is flat. No one else will say so.”"}]},
    {learn:["tests","Tests every man for fortune hunting."],txt:"“And what is it you do?” The question is a test. She has asked it a hundred times.",opts:[
@@ -43,7 +43,7 @@ function vivMeet(){
 function vivRepeat(){
   const pool=V_TOPICS.filter((t,i)=>i!==3||(liking('vivienne')>=TUNING.unlock.level8&&S.jobs.trade>0));
   runScene('vivienne',[pickTopic('vivienne',pool),{txt:"The bell rings for the next act.",opts:[
-    {t:'“May I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Leave your card.”":"“Not yet.”"},
+    {t:askLine('vivienne','“May I call on you?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card.”":"“Not yet.”"},
     {t:'Bow and go.',e:0,r:"She inclines her head, exactly one inch."}]}],()=>afterCasual('vivienne'));
 }
 function vivDate(d){
@@ -66,9 +66,9 @@ function vivDate(d){
      {t:'“I hardly recognize you.”',e:1,r:"“Good. Don't tell anyone.”"},
      {t:'Skip a stone across the water.',chk:['mig',10],e:1,r:"Seven skips. She laughs, really laughs, and tries it herself."},
      {t:'Talk about her family’s money.',e:-1,r:"The old mask slides back into place."}]},
-   ()=>hasNote(w,'failing')&&!S.flags.vivTold?{txt:"She stops walking. “You know about the railroad stock. Everyone will, soon. Mother wants me married to money before they do.”",opts:[
+   ()=>hasNote(w,'failing')&&!S.flags.vivTold?{txt:"She stops walking. “It's our railroad stock. It's failing, and everyone will know soon. Mother wants me married to money before they do.”",opts:[
      {t:'“I’m not here for money. I never was.”',chk:['cha',12],e:1.5,fx:()=>{S.flags.vivTold=1},r:"She searches your face for the lie. She doesn't find one."},
      {t:'“Then let me help.”',e:1.5,fx:()=>{S.flags.vivTold=1},r:"“How?” But she doesn't let go of your hand."},
-     {t:'“That changes things.”',e:-1,fx:()=>{S.flags.vivTold=1},r:"“Yes,” she says. “I thought it might.”"}]}:V_TOPICS[2],
+     {t:'“That changes things.”',e:-1,fx:()=>{S.flags.vivTold=1},r:"“Yes,” she says. “I thought it might.”"}]}:pickTopic('vivienne',V_TOPICS,'dawn'),
    giftStage('vivienne'),partStage('vivienne')];
 }

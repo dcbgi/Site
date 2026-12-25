@@ -13,6 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
+button,.keys,.morse,.code{touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--pa);padding:8px 14px}
 button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -125,7 +126,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .morse span.cur{color:var(--acc);text-decoration:underline}
 .code{text-align:center;font-size:28px;letter-spacing:8px;min-height:40px}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.keys button{font-size:30px;min-height:70px}
+.keys button{font-size:30px;min-height:70px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.keys button.down{background:var(--brass);color:#1b1512;transform:scale(.97)}
 .coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
 .cards button{padding:6px 0;font-family:"Playfair Display",serif;font-size:18px}
@@ -599,7 +601,11 @@ function mgMorse(){
     const draw=()=>{const w=words[wi];$('#wd').innerHTML=[...w].map((c,i)=>`<span class="${i===li?'cur':''}">${c}</span>`).join('');$('#cd').textContent=MC[w[li]].replace(/\./g,'·').replace(/-/g,'—');$('#bf').textContent='Sent: '+(buf.replace(/\./g,'·').replace(/-/g,'—')||' ')+` · word ${wi+1} of 3`};
     const end=()=>{cancelAnimationFrame(raf);const q=Math.max(0,done/3-Math.min(.4,miss*.04));advance(1);payout('telegraph',q,.35+.45*q,[['kno',.3*q+.1]])};
     const tap=s=>{const code=MC[words[wi][li]];buf+=s;if(!code.startsWith(buf)){buf='';miss++;$('#cd').style.color='var(--acc)';setTimeout(()=>{const e=$('#cd');if(e)e.style.color=''},250)}else if(buf===code){buf='';li++;if(li>=words[wi].length){done++;wi++;li=0;if(wi>=3)return end()}}draw()};
-    $('#dot').onclick=()=>tap('.');$('#dash').onclick=()=>tap('-');draw();
+    /* Keys answer on finger-down, not on release, and light up at once. A click with detail 0 is the keyboard. */
+    for(const [b,c] of [['#dot','.'],['#dash','-']]){const k=$(b);
+      k.onpointerdown=e=>{e.preventDefault();k.classList.add('down');setTimeout(()=>k.classList.remove('down'),110);tap(c)};
+      k.onclick=e=>{if(e.detail===0)tap(c)};k.oncontextmenu=e=>e.preventDefault()}
+    draw();
     const loop=t=>{const f=1-(t-t0)/1000/T;const e=$('#tm');if(!e)return;e.style.width=Math.max(0,f)*100+'%';if(f<=0)return end();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
   });
 }
@@ -686,9 +692,10 @@ function mgFaro(){
 
 /* ---------- Greta ---------- */
 function gretaMeet(){
+  let chased;
   const w=S.women.greta;w.met=true;addNote(w,'where','Works her family\'s bakery on the North Side, mornings, Monday to Saturday.');
   runScene('greta',[
-   Math.random()<.5?{learn:["fritz", "Her little brother Fritz is always in trouble."],txt:"You step into the bakery just as a young woman chases a small boy out the back door with a broom. She turns, flour on her nose, broom still raised. “We're open. What do you want?”",opts:[
+   (chased=Math.random()<.5)?{learn:["fritz", "Her little brother Fritz is always in trouble."],txt:"You step into the bakery just as a young woman chases a small boy out the back door with a broom. She turns, flour on her nose, broom still raised. “We're open. What do you want?”",opts:[
      {t:'“Whatever won’t get me chased out with a broom.”',e:2,r:"She lowers the broom. Her mouth twitches. “Rye, then.”"},
      {t:'“Rye, please.”',e:1,r:"“Rye.” She leans the broom against the wall. “Sensible.”"},
      {t:'Point out the flour on her nose.',chk:['ner',11],e:2,r:"She swipes at it, glaring — then laughs at herself."},
@@ -697,7 +704,7 @@ function gretaMeet(){
      {t:'“The cheapest loaf you’ve got.”',e:0,r:"“Honest. That's the day-old.” She wraps it without comment."},
      {t:'“I came for the bread, but I’ll stay for the conversation.”',chk:['cha',11],e:2,r:"She snorts — but she's grinning. “Bold. Fine. Stay a minute.”"},
      {t:'“Do you bake all this yourself?”',e:1,note:['four','Bakes from four in the morning. Her father takes the credit.'],r:"“Since four this morning. My father takes the credit.”"}]},
-   {learn:["fritz", "Her little brother Fritz is always in trouble."],txt:"A boy darts in and swipes a roll. She cuffs him without looking. “Fritz! Pay or work.” She turns back to you. “Brothers. You have any?”",opts:[
+   {learn:["fritz", "Her little brother Fritz is always in trouble."],txt:(chased?"The boy darts back in":"A boy darts in")+" and swipes a roll. She cuffs him without looking. “Fritz! Pay or work.” She turns back to you. “Brothers. You have any?”",opts:[
      {t:'“Three sisters. I know the feeling.”',e:1,r:"“Then you know they eat everything.”"},
      {t:'“No. Just me.”',e:0,r:"“Lucky. Or lonely.” She shrugs."},
      {t:'“Charge him interest.”',chk:['wit',12],e:3,r:"“Interest!” She points a floury finger at you. “You sound like a Board of Trade man.” She's laughing."},
@@ -713,7 +720,7 @@ const G_TOPICS=[
    {t:'“It’s the best bread in Chicago.”',e:-1,r:"“Mm. Flattery doesn't get you a discount.”"},
    {t:'“I’m surveying the city’s bakeries. You’re winning.”',chk:['wit',11],e:2,r:"“Winning! Write that on a sign for me.”"},
    {t:'“I came to see you.”',e:0,r:"She pauses mid-knead. “...Did you.” Back to the dough."}]},
- {learn:["brothers", "Two little brothers, Fritz and Karl. She’s half sister, half mother to them."],txt:"Fritz is sulking on a flour sack in the corner. Greta rolls her eyes. “Papa caught him stealing sugar. Again.”",opts:[
+ {learn:["brothers", "Two little brothers, Fritz and Karl. She’s half sister, half mother to them."],txt:"Fritz is sulking on a flour sack in the corner, little Karl beside him. Greta rolls her eyes. “Papa caught him stealing sugar. Again.”",opts:[
    {t:'Sit down next to Fritz and ask him about it.',e:2,note:['brothers','Softens when I’m kind to her little brothers.'],r:"Fritz tells you the whole tragic saga. Greta watches you over the counter, arms folded, almost smiling."},
    {t:'Make Fritz laugh until he forgets he’s sulking.',chk:['wit',11],e:3,note:['brothers','Softens when I’m kind to her little brothers.'],r:"Fritz is howling. Greta throws a dishrag at both of you."},
    {t:'“He’ll grow out of it.”',e:1,r:"“He'd better. Sugar costs money.”"},
@@ -728,15 +735,15 @@ const G_TOPICS=[
    {t:'“It happens to everyone.”',e:1,r:"“Not to me.” But her shoulders drop a little."},
    {t:'“They don’t look so bad.”',e:-1,r:"“They're charcoal. Don't lie to me.”"},
    {t:'Tease her: “So the great Greta Hoffmann is human.”',chk:['ner',11],e:3,r:"She points a wooden spoon at you. Then she laughs, really laughs."}]},
- {learn:["sings", "Hums old German songs while she works."],txt:"She's humming under her breath while she shapes loaves. Some old German song.",opts:[
+ {out:"She's humming under her breath. Some old German song.",learn:["sings", "Hums old German songs while she works."],txt:"She's humming under her breath while she shapes loaves. Some old German song.",opts:[
    {t:'Hum along, badly.',e:1,r:"She winces, then grins. “Terrible. Keep going.”"},
    {t:'“What’s the song?”',e:2,note:['sings','Sings with the German singing society on Sundays.'],r:"“Ach, an old one. I sing with the society on Sundays.” She goes a little pink."},
-   {t:'Name the song.',chk:['kno',12],e:3,note:['sings','Sings with the German singing society on Sundays.'],r:"Her hands stop. “You know it?” For a moment she looks at you completely differently."},
+   {t:'Name the song.',chk:['kno',12],e:3,note:['sings','Sings with the German singing society on Sundays.'],r:"She stops short. “You know it?” For a moment she looks at you completely differently."},
    {t:'“You sing?”',e:0,r:"“Everyone sings. Not everyone admits it.”"}]},
- {learn:["honest", "Wants honest opinions on her baking. Hates flattery."],txt:"She slides a heel of bread across the counter. “Caraway rye. New recipe. Honest opinion.”",opts:[
+ {out:"She unwraps a heel of bread from her bag and hands it to you. “Caraway rye. New recipe. Honest opinion.”",learn:["honest", "Wants honest opinions on her baking. Hates flattery."],txt:"She slides a heel of bread across the counter. “Caraway rye. New recipe. Honest opinion.”",opts:[
    {t:'“Delicious.”',e:-1,r:"“That's not an opinion, that's a word.”"},
    {t:'“Good — but it could use more salt.”',e:2,note:['honest','Wants honest opinions on her baking. Hates flattery.'],r:"She tastes it. Frowns. “...You're right. Damn.”"},
-   {t:'“Better than your father’s.”',chk:['ner',12],e:3,r:"She glances at the back room, then grins like a thief. “Don't you dare say that louder.”"},
+   {t:'“Better than your father’s.”',chk:['ner',12],e:3,r:"She glances over her shoulder, then grins like a thief. “Don't you dare say that louder.”"},
    {t:'“I don’t really like caraway.”',e:0,r:"“Then you have no taste. Next.”"}]}
 ];
 const N_TOPICS=[
@@ -754,11 +761,11 @@ const N_TOPICS=[
    {t:'“Don’t let her get to you.”',e:1,r:"“She doesn't. Much.”"},
    {t:'Do your own impression of the lady.',chk:['cha',12],e:3,r:"Nora has to hide behind a display of muffs."},
    {t:'“The customer’s always right.”',e:-2,r:"“Spoken like a man who's never stood here for ten hours.”"}]},
- {learn:["hat", "Saving for the feathered hat in the front window."],txt:"She catches you looking at the front window. “The feathered hat? I'm saving for it. Don't laugh.”",opts:[
+ {out:"“You know the feathered hat in the front window at the store?” Nora says. “I'm saving for it. Don't laugh.”",learn:["hat", "Saving for the feathered hat in the front window."],txt:"She catches you looking at the front window. “The feathered hat? I'm saving for it. Don't laugh.”",opts:[
    {t:'“It was made for you.”',e:2,note:['hat','Saving for the feathered hat in the front window.'],r:"She glows. “Was it? I think so too.”"},
    {t:'“How long have you been saving?”',e:1,note:['hat','Saving for the feathered hat in the front window.'],r:"“Since Easter. Two more months, if Mam doesn't need it.”"},
    {t:'“That’s a lot of feathers.”',e:-1,r:"“It's exactly the right amount of feathers.”"},
-   {t:'“The bird would want you to have it.”',chk:['wit',11],e:3,note:['hat','Saving for the feathered hat in the front window.'],r:"She laughs so hard the floorwalker looks over."}]},
+   {t:'“The bird would want you to have it.”',chk:['wit',11],e:3,note:['hat','Saving for the feathered hat in the front window.'],r:"She laughs so hard that people look over."}]},
  {learn:["ambition", "Good at running things. Wants more than the glove counter."],txt:"She's showing a new girl how to fold gloves, bossing her kindly but completely.",opts:[
    {t:'“You’ll be running this place in a year.”',e:3,note:['ambition','Wants to rise. Lit up when I said she could run the store.'],r:"She blinks. “...Do you think so?” She stands a little straighter."},
    {t:'“Teach me too.”',e:1,r:"She does. You are hopeless at it."},
@@ -769,21 +776,31 @@ const N_TOPICS=[
    {t:'“I’ll come back when it’s quieter.”',e:1,r:"She mouths <i>thank you</i> over a customer's shoulder."},
    {t:'Keep chatting anyway.',e:-2,r:"The floorwalker glares. So does Nora."},
    {t:'Buy something small to help her sales count.',req:()=>S.money>=.5,e:2,fx:()=>{S.money-=.5},r:"She rings it up with a wink. “Every sale counts.”"}]},
- {learn:["society", "Reads the society pages every day. Knows every rich family in Chicago."],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
+ {out:1,learn:["society", "Reads the society pages every day. Knows every rich family in Chicago."],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
    {t:'“Tell me.”',e:2,note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"She does, in thrilling detail, down to the color of the punch."},
    {t:'Mention a detail she missed.',chk:['kno',11],e:3,note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"“No! The SECOND daughter?” She grabs your sleeve."},
    {t:'“I don’t read the society pages.”',e:-1,r:"“Then what DO you read?”"},
    {t:'“Waste of good ink.”',e:-2,r:"Her face closes. “Some of us like to dream, you know.”"}]}
 ];
-function pickTopic(id,list){
-  S.seen=S.seen||{};const seen=S.seen[id]=S.seen[id]||[];
-  let free=list.map((_,i)=>i).filter(i=>!seen.includes(i));
-  if(!free.length){seen.length=0;free=list.map((_,i)=>i)}
-  const k=free[Math.floor(Math.random()*free.length)];seen.push(k);return list[k];
+/* A topic is set where you usually meet her. It can also come up on an outing
+   only if it's marked `out`: 1 if the opening works anywhere, or a string with
+   the opening to use instead. `no` lists outings it doesn't fit; options marked
+   `here` only make sense at the usual place. No fitting topic: the stage is skipped. */
+function pickTopic(id,list,venue){
+  S.seen=S.seen||{};const w=S.women[id],key=t=>t.txt.slice(0,60);
+  const ok=list.filter(t=>(!t.when||t.when(w))&&(!venue||(t.out&&!(t.no||[]).includes(venue))));
+  if(!ok.length)return null;
+  let seen=S.seen[id]||[],free=ok.filter(t=>!seen.includes(key(t)));
+  if(!free.length){const ks=ok.map(key);seen=seen.filter(k=>!ks.includes(k));free=ok}
+  const t=free[Math.floor(Math.random()*free.length)];S.seen[id]=[...seen,key(t)];
+  return venue?{...t,txt:typeof t.out==='string'?t.out:t.txt,opts:t.opts.filter(o=>!o.here)}:t;
 }
+/* Once you've called at her home, asking again means asking her out. */
+const askLine=(id,t)=>S.women[id].called?'“Will you come out with me?”':t;
+const askReply=w=>w.canAsk?'“Yes. When?”':'“Not just now.”';
 function gretaRepeat(){
   runScene('greta',[pickTopic('greta',G_TOPICS),{txt:"“Papa's in the back. So — what are you after?”",opts:[
-     {t:'“Might I call on you this Sunday?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":"“Ask me again when I know your name properly.”"},
+     {t:askLine('greta','“Might I call on you this Sunday?”'),e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.called?askReply(w):w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":"“Ask me again when I know your name properly.”"},
      {t:'“Just the rye.”',e:0,r:"“Just the rye.” She almost sounds disappointed."}]}
   ],()=>afterCasual('greta'));
 }
@@ -858,7 +875,7 @@ function gretaOut(venue){
     if(hasNote(w,'opera')&&!S.flags.gOpera)return {txt:"You mention, carefully, that you saw a Lohengrin stub in her mirror.",opts:[
       {t:'“If you ever wanted to go again, I’d take you.”',chk:['cha',13],adv:'opera',e:4,fx:()=>{S.flags.gOpera=1},note:['operayes','Snuck into Lohengrin at sixteen. She cried the whole third act. Would love to go again.'],r:"Very quietly: “I snuck in. I was sixteen. I cried the whole third act.” She doesn't look at you. “Yes. I'd like that.”"},
       {t:'“What did you love about it?”',e:2,fx:w=>{S.flags.gOpera=1},r:w=>w.aff>=8?"“The swan. The music. All of it.” Then, embarrassed: “Don't tell Papa.”":"She changes the subject. Not yet."},
-      {t:'Tease her about rich people pretending to cry.',e:-3,r:"Her face shuts like a door."}]};
+      {t:'Tease her about it.',e:-3,r:"Her face shuts like a door."}]};
     return {txt:"“Tell me something about your week,” she says. “And make it interesting.”",opts:[
       {t:'Tell her about the worst crate you ever lifted.',req:()=>S.jobs.dock>0,e:1,r:"She laughs at the right parts."},
       {t:'Tell her about a deal you won on the trading floor.',req:()=>S.jobs.trade>0,e:-1,r:"“Mm. Gambling with a necktie on.”"},
@@ -887,9 +904,9 @@ function noraMeet(){
      {t:'“Do I look like a railroad baron?”',e:1,r:"“Not yet.” A dimple."},
      {t:'“I’m only looking.”',e:0,r:"“Everyone's only looking.”"},
      {t:'“I’ll take a pair.” ($2.50)',req:()=>S.money>=2.5,e:2,fx:()=>{S.money-=2.5},note:['spend','Lit up when I bought the expensive gloves.'],r:"She lights up and wraps them like a present."},
-     {t:'“Where does a shopgirl learn to talk like a duchess?”',e:-1,note:['touchy','Touchy about where she comes from.'],r:"Her smile tightens. “Same place as anybody. Listening.”"}]},
+     {t:'“What part of town are you from?”',e:-1,note:['touchy','Touchy about where she comes from.'],r:"Her smile tightens. “The part that sells gloves.”"}]},
    {txt:"The floorwalker is drifting your way. She lowers her voice. “Quick, then. Anything else?”",opts:[
-     {t:'“Would you let me take you to a show?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Saturday. Vaudeville. And I like a box seat, if you're asking.”":"“Buy something first,” she teases, and turns to the next customer."},
+     {t:'“Would you let me take you to a show?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Saturday. Vaudeville. And I like a box seat, if you're asking.”":hasNote(w,'spend')?"“One pair of gloves doesn't buy you an evening,” she teases, and turns to the next customer.":"“Buy something first,” she teases, and turns to the next customer."},
      {t:'Tip your hat and go.',e:0,r:"She watches you to the door."}]}
   ],()=>afterCasual('nora'));
 }
@@ -922,7 +939,7 @@ function noraOut(venue){
      {t:'“You will.”',e:2,r:"“You sound so sure.”"},
      {t:'“Ballrooms are drafty.”',e:-1,r:"“You have no romance in you at all.”"},
      {t:'“I’ll build you one. Small — but with a chandelier.”',chk:['wit',11],e:3,r:"She laughs, but her eyes are shining."},
-     {t:'“Money isn’t everything.”',e:-2,r:"“Says a man who's never had to count it.”"}]},
+     {t:'“Money isn’t everything.”',e:-2,r:"“People only say that when they've got some.”"}]},
    partStage('nora')
   ];
 }
@@ -934,13 +951,13 @@ const C_TOPICS=[
    {t:'Hold her notebook out of the spray.',e:1,r:"“Thank you.” She doesn't look up, but she means it."},
    {t:'Identify it before she does.',chk:['kno',12],e:3,r:"She stares at you. “That's... correct. Annoyingly.”"},
    {t:'“Isn’t this all a bit dull?”',e:-3,r:"She turns back to her rock. The conversation is over."}]},
- {learn:["debate","Loves a good argument. Cannot stand being told what women can do."],txt:"She's reading a newspaper, frowning. “Listen to this. A professor says women's brains are too small for mathematics.”",opts:[
+ {out:"“There was a professor in the paper this morning,” Clara says, frowning. “He says women's brains are too small for mathematics.”",learn:["debate","Loves a good argument. Cannot stand being told what women can do."],txt:"She's reading a newspaper, frowning. “Listen to this. A professor says women's brains are too small for mathematics.”",opts:[
    {t:'“He’s an idiot.”',e:2,r:"“A tenured idiot. The worst kind.”"},
-   {t:'“So prove him wrong.”',e:2,r:"“I intend to.” She folds the paper with a snap."},
+   {t:'“So prove him wrong.”',e:2,r:"“I intend to.” Her chin goes up."},
    {t:'Argue the professor’s side, just to see what she does.',chk:['wit',12],e:3,note:['devil','Loves it when I argue the other side just for sport. She wins, but she loves it.'],r:"She demolishes you in four sentences, and she's grinning the whole time."},
-   {t:'“Well — he is a professor.”',e:-3,r:"“And you are a fool. Good afternoon.”"}]},
- {learn:["hale","Talked very knowledgeably about a newspaper article by someone called C. W. Hale."],txt:"She mentions an article in the morning paper on the new electric lights, by a C. W. Hale. She knows it nearly word for word.",opts:[
-   {t:'“You wrote that, didn’t you.”',chk:['wit',13],e:4,note:['secret','She writes newspaper articles under the pen name C. W. Hale. I must keep it secret.'],r:"She goes white, then pink. “If you tell a soul, I will drown you in this lake.” She is almost smiling."},
+   {t:'“Well — he is a professor.”',e:-3,r:"“And you are a fool.”"}]},
+ {out:1,when:w=>!hasNote(w,'secret'),learn:["hale","Talked very knowledgeably about a newspaper article by someone called C. W. Hale."],txt:"She mentions an article in the morning paper on the new electric lights, by a C. W. Hale. She knows it nearly word for word.",opts:[
+   {t:'“You wrote that, didn’t you.”',chk:['wit',13],e:4,note:['secret','She writes newspaper articles under the pen name C. W. Hale. I must keep it secret.'],r:"She goes white, then pink. “If you tell a soul, I will drown you in the lake.” She is almost smiling."},
    {t:'“Sounds like a clever man.”',e:1,r:"Her mouth twitches strangely. “Yes. Very clever.”"},
    {t:'“I skip the science pages.”',e:-1,r:"“Of course you do.”"},
    {t:'“You should write for the papers yourself.”',e:2,r:"She looks at you sharply. “...Perhaps I should.”"}]},
@@ -949,11 +966,11 @@ const C_TOPICS=[
    {t:'Laugh.',e:-1,r:"“Thank you. Very helpful.” She's already wading in."},
    {t:'Hold her notebook while she fetches it.',e:2,r:"She hands it to you without hesitation. That seems to mean something."},
    {t:'“Let me get that for you, miss.”',e:0,r:"She's already in the water. “I am perfectly capable.”"}]},
- {learn:["dismiss","Married women can't teach. Even courting puts her position at risk."],txt:"She's quiet today. “Mrs. Abernathy says a teacher who keeps company with a man is courting dismissal.”",opts:[
+ {out:1,learn:["dismiss","Married women can't teach. Even courting puts her position at risk."],txt:"She's quiet today. “Mrs. Abernathy says a teacher who keeps company with a man is courting dismissal.”",opts:[
    {t:'“Then I’ll be discreet.”',e:2,r:"“Discreet.” She considers you. “Yes. All right.”"},
    {t:'“Would losing it be so bad?”',e:-3,r:"“It's everything I have.” Ice."},
    {t:'“What would you do, if you couldn’t teach?”',e:2,r:"A long pause. “Write,” she says at last, as if confessing."},
-   {t:'Promise she’d never have to give up her work for you.',chk:['cha',12],e:3,r:"She looks out at the lake for a long time. “People promise that.” But she doesn't say she disbelieves you."}]}
+   {t:'Promise she’d never have to give up her work for you.',chk:['cha',12],e:3,r:"She looks away for a long time. “People promise that.” But she doesn't say she disbelieves you."}]}
 ];
 function claraMeet(){
   const w=S.women.clara;w.met=true;addNote(w,'where','Hunts fossils on the Lincoln Park lakeshore, Saturday afternoons.');
@@ -974,7 +991,7 @@ function claraMeet(){
   ],()=>afterCasual('clara'));
 }
 function claraRepeat(){runScene('clara',[pickTopic('clara',C_TOPICS),{txt:"She closes her notebook. “Well?”",opts:[
-  {t:'“May I call on you?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Sunday afternoon. Mrs. Abernathy will be watching.”":"“Not yet. I'm still deciding about you.”"},
+  {t:askLine('clara','“May I call on you?”'),e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.called?askReply(w):w.canAsk?"“Sunday afternoon. Mrs. Abernathy will be watching.”":"“Not yet. I'm still deciding about you.”"},
   {t:'“Same time next Saturday?”',e:0,r:"“The rocks aren't going anywhere.”"}]}],()=>afterCasual('clara'))}
 function claraDate(d){
   const w=S.women.clara;
@@ -1017,22 +1034,22 @@ function claraDate(d){
 
 /* ---------- Eleanor ---------- */
 const E_TOPICS=[
- {learn:["travel","Reads travel books constantly. Wants to see the whole world."],txt:"She's on a bench with a dog-eared travel book, bicycle propped beside her.",opts:[
+ {out:"A dog-eared travel book is sticking out of Eleanor's bag. She sees you looking. “I was up half the night with it.”",learn:["travel","Reads travel books constantly. Wants to see the whole world."],txt:"She's on a bench with a dog-eared travel book.",opts:[
    {t:'“Where would you go first?”',e:2,r:"“Cairo. Then Constantinople. Then everywhere.”"},
-   {t:'Talk about the pyramids as if you’d read everything.',chk:['kno',12],e:3,r:"She closes the book. “Go on.” You talk for an hour."},
-   {t:'“Travel’s dangerous for a woman.”',e:-3,r:"“So is boredom.” She goes back to her book."},
+   {t:'Talk about the pyramids as if you’d read everything.',chk:['kno',12],e:3,r:"She forgets the book entirely. “Go on.”"},
+   {t:'“Travel’s dangerous for a woman.”',e:-3,r:"“So is boredom.” She turns away."},
    {t:'“I’ve never left Illinois.”',e:1,r:"“Then we're both prisoners.”"}]},
- {learn:["handy","Not afraid of grease. Fixes her own bicycle."],txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
+ {when:w=>season()!==3,learn:["handy","Not afraid of grease. Fixes her own bicycle."],txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
    {t:'Help her get it back on.',chk:['str',10],e:2,r:"It goes on with a clank. She high-fives you with a greasy hand."},
    {t:'Take it from her and fix it yourself.',e:-1,r:"“I was doing that.” She takes it back."},
    {t:'Hand her your handkerchief.',e:1,r:"She ruins it cheerfully."},
    {t:'“You’re getting grease everywhere.”',e:0,r:"“That's what it's for.”"}]},
- {learn:["mother","Her mother wants her married to old money and plans dinners to make it happen."],txt:"“Mother's planning another dinner,” she groans. “Six courses and a banker's son.”",opts:[
+ {out:1,learn:["mother","Her mother wants her married to old money and plans dinners to make it happen."],txt:"“Mother's planning another dinner,” she groans. “Six courses and a banker's son.”",opts:[
    {t:'“Sounds dreadful.”',e:2,r:"“You have no idea.”"},
    {t:'“A banker’s son sounds like a good catch.”',e:-2,r:"“Then you marry him.”"},
    {t:'“I’ll send a telegram: banker’s son fallen in a hedge.”',chk:['wit',11],e:3,r:"She laughs so hard she has to sit down."},
    {t:'“Could I come?”',e:-1,r:"“Mother would have you shot.”"}]},
- {learn:["races","Loves the horse races at Washington Park."],txt:"“Have you ever been to the races at Washington Park?” Her eyes are very bright.",opts:[
+ {out:1,no:["races"],when:w=>!hasNote(w,'bold'),learn:["races","Loves the horse races at Washington Park."],txt:"“Have you ever been to the races at Washington Park?” Her eyes are very bright.",opts:[
    {t:'“Never. Take me.”',e:2,r:"“I might.”"},
    {t:'“I’ve a tip on a horse for Saturday.”',chk:['ner',11],e:3,r:"“Tell me EVERYTHING.”"},
    {t:'“Gambling’s a fool’s game.”',e:-2,r:"“Then I'm a fool. A happy one.”"},
@@ -1040,13 +1057,13 @@ const E_TOPICS=[
  {learn:["vivienne","Knows Vivienne Ashford of Prairie Avenue. Could introduce me at the opera."],txt:"“You'd hate my friend Vivienne Ashford,” she says. “Or she'd hate you. She hates everyone. Prairie Avenue royalty. Sits in the family box at the opera every Wednesday and Saturday like a marble statue.”",opts:[
    {t:'“Introduce me sometime.”',e:0,fx:()=>{S.flags.vivIntro=1},r:"“If you're brave. I'll tell her you're harmless.”"},
    {t:'“She sounds lonely.”',e:2,fx:()=>{S.flags.vivIntro=1},r:"Eleanor looks at you, surprised. “...She is, rather. I'll introduce you. Mention my name at the opera.”"},
-   {t:'“I’m only interested in you.”',chk:['cha',12],e:3,r:"She goes pink and pretends to adjust her brakes."},
+   {t:'“I’m only interested in you.”',chk:['cha',12],e:3,r:"She goes pink and looks away."},
    {t:'“Never heard of her.”',e:0,r:"“You will.”"}]}
 ];
 function eleanorMeet(){
-  const w=S.women.eleanor;w.met=true;addNote(w,'where','Rides her bicycle in Lincoln Park on Monday, Wednesday and Friday mornings.');
+  const w=S.women.eleanor;w.met=true;addNote(w,'where',(season()===3?'Skates':'Rides her bicycle')+' in Lincoln Park on Monday, Wednesday and Friday mornings.');
   runScene('eleanor',[
-   {learn:["bicycle","Rides a safety bicycle, far too fast. Laughs at her own crashes."],txt:season()===3?"A young woman comes flying across the frozen pond on skates, far too fast, misses a child, and crashes straight into you. You both go down in the snow.":"A young woman on a safety bicycle comes tearing down the path far too fast, swerves to miss a dog, and goes straight into the hedge beside you.",opts:[
+   {learn:season()===3?["skates","Skates far too fast. Laughs at her own crashes."]:["bicycle","Rides a safety bicycle, far too fast. Laughs at her own crashes."],txt:season()===3?"A young woman comes flying across the frozen pond on skates, far too fast, misses a child, and crashes straight into you. You both go down in the snow.":"A young woman on a safety bicycle comes tearing down the path far too fast, swerves to miss a dog, and goes straight into the hedge beside you.",opts:[
      {t:'Help her up.',e:1,r:"“Thank you. I'm fine. Mostly.”"},
      {t:season()===3?'Pick her up and check her skates.':'Lift the bicycle out and check the chain.',chk:['str',10],e:2,r:"“Oh, you're useful,” she says, delighted."},
      {t:'Laugh.',e:2,r:"“It's not funny!” She's laughing harder than you are."},
@@ -1058,13 +1075,13 @@ function eleanorMeet(){
      {t:'“Price — as in Price Dry Goods?”',e:0,r:"“The very same. Please don't be impressed.”"}]},
    {txt:"She brushes off her skirt. “Well. I'd better go before someone recognizes me.”",opts:[
      {t:'“Might I call on you properly?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Properly! Leave your card with Mother, then. Good luck.”":"“Let's see if you survive another crash first.”"},
-     {t:'“Until next time.”',e:0,r:"She's already pedaling off."}]}
+     {t:'“Until next time.”',e:0,r:season()===3?"She's already skating off.":"She's already pedaling off."}]}
   ],()=>afterCasual('eleanor'));
 }
 function eleanorRepeat(){
-  const pool=E_TOPICS.filter((t,i)=>i!==4||(S.women.eleanor.aff>=8&&S.roster.includes('vivienne')));
+  const pool=E_TOPICS.filter((t,i)=>i!==4||(S.women.eleanor.aff>=8&&S.roster.includes('vivienne')&&!S.women.vivienne.met&&!S.flags.vivIntro));
   runScene('eleanor',[pickTopic('eleanor',pool),{txt:"She checks her watch. “I'm due home before Mother notices.”",opts:[
-    {t:'“May I call on you?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Leave your card. Mother decides.”":"“Ask me again when I'm not late.”"},
+    {t:askLine('eleanor','“May I call on you?”'),e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card. Mother decides.”":"“Ask me again when I'm not late.”"},
     {t:'“Go — I’ll see you here.”',e:0,r:"She waves without looking back."}]}],()=>afterCasual('eleanor'));
 }
 function eleanorDate(d){
@@ -1096,27 +1113,27 @@ function eleanorDate(d){
      {t:'“Take me with you.”',e:4,r:"She stares at you. Then she laughs, and doesn't say no."},
      {t:'“Your father would be furious.”',e:-2,r:"“That's rather the point.”"},
      {t:'“Don’t go.”',e:-1,r:"“Give me a reason.”"},
-     {t:'“That’s wonderful.”',e:2,r:"“You don't think I'm mad?”"}]}:E_TOPICS[0],
+     {t:'“That’s wonderful.”',e:2,r:"“You don't think I'm mad?”"}]}:pickTopic('eleanor',E_TOPICS,'races'),
    giftStage('eleanor'),partStage('eleanor')];
 }
 
 /* ---------- Vivienne ---------- */
 const V_TOPICS=[
- {learn:["music","Plays piano. Hears every wrong note."],txt:"The soprano cracks a high note. Vivienne's mouth twitches.",opts:[
+ {out:1,no:["park","ice","dawn","lecture","dance","dig","races","show"],learn:["music","Plays piano. Hears every wrong note."],txt:"The soprano cracks a high note. Vivienne's mouth twitches. “I play piano,” she says. “One hears these things.”",opts:[
    {t:'“Painful.”',e:1,r:"“Mm.”"},
    {t:'“She’s been flat since the second act.”',chk:['kno',12],e:3,r:"Vivienne turns her head a fraction. “...Yes. She has.”"},
    {t:'“I thought it was lovely.”',e:-1,r:"“Did you.”"},
-   {t:'“Do you sing?”',e:1,r:"“Piano. Badly, I'm told. By my mother.”"}]},
+   {t:'“Do you sing?”',e:1,r:"“No. And I play badly, I'm told. By my mother.”"}]},
  {learn:["ashfordmother","Her mother is cutting, loud, and obsessed with money."],txt:"In the box behind her, Mrs. Ashford is holding court, loudly, on a rival family's ruin.",opts:[
    {t:'“Your mother is... formidable.”',e:2,r:"“That's the kind word for it.”"},
    {t:'Laugh along with Mrs. Ashford’s story.',e:-2,r:"Vivienne's face goes perfectly blank."},
    {t:'Quietly change the subject for her.',chk:['wit',12],e:3,r:"She lets out a breath she seems to have been holding all evening."},
    {t:'“Ruin can happen to anyone.”',e:1,r:"Something flickers in her eyes. Gone too fast to read."}]},
- {learn:["poetry","Carries a slim book of poetry to the opera and reads it in the intermissions."],txt:"She has a slim book of poetry in her lap, closed, held like a secret.",opts:[
+ {out:"She's carrying a slim book of poetry, closed, held like a secret.",when:w=>!hasNote(w,'rossetti'),learn:["poetry","Carries a slim book of poetry with her, held like a secret."],txt:"She has a slim book of poetry in her lap, closed, held like a secret.",opts:[
    {t:'“What are you reading?”',e:1,r:"“Nothing.”"},
    {t:'Name the poet from the cover’s tooling.',chk:['kno',13],e:4,note:['rossetti','Loves Christina Rossetti. Nobody else knows.'],r:"Her hand closes over the book. “Rossetti. How did you—” She stops. For the first time, she looks at you like a person."},
    {t:'“Poetry’s for schoolgirls.”',e:-3,r:"“Then I'm a schoolgirl.” Ice."},
-   {t:'Say nothing. Let her read.',e:1,r:"She reads. After a while she tilts the book so you can see the page too."}]},
+   {t:'Say nothing. Let her read.',e:1,r:"After a while she opens it, and tilts it so you can see the page too."}]},
  {learn:["failing","The Ashford money is in railroad stock that's been falling all season. Her family is in trouble."],txt:"Her father is talking railroads in the corridor. The stock he names is one you know: Lake Shore, falling all season.",opts:[
    {t:'Tell Vivienne quietly what you know.',chk:['ner',13],e:4,r:"She doesn't look surprised. She looks relieved that someone finally said it out loud."},
    {t:'Say nothing.',e:0,r:"You keep it to yourself. For now."},
@@ -1129,7 +1146,7 @@ function vivMeet(){
   runScene('vivienne',[
    {learn:["ashford","Vivienne Ashford of Prairie Avenue. Very rich, very still, very sharp."],txt:S.flags.vivIntro?"At the intermission, you mention Eleanor Price's name at the Ashford box. A dark-haired young woman turns and looks at you the way a jeweler looks at paste.":"At the intermission, in your best suit, you manage to be in the corridor outside the Ashford box. A dark-haired young woman looks at you the way a jeweler looks at paste.",opts:[
      {t:'“A pleasure, Miss Ashford.”',e:0,r:"“Is it.”"},
-     {t:'“The swan is the second-loveliest thing in this building.”',chk:['cha',13],e:-2,r:"“Is that the line you use in the cheap seats?” Flattery is not the way."},
+     {t:'“You are the loveliest thing in this building.”',chk:['cha',13],e:-2,r:"“Is that the line you use in the cheap seats?” Flattery is not the way."},
      {t:'“You don’t seem to be enjoying the opera.”',chk:['wit',12],e:3,r:"A long pause. “...No one has ever noticed that.”"},
      {t:'Ask what she really thinks of the performance.',e:2,r:"“The soprano is flat. No one else will say so.”"}]},
    {learn:["tests","Tests every man for fortune hunting."],txt:"“And what is it you do?” The question is a test. She has asked it a hundred times.",opts:[
@@ -1145,7 +1162,7 @@ function vivMeet(){
 function vivRepeat(){
   const pool=V_TOPICS.filter((t,i)=>i!==3||(S.women.vivienne.aff>=8&&S.jobs.trade>0));
   runScene('vivienne',[pickTopic('vivienne',pool),{txt:"The bell rings for the next act.",opts:[
-    {t:'“May I call on you?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Leave your card.”":"“Not yet.”"},
+    {t:askLine('vivienne','“May I call on you?”'),e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card.”":"“Not yet.”"},
     {t:'Bow and go.',e:0,r:"She inclines her head, exactly one inch."}]}],()=>afterCasual('vivienne'));
 }
 function vivDate(d){
@@ -1168,10 +1185,10 @@ function vivDate(d){
      {t:'“I hardly recognize you.”',e:1,r:"“Good. Don't tell anyone.”"},
      {t:'Skip a stone across the water.',chk:['str',10],e:2,r:"Seven skips. She laughs, really laughs, and tries it herself."},
      {t:'Talk about her family’s money.',e:-3,r:"The old mask slides back into place."}]},
-   ()=>hasNote(w,'failing')&&!S.flags.vivTold?{txt:"She stops walking. “You know about the railroad stock. Everyone will, soon. Mother wants me married to money before they do.”",opts:[
+   ()=>hasNote(w,'failing')&&!S.flags.vivTold?{txt:"She stops walking. “It's our railroad stock. It's failing, and everyone will know soon. Mother wants me married to money before they do.”",opts:[
      {t:'“I’m not here for money. I never was.”',chk:['cha',12],e:4,fx:()=>{S.flags.vivTold=1},r:"She searches your face for the lie. She doesn't find one."},
      {t:'“Then let me help.”',e:3,fx:()=>{S.flags.vivTold=1},r:"“How?” But she doesn't let go of your hand."},
-     {t:'“That changes things.”',e:-4,fx:()=>{S.flags.vivTold=1},r:"“Yes,” she says. “I thought it might.”"}]}:V_TOPICS[2],
+     {t:'“That changes things.”',e:-4,fx:()=>{S.flags.vivTold=1},r:"“Yes,” she says. “I thought it might.”"}]}:pickTopic('vivienne',V_TOPICS,'dawn'),
    giftStage('vivienne'),partStage('vivienne')];
 }
 
@@ -1204,7 +1221,7 @@ const PROP={
     {t:'Flatter her.',f:-1,r:"“Please. I've been flattered by dukes.”"},
     {t:'“I love your daughter.”',e:2,f:-2,r:"Mrs. Ashford looks at you as if you'd tracked mud in."}]},
   {txt:"Vivienne stands by the window. She has taken off her gloves.",opts:[
-    {t:'Ask her, not her mother.',chk:['cha',13],e:3,fx:()=>{S.flags.pCheck=true},r:"“Yes,” she says, before her mother can open her mouth."},
+    {t:'Ask her, not her mother.',chk:['cha',13],e:3,fx:()=>{S.flags.pCheck=true},r:"“Thank you,” she says, before her mother can open her mouth. “No one else has.”"},
     {t:'Promise her the lakefront at dawn, every morning.',req:()=>hasNote(w,'dawn'),e:3,r:"Her composure breaks completely, for just a moment."},
     {t:'Wait for her mother’s verdict.',e:-2,r:"Vivienne's face closes."}]}]
 };
@@ -1259,7 +1276,7 @@ const PREF={greta:{park:2,dance:3,show:1,ice:0,races:0,lecture:-2,opera:-2,dawn:
  clara:{lecture:3,dig:3,park:1,opera:1,show:-1,dance:-1,ice:0,races:-2,dawn:1},
  eleanor:{races:3,park:2,dance:2,show:1,dig:1,lecture:0,opera:-1,ice:0,dawn:2},
  vivienne:{dawn:3,opera:1,lecture:1,park:0,show:-2,dance:-3,races:-1,ice:-1,dig:-1}};
-const TOPICS={greta:()=>G_TOPICS,nora:()=>N_TOPICS,clara:()=>C_TOPICS,eleanor:()=>E_TOPICS.slice(0,4),vivienne:()=>V_TOPICS.slice(0,3)};
+const TOPICS={greta:()=>G_TOPICS,nora:()=>N_TOPICS,clara:()=>C_TOPICS,eleanor:()=>E_TOPICS,vivienne:()=>V_TOPICS};
 const FARE=v=>['park','dig','dawn'].includes(v)?0:.1;const vcost=v=>VENUES[v].c+FARE(v);
 const outSlots=()=>Object.entries(VENUES).map(([v,x])=>({wd:x.wd,blk:x.blk,kind:'out',venue:v,label:`${WD[x.wd]} ${BL[x.blk].toLowerCase()} — ${x.l} · ${vcost(v)?fmt(vcost(v))+(FARE(v)?' incl. cable car':''):'free'}`}));
 function genericOut(id,venue){
@@ -1274,8 +1291,8 @@ function genericOut(id,venue){
     {t:'Make sure she’s having a good time.',e:pv+1,r:pv>=1?'She is.':'She appreciates the effort, at least.'},
     {t:'Make the whole outing about her.',chk:['cha',12],e:pv+2,r:'For a while she forgets where she is.'},
     {t:'Talk about yourself.',e:pv-1,r:'She listens. Mostly.'},
-    {t:pv<0?'Suggest you leave early.':'Stay till the very end.',e:pv<0?1:pv,r:pv<0?'“Oh, thank heavens.”':'Neither of you wants it to end.'}]});
-  st.push(()=>pickTopic(id,TOPICS[id]()));
+    {t:pv<0?'Suggest you leave early.':'Stay till the very end.',e:pv<0?1:pv,r:pv<0?'“Oh, thank heavens.” You talk on the way home instead.':'Neither of you wants it to end.'}]});
+  st.push(()=>pickTopic(id,TOPICS[id](),venue));
   st.push(giftStage(id),partStage(id));
   return st;
 }
@@ -1291,21 +1308,21 @@ const H_TOPICS=[
    {t:'“You reckon right.”',e:2,r:"She looks delighted, like a student who got the answer."},
    {t:'Call out the coal man’s crooked scale.',chk:['ner',11],e:3,r:"The coal man adds four pounds, sulking. Hannah nods at you like a sheriff to her deputy."},
    {t:'“Where did you learn your English?”',e:1,r:"“Deadwood Dick. Volumes one to eleven. Twelve is coming in the post.”"}]},
- {learn:["bread","Thinks American bread is “like eating a pillow.” Except the German bakery's, which is “acceptable.”"],txt:"She's eating a roll with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",opts:[
+ {out:"You've each bought a roll. Hannah eats hers with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",learn:["bread","Thinks American bread is “like eating a pillow.” Except the German bakery's, which is “acceptable.”"],txt:"She's eating a roll with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",opts:[
    {t:'Defend American bread.',e:-1,r:"She argues for five minutes, in two languages, and wins."},
    {t:'“What’s Swedish bread like?”',e:2,r:"She describes rye crispbread with the longing of an exile."},
    {t:'Agree completely.',e:1,r:"“Good. You have sense.”"},
    {t:'Offer her a bite of yours.',chk:['cha',11],e:2,r:"She tastes it, considers, and pronounces it “not terrible.” High praise."}]},
- {when:w=>w.aff>=6,learn:["letter","Carries a letter she reads and refolds and never answers."],txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast.",opts:[
+ {out:"You turn back to her and find her reading a letter. When she sees you she folds it away very fast.",when:w=>w.aff>=6&&!hasNote(w,'minnesota'),learn:["letter","Carries a letter she reads and refolds and never answers."],txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast.",opts:[
    {t:'Ask what it is.',e:-1,r:"“Nothing. From home.”"},
    {t:'Say nothing. Sit beside her.',e:1,r:"After a while she sighs, and doesn't put the letter away again."},
-   {t:'“Bad news?”',chk:['cha',13],e:3,note:['minnesota','Her father has promised her, by letter, to a farmer in Minnesota she has never met. She is meant to go in the spring.'],r:"She stares at the lake a long time. “My father has found me a husband. In Minnesota. By post.” She laughs, not happily."},
+   {t:'“Bad news?”',chk:['cha',13],e:3,note:['minnesota','Her father has promised her, by letter, to a farmer in Minnesota she has never met. She is meant to go in the spring.'],r:"She stares at nothing for a long time. “My father has found me a husband. In Minnesota. By post.” She laughs, not happily."},
    {t:'“Read it to me?”',e:-3,r:"She looks at you as if you'd asked to read her diary."}]},
- {learn:["roof","Fixed her uncle’s roof herself. Good with tools. Wants to build things."],txt:"Her knuckles are skinned raw. “The roof,” she explains. “Uncle Lars is too old and too proud. So I fixed it.”",opts:[
+ {out:1,learn:["roof","Fixed her uncle’s roof herself. Good with tools. Wants to build things."],txt:"Her knuckles are skinned raw. “The roof,” she explains. “Uncle Lars is too old and too proud. So I fixed it.”",opts:[
    {t:'“You fixed a roof?”',e:-1,r:"“With a hammer. Like a person.”"},
    {t:'“Show me sometime.”',e:2,r:"“If you hold the ladder and do not talk.”"},
    {t:'“Ever thought of building houses?”',e:3,note:['build','Wants to build houses. Lit up when I asked.'],r:"She looks at you as if you've read her mind, and is suspicious of it."},
-   {t:'Offer to carry her coal sacks home.',chk:['str',11],e:0,r:"She lets you carry one. She carries three."}]}
+   {here:1,t:'Offer to carry her coal sacks home.',chk:['str',11],e:0,r:"She lets you carry one. She carries three."}]}
 ];
 function hannahMeet(){
   const w=S.women.hannah;w.met=true;addNote(w,'where','Buys coal for her uncle at the coal yard, Tuesday and Thursday mornings.');
@@ -1349,38 +1366,38 @@ function hannahDate(d){
      {t:'Ask her which horse will win.',e:2,fx:()=>{if(rnd()<.6)toast('Her horse wins. She is unbearable about it for an hour.')},r:"She points without hesitation. “That one. Good legs. Stupid face, but good legs.”"},
      {t:'Stand quietly with her at the rail.',e:2,r:"She leans on your arm without seeming to notice."},
      {t:'Talk over her muttering.',e:-1,r:"She stops muttering. She stops talking at all."},
-     {t:'Bet a dollar on the long shot.',chk:['ner',11],e:1,r:"“Stupid face AND bad legs,” she says. She's right."}]},
+     {t:'Bet a dollar on the long shot.',chk:['ner',11],e:1,r:"“Stupid face. Bad legs,” she says. She's right."}]},
    ()=>hasNote(w,'minnesota')&&!S.flags.hMinn?{txt:"“The farmer in Minnesota wrote again,” she says. “He sent a photograph.” She shows you. “He looks like a potato.”",opts:[
      {t:'“Don’t go.”',e:3,fx:()=>{S.flags.hMinn=1},r:"She doesn't answer. She tears the photograph in two, very carefully."},
      {t:'“Potatoes can be very nice.”',e:2,fx:()=>{S.flags.hMinn=1},r:"She laughs so hard she has to sit down on the grass."},
      {t:'“You should honor your father’s wishes.”',e:-3,fx:()=>{S.flags.hMinn=1},r:"“Then you are no help at all.”"},
-     {t:'“What do you want?”',e:3,fx:()=>{S.flags.hMinn=1},note:['stay','She doesn’t want Minnesota. She wants to stay, and build things.'],r:"No one has asked her that. “To stay,” she says slowly. “To build things. Houses. Here.”"}]}:pickTopic('hannah',H_TOPICS),
+     {t:'“What do you want?”',e:3,fx:()=>{S.flags.hMinn=1},note:['stay','She doesn’t want Minnesota. She wants to stay, and build things.'],r:"No one has asked her that. “To stay,” she says slowly. “To build things. Houses. Here.”"}]}:pickTopic('hannah',H_TOPICS,'races'),
    giftStage('hannah'),partStage('hannah')];
 }
 
 /* ---------- Maggie ---------- */
 const M_TOPICS=[
- {learn:["superstition","Wildly superstitious. Salt over the shoulder, never a hat on a table, the lot."],txt:"Someone sets a hat on a table. Maggie snatches it off like it's on fire. “Bad luck! Do you want us all dead by Friday?”",opts:[
+ {out:1,no:["park", "dawn", "dig", "races"],learn:["superstition","Wildly superstitious. Salt over the shoulder, never a hat on a table, the lot."],txt:"Someone sets a hat on a table. Maggie snatches it off like it's on fire. “Bad luck! Do you want us all dead by Friday?”",opts:[
    {t:'Knock on wood for her.',e:2,r:"“Thank you. Finally, a man with sense.”"},
    {t:'Mock the superstition.',e:-2,r:"“Laugh all you like. I'll be at your funeral, smug.”"},
    {t:'Name three more superstitions she hasn’t heard of.',chk:['kno',11],e:3,r:"She's appalled and fascinated. “Birds in the house? Oh, God help us.”"},
    {t:'“I’m sure it’s fine.”',e:-1,r:"“That's what they all say, right before.”"}]},
- {learn:["tommy","Has a four-year-old son, Tommy. Her mother minds him on dance nights."],txt:"“Mam's minding Tommy,” she says. “He's four, he bites, and he's the best man I know.”",opts:[
+ {out:1,learn:["tommy","Has a four-year-old son, Tommy. Her mother minds him on dance nights."],txt:"“Mam's minding Tommy,” she says. “He's four, he bites, and he's the best man I know.”",opts:[
    {t:'“Tell me about him.”',e:2,r:"She does, for twenty minutes, and her whole face changes."},
    {t:'“Ah. A child.”',e:-3,r:"Her smile stays where it is, but her eyes don't. “Yes. A child.”"},
    {t:'“Does he dance?”',chk:['cha',11],e:3,r:"“Like a drunk bear. It's glorious.”"},
    {t:'“Biting is a fine quality in a man.”',e:2,r:"She laughs out loud. “You'd get along.”"}]},
- {when:w=>w.aff>=6,learn:["debts","Her late husband left gambling debts. A collector named Shea still comes around."],txt:"A heavy man in a bowler hat stops at the edge of the floor and tips it at Maggie. Her whole body goes rigid.",opts:[
+ {when:w=>w.aff>=6&&!S.flags.shea,learn:["debts","Her late husband left gambling debts. A collector named Shea still comes around."],txt:"A heavy man in a bowler hat stops at the edge of the floor and tips it at Maggie. Her whole body goes rigid.",opts:[
    {t:'“Who’s that?”',e:1,r:"“Shea. My husband left me his friendship. And his debts.”"},
    {t:'Walk over and stare him down.',chk:['ner',13],e:3,fx:()=>{S.flags.shea=1},r:"Shea leaves. Maggie watches you come back with an expression you can't read."},
    {t:'Pretend you didn’t see.',e:-1,r:"She notices you pretending."},
    {t:'“Want to leave?”',e:2,r:"“Yes. No. Dance with me so I don't have to look at him.”"}]},
- {learn:["cooking","Cannot cook to save her life, and finds this hilarious."],txt:"“I burned water last night,” she announces. “Actual water. The pot's ruined. Tommy applauded.”",opts:[
+ {out:1,learn:["cooking","Cannot cook to save her life, and finds this hilarious."],txt:"“I burned water last night,” she announces. “Actual water. The pot's ruined. Tommy applauded.”",opts:[
    {t:'Laugh.',e:2,r:"“It's a gift. Not a useful one.”"},
    {t:'“How do you burn water?”',e:1,r:"“Talent. Pure talent.”"},
    {t:'“I could teach you.”',e:1,r:"“You'd be the fourth to try.”"},
    {t:'“A woman ought to know how to cook.”',e:-3,r:"“And a man ought to know when to stop talking.”"}]},
- {learn:["grief","Jokes about being a widow so nobody gets to pity her first."],txt:"“Two years a widow,” she says, “and I've still got all my teeth. Men find that very confusing.”",opts:[
+ {out:1,learn:["grief","Jokes about being a widow so nobody gets to pity her first."],txt:"“Two years a widow,” she says, “and I've still got all my teeth. Men find that very confusing.”",opts:[
    {t:'Laugh.',e:2,r:"She grins. “Good. You can stay.”"},
    {t:'“I’m so sorry for your loss.”',e:-2,r:"“Oh, don't. Please, don't.”"},
    {t:'Match her with a dark joke of your own.',chk:['wit',12],e:3,r:"She stares, then cackles. “Oh, you're terrible. Again.”"},
@@ -1393,12 +1410,12 @@ function maggieMeet(){
      {t:'Cut in, politely.',e:1,r:"The old man hands her over with a bow. “Mind her feet. She doesn't mind yours.”"},
      {t:'Cut in, with a joke for the old man.',chk:['cha',12],e:3,r:"The old man roars. So does she."},
      {t:'Wait for the song to end.',e:0,r:"She notices you waiting. She dances one more song, on purpose."},
-     {t:'Remark to a stranger that she’s rather old to dance like that.',e:-3,r:"She was standing right behind you."}]},
+     {t:'Remark to a stranger that she’s rather old to dance like that.',e:-3,r:"The dance has carried her right behind you. She heard."}]},
    {learn:["widow","A widow two years. Says so straight off, before anyone can ask."],txt:"Breathless, she looks you over. “Maggie Doyle. Widow. Before you ask.”",opts:[
      {t:'“I wasn’t going to ask.”',e:1,r:"“Everyone asks.”"},
      {t:'“I’m sorry.”',e:-2,r:"“There it is.”"},
      {t:'“Before I ask what?”',chk:['wit',11],e:2,r:"She laughs. “Oh, I like you. That's a bad sign.”"},
-     {t:'“Dance with me?”',e:2,r:"“I thought you'd never ask.”"}]},
+     {t:'“One more dance?”',e:2,r:"“I thought you'd never ask.”"}]},
    {txt:"The band stops. “I've a son to get home to,” she says.",opts:[
      {t:'“Might I call on you?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Bridgeport. Sunday. Tommy will inspect you. Bring nothing sticky.”":"“Ask me again after another dance.”"},
      {t:'“Next Wednesday, then.”',e:0,r:"“If my feet survive.”"}]}
@@ -1439,27 +1456,27 @@ function maggieDate(d){
 
 /* ---------- Lillian ---------- */
 const L_TOPICS=[
- {learn:["quotes","Misquotes philosophers constantly. Means very well."],txt:"“As Plato said,” she announces, “‘the unexamined life is not worth... eating?’”",opts:[
+ {out:1,learn:["quotes","Misquotes philosophers constantly. Means very well."],txt:"“As Plato said,” she announces, “‘the unexamined life is not worth... eating?’”",opts:[
    {t:'Correct her, gently.',e:2,r:"“Living! Of course. Thank you.” She writes it on her cuff."},
-   {t:'Correct her, smugly.',e:-2,r:"She goes quiet for the rest of the afternoon."},
+   {t:'Correct her, smugly.',e:-2,r:"She goes quiet for a long while."},
    {t:'Let it go.',e:0,r:"She sails on, mangling Aristotle next."},
    {t:'“Plato was famously hungry.”',chk:['wit',12],e:3,r:"She honks with laughter, then claps both hands over her mouth."}]},
- {when:w=>w.aff>=6,learn:["numbers","Scribbles freight rates and hog prices on napkins when she thinks no one is looking."],txt:"She's scribbling figures on a napkin, fast. Freight rates. Hog prices. She sees you looking and crumples it.",opts:[
+ {out:"She's scribbling figures on a scrap of paper, fast. Freight rates. Hog prices. She sees you looking and crumples it.",when:w=>w.aff>=6&&!hasNote(w,'books'),learn:["numbers","Scribbles freight rates and hog prices on napkins when she thinks no one is looking."],txt:"She's scribbling figures on a napkin, fast. Freight rates. Hog prices. She sees you looking and crumples it.",opts:[
    {t:'“Those are your father’s books, aren’t they.”',chk:['wit',12],e:4,note:['books','Secretly does her father’s accounts at Shaw Packing. Brilliant with numbers. Thinks it makes her unmarriageable.'],r:"She goes white. “If Mother finds out I'll be sent to a finishing school in Switzerland.” Then, very quietly: “I'm better at it than he is.”"},
    {t:'Pretend you saw nothing.',e:0,r:"She seems relieved, and a little disappointed."},
    {t:'“A shopping list?”',e:-1,r:"“Yes. Exactly. Hats.”"},
    {t:'“You’re fast at that.”',e:2,r:"She looks at you like no one has ever said that to her."}]},
- {learn:["snubbed","Old-money girls snub her. She pretends not to mind."],txt:"Two Prairie Avenue girls walk past without a word. Lillian waves anyway, a beat too eagerly.",opts:[
+ {out:1,no:["dawn", "dig"],learn:["snubbed","Old-money girls snub her. She pretends not to mind."],txt:"Two Prairie Avenue girls walk past without a word. Lillian waves anyway, a beat too eagerly.",opts:[
    {t:'“Their loss.”',e:2,r:"“Do you really think so?”"},
    {t:'“Why do you keep trying?”',e:-1,r:"“Because Mother says I must.”"},
    {t:'Make a remark that makes her laugh at them.',chk:['cha',12],e:3,r:"A goose honk of laughter. The girls turn around. Lillian doesn't care, for once."},
    {t:'Say nothing.',e:0,r:"She pretends she didn't wave."}]},
- {learn:["laugh","Laughs like a goose and is mortified by it."],txt:"Something you say makes her laugh, a loud honk, and she claps both hands over her mouth, scarlet.",opts:[
+ {out:1,no:["dawn", "dig"],learn:["laugh","Laughs like a goose and is mortified by it."],txt:"Something you say makes her laugh, a loud honk, and she claps both hands over her mouth, scarlet.",opts:[
    {t:'Laugh at the laugh.',e:-2,r:"She doesn't laugh again that day."},
    {t:'“That’s the best laugh in Chicago.”',e:3,r:"“It's a dreadful laugh.” She's beaming."},
    {t:'Pretend nothing happened.',e:1,r:"She's grateful, a little."},
-   {t:'Honk back.',chk:['ner',11],e:3,r:"Now the whole parlor is staring at both of you. She's delighted."}]},
- {learn:["stockyards","Loved going to the stockyards with her father as a child. Misses it."],txt:"“Everyone thinks the stockyards are disgusting,” she says quietly. “I loved it. Papa took me every Saturday.”",opts:[
+   {t:'Honk back.',chk:['ner',11],e:3,r:"Now everyone is staring at both of you. She's delighted."}]},
+ {out:1,learn:["stockyards","Loved going to the stockyards with her father as a child. Misses it."],txt:"“Everyone thinks the stockyards are disgusting,” she says quietly. “I loved it. Papa took me every Saturday.”",opts:[
    {t:'“Take me sometime.”',e:3,r:"“Truly? You'd go?” She looks about ten years old."},
    {t:'“They are disgusting.”',e:-2,r:"“Yes. Well.”"},
    {t:'“What did you love about it?”',e:2,r:"The noise, the trains, the numbers on the chalkboards. Especially the numbers."},
@@ -1470,7 +1487,7 @@ function lillianMeet(){
   runScene('lillian',[
    {learn:["schopenhauer","Pretends to read philosophy in public. Held the book upside down."],txt:"At the ice cream parlor, a very well-dressed girl is reading Schopenhauer upside down, while two other society girls giggle at her behind their hands.",opts:[
      {t:'Quietly turn her book the right way up.',chk:['ner',11],e:3,r:"She stares at you, crimson, then whispers, “Thank you.”"},
-     {t:'Laugh along with the giggling girls.',e:-3,r:"She sees you. She remembers."},
+     {t:'Laugh along with the giggling girls.',e:-3,r:"She sees you. She puts the book down and looks straight at you."},
      {t:'Ask what she’s reading.',e:1,r:"“Schopenhauer. He's very... bleak? I think?”"},
      {t:'Sit down at her table.',e:1,r:"She looks startled, then pleased."}]},
    {learn:["shaw","Her father runs Shaw Packing at the stockyards. New money, and old money won't let her forget it."],txt:"“Lillian Shaw,” she says, too loudly. “My father is Shaw. Of Shaw Packing. You've probably smelled us.” Then she goes scarlet at her own joke.",opts:[
@@ -1478,7 +1495,7 @@ function lillianMeet(){
      {t:'Pretend you didn’t hear.',e:-1,r:"She wilts."},
      {t:'“I have, actually.”',chk:['wit',11],e:2,r:"She gasps, then laughs."},
      {t:'“Must be nice to be rich.”',e:-2,r:"“It's mostly being looked at.”"}]},
-   {txt:"Her friends are leaving. She glances after them, then back at you.",opts:[
+   {txt:"The two girls are leaving. She glances after them, then back at you.",opts:[
      {t:'“Might I call on you?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Oh! Yes! Prairie Avenue. The new house. The one the Ashfords pretend isn't there.”":"“Oh — I'm not sure Mother would — perhaps later?”"},
      {t:'Tip your hat.',e:0,r:"She waves, too eagerly, all the way out the door."}]}
   ],()=>afterCasual('lillian'));
@@ -1506,33 +1523,33 @@ function lillianDate(d){
    ()=>hasNote(w,'books')&&!S.flags.lBooks?{txt:"“If I were a man,” she says suddenly, “Papa would make me partner. Instead he'll make me marry someone.”",opts:[
      {t:'“Then marry someone who’ll let you run it.”',e:4,fx:()=>{S.flags.lBooks=1},r:"She looks at you a long time. She doesn't laugh."},
      {t:'“Tell him you keep his books.”',e:2,fx:()=>{S.flags.lBooks=1},r:"“He'd die. Or he'd be proud. I don't know which frightens me more.”"},
-     {t:'“Some things just aren’t done.”',e:-3,fx:()=>{S.flags.lBooks=1},r:"“I know,” she says. “I know.”"}]}:pickTopic('lillian',L_TOPICS),
+     {t:'“Some things just aren’t done.”',e:-3,fx:()=>{S.flags.lBooks=1},r:"“I know,” she says. “I know.”"}]}:pickTopic('lillian',L_TOPICS,'lecture'),
    giftStage('lillian'),partStage('lillian')];
 }
 
 /* ---------- Addie ---------- */
 const A_TOPICS=[
- {learn:["foolsbook","Keeps a little red book of foolish things men say to her. Reads from it aloud."],txt:"She's writing in a small red book, smiling grimly. “The Book of Fools,” she says. “Today's entry: a man told me I was ‘very well-spoken.’ He meant it as a compliment.”",opts:[
+ {out:1,no:["dawn"],learn:["foolsbook","Keeps a little red book of foolish things men say to her. Reads from it aloud."],txt:"She's writing in a small red book, smiling grimly. “The Book of Fools,” she says. “Today's entry: a man told me I was ‘very well-spoken.’ He meant it as a compliment.”",opts:[
    {t:'Laugh.',e:2,r:"“It's the only way to survive them.”"},
    {t:'“What’s wrong with that?”',e:-3,r:"She writes something down. You suspect it's you."},
    {t:'“Please tell me I’m not in there.”',chk:['wit',12],e:3,r:"“Not yet,” she says sweetly. “The day is young.”"},
    {t:'Ask to hear more entries.',e:2,r:"She reads you six. You can't breathe for laughing."}]},
- {when:w=>w.aff>=6,learn:["calm","Calm and quick when someone's hurt. Knows exactly what to do."],txt:"A child falls on the bank steps and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",opts:[
+ {out:"A child trips and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",no:["dawn"],when:w=>w.aff>=6&&!hasNote(w,'medicine'),learn:["calm","Calm and quick when someone's hurt. Knows exactly what to do."],txt:"A child falls on the bank steps and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",opts:[
    {t:'Help hold the child still.',e:2,r:"“Good. Gentle. Just like that.”"},
    {t:'“You’ve done that before.”',e:2,r:"“Once or twice.” She doesn't look up."},
    {t:'Ask where she learned that.',chk:['kno',12],e:3,note:['medicine','Wants to be a doctor. Reads her late brother’s anatomy books at night. Her father doesn’t know.'],r:"A pause. “My brother's old anatomy books. I want to be a doctor.” She looks at you like she's daring you to laugh."},
    {t:'Stand back out of the way.',e:0,r:"She manages perfectly well without you."}]},
- {learn:["croquet","Plays croquet ferociously. Has broken a mallet."],txt:"“Do you play croquet?” she asks. “Be honest. I've broken a mallet.”",opts:[
+ {out:1,when:w=>!hasNote(w,'croquetdate'),learn:["croquet","Plays croquet ferociously. Has broken a mallet."],txt:"“Do you play croquet?” she asks. “Be honest. I've broken a mallet.”",opts:[
    {t:'“I’m unbeatable.”',chk:['ner',11],e:2,r:"“We'll see about that.” A dangerous smile."},
    {t:'“Never played.”',e:1,r:"“Good. You'll lose with dignity.”"},
    {t:'“Croquet is for children.”',e:-1,r:"“Then you'll have no trouble beating me.”"},
-   {t:'“I’d let you win.”',e:-2,r:"“If you ever do that, you go in the book.”"}]},
- {learn:["music","Sings in her church choir. Hums constantly without noticing."],txt:"She's humming something intricate under her breath while she waits. Church music, maybe.",opts:[
+   {t:'“I’d let you win.”',e:-2,r:w=>hasNote(w,'foolsbook')?"“If you ever do that, you go in the book.”":"“I keep a book of foolish things men say. If you ever do that, you go in it.”"}]},
+ {out:"She's humming something intricate under her breath without noticing. Church music, maybe.",learn:["music","Sings in her church choir. Hums constantly without noticing."],txt:"She's humming something intricate under her breath while she waits. Church music, maybe.",opts:[
    {t:'Hum along.',e:1,r:"She glances at you, amused, and harmonizes."},
    {t:'Ask what it is.',e:2,r:"“Bach. We're doing it on Sunday. Our tenors are a disgrace.”"},
    {t:'Name the piece.',chk:['kno',12],e:3,r:"She stops. “Well. Aren't you full of surprises.”"},
    {t:'“You’re humming rather loudly.”',e:-2,r:"“Am I?” She stops, and doesn't start again."}]},
- {when:w=>w.aff>=5,learn:["stares","People stare when we walk together. She watches how I handle it."],txt:"As you walk her to the corner, a man on the sidewalk stares at the two of you and mutters something ugly.",opts:[
+ {out:"As the two of you walk, a man on the sidewalk stares and mutters something ugly.",no:["dawn", "dig"],when:w=>w.aff>=5,learn:["stares","People stare when we walk together. She watches how I handle it."],txt:"As you walk her to the corner, a man on the sidewalk stares at the two of you and mutters something ugly.",opts:[
    {t:'Say something back to him.',chk:['ner',12],e:2,r:"She puts a hand on your arm. “Not worth it. But thank you.”"},
    {t:'Keep walking. Keep talking to her.',e:3,r:"She lets out a breath. “Good. That's exactly right.”"},
    {t:'Let go of her arm.',e:-4,r:"She notices. She says nothing at all."},
@@ -1578,14 +1595,14 @@ function addieDate(d){
   return [
    {learn:["croquetdate","Brought croquet mallets to Lincoln Park. Plays to destroy."],txt:"She has brought croquet mallets to Lincoln Park. Of course she has.",opts:[
      {t:'Play to win.',chk:['wit',11],e:3,r:"You lose narrowly. She's thrilled you made her work for it."},
-     {t:'Let her win.',e:-3,note:['letwin','Hates being let win. Threatened to put me in the Book of Fools.'],r:"“The book,” she says darkly. “You're going in the book.”"},
+     {t:'Let her win.',e:-3,note:['letwin','Hates being let win. Threatened to put me in the Book of Fools.'],r:w=>hasNote(w,'foolsbook')?"“The book,” she says darkly. “You're going in the book.”":"“I keep a Book of Fools,” she says darkly. “You're going in it.”"},
      {t:'Cheat, obviously.',chk:['ner',12],e:2,r:"She catches you, and laughs so hard she has to lean on her mallet."},
      {t:'Complain about the rules.',e:-1,r:"She explains them again, slower, with relish."}]},
    ()=>hasNote(w,'medicine')&&!S.flags.aMed?{txt:"“There's a women's medical college in the city,” she says. “They'd take me. I'd need money, and Father's blessing, and courage. I have one of the three.”",opts:[
      {t:'“Which one?”',e:2,fx:()=>{S.flags.aMed=1},r:"“Courage,” she says. “Obviously.”"},
      {t:'“I’ll help you with the money.”',e:3,fx:()=>{S.flags.aMed=1},r:"“I didn't ask you for that.” But she's smiling."},
-     {t:'“Doctoring is hard work for a wife.”',e:-4,fx:()=>{S.flags.aMed=1},r:"She takes out the red book. She doesn't even pretend to hide it."},
-     {t:'“Talk to your father. I’ll stand with you.”',chk:['cha',12],e:4,fx:()=>{S.flags.aMed=1},r:"She takes your hand on a public path, and doesn't care who sees."}]}:pickTopic('addie',A_TOPICS),
+     {t:'“Doctoring is hard work for a wife.”',e:-4,fx:()=>{S.flags.aMed=1},r:w=>hasNote(w,'foolsbook')?"She takes out the red book. She doesn't even pretend to hide it.":"She takes out a little red book and writes that down. “I collect foolish remarks,” she says."},
+     {t:'“Talk to your father. I’ll stand with you.”',chk:['cha',12],e:4,fx:()=>{S.flags.aMed=1},r:"She takes your hand on a public path, and doesn't care who sees."}]}:pickTopic('addie',A_TOPICS,'park'),
    giftStage('addie'),partStage('addie')];
 }
 
@@ -1601,7 +1618,7 @@ const J_TOPICS=[
    {t:'Take a part.',chk:['kno',12],e:3,r:"You're a terrible Banquo. The stagehands cheer anyway."},
    {t:'Heckle, playfully.',e:2,r:"She throws the book at you. Literally. It's a good throw."},
    {t:'“Shakespeare’s dull.”',e:-2,r:"Every stagehand in the room turns to look at you."}]},
- {when:w=>w.aff>=6,learn:["envelope","Sends nearly every dollar she earns somewhere. Won't say where."],txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
+ {out:"She's slipping most of a week's pay into an envelope addressed in careful handwriting.",when:w=>w.aff>=6&&!hasNote(w,'liesl'),learn:["envelope","Sends nearly every dollar she earns somewhere. Won't say where."],txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
    {t:'Ask who it’s for.',chk:['cha',13],e:3,note:['liesl','Pays for her little sister Liesl’s convent school in Milwaukee. Nobody knows.'],r:"A long pause. “My sister. Liesl. Convent school. She's going to be a lady.” She says it fiercely."},
    {t:'Say nothing.',e:1,r:"She notices you not asking. She likes it."},
    {t:'“Saving for a rainy day?”',e:0,r:"“Something like that.”"},
@@ -1611,20 +1628,20 @@ const J_TOPICS=[
    {t:'Show her the back way out.',e:2,r:"“A man who knows the back way. Dangerous.”"},
    {t:'“Lucky girl.”',e:-3,r:"She looks at you like you're one of them."},
    {t:'Stand back and see what she does.',e:0,r:"She sends him off with three words. You don't hear them. He does."}]},
- {learn:["milwaukee","From Milwaukee. German family. Hasn't been home in six years."],txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
+ {out:"She's in a strange quiet mood today, humming a German lullaby to herself.",learn:["milwaukee","From Milwaukee. German family. Hasn't been home in six years."],txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
    {t:'Ask about home.',e:2,r:"“Milwaukee. Beer, Lutherans, and my mother's disappointment.”"},
    {t:'Hum along.',chk:['kno',11],e:3,r:"She stops, startled, then sings the second verse softly, just for you."},
    {t:'“Homesick?”',e:1,r:"“Always. Never.”"},
-   {t:'Leave her be.',e:1,r:"She squeezes your hand as you go."}]}
+   {t:'Leave her be.',e:1,r:"She squeezes your hand."}]}
 ];
 function joMeet(){
   const w=S.women.jo;w.met=true;addNote(w,'where','Sings at the Vaudeville Theater on Saturday nights.');
   runScene('jo',[
-   {learn:["pickles","Eats pickles straight from the jar backstage. Hates champagne."],txt:"After the show, a wrong turn takes you backstage, where the singer from the second act is sitting on a costume trunk eating a pickle out of a jar.",opts:[
+   {learn:["pickles","Eats pickles straight from the jar backstage. Hates champagne."],txt:"After the show, a wrong turn takes you backstage, where the singer from the second act is sitting on a costume trunk eating a pickle out of a jar. There's a bottle of champagne beside her, unopened. “Somebody sent it,” she says. “I hate champagne.”",opts:[
      {t:'“Wrong turn. Sorry.”',e:1,r:"“Everyone says that.” She offers you a pickle anyway."},
      {t:'“I came to critique your pickle technique.”',chk:['wit',11],e:3,r:"She laughs so hard she has to put the jar down."},
      {t:'Praise her singing lavishly.',e:-1,r:"“Mm. Heard that one.”"},
-     {t:'Ask for her autograph.',e:-2,r:"“Get out.”"}]},
+     {t:'Ask for her autograph.',e:-2,r:"“From a woman eating a pickle? No.”"}]},
    {learn:["thirty","Thirty, and the theater thinks that's old. She's sharp about it."],txt:"“Jo Kessler,” she says. “Thirty years old, which in this business is a hundred. Don't say anything nice. I can't stand it.”",opts:[
      {t:'Say something nice anyway.',chk:['cha',12],e:2,r:"She rolls her eyes. She's pleased."},
      {t:'“Thirty’s young.”',e:-1,r:"“Not here it isn't.”"},
@@ -1664,29 +1681,29 @@ function joDate(d){
 
 /* ---------- Isabel ---------- */
 const I_TOPICS=[
- {learn:["blunt","Asks startlingly blunt questions. Means nothing by it."],txt:"“How much do you weigh?” she asks, by way of good morning.",opts:[
+ {out:1,learn:["blunt","Asks startlingly blunt questions. Means nothing by it."],txt:"“How much do you weigh?” she asks, out of nowhere.",opts:[
    {t:'Answer honestly.',e:2,r:"She nods, as if filing it away."},
    {t:'“That’s a rude question.”',e:-1,r:"“Is it?” She genuinely wants to know."},
    {t:'“Less than Ezekiel.”',chk:['wit',11],e:3,r:"A smile. A real one. Rare as a comet."},
    {t:'Ask her the same.',e:1,r:"She tells you, exactly, without blinking."}]},
- {learn:["letters","Says ten words in person, then writes long, funny letters."],txt:"She hands you a folded note and rides off without a word. Inside are two pages, sharp and very funny, about everyone she saw at a ball last night.",opts:[
-   {t:'Write back, matching her wit.',chk:['wit',12],e:3,r:"Next Sunday she hands you three pages."},
-   {t:'Tell her next week how much you loved it.',e:2,r:"She goes faintly pink and studies her horse's mane."},
-   {t:'Never mention it.',e:-1,r:"No more notes come."},
-   {t:'“Why not just say it?”',e:0,r:"Next week: one line. “Saying is hard. Writing is easy.”"}]},
- {when:w=>w.aff>=6,learn:["three","Has refused three proposals. Her father has given her one more season."],txt:"“Three men have proposed,” she says. “I said no to all three. Father gives me until winter.”",opts:[
+ {out:1,learn:["letters","Says ten words in person, then writes long, funny letters."],txt:"She hands you a folded note and looks the other way. Inside are two pages, sharp and very funny, about everyone she saw at a ball last night.",opts:[
+   {t:'Write back, matching her wit.',chk:['wit',12],e:3,r:"You scribble it on the back. She reads it twice and puts it in her pocket."},
+   {t:'Tell her how much you loved it.',e:2,r:"She goes faintly pink and studies her gloves."},
+   {t:'Hand it back without a word.',e:-1,r:"“Oh,” she says, and puts it away."},
+   {t:'“Why not just say it?”',e:0,r:"“Saying is hard. Writing is easy.”"}]},
+ {out:1,when:w=>w.aff>=6,learn:["three","Has refused three proposals. Her father has given her one more season."],txt:"“Three men have proposed,” she says. “I said no to all three. Father gives me one more season.”",opts:[
    {t:'“Why no?”',e:2,r:"“They talked too much.”"},
    {t:'“I’m sure the fourth will be lucky.”',e:-2,r:"“I'm not.”"},
    {t:'“I’ll try not to talk too much.”',chk:['cha',12],e:3,r:"She looks at you. “You're doing well so far.”"},
    {t:'Say nothing.',e:2,r:"She seems to find this the best answer."}]},
- {learn:["stables","Hates ballrooms and crowds. Hides in the stables at her own parties."],txt:"“There's a ball tonight,” she says, as if announcing a funeral. “I will hide in the stables.”",opts:[
-   {t:'“I’ll bring sandwiches.”',e:3,r:"She actually laughs. Ezekiel startles."},
+ {out:1,learn:["stables","Hates ballrooms and crowds. Hides in the stables at her own parties."],txt:"“There's a ball tomorrow,” she says, as if announcing a funeral. “I will hide in the stables.”",opts:[
+   {t:'“I’ll bring sandwiches.”',e:3,r:"She actually laughs. It startles both of you."},
    {t:'“Balls are fun.”',e:-2,r:"“For whom.”"},
    {t:'“Save me a stall.”',chk:['wit',11],e:2,r:"“The one next to Ezekiel. He snores.”"},
    {t:'“Why do you hate them?”',e:1,r:"“Everyone talks. No one says anything.”"}]},
- {when:w=>w.aff>=10,learn:["kentucky","Inherits her grandmother's money at twenty-five, but only if she's still unmarried. She wants a horse farm in Kentucky."],txt:"“Grandmother left me money,” she says suddenly. “At twenty-five. If I'm unmarried. Then: Kentucky. Horses. No balls.” She looks at you. “Twenty-five is in eight months.”",opts:[
+ {out:1,when:w=>w.aff>=10&&!hasNote(w,'kentucky'),learn:["kentucky","Inherits her grandmother's money at twenty-five, but only if she's still unmarried. She wants a horse farm in Kentucky."],txt:"“Grandmother left me money,” she says suddenly. “At twenty-five. If I'm unmarried. Then: Kentucky. Horses. No balls.” She looks at you. “Twenty-five is in eight months.”",opts:[
    {t:'“Then wait.”',e:4,r:"Isabel looks at you as if you'd done something astonishing."},
-   {t:'“Marry me and you won’t need it.”',e:-4,r:"She turns Ezekiel and rides away without a word."},
+   {t:'“Marry me and you won’t need it.”',e:-4,r:"She looks away, and doesn't say another word about it."},
    {t:'“Take me to Kentucky.”',chk:['ner',13],e:3,r:"A long silence. “Can you muck out a stall?”"},
    {t:'“That’s a long time.”',e:0,r:"“It is.”"}]}
 ];
@@ -1698,10 +1715,10 @@ function isabelMeet(){
      {t:'Pat the horse’s nose.',e:1,r:"The horse tolerates it. So does she."},
      {t:'Step back, nervous.',e:-1,r:"The horse snorts. So, nearly, does she."},
      {t:'Say something knowing about his conformation.',chk:['kno',11],e:2,r:"Her eyes flick to you for the first time."}]},
-   {learn:["silence","Says very little. Doesn't mind silence at all."],txt:"“Ezekiel likes you,” she says. Then nothing. The silence goes on.",opts:[
+   {learn:["silence","Says very little. Doesn't mind silence at all."],txt:"“This is Ezekiel,” she says. Then nothing. The silence goes on.",opts:[
      {t:'Fill the silence with chatter.',e:-2,r:"She waits politely for you to finish."},
      {t:'Say nothing. Let the silence be.',e:3,r:"It's oddly comfortable. Ezekiel grazes."},
-     {t:'“And you?”',chk:['ner',12],e:2,r:"“Undecided.”"},
+     {t:'“Does he like me?”',chk:['ner',12],e:2,r:"“He's undecided.” A pause. “So am I.”"},
      {t:'Introduce yourself.',e:1,r:"“Isabel Crane.” Nothing more."}]},
    {txt:"She gathers the reins.",opts:[
      {t:'“Might I call on you?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?"“Prairie Avenue. The Crane house. Father will be rude. Come anyway.”":"“No.” A pause. “Not yet.”"},
@@ -1757,12 +1774,12 @@ Object.assign(TOPICS,{hannah:()=>H_TOPICS,maggie:()=>M_TOPICS,lillian:()=>L_TOPI
 const DATEFN={hannah:hannahDate,maggie:maggieDate,lillian:lillianDate,addie:addieDate,jo:joDate,isabel:isabelDate};
 const ASKN={hannah:["“Sunday. He will glare. It is how he says hello.”","“Maybe. Later.”"],maggie:["“Sunday. Tommy will inspect you.”","“Another dance first.”"],lillian:["“Oh! Yes! Leave your card with Mother.”","“Perhaps... later?”"],addie:["“Sunday. Mother will feed you. You've been warned.”","“I'm still thinking about it.”"],jo:["“Saturday. After the show. Bring pickles.”","“Come to a few more shows first.”"],isabel:["“Leave a card. Father will be rude.”","“Not yet.”"]};
 function repeatNew(id){const w=S.women[id];runScene(id,[pickTopic(id,TOPICS[id]().filter(t=>!t.when||t.when(w))),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
-  {t:'“May I call on you?”',e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.canAsk?ASKN[id][0]:ASKN[id][1]},
+  {t:askLine(id,'“May I call on you?”'),e:0,fx:w=>{if(w.aff>=3)w.canAsk=true;else w.aff-=1},r:w=>w.called?askReply(w):w.canAsk?ASKN[id][0]:ASKN[id][1]},
   {t:'Say goodbye for now.',e:0,r:''}]}],()=>afterCasual(id))}
 const MEETFN={hannah:hannahMeet,maggie:maggieMeet,lillian:lillianMeet,addie:addieMeet,jo:joMeet,isabel:isabelMeet};
 Object.assign(PROP,{
  hannah:w=>[
-  {txt:"Uncle Lars sits at the kitchen table, the Minnesota letter in front of him.",opts:[
+  {txt:hasNote(w,'minnesota')?"Uncle Lars sits at the kitchen table, the Minnesota letter in front of him.":"Uncle Lars sits at the kitchen table, a letter in front of him. “Her father has promised her to a farmer in Minnesota,” he says. “By post.”",opts:[
     {t:'“She should choose for herself, sir.”',chk:['ner',12],e:3,fx:()=>{S.flags.pCheck=true},r:"Lars looks at Hannah. Hannah looks at Lars. Something passes between them in Swedish without a word."},
     {t:'Say the one Swedish word you know that matters: “Gott.”',req:()=>hasNote(w,'gott'),f:2,r:"Lars laughs out loud. You've never heard him laugh."},
     {t:`Show him your savings: ${fmt(worth())}.`,f:worth()>=25?2:-1,r:worth()>=25?"He nods slowly.":"He shakes his head."},
@@ -1797,7 +1814,7 @@ Object.assign(PROP,{
     {t:'“Because she’s the best person I know.”',f:2,r:"“She is. I'm glad you know it.”"},
     {t:`Your savings: ${fmt(worth())}.`,f:worth()>=40?2:-1,r:"He waves it off. “Money's the easy part.”"},
     {t:'“Times are changing, sir.”',f:-1,r:"“Not as fast as you think, son.”"}]},
-  {txt:"Addie is in the doorway with her red book. “I'm deciding,” she says, “which book you go in.”",opts:[
+  {txt:hasNote(w,'foolsbook')?"Addie is in the doorway with her red book. “I'm deciding,” she says, “which book you go in.”":"Addie is in the doorway with a little red book. “I write down the foolish things men say to me,” she says. “I'm deciding which book you go in.”",opts:[
     {t:'“Write me in a new one.”',chk:['wit',12],e:3,fx:()=>{S.flags.pCheck=true},r:"She closes the red book and doesn't open it again."},
     {t:'“Medical school first, or the wedding first? Or both at once?”',req:()=>hasNote(w,'medicine'),e:4,r:"She drops the book."},
     {t:'Ask her plainly.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"She hears you out with a perfectly straight face, and then doesn't."}]}],
@@ -1857,9 +1874,9 @@ function giftStage(id){
 function partStage(id){
   const w=S.women[id],P=WOMEN[id];
   return ()=>({txt:`The ${['morning','afternoon','evening','evening'][S.blk]} is ending. ${P.first} lingers.`,opts:[
-    {t:'Say goodnight warmly.',e:1,r:'She squeezes your hand.'},
-    {t:'Steal a kiss.',chk:['ner',12],e:3,fx:w=>{if(rnd()<.35){w.fam-=3;addNote(w,'seen'+S.day,'Someone saw us kiss. Her family knows.');S.rep-=1;toast(`Someone saw. ${P.first}'s family will hear of it.`)}},r:'For a moment the whole city goes quiet.'},
-    {t:'“I mean to ask your family for your hand.”',req:()=>w.aff>=14&&w.dates>=2,e:0,fx:()=>{S.flags.propose=id},r:'She goes very still. Then: “Then ask.”'}]});
+    {t:'Say goodbye warmly.',e:1,r:'She squeezes your hand.'},
+    {t:'Steal a kiss.',chk:['ner',12],e:3,fx:w=>{if(rnd()<.35){w.fam-=3;addNote(w,'seen'+S.day,['clara','jo'].includes(id)?'Someone saw us kiss. People are talking.':'Someone saw us kiss. Her family knows.');S.rep-=1;toast(['clara','jo'].includes(id)?'Someone saw. People will talk.':`Someone saw. ${P.first}'s family will hear of it.`)}},r:'For a moment the whole city goes quiet.'},
+    {t:['clara','jo'].includes(id)?'“I mean to ask you to marry me.”':'“I mean to ask your family for your hand.”',req:()=>w.aff>=14&&w.dates>=2,e:0,fx:()=>{S.flags.propose=id},r:'She goes very still. Then: “Then ask.”'}]});
 }
 function afterCasual(id){const w=S.women[id];if(w.canAsk){w.canAsk=false;schedule(id)}else closeOv()}
 
@@ -1895,7 +1912,7 @@ function proposal(id){
      {t:'Ask him plainly for her hand.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"You say it straight, without a tremor. He respects that."},
      {t:'Make a speech about devotion.',chk:['cha',13],e:1,fx:()=>{S.flags.pCheck=true},r:"Somehow, the words come out right."},
      {t:'Mumble something about the weather.',e:-2,f:-1,r:"Heinrich stares at you. Greta, in the doorway, covers her face."},
-     {t:'Look to Greta to speak for you.',e:-1,r:"“He's asking for me, Papa,” she says. “And I'm saying yes. Your turn.”"}]}]
+     {t:'Look to Greta to speak for you.',e:-1,r:"“He's asking for me, Papa,” she says. “He can manage the rest himself.”"}]}]
   :[
    {txt:"The Quinns' kitchen in Bridgeport: eight chairs, three rooms, everyone watching you. Mrs. Quinn folds her hands. “And what are your prospects?”",opts:[
      {t:`Show her your savings: ${fmt(worth())}.`,f:worth()>=40?3:-2,r:worth()>=40?"Mrs. Quinn sits back, satisfied.":"Her lips thin. “I see.”"},
@@ -1907,8 +1924,8 @@ function proposal(id){
      {t:'“I’d convert, for her.”',f:1,r:"“Would you now.”"},
      {t:'“Does it matter?”',f:-3,r:"Silence. Nora closes her eyes."}]},
    {txt:"Nora stands by the window, twisting her lace collar. Everyone looks at you.",opts:[
-     {t:'Go down on one knee, there in the kitchen.',chk:['ner',12],e:2,fx:()=>{S.flags.pCheck=true},r:"Her little sisters shriek. Nora bursts into tears — the good kind."},
-     {t:'Ask her quietly, just for her.',e:1,r:"“Of course,” she whispers. “Of course, you fool.”"},
+     {t:'Go down on one knee, there in the kitchen.',chk:['ner',12],e:2,fx:()=>{S.flags.pCheck=true},r:"Her little sisters shriek. Nora puts both hands over her mouth."},
+     {t:'Ask her quietly, just for her.',e:1,r:"The room goes quiet. She looks at nobody but you."},
      {t:'Ask her father instead of her.',e:-2,r:"Nora's chin comes up. “I'm standing right here.”"}]}];
   st.push(()=>{
     const score=w.aff+w.fam*2+(S.flags.pCheck?3:0)-Math.max(0,age()-28);

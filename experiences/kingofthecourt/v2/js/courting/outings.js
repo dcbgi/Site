@@ -16,7 +16,7 @@ const PREF={greta:{park:2,dance:3,show:1,ice:0,races:0,lecture:-2,opera:-2,dawn:
  clara:{lecture:3,dig:3,park:1,opera:1,show:-1,dance:-1,ice:0,races:-2,dawn:1},
  eleanor:{races:3,park:2,dance:2,show:1,dig:1,lecture:0,opera:-1,ice:0,dawn:2},
  vivienne:{dawn:3,opera:1,lecture:1,park:0,show:-2,dance:-3,races:-1,ice:-1,dig:-1}};
-const TOPICS={greta:()=>G_TOPICS,nora:()=>N_TOPICS,clara:()=>C_TOPICS,eleanor:()=>E_TOPICS.slice(0,4),vivienne:()=>V_TOPICS.slice(0,3)};
+const TOPICS={greta:()=>G_TOPICS,nora:()=>N_TOPICS,clara:()=>C_TOPICS,eleanor:()=>E_TOPICS,vivienne:()=>V_TOPICS};
 const FARE=v=>['park','dig','dawn'].includes(v)?0:.1;const vcost=v=>VENUES[v].c+FARE(v);
 const outSlots=()=>Object.entries(VENUES).map(([v,x])=>({wd:x.wd,blk:x.blk,kind:'out',venue:v,label:`${WD[x.wd]} ${BL[x.blk].toLowerCase()} — ${x.l} · ${vcost(v)?fmt(vcost(v))+(FARE(v)?' incl. cable car':''):'free'}`}));
 function genericOut(id,venue){
@@ -31,8 +31,8 @@ function genericOut(id,venue){
     {t:'Make sure she’s having a good time.',e:pv+1,r:pv>=1?'She is.':'She appreciates the effort, at least.'},
     {t:'Make the whole outing about her.',chk:['cha',12],e:pv+2,r:'For a while she forgets where she is.'},
     {t:'Talk about yourself.',e:pv-1,r:'She listens. Mostly.'},
-    {t:pv<0?'Suggest you leave early.':'Stay till the very end.',e:pv<0?1:pv,r:pv<0?'“Oh, thank heavens.”':'Neither of you wants it to end.'}]});
-  st.push(()=>pickTopic(id,TOPICS[id]()));
+    {t:pv<0?'Suggest you leave early.':'Stay till the very end.',e:pv<0?1:pv,r:pv<0?'“Oh, thank heavens.” You talk on the way home instead.':'Neither of you wants it to end.'}]});
+  st.push(()=>pickTopic(id,TOPICS[id](),venue));
   st.push(giftStage(id),partStage(id));
   return st;
 }

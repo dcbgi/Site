@@ -1,21 +1,21 @@
 /* ---------- Eleanor ---------- */
 const E_TOPICS=[
- {learn:["travel","Reads travel books constantly. Wants to see the whole world."],txt:"She's on a bench with a dog-eared travel book, bicycle propped beside her.",opts:[
+ {out:"A dog-eared travel book is sticking out of Eleanor's bag. She sees you looking. “I was up half the night with it.”",learn:["travel","Reads travel books constantly. Wants to see the whole world."],txt:"She's on a bench with a dog-eared travel book.",opts:[
    {t:'“Where would you go first?”',e:1,r:"“Cairo. Then Constantinople. Then everywhere.”"},
-   {t:'Talk about the pyramids as if you’d read everything.',chk:['acu',12],e:1.5,r:"She closes the book. “Go on.” You talk for an hour."},
-   {t:'“Travel’s dangerous for a woman.”',e:-1,r:"“So is boredom.” She goes back to her book."},
+   {t:'Talk about the pyramids as if you’d read everything.',chk:['acu',12],e:1.5,r:"She forgets the book entirely. “Go on.”"},
+   {t:'“Travel’s dangerous for a woman.”',e:-1,r:"“So is boredom.” She turns away."},
    {t:'“I’ve never left Illinois.”',e:1,r:"“Then we're both prisoners.”"}]},
- {learn:["handy","Not afraid of grease. Fixes her own bicycle."],txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
+ {when:w=>season()!==3,learn:["handy","Not afraid of grease. Fixes her own bicycle."],txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
    {t:'Help her get it back on.',chk:['mig',10],e:1,r:"It goes on with a clank. She high-fives you with a greasy hand."},
    {t:'Take it from her and fix it yourself.',e:-1,r:"“I was doing that.” She takes it back."},
    {t:'Hand her your handkerchief.',e:1,r:"She ruins it cheerfully."},
    {t:'“You’re getting grease everywhere.”',e:0,r:"“That's what it's for.”"}]},
- {learn:["mother","Her mother wants her married to old money and plans dinners to make it happen."],txt:"“Mother's planning another dinner,” she groans. “Six courses and a banker's son.”",opts:[
+ {out:1,learn:["mother","Her mother wants her married to old money and plans dinners to make it happen."],txt:"“Mother's planning another dinner,” she groans. “Six courses and a banker's son.”",opts:[
    {t:'“Sounds dreadful.”',e:1,r:"“You have no idea.”"},
    {t:'“A banker’s son sounds like a good catch.”',e:-1,r:"“Then you marry him.”"},
    {t:'“I’ll send a telegram: banker’s son fallen in a hedge.”',chk:['hum',11],e:1.5,r:"She laughs so hard she has to sit down."},
    {t:'“Could I come?”',e:-1,r:"“Mother would have you shot.”"}]},
- {learn:["races","Loves the horse races at Washington Park."],txt:"“Have you ever been to the races at Washington Park?” Her eyes are very bright.",opts:[
+ {out:1,no:["races"],when:w=>!hasNote(w,'bold'),learn:["races","Loves the horse races at Washington Park."],txt:"“Have you ever been to the races at Washington Park?” Her eyes are very bright.",opts:[
    {t:'“Never. Take me.”',e:1,r:"“I might.”"},
    {t:'“I’ve a tip on a horse for Saturday.”',chk:['ner',11],e:1.5,r:"“Tell me EVERYTHING.”"},
    {t:'“Gambling’s a fool’s game.”',e:-1,r:"“Then I'm a fool. A happy one.”"},
@@ -23,13 +23,13 @@ const E_TOPICS=[
  {learn:["vivienne","Knows Vivienne Ashford of Prairie Avenue. Could introduce me at the opera."],txt:"“You'd hate my friend Vivienne Ashford,” she says. “Or she'd hate you. She hates everyone. Prairie Avenue royalty. Sits in the family box at the opera every Wednesday and Saturday like a marble statue.”",opts:[
    {t:'“Introduce me sometime.”',e:0,fx:()=>{S.flags.vivIntro=1},r:"“If you're brave. I'll tell her you're harmless.”"},
    {t:'“She sounds lonely.”',e:1,fx:()=>{S.flags.vivIntro=1},r:"Eleanor looks at you, surprised. “...She is, rather. I'll introduce you. Mention my name at the opera.”"},
-   {t:'“I’m only interested in you.”',chk:['cha',12],e:1.5,r:"She goes pink and pretends to adjust her brakes."},
+   {t:'“I’m only interested in you.”',chk:['cha',12],e:1.5,r:"She goes pink and looks away."},
    {t:'“Never heard of her.”',e:0,r:"“You will.”"}]}
 ];
 function eleanorMeet(){
-  const w=S.women.eleanor;w.met=true;addNote(w,'where','Rides her bicycle in Lincoln Park on Monday, Wednesday and Friday mornings.');
+  const w=S.women.eleanor;w.met=true;addNote(w,'where',(season()===3?'Skates':'Rides her bicycle')+' in Lincoln Park on Monday, Wednesday and Friday mornings.');
   runScene('eleanor',[
-   {learn:["bicycle","Rides a safety bicycle, far too fast. Laughs at her own crashes."],txt:season()===3?"A young woman comes flying across the frozen pond on skates, far too fast, misses a child, and crashes straight into you. You both go down in the snow.":"A young woman on a safety bicycle comes tearing down the path far too fast, swerves to miss a dog, and goes straight into the hedge beside you.",opts:[
+   {learn:season()===3?["skates","Skates far too fast. Laughs at her own crashes."]:["bicycle","Rides a safety bicycle, far too fast. Laughs at her own crashes."],txt:season()===3?"A young woman comes flying across the frozen pond on skates, far too fast, misses a child, and crashes straight into you. You both go down in the snow.":"A young woman on a safety bicycle comes tearing down the path far too fast, swerves to miss a dog, and goes straight into the hedge beside you.",opts:[
      {t:'Help her up.',e:1,r:"“Thank you. I'm fine. Mostly.”"},
      {t:season()===3?'Pick her up and check her skates.':'Lift the bicycle out and check the chain.',chk:['mig',10],e:1,r:"“Oh, you're useful,” she says, delighted."},
      {t:'Laugh.',e:1,r:"“It's not funny!” She's laughing harder than you are."},
@@ -41,13 +41,13 @@ function eleanorMeet(){
      {t:'“Price — as in Price Dry Goods?”',e:0,r:"“The very same. Please don't be impressed.”"}]},
    {txt:"She brushes off her skirt. “Well. I'd better go before someone recognizes me.”",opts:[
      {t:'“Might I call on you properly?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Properly! Leave your card with Mother, then. Good luck.”":"“Let's see if you survive another crash first.”"},
-     {t:'“Until next time.”',e:0,r:"She's already pedaling off."}]}
+     {t:'“Until next time.”',e:0,r:season()===3?"She's already skating off.":"She's already pedaling off."}]}
   ],()=>afterCasual('eleanor'));
 }
 function eleanorRepeat(){
-  const pool=E_TOPICS.filter((t,i)=>i!==4||(liking('eleanor')>=TUNING.unlock.level8&&S.roster.includes('vivienne')));
+  const pool=E_TOPICS.filter((t,i)=>i!==4||(liking('eleanor')>=TUNING.unlock.level8&&S.roster.includes('vivienne')&&!S.women.vivienne.met&&!S.flags.vivIntro));
   runScene('eleanor',[pickTopic('eleanor',pool),{txt:"She checks her watch. “I'm due home before Mother notices.”",opts:[
-    {t:'“May I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Leave your card. Mother decides.”":"“Ask me again when I'm not late.”"},
+    {t:askLine('eleanor','“May I call on you?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card. Mother decides.”":"“Ask me again when I'm not late.”"},
     {t:'“Go — I’ll see you here.”',e:0,r:"She waves without looking back."}]}],()=>afterCasual('eleanor'));
 }
 function eleanorDate(d){
@@ -79,6 +79,6 @@ function eleanorDate(d){
      {t:'“Take me with you.”',e:1.5,r:"She stares at you. Then she laughs, and doesn't say no."},
      {t:'“Your father would be furious.”',e:-1,r:"“That's rather the point.”"},
      {t:'“Don’t go.”',e:-1,r:"“Give me a reason.”"},
-     {t:'“That’s wonderful.”',e:1,r:"“You don't think I'm mad?”"}]}:E_TOPICS[0],
+     {t:'“That’s wonderful.”',e:1,r:"“You don't think I'm mad?”"}]}:pickTopic('eleanor',E_TOPICS,'races'),
    giftStage('eleanor'),partStage('eleanor')];
 }

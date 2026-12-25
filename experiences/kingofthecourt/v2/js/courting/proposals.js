@@ -27,7 +27,7 @@ const PROP={
     {t:'Flatter her.',f:-1,r:"“Please. I've been flattered by dukes.”"},
     {t:'“I love your daughter.”',e:1,f:-1,r:"Mrs. Ashford looks at you as if you'd tracked mud in."}]},
   {txt:"Vivienne stands by the window. She has taken off her gloves.",opts:[
-    {t:'Ask her, not her mother.',chk:['cha',13],e:1.5,fx:()=>{S.flags.pCheck=true},r:"“Yes,” she says, before her mother can open her mouth."},
+    {t:'Ask her, not her mother.',chk:['cha',13],e:1.5,fx:()=>{S.flags.pCheck=true},r:"“Thank you,” she says, before her mother can open her mouth. “No one else has.”"},
     {t:'Promise her the lakefront at dawn, every morning.',req:()=>hasNote(w,'dawn'),e:1.5,r:"Her composure breaks completely, for just a moment."},
     {t:'Wait for her mother’s verdict.',e:-1,r:"Vivienne's face closes."}]}]
 };

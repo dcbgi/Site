@@ -10,21 +10,21 @@ const H_TOPICS=[
    {t:'“You reckon right.”',e:1,r:"She looks delighted, like a student who got the answer."},
    {t:'Call out the coal man’s crooked scale.',chk:['ner',11],e:1.5,r:"The coal man adds four pounds, sulking. Hannah nods at you like a sheriff to her deputy."},
    {t:'“Where did you learn your English?”',e:1,r:"“Deadwood Dick. Volumes one to eleven. Twelve is coming in the post.”"}]},
- {learn:["bread","Thinks American bread is “like eating a pillow.” Except the German bakery's, which is “acceptable.”"],txt:"She's eating a roll with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",opts:[
+ {out:"You've each bought a roll. Hannah eats hers with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",learn:["bread","Thinks American bread is “like eating a pillow.” Except the German bakery's, which is “acceptable.”"],txt:"She's eating a roll with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",opts:[
    {t:'Defend American bread.',e:-1,r:"She argues for five minutes, in two languages, and wins."},
    {t:'“What’s Swedish bread like?”',e:1,r:"She describes rye crispbread with the longing of an exile."},
    {t:'Agree completely.',e:1,r:"“Good. You have sense.”"},
    {t:'Offer her a bite of yours.',chk:['cha',11],e:1,r:"She tastes it, considers, and pronounces it “not terrible.” High praise."}]},
- {when:w=>likes(w,'level6'),learn:["letter","Carries a letter she reads and refolds and never answers."],txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast.",opts:[
+ {out:"You turn back to her and find her reading a letter. When she sees you she folds it away very fast.",when:w=>likes(w,'level6')&&!hasNote(w,'minnesota'),learn:["letter","Carries a letter she reads and refolds and never answers."],txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast.",opts:[
    {t:'Ask what it is.',e:-1,r:"“Nothing. From home.”"},
    {t:'Say nothing. Sit beside her.',e:1,r:"After a while she sighs, and doesn't put the letter away again."},
-   {t:'“Bad news?”',chk:['cha',13],e:1.5,note:['minnesota','Her father has promised her, by letter, to a farmer in Minnesota she has never met. She is meant to go in the spring.'],r:"She stares at the lake a long time. “My father has found me a husband. In Minnesota. By post.” She laughs, not happily."},
+   {t:'“Bad news?”',chk:['cha',13],e:1.5,note:['minnesota','Her father has promised her, by letter, to a farmer in Minnesota she has never met. She is meant to go in the spring.'],r:"She stares at nothing for a long time. “My father has found me a husband. In Minnesota. By post.” She laughs, not happily."},
    {t:'“Read it to me?”',e:-1,r:"She looks at you as if you'd asked to read her diary."}]},
- {learn:["roof","Fixed her uncle’s roof herself. Good with tools. Wants to build things."],txt:"Her knuckles are skinned raw. “The roof,” she explains. “Uncle Lars is too old and too proud. So I fixed it.”",opts:[
+ {out:1,learn:["roof","Fixed her uncle’s roof herself. Good with tools. Wants to build things."],txt:"Her knuckles are skinned raw. “The roof,” she explains. “Uncle Lars is too old and too proud. So I fixed it.”",opts:[
    {t:'“You fixed a roof?”',e:-1,r:"“With a hammer. Like a person.”"},
    {t:'“Show me sometime.”',e:1,r:"“If you hold the ladder and do not talk.”"},
    {t:'“Ever thought of building houses?”',e:1.5,note:['build','Wants to build houses. Lit up when I asked.'],r:"She looks at you as if you've read her mind, and is suspicious of it."},
-   {t:'Offer to carry her coal sacks home.',chk:['mig',11],e:0,r:"She lets you carry one. She carries three."}]}
+   {here:1,t:'Offer to carry her coal sacks home.',chk:['mig',11],e:0,r:"She lets you carry one. She carries three."}]}
 ];
 function hannahMeet(){
   const w=S.women.hannah;w.met=true;addNote(w,'where','Buys coal for her uncle at the coal yard, Tuesday and Thursday mornings.');
@@ -68,11 +68,11 @@ function hannahDate(d){
      {t:'Ask her which horse will win.',e:1,fx:()=>{if(rnd()<.6)toast('Her horse wins. She is unbearable about it for an hour.')},r:"She points without hesitation. “That one. Good legs. Stupid face, but good legs.”"},
      {t:'Stand quietly with her at the rail.',e:1,r:"She leans on your arm without seeming to notice."},
      {t:'Talk over her muttering.',e:-1,r:"She stops muttering. She stops talking at all."},
-     {t:'Bet a dollar on the long shot.',chk:['ner',11],e:1,r:"“Stupid face AND bad legs,” she says. She's right."}]},
+     {t:'Bet a dollar on the long shot.',chk:['ner',11],e:1,r:"“Stupid face. Bad legs,” she says. She's right."}]},
    ()=>hasNote(w,'minnesota')&&!S.flags.hMinn?{txt:"“The farmer in Minnesota wrote again,” she says. “He sent a photograph.” She shows you. “He looks like a potato.”",opts:[
      {t:'“Don’t go.”',e:1.5,fx:()=>{S.flags.hMinn=1},r:"She doesn't answer. She tears the photograph in two, very carefully."},
      {t:'“Potatoes can be very nice.”',e:1,fx:()=>{S.flags.hMinn=1},r:"She laughs so hard she has to sit down on the grass."},
      {t:'“You should honor your father’s wishes.”',e:-1,fx:()=>{S.flags.hMinn=1},r:"“Then you are no help at all.”"},
-     {t:'“What do you want?”',e:1.5,fx:()=>{S.flags.hMinn=1},note:['stay','She doesn’t want Minnesota. She wants to stay, and build things.'],r:"No one has asked her that. “To stay,” she says slowly. “To build things. Houses. Here.”"}]}:pickTopic('hannah',H_TOPICS),
+     {t:'“What do you want?”',e:1.5,fx:()=>{S.flags.hMinn=1},note:['stay','She doesn’t want Minnesota. She wants to stay, and build things.'],r:"No one has asked her that. “To stay,” she says slowly. “To build things. Houses. Here.”"}]}:pickTopic('hannah',H_TOPICS,'races'),
    giftStage('hannah'),partStage('hannah')];
 }

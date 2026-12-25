@@ -1,26 +1,26 @@
 /* ---------- Addie ---------- */
 const A_TOPICS=[
- {learn:["foolsbook","Keeps a little red book of foolish things men say to her. Reads from it aloud."],txt:"She's writing in a small red book, smiling grimly. “The Book of Fools,” she says. “Today's entry: a man told me I was ‘very well-spoken.’ He meant it as a compliment.”",opts:[
+ {out:1,no:["dawn"],learn:["foolsbook","Keeps a little red book of foolish things men say to her. Reads from it aloud."],txt:"She's writing in a small red book, smiling grimly. “The Book of Fools,” she says. “Today's entry: a man told me I was ‘very well-spoken.’ He meant it as a compliment.”",opts:[
    {t:'Laugh.',e:1,r:"“It's the only way to survive them.”"},
    {t:'“What’s wrong with that?”',e:-1,r:"She writes something down. You suspect it's you."},
    {t:'“Please tell me I’m not in there.”',chk:['hum',12],e:1.5,r:"“Not yet,” she says sweetly. “The day is young.”"},
    {t:'Ask to hear more entries.',e:1,r:"She reads you six. You can't breathe for laughing."}]},
- {when:w=>likes(w,'level6'),learn:["calm","Calm and quick when someone's hurt. Knows exactly what to do."],txt:"A child falls on the bank steps and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",opts:[
+ {out:"A child trips and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",no:["dawn"],when:w=>likes(w,'level6')&&!hasNote(w,'medicine'),learn:["calm","Calm and quick when someone's hurt. Knows exactly what to do."],txt:"A child falls on the bank steps and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",opts:[
    {t:'Help hold the child still.',e:1,r:"“Good. Gentle. Just like that.”"},
    {t:'“You’ve done that before.”',e:1,r:"“Once or twice.” She doesn't look up."},
    {t:'Ask where she learned that.',chk:['acu',12],e:1.5,note:['medicine','Wants to be a doctor. Reads her late brother’s anatomy books at night. Her father doesn’t know.'],r:"A pause. “My brother's old anatomy books. I want to be a doctor.” She looks at you like she's daring you to laugh."},
    {t:'Stand back out of the way.',e:0,r:"She manages perfectly well without you."}]},
- {learn:["croquet","Plays croquet ferociously. Has broken a mallet."],txt:"“Do you play croquet?” she asks. “Be honest. I've broken a mallet.”",opts:[
+ {out:1,when:w=>!hasNote(w,'croquetdate'),learn:["croquet","Plays croquet ferociously. Has broken a mallet."],txt:"“Do you play croquet?” she asks. “Be honest. I've broken a mallet.”",opts:[
    {t:'“I’m unbeatable.”',chk:['ner',11],e:1,r:"“We'll see about that.” A dangerous smile."},
    {t:'“Never played.”',e:1,r:"“Good. You'll lose with dignity.”"},
    {t:'“Croquet is for children.”',e:-1,r:"“Then you'll have no trouble beating me.”"},
-   {t:'“I’d let you win.”',e:-1,r:"“If you ever do that, you go in the book.”"}]},
- {learn:["music","Sings in her church choir. Hums constantly without noticing."],txt:"She's humming something intricate under her breath while she waits. Church music, maybe.",opts:[
+   {t:'“I’d let you win.”',e:-1,r:w=>hasNote(w,'foolsbook')?"“If you ever do that, you go in the book.”":"“I keep a book of foolish things men say. If you ever do that, you go in it.”"}]},
+ {out:"She's humming something intricate under her breath without noticing. Church music, maybe.",learn:["music","Sings in her church choir. Hums constantly without noticing."],txt:"She's humming something intricate under her breath while she waits. Church music, maybe.",opts:[
    {t:'Hum along.',e:1,r:"She glances at you, amused, and harmonizes."},
    {t:'Ask what it is.',e:1,r:"“Bach. We're doing it on Sunday. Our tenors are a disgrace.”"},
    {t:'Name the piece.',chk:['acu',12],e:1.5,r:"She stops. “Well. Aren't you full of surprises.”"},
    {t:'“You’re humming rather loudly.”',e:-1,r:"“Am I?” She stops, and doesn't start again."}]},
- {when:w=>likes(w,'level5'),learn:["stares","People stare when we walk together. She watches how I handle it."],txt:"As you walk her to the corner, a man on the sidewalk stares at the two of you and mutters something ugly.",opts:[
+ {out:"As the two of you walk, a man on the sidewalk stares and mutters something ugly.",no:["dawn", "dig"],when:w=>likes(w,'level5'),learn:["stares","People stare when we walk together. She watches how I handle it."],txt:"As you walk her to the corner, a man on the sidewalk stares at the two of you and mutters something ugly.",opts:[
    {t:'Say something back to him.',chk:['ner',12],e:1,r:"She puts a hand on your arm. “Not worth it. But thank you.”"},
    {t:'Keep walking. Keep talking to her.',e:1.5,r:"She lets out a breath. “Good. That's exactly right.”"},
    {t:'Let go of her arm.',e:-1,r:"She notices. She says nothing at all."},
@@ -66,13 +66,13 @@ function addieDate(d){
   return [
    {learn:["croquetdate","Brought croquet mallets to Lincoln Park. Plays to destroy."],txt:"She has brought croquet mallets to Lincoln Park. Of course she has.",opts:[
      {t:'Play to win.',chk:['acu',11],e:1.5,r:"You lose narrowly. She's thrilled you made her work for it."},
-     {t:'Let her win.',e:-1,note:['letwin','Hates being let win. Threatened to put me in the Book of Fools.'],r:"“The book,” she says darkly. “You're going in the book.”"},
+     {t:'Let her win.',e:-1,note:['letwin','Hates being let win. Threatened to put me in the Book of Fools.'],r:w=>hasNote(w,'foolsbook')?"“The book,” she says darkly. “You're going in the book.”":"“I keep a Book of Fools,” she says darkly. “You're going in it.”"},
      {t:'Cheat, obviously.',chk:['ner',12],e:1,r:"She catches you, and laughs so hard she has to lean on her mallet."},
      {t:'Complain about the rules.',e:-1,r:"She explains them again, slower, with relish."}]},
    ()=>hasNote(w,'medicine')&&!S.flags.aMed?{txt:"“There's a women's medical college in the city,” she says. “They'd take me. I'd need money, and Father's blessing, and courage. I have one of the three.”",opts:[
      {t:'“Which one?”',e:1,fx:()=>{S.flags.aMed=1},r:"“Courage,” she says. “Obviously.”"},
      {t:'“I’ll help you with the money.”',e:1.5,fx:()=>{S.flags.aMed=1},r:"“I didn't ask you for that.” But she's smiling."},
-     {t:'“Doctoring is hard work for a wife.”',e:-1,fx:()=>{S.flags.aMed=1},r:"She takes out the red book. She doesn't even pretend to hide it."},
-     {t:'“Talk to your father. I’ll stand with you.”',chk:['cha',12],e:1.5,fx:()=>{S.flags.aMed=1},r:"She takes your hand on a public path, and doesn't care who sees."}]}:pickTopic('addie',A_TOPICS),
+     {t:'“Doctoring is hard work for a wife.”',e:-1,fx:()=>{S.flags.aMed=1},r:w=>hasNote(w,'foolsbook')?"She takes out the red book. She doesn't even pretend to hide it.":"She takes out a little red book and writes that down. “I collect foolish remarks,” she says."},
+     {t:'“Talk to your father. I’ll stand with you.”',chk:['cha',12],e:1.5,fx:()=>{S.flags.aMed=1},r:"She takes your hand on a public path, and doesn't care who sees."}]}:pickTopic('addie',A_TOPICS,'park'),
    giftStage('addie'),partStage('addie')];
 }

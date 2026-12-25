@@ -1,28 +1,28 @@
 /* ---------- Isabel ---------- */
 const I_TOPICS=[
- {learn:["blunt","Asks startlingly blunt questions. Means nothing by it."],txt:"“How much do you weigh?” she asks, by way of good morning.",opts:[
+ {out:1,learn:["blunt","Asks startlingly blunt questions. Means nothing by it."],txt:"“How much do you weigh?” she asks, out of nowhere.",opts:[
    {t:'Answer honestly.',e:1,r:"She nods, as if filing it away."},
    {t:'“That’s a rude question.”',e:-1,r:"“Is it?” She genuinely wants to know."},
    {t:'“Less than Ezekiel.”',chk:['hum',11],e:1.5,r:"A smile. A real one. Rare as a comet."},
    {t:'Ask her the same.',e:1,r:"She tells you, exactly, without blinking."}]},
- {learn:["letters","Says ten words in person, then writes long, funny letters."],txt:"She hands you a folded note and rides off without a word. Inside are two pages, sharp and very funny, about everyone she saw at a ball last night.",opts:[
-   {t:'Write back, matching her wit.',chk:['hum',12],e:1.5,r:"Next Sunday she hands you three pages."},
-   {t:'Tell her next week how much you loved it.',e:1,r:"She goes faintly pink and studies her horse's mane."},
-   {t:'Never mention it.',e:-1,r:"No more notes come."},
-   {t:'“Why not just say it?”',e:0,r:"Next week: one line. “Saying is hard. Writing is easy.”"}]},
- {when:w=>likes(w,'level6'),learn:["three","Has refused three proposals. Her father has given her one more season."],txt:"“Three men have proposed,” she says. “I said no to all three. Father gives me until winter.”",opts:[
+ {out:1,learn:["letters","Says ten words in person, then writes long, funny letters."],txt:"She hands you a folded note and looks the other way. Inside are two pages, sharp and very funny, about everyone she saw at a ball last night.",opts:[
+   {t:'Write back, matching her wit.',chk:['hum',12],e:1.5,r:"You scribble it on the back. She reads it twice and puts it in her pocket."},
+   {t:'Tell her how much you loved it.',e:1,r:"She goes faintly pink and studies her gloves."},
+   {t:'Hand it back without a word.',e:-1,r:"“Oh,” she says, and puts it away."},
+   {t:'“Why not just say it?”',e:0,r:"“Saying is hard. Writing is easy.”"}]},
+ {out:1,when:w=>likes(w,'level6'),learn:["three","Has refused three proposals. Her father has given her one more season."],txt:"“Three men have proposed,” she says. “I said no to all three. Father gives me one more season.”",opts:[
    {t:'“Why no?”',e:1,r:"“They talked too much.”"},
    {t:'“I’m sure the fourth will be lucky.”',e:-1,r:"“I'm not.”"},
    {t:'“I’ll try not to talk too much.”',chk:['cha',12],e:1.5,r:"She looks at you. “You're doing well so far.”"},
    {t:'Say nothing.',e:1,r:"She seems to find this the best answer."}]},
- {learn:["stables","Hates ballrooms and crowds. Hides in the stables at her own parties."],txt:"“There's a ball tonight,” she says, as if announcing a funeral. “I will hide in the stables.”",opts:[
-   {t:'“I’ll bring sandwiches.”',e:1.5,r:"She actually laughs. Ezekiel startles."},
+ {out:1,learn:["stables","Hates ballrooms and crowds. Hides in the stables at her own parties."],txt:"“There's a ball tomorrow,” she says, as if announcing a funeral. “I will hide in the stables.”",opts:[
+   {t:'“I’ll bring sandwiches.”',e:1.5,r:"She actually laughs. It startles both of you."},
    {t:'“Balls are fun.”',e:-1,r:"“For whom.”"},
    {t:'“Save me a stall.”',chk:['hum',11],e:1,r:"“The one next to Ezekiel. He snores.”"},
    {t:'“Why do you hate them?”',e:1,r:"“Everyone talks. No one says anything.”"}]},
- {when:w=>likes(w,'level10'),learn:["kentucky","Inherits her grandmother's money at twenty-five, but only if she's still unmarried. She wants a horse farm in Kentucky."],txt:"“Grandmother left me money,” she says suddenly. “At twenty-five. If I'm unmarried. Then: Kentucky. Horses. No balls.” She looks at you. “Twenty-five is in eight months.”",opts:[
+ {out:1,when:w=>likes(w,'level10')&&!hasNote(w,'kentucky'),learn:["kentucky","Inherits her grandmother's money at twenty-five, but only if she's still unmarried. She wants a horse farm in Kentucky."],txt:"“Grandmother left me money,” she says suddenly. “At twenty-five. If I'm unmarried. Then: Kentucky. Horses. No balls.” She looks at you. “Twenty-five is in eight months.”",opts:[
    {t:'“Then wait.”',e:1.5,r:"Isabel looks at you as if you'd done something astonishing."},
-   {t:'“Marry me and you won’t need it.”',e:-1,r:"She turns Ezekiel and rides away without a word."},
+   {t:'“Marry me and you won’t need it.”',e:-1,r:"She looks away, and doesn't say another word about it."},
    {t:'“Take me to Kentucky.”',chk:['ner',13],e:1.5,r:"A long silence. “Can you muck out a stall?”"},
    {t:'“That’s a long time.”',e:0,r:"“It is.”"}]}
 ];
@@ -34,10 +34,10 @@ function isabelMeet(){
      {t:'Pat the horse’s nose.',e:1,r:"The horse tolerates it. So does she."},
      {t:'Step back, nervous.',e:-1,r:"The horse snorts. So, nearly, does she."},
      {t:'Say something knowing about his conformation.',chk:['acu',11],e:1,r:"Her eyes flick to you for the first time."}]},
-   {learn:["silence","Says very little. Doesn't mind silence at all."],txt:"“Ezekiel likes you,” she says. Then nothing. The silence goes on.",opts:[
+   {learn:["silence","Says very little. Doesn't mind silence at all."],txt:"“This is Ezekiel,” she says. Then nothing. The silence goes on.",opts:[
      {t:'Fill the silence with chatter.',e:-1,r:"She waits politely for you to finish."},
      {t:'Say nothing. Let the silence be.',e:1.5,r:"It's oddly comfortable. Ezekiel grazes."},
-     {t:'“And you?”',chk:['ner',12],e:1,r:"“Undecided.”"},
+     {t:'“Does he like me?”',chk:['ner',12],e:1,r:"“He's undecided.” A pause. “So am I.”"},
      {t:'Introduce yourself.',e:1,r:"“Isabel Crane.” Nothing more."}]},
    {txt:"She gathers the reins.",opts:[
      {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Prairie Avenue. The Crane house. Father will be rude. Come anyway.”":"“No.” A pause. “Not yet.”"},

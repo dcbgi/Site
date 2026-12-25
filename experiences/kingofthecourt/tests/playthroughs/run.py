@@ -55,13 +55,13 @@ class Bot:
         good = []
         for o in opts:
             t = o['t']
-            if 'ask your family for your hand' in t and not want_prop: continue
+            if ('ask your family for your hand' in t or 'ask you to marry me' in t) and not want_prop: continue
             if 'Leave' in t and len(opts) > 1 and 'hat' not in t: pass
             good.append(o)
         if not good: good = opts
         for o in good:
-            if want_prop and 'ask your family for your hand' in o['t']: return o['i']
-        for key in ('Give her', 'May I call', 'Take her hand'):
+            if want_prop and ('ask your family for your hand' in o['t'] or 'ask you to marry me' in o['t']): return o['i']
+        for key in ('Give her', 'May I call', 'Will you come out with me', 'Take her hand'):
             for o in good:
                 if key in o['t'] and 'Keep it' not in o['t']: return o['i']
         sk = self.E('JSON.stringify(Object.fromEntries(Object.entries(SK).map(([k,v])=>[v,sk(k)])))')

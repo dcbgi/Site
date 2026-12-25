@@ -5,13 +5,13 @@ const C_TOPICS=[
    {t:'Hold her notebook out of the spray.',e:1,r:"“Thank you.” She doesn't look up, but she means it."},
    {t:'Identify it before she does.',chk:['acu',12],e:1.5,r:"She stares at you. “That's... correct. Annoyingly.”"},
    {t:'“Isn’t this all a bit dull?”',e:-1,r:"She turns back to her rock. The conversation is over."}]},
- {learn:["debate","Loves a good argument. Cannot stand being told what women can do."],txt:"She's reading a newspaper, frowning. “Listen to this. A professor says women's brains are too small for mathematics.”",opts:[
+ {out:"“There was a professor in the paper this morning,” Clara says, frowning. “He says women's brains are too small for mathematics.”",learn:["debate","Loves a good argument. Cannot stand being told what women can do."],txt:"She's reading a newspaper, frowning. “Listen to this. A professor says women's brains are too small for mathematics.”",opts:[
    {t:'“He’s an idiot.”',e:1,r:"“A tenured idiot. The worst kind.”"},
-   {t:'“So prove him wrong.”',e:1,r:"“I intend to.” She folds the paper with a snap."},
+   {t:'“So prove him wrong.”',e:1,r:"“I intend to.” Her chin goes up."},
    {t:'Argue the professor’s side, just to see what she does.',chk:['acu',12],e:1.5,note:['devil','Loves it when I argue the other side just for sport. She wins, but she loves it.'],r:"She demolishes you in four sentences, and she's grinning the whole time."},
-   {t:'“Well — he is a professor.”',e:-1,r:"“And you are a fool. Good afternoon.”"}]},
- {learn:["hale","Talked very knowledgeably about a newspaper article by someone called C. W. Hale."],txt:"She mentions an article in the morning paper on the new electric lights, by a C. W. Hale. She knows it nearly word for word.",opts:[
-   {t:'“You wrote that, didn’t you.”',chk:['acu',13],e:1.5,note:['secret','She writes newspaper articles under the pen name C. W. Hale. I must keep it secret.'],r:"She goes white, then pink. “If you tell a soul, I will drown you in this lake.” She is almost smiling."},
+   {t:'“Well — he is a professor.”',e:-1,r:"“And you are a fool.”"}]},
+ {out:1,when:w=>!hasNote(w,'secret'),learn:["hale","Talked very knowledgeably about a newspaper article by someone called C. W. Hale."],txt:"She mentions an article in the morning paper on the new electric lights, by a C. W. Hale. She knows it nearly word for word.",opts:[
+   {t:'“You wrote that, didn’t you.”',chk:['acu',13],e:1.5,note:['secret','She writes newspaper articles under the pen name C. W. Hale. I must keep it secret.'],r:"She goes white, then pink. “If you tell a soul, I will drown you in the lake.” She is almost smiling."},
    {t:'“Sounds like a clever man.”',e:1,r:"Her mouth twitches strangely. “Yes. Very clever.”"},
    {t:'“I skip the science pages.”',e:-1,r:"“Of course you do.”"},
    {t:'“You should write for the papers yourself.”',e:1,r:"She looks at you sharply. “...Perhaps I should.”"}]},
@@ -20,11 +20,11 @@ const C_TOPICS=[
    {t:'Laugh.',e:-1,r:"“Thank you. Very helpful.” She's already wading in."},
    {t:'Hold her notebook while she fetches it.',e:1,r:"She hands it to you without hesitation. That seems to mean something."},
    {t:'“Let me get that for you, miss.”',e:0,r:"She's already in the water. “I am perfectly capable.”"}]},
- {learn:["dismiss","Married women can't teach. Even courting puts her position at risk."],txt:"She's quiet today. “Mrs. Abernathy says a teacher who keeps company with a man is courting dismissal.”",opts:[
+ {out:1,learn:["dismiss","Married women can't teach. Even courting puts her position at risk."],txt:"She's quiet today. “Mrs. Abernathy says a teacher who keeps company with a man is courting dismissal.”",opts:[
    {t:'“Then I’ll be discreet.”',e:1,r:"“Discreet.” She considers you. “Yes. All right.”"},
    {t:'“Would losing it be so bad?”',e:-1,r:"“It's everything I have.” Ice."},
    {t:'“What would you do, if you couldn’t teach?”',e:1,r:"A long pause. “Write,” she says at last, as if confessing."},
-   {t:'Promise she’d never have to give up her work for you.',chk:['cha',12],e:1.5,r:"She looks out at the lake for a long time. “People promise that.” But she doesn't say she disbelieves you."}]}
+   {t:'Promise she’d never have to give up her work for you.',chk:['cha',12],e:1.5,r:"She looks away for a long time. “People promise that.” But she doesn't say she disbelieves you."}]}
 ];
 function claraMeet(){
   const w=S.women.clara;w.met=true;addNote(w,'where','Hunts fossils on the Lincoln Park lakeshore, Saturday afternoons.');
@@ -45,7 +45,7 @@ function claraMeet(){
   ],()=>afterCasual('clara'));
 }
 function claraRepeat(){runScene('clara',[pickTopic('clara',C_TOPICS),{txt:"She closes her notebook. “Well?”",opts:[
-  {t:'“May I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Sunday afternoon. Mrs. Abernathy will be watching.”":"“Not yet. I'm still deciding about you.”"},
+  {t:askLine('clara','“May I call on you?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Sunday afternoon. Mrs. Abernathy will be watching.”":"“Not yet. I'm still deciding about you.”"},
   {t:'“Same time next Saturday?”',e:0,r:"“The rocks aren't going anywhere.”"}]}],()=>afterCasual('clara'))}
 function claraDate(d){
   const w=S.women.clara;

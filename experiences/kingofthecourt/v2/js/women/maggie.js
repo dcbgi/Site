@@ -1,26 +1,26 @@
 /* ---------- Maggie ---------- */
 const M_TOPICS=[
- {learn:["superstition","Wildly superstitious. Salt over the shoulder, never a hat on a table, the lot."],txt:"Someone sets a hat on a table. Maggie snatches it off like it's on fire. “Bad luck! Do you want us all dead by Friday?”",opts:[
+ {out:1,no:["park", "dawn", "dig", "races"],learn:["superstition","Wildly superstitious. Salt over the shoulder, never a hat on a table, the lot."],txt:"Someone sets a hat on a table. Maggie snatches it off like it's on fire. “Bad luck! Do you want us all dead by Friday?”",opts:[
    {t:'Knock on wood for her.',e:1,r:"“Thank you. Finally, a man with sense.”"},
    {t:'Mock the superstition.',e:-1,r:"“Laugh all you like. I'll be at your funeral, smug.”"},
    {t:'Name three more superstitions she hasn’t heard of.',chk:['acu',11],e:1.5,r:"She's appalled and fascinated. “Birds in the house? Oh, God help us.”"},
    {t:'“I’m sure it’s fine.”',e:-1,r:"“That's what they all say, right before.”"}]},
- {learn:["tommy","Has a four-year-old son, Tommy. Her mother minds him on dance nights."],txt:"“Mam's minding Tommy,” she says. “He's four, he bites, and he's the best man I know.”",opts:[
+ {out:1,learn:["tommy","Has a four-year-old son, Tommy. Her mother minds him on dance nights."],txt:"“Mam's minding Tommy,” she says. “He's four, he bites, and he's the best man I know.”",opts:[
    {t:'“Tell me about him.”',e:1,r:"She does, for twenty minutes, and her whole face changes."},
    {t:'“Ah. A child.”',e:-1,r:"Her smile stays where it is, but her eyes don't. “Yes. A child.”"},
    {t:'“Does he dance?”',chk:['cha',11],e:1.5,r:"“Like a drunk bear. It's glorious.”"},
    {t:'“Biting is a fine quality in a man.”',e:1,r:"She laughs out loud. “You'd get along.”"}]},
- {when:w=>likes(w,'level6'),learn:["debts","Her late husband left gambling debts. A collector named Shea still comes around."],txt:"A heavy man in a bowler hat stops at the edge of the floor and tips it at Maggie. Her whole body goes rigid.",opts:[
+ {when:w=>likes(w,'level6')&&!S.flags.shea,learn:["debts","Her late husband left gambling debts. A collector named Shea still comes around."],txt:"A heavy man in a bowler hat stops at the edge of the floor and tips it at Maggie. Her whole body goes rigid.",opts:[
    {t:'“Who’s that?”',e:1,r:"“Shea. My husband left me his friendship. And his debts.”"},
    {t:'Walk over and stare him down.',chk:['ner',13],e:1.5,fx:()=>{S.flags.shea=1},r:"Shea leaves. Maggie watches you come back with an expression you can't read."},
    {t:'Pretend you didn’t see.',e:-1,r:"She notices you pretending."},
    {t:'“Want to leave?”',e:1,r:"“Yes. No. Dance with me so I don't have to look at him.”"}]},
- {learn:["cooking","Cannot cook to save her life, and finds this hilarious."],txt:"“I burned water last night,” she announces. “Actual water. The pot's ruined. Tommy applauded.”",opts:[
+ {out:1,learn:["cooking","Cannot cook to save her life, and finds this hilarious."],txt:"“I burned water last night,” she announces. “Actual water. The pot's ruined. Tommy applauded.”",opts:[
    {t:'Laugh.',e:1,r:"“It's a gift. Not a useful one.”"},
    {t:'“How do you burn water?”',e:1,r:"“Talent. Pure talent.”"},
    {t:'“I could teach you.”',e:1,r:"“You'd be the fourth to try.”"},
    {t:'“A woman ought to know how to cook.”',e:-1,r:"“And a man ought to know when to stop talking.”"}]},
- {learn:["grief","Jokes about being a widow so nobody gets to pity her first."],txt:"“Two years a widow,” she says, “and I've still got all my teeth. Men find that very confusing.”",opts:[
+ {out:1,learn:["grief","Jokes about being a widow so nobody gets to pity her first."],txt:"“Two years a widow,” she says, “and I've still got all my teeth. Men find that very confusing.”",opts:[
    {t:'Laugh.',e:1,r:"She grins. “Good. You can stay.”"},
    {t:'“I’m so sorry for your loss.”',e:-1,r:"“Oh, don't. Please, don't.”"},
    {t:'Match her with a dark joke of your own.',chk:['hum',12],e:1.5,r:"She stares, then cackles. “Oh, you're terrible. Again.”"},
@@ -33,12 +33,12 @@ function maggieMeet(){
      {t:'Cut in, politely.',e:1,r:"The old man hands her over with a bow. “Mind her feet. She doesn't mind yours.”"},
      {t:'Cut in, with a joke for the old man.',chk:['cha',12],e:1.5,r:"The old man roars. So does she."},
      {t:'Wait for the song to end.',e:0,r:"She notices you waiting. She dances one more song, on purpose."},
-     {t:'Remark to a stranger that she’s rather old to dance like that.',e:-1,r:"She was standing right behind you."}]},
+     {t:'Remark to a stranger that she’s rather old to dance like that.',e:-1,r:"The dance has carried her right behind you. She heard."}]},
    {learn:["widow","A widow two years. Says so straight off, before anyone can ask."],txt:"Breathless, she looks you over. “Maggie Doyle. Widow. Before you ask.”",opts:[
      {t:'“I wasn’t going to ask.”',e:1,r:"“Everyone asks.”"},
      {t:'“I’m sorry.”',e:-1,r:"“There it is.”"},
      {t:'“Before I ask what?”',chk:['hum',11],e:1,r:"She laughs. “Oh, I like you. That's a bad sign.”"},
-     {t:'“Dance with me?”',e:1,r:"“I thought you'd never ask.”"}]},
+     {t:'“One more dance?”',e:1,r:"“I thought you'd never ask.”"}]},
    {txt:"The band stops. “I've a son to get home to,” she says.",opts:[
      {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Bridgeport. Sunday. Tommy will inspect you. Bring nothing sticky.”":"“Ask me again after another dance.”"},
      {t:'“Next Wednesday, then.”',e:0,r:"“If my feet survive.”"}]}

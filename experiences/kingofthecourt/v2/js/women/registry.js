@@ -20,12 +20,12 @@ Object.assign(TOPICS,{hannah:()=>H_TOPICS,maggie:()=>M_TOPICS,lillian:()=>L_TOPI
 const DATEFN={hannah:hannahDate,maggie:maggieDate,lillian:lillianDate,addie:addieDate,jo:joDate,isabel:isabelDate};
 const ASKN={hannah:["“Sunday. He will glare. It is how he says hello.”","“Maybe. Later.”"],maggie:["“Sunday. Tommy will inspect you.”","“Another dance first.”"],lillian:["“Oh! Yes! Leave your card with Mother.”","“Perhaps... later?”"],addie:["“Sunday. Mother will feed you. You've been warned.”","“I'm still thinking about it.”"],jo:["“Saturday. After the show. Bring pickles.”","“Come to a few more shows first.”"],isabel:["“Leave a card. Father will be rude.”","“Not yet.”"]};
 function repeatNew(id){const w=S.women[id];runScene(id,[pickTopic(id,TOPICS[id]().filter(t=>!t.when||t.when(w))),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
-  {t:'“May I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?ASKN[id][0]:ASKN[id][1]},
+  {t:askLine(id,'“May I call on you?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?ASKN[id][0]:ASKN[id][1]},
   {t:'Say goodbye for now.',e:0,r:''}]}],()=>afterCasual(id))}
 const MEETFN={hannah:hannahMeet,maggie:maggieMeet,lillian:lillianMeet,addie:addieMeet,jo:joMeet,isabel:isabelMeet};
 Object.assign(PROP,{
  hannah:w=>[
-  {txt:"Uncle Lars sits at the kitchen table, the Minnesota letter in front of him.",opts:[
+  {txt:hasNote(w,'minnesota')?"Uncle Lars sits at the kitchen table, the Minnesota letter in front of him.":"Uncle Lars sits at the kitchen table, a letter in front of him. “Her father has promised her to a farmer in Minnesota,” he says. “By post.”",opts:[
     {t:'“She should choose for herself, sir.”',chk:['ner',12],e:1.5,fx:()=>{S.flags.pCheck=true},r:"Lars looks at Hannah. Hannah looks at Lars. Something passes between them in Swedish without a word."},
     {t:'Say the one Swedish word you know that matters: “Gott.”',req:()=>hasNote(w,'gott'),f:1,r:"Lars laughs out loud. You've never heard him laugh."},
     {t:`Show him your savings: ${fmt(worth())}.`,f:worth()>=25?1:-1,r:worth()>=25?"He nods slowly.":"He shakes his head."},
@@ -60,7 +60,7 @@ Object.assign(PROP,{
     {t:'“Because she’s the best person I know.”',f:1,r:"“She is. I'm glad you know it.”"},
     {t:`Your savings: ${fmt(worth())}.`,f:worth()>=40?1:-1,r:"He waves it off. “Money's the easy part.”"},
     {t:'“Times are changing, sir.”',f:-1,r:"“Not as fast as you think, son.”"}]},
-  {txt:"Addie is in the doorway with her red book. “I'm deciding,” she says, “which book you go in.”",opts:[
+  {txt:hasNote(w,'foolsbook')?"Addie is in the doorway with her red book. “I'm deciding,” she says, “which book you go in.”":"Addie is in the doorway with a little red book. “I write down the foolish things men say to me,” she says. “I'm deciding which book you go in.”",opts:[
     {t:'“Write me in a new one.”',chk:['hum',12],e:1.5,fx:()=>{S.flags.pCheck=true},r:"She closes the red book and doesn't open it again."},
     {t:'“Medical school first, or the wedding first? Or both at once?”',req:()=>hasNote(w,'medicine'),e:1.5,r:"She drops the book."},
     {t:'Ask her plainly.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"She hears you out with a perfectly straight face, and then doesn't."}]}],

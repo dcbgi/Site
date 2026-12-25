@@ -2,6 +2,19 @@
 
 Newest first.
 
+## Not merged yet — King of the Court: conversations make sense in every branch; telegraph keys
+
+### v1 and v2
+- Conversations no longer refer to things that weren't said or didn't happen (e.g. Nora's "talk like a duchess").
+- On outings, women only bring up topics that fit being out with you; shop, bakery and coal-yard scenes stay where they belong.
+- Once you've called at her home, the request to see her becomes "Will you come out with me?"
+- Topics where she tells you a secret don't come up again once you know it.
+- Proposal lines no longer say yes before the answer is decided.
+- Telegraph: the keys answer when your finger goes down and light up at once; fast tapping on buttons no longer zooms the page.
+
+### Repo
+- Deleted the first playthrough review (`tests/playthroughs/REVIEW.md`) at the designer's request.
+
 ## PR #34 — King of the Court: docs, change log and playthrough tests in the repo
 
 ### Changes

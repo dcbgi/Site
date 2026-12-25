@@ -33,7 +33,7 @@ function proposal(id){
      {t:'Ask him plainly for her hand.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"You say it straight, without a tremor. He respects that."},
      {t:'Make a speech about devotion.',chk:['cha',13],e:1,fx:()=>{S.flags.pCheck=true},r:"Somehow, the words come out right."},
      {t:'Mumble something about the weather.',e:-1,f:-1,r:"Heinrich stares at you. Greta, in the doorway, covers her face."},
-     {t:'Look to Greta to speak for you.',e:-1,r:"“He's asking for me, Papa,” she says. “And I'm saying yes. Your turn.”"}]}]
+     {t:'Look to Greta to speak for you.',e:-1,r:"“He's asking for me, Papa,” she says. “He can manage the rest himself.”"}]}]
   :[
    {txt:"The Quinns' kitchen in Bridgeport: eight chairs, three rooms, everyone watching you. Mrs. Quinn folds her hands. “And what are your prospects?”",opts:[
      {t:`Show her your savings: ${fmt(worth())}.`,f:worth()>=40?1.5:-1,r:worth()>=40?"Mrs. Quinn sits back, satisfied.":"Her lips thin. “I see.”"},
@@ -45,8 +45,8 @@ function proposal(id){
      {t:'“I’d convert, for her.”',f:1,r:"“Would you now.”"},
      {t:'“Does it matter?”',f:-1,r:"Silence. Nora closes her eyes."}]},
    {txt:"Nora stands by the window, twisting her lace collar. Everyone looks at you.",opts:[
-     {t:'Go down on one knee, there in the kitchen.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"Her little sisters shriek. Nora bursts into tears — the good kind."},
-     {t:'Ask her quietly, just for her.',e:1,r:"“Of course,” she whispers. “Of course, you fool.”"},
+     {t:'Go down on one knee, there in the kitchen.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"Her little sisters shriek. Nora puts both hands over her mouth."},
+     {t:'Ask her quietly, just for her.',e:1,r:"The room goes quiet. She looks at nobody but you."},
      {t:'Ask her father instead of her.',e:-1,r:"Nora's chin comes up. “I'm standing right here.”"}]}];
   st.push(()=>{
     const out=decide(id);S.flags.accepted=out==='yes'||out==='elope';S.flags.outcome=out;

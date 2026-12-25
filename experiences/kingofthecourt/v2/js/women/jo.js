@@ -10,7 +10,7 @@ const J_TOPICS=[
    {t:'Take a part.',chk:['acu',12],e:1.5,r:"You're a terrible Banquo. The stagehands cheer anyway."},
    {t:'Heckle, playfully.',e:1,r:"She throws the book at you. Literally. It's a good throw."},
    {t:'“Shakespeare’s dull.”',e:-1,r:"Every stagehand in the room turns to look at you."}]},
- {when:w=>likes(w,'level6'),learn:["envelope","Sends nearly every dollar she earns somewhere. Won't say where."],txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
+ {out:"She's slipping most of a week's pay into an envelope addressed in careful handwriting.",when:w=>likes(w,'level6')&&!hasNote(w,'liesl'),learn:["envelope","Sends nearly every dollar she earns somewhere. Won't say where."],txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
    {t:'Ask who it’s for.',chk:['cha',13],e:1.5,note:['liesl','Pays for her little sister Liesl’s convent school in Milwaukee. Nobody knows.'],r:"A long pause. “My sister. Liesl. Convent school. She's going to be a lady.” She says it fiercely."},
    {t:'Say nothing.',e:1,r:"She notices you not asking. She likes it."},
    {t:'“Saving for a rainy day?”',e:0,r:"“Something like that.”"},
@@ -20,20 +20,20 @@ const J_TOPICS=[
    {t:'Show her the back way out.',e:1,r:"“A man who knows the back way. Dangerous.”"},
    {t:'“Lucky girl.”',e:-1,r:"She looks at you like you're one of them."},
    {t:'Stand back and see what she does.',e:0,r:"She sends him off with three words. You don't hear them. He does."}]},
- {learn:["milwaukee","From Milwaukee. German family. Hasn't been home in six years."],txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
+ {out:"She's in a strange quiet mood today, humming a German lullaby to herself.",learn:["milwaukee","From Milwaukee. German family. Hasn't been home in six years."],txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
    {t:'Ask about home.',e:1,r:"“Milwaukee. Beer, Lutherans, and my mother's disappointment.”"},
    {t:'Hum along.',chk:['acu',11],e:1.5,r:"She stops, startled, then sings the second verse softly, just for you."},
    {t:'“Homesick?”',e:1,r:"“Always. Never.”"},
-   {t:'Leave her be.',e:1,r:"She squeezes your hand as you go."}]}
+   {t:'Leave her be.',e:1,r:"She squeezes your hand."}]}
 ];
 function joMeet(){
   const w=S.women.jo;w.met=true;addNote(w,'where','Sings at the Vaudeville Theater on Saturday nights.');
   runScene('jo',[
-   {learn:["pickles","Eats pickles straight from the jar backstage. Hates champagne."],txt:"After the show, a wrong turn takes you backstage, where the singer from the second act is sitting on a costume trunk eating a pickle out of a jar.",opts:[
+   {learn:["pickles","Eats pickles straight from the jar backstage. Hates champagne."],txt:"After the show, a wrong turn takes you backstage, where the singer from the second act is sitting on a costume trunk eating a pickle out of a jar. There's a bottle of champagne beside her, unopened. “Somebody sent it,” she says. “I hate champagne.”",opts:[
      {t:'“Wrong turn. Sorry.”',e:1,r:"“Everyone says that.” She offers you a pickle anyway."},
      {t:'“I came to critique your pickle technique.”',chk:['hum',11],e:1.5,r:"She laughs so hard she has to put the jar down."},
      {t:'Praise her singing lavishly.',e:-1,r:"“Mm. Heard that one.”"},
-     {t:'Ask for her autograph.',e:-1,r:"“Get out.”"}]},
+     {t:'Ask for her autograph.',e:-1,r:"“From a woman eating a pickle? No.”"}]},
    {learn:["thirty","Thirty, and the theater thinks that's old. She's sharp about it."],txt:"“Jo Kessler,” she says. “Thirty years old, which in this business is a hundred. Don't say anything nice. I can't stand it.”",opts:[
      {t:'Say something nice anyway.',chk:['cha',12],e:1,r:"She rolls her eyes. She's pleased."},
      {t:'“Thirty’s young.”',e:-1,r:"“Not here it isn't.”"},

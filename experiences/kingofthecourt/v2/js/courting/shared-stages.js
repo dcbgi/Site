@@ -9,8 +9,8 @@ function giftStage(id){
 function partStage(id){
   const w=S.women[id],P=WOMEN[id];
   return ()=>({txt:`The ${['morning','afternoon','evening','evening'][S.blk]} is ending. ${P.first} lingers.`,opts:[
-    {t:'Say goodnight warmly.',e:1,r:'She squeezes your hand.'},
-    {t:'Steal a kiss.',chk:['ner',12],e:1.5,fx:w=>{if(rnd()<.35){w.fam=Math.max(0,w.fam-3);addNote(w,'seen'+S.day,'Someone saw us kiss. Her family knows.');repAdd(TUNING.reputation.seenKissing);toast(`Someone saw. ${P.first}'s family will hear of it.`)}},r:'For a moment the whole city goes quiet.'},
-    {t:'“I mean to ask your family for your hand.”',e:0,fx:()=>{S.flags.propose=id},r:'She goes very still. Then: “Then ask.”'}]});
+    {t:'Say goodbye warmly.',e:1,r:'She squeezes your hand.'},
+    {t:'Steal a kiss.',chk:['ner',12],e:1.5,fx:w=>{if(rnd()<.35){w.fam=Math.max(0,w.fam-3);addNote(w,'seen'+S.day,['clara','jo'].includes(id)?'Someone saw us kiss. People are talking.':'Someone saw us kiss. Her family knows.');repAdd(TUNING.reputation.seenKissing);toast(['clara','jo'].includes(id)?'Someone saw. People will talk.':`Someone saw. ${P.first}'s family will hear of it.`)}},r:'For a moment the whole city goes quiet.'},
+    {t:['clara','jo'].includes(id)?'“I mean to ask you to marry me.”':'“I mean to ask your family for your hand.”',e:0,fx:()=>{S.flags.propose=id},r:'She goes very still. Then: “Then ask.”'}]});
 }
 function afterCasual(id){const w=S.women[id];if(w.canAsk){w.canAsk=false;schedule(id)}else closeOv()}
