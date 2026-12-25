@@ -1,0 +1,46 @@
+/* Chance encounters (see docs/SPEC.txt → CHANCE ENCOUNTERS).
+   Four trigger points, each with a 7.5% chance: street (tapping a place, before
+   you arrive), place (once the place's menu is up), work (during a shift) and
+   date. One is picked at random from those that fit; each happens once a life.
+   Settled by a hidden skill check. */
+const ENC=TUNING.encounters, ENC_CHANCE=ENC.chance;
+
+function encPool(trig,at){
+  const done=S.encDone||{};
+  return ENCOUNTERS.filter(e=>e.trig===trig&&!done[e.id]
+    &&(trig==='street'||trig==='date'||e.at==='any'||e.at===at)
+    &&(e.season==null||e.season===season())&&(!e.when||e.when()));
+}
+
+/* Maybe run an encounter, then call next(). */
+function maybeEncounter(trig,at,next){
+  if(rnd()>=ENC_CHANCE)return next();
+  const pool=encPool(trig,at);if(!pool.length)return next();
+  showEncounter(pool[Math.floor(rnd()*pool.length)],next);
+}
+
+function encCheck(e){
+  if(e.sk==='odd')return luck(ENC.oddsDc[e.diff]);
+  return check(e.sk,ENC.dc[e.diff],{nerve:true,dice:e.sk==='ref'?DICE.physical:e.sk==='hum'?DICE.joke:[]});
+}
+
+function showEncounter(e,next){
+  (S.encDone=S.encDone||{})[e.id]=S.day;
+  openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="say">${e.txt}</p><div class="opts"><button id="eg">${chkTag(e.sk)}${e.go}</button>${e.alt?`<button id="ea">${e.alt}</button>`:''}</div>`);
+  const result=(txt)=>{openOv(`<p class="say">${txt}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=next};
+  $('#eg').onclick=()=>{
+    const ok=encCheck(e);
+    if(ok){if(e.rep)repAdd(e.rep);if(e.okFx)e.okFx()}else if(e.fail)e.fail();
+    reveal($('#eg'),ok,null,()=>result(ok?e.ok:e.bad));
+  };
+  if(e.alt)$('#ea').onclick=()=>{if(e.altFx)e.altFx();next()};
+}
+
+/* Trigger points */
+function tapPlace(id){
+  maybeEncounter('street',id,()=>{
+    openLoc(id);
+    if(ovOpen&&rnd()<ENC_CHANCE){const pool=encPool('place',id);if(pool.length)setTimeout(()=>showEncounter(pool[Math.floor(rnd()*pool.length)],()=>openLoc(id)),500)}
+  });
+}
+const afterShift=(job,next)=>maybeEncounter('work',job,next);

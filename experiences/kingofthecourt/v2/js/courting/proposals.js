@@ -1,0 +1,65 @@
+/* ---------- proposals, vows, endings for the new women ---------- */
+const PROP={
+ clara:w=>[
+  {txt:"Clara takes off her spectacles and polishes them. A stall. “If I marry, I lose my school. You know that.”",opts:[
+    {t:'“Then write. Full time. Under your own name.”',req:()=>hasNote(w,'secret'),e:1.5,r:"She puts the spectacles back on very slowly."},
+    {t:'“You won’t need to work. I’ll provide.”',e:-1,r:"“That,” she says, “is exactly the problem.”"},
+    {t:'“We’ll find a way, together.”',e:1,r:"“Together is a vague word.”"},
+    {t:'Lay out a plan: money, a study for her, a lawyer for her writing contracts.',chk:['acu',13],e:1.5,fx:()=>{S.flags.pCheck=true},r:"She listens like a scientist to a hypothesis. It holds."}]},
+  {txt:"In the parlor doorway, Mrs. Abernathy pretends to dust. Clara doesn't notice. She is looking only at you.",opts:[
+    {t:'Ask her plainly.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"You ask. Your voice doesn't shake."},
+    {t:'Argue it like a debate. She’ll appreciate that.',chk:['acu',13],e:1,fx:()=>{S.flags.pCheck=true},r:"She tries to rebut you, and can't, and laughs."},
+    {t:'Get flustered.',e:-1,r:"“Breathe,” she says, almost kindly."}]}],
+ eleanor:w=>[
+  {txt:"Walter Price sets down his newspaper. “My daughter has expensive tastes and no sense. What can you offer her?”",opts:[
+    {t:`Your savings: ${fmt(worth())}.`,f:worth()>=60?1.5:-1,r:worth()>=60?"“Hm. Better than I expected.”":"“That wouldn't keep her in bicycles.”"},
+    {t:'“The world, sir. She wants to see it. I’ll take her.”',req:()=>hasNote(w,'runaway'),e:1.5,f:-1,r:"From the hall, Eleanor makes a sound like a kettle."},
+    {t:'Talk about your plans for business.',chk:['acu',13],f:1,fx:()=>{S.flags.pCheck=true},r:"He listens. Grudgingly, he nods."},
+    {t:'“My love, sir.”',e:1,f:-1,r:"“Love doesn't pay a milliner.”"}]},
+  {txt:"Eleanor bursts in without knocking. “Well? Did he say yes?”",opts:[
+    {t:'Go down on one knee right there in the study.',chk:['ner',12],e:1.5,fx:()=>{S.flags.pCheck=true},r:"Her father throws up his hands. Eleanor shrieks."},
+    {t:'“Your father’s still thinking.”',e:0,r:"“Papa!”"},
+    {t:'Let her father answer.',e:-1,r:"She glares at both of you."}]}],
+ vivienne:w=>[
+  {txt:"Mrs. Ashford does not offer you a seat. “You understand what this family requires.”",opts:[
+    {t:`Your fortune: ${fmt(worth())}.`,f:worth()>=150?1.5:-1,r:worth()>=150?"For the first time, she looks at you with something like respect.":"“That is not a fortune. That is a tip.”"},
+    {t:'“I know about the railroad stock. I’ll marry her anyway, and I’ll help.”',req:()=>hasNote(w,'failing'),chk:['ner',13],e:1.5,f:1.5,fx:()=>{S.flags.pCheck=true},r:"Mrs. Ashford goes very pale. Then, slowly, she sits down."},
+    {t:'Flatter her.',f:-1,r:"“Please. I've been flattered by dukes.”"},
+    {t:'“I love your daughter.”',e:1,f:-1,r:"Mrs. Ashford looks at you as if you'd tracked mud in."}]},
+  {txt:"Vivienne stands by the window. She has taken off her gloves.",opts:[
+    {t:'Ask her, not her mother.',chk:['cha',13],e:1.5,fx:()=>{S.flags.pCheck=true},r:"“Yes,” she says, before her mother can open her mouth."},
+    {t:'Promise her the lakefront at dawn, every morning.',req:()=>hasNote(w,'dawn'),e:1.5,r:"Her composure breaks completely, for just a moment."},
+    {t:'Wait for her mother’s verdict.',e:-1,r:"Vivienne's face closes."}]}]
+};
+const RES={
+ greta:["Heinrich looks at his daughter for a long moment. Then he stands, and holds out his hand. “Ja. Take her. God help you.”","Heinrich shakes his head. “Not yet. Show me more.” Greta's jaw is tight."],
+ nora:["Mrs. Quinn crosses herself. “Well. God be good to the both of you.” The kitchen erupts.","Mrs. Quinn sighs. “Not yet, lad. Come back with more behind you.”"],
+ clara:["Clara puts down her spectacles. “Yes. Provisionally. Pending further evidence.” She is crying, and furious about it.","“Not yet,” Clara says. “I need more data.” She isn't joking, quite."],
+ eleanor:["Walter Price sighs like a man signing a bad contract. “Fine. Take her. Take her bicycle too.”","“Absolutely not,” says Walter Price. Eleanor slams the door so hard the pictures shake."],
+ vivienne:["Mrs. Ashford closes her eyes. “Very well.” Vivienne doesn't wait for her to open them again.","“No,” says Mrs. Ashford. Vivienne does not argue. She simply looks at you, and you can see the hope go out."]
+};
+const NEED={nora:()=>worth()<40?27:22,eleanor:()=>worth()<60?26:22,vivienne:()=>worth()<150&&!hasNote(S.women.vivienne,'failing')?32:24};
+const VOW={
+ greta:{her:"“I promise to tell you when the bread is burnt — and when you are. I promise to race you and never let you win. And I promise to be up at four, every morning, for as long as we both shall live.”",
+   mine:w=>[hasNote(w,'bakery')?'“…and one day, a sign over the door that says Greta’s.”':'“…and I’ll always tell you the truth, even about the bread.”','“…and I will never, ever let you win at Skat.”','“…and every Sunday, for the rest of my life, is yours.”'],
+   wed:"A small wedding at St. Michael's. Fritz stole three slices of cake."},
+ nora:{her:"“I promise you a life that's never dull. I'll make you laugh at the rich and dance at our own ball some day, even if the ballroom's our kitchen. I'm yours. All of me. The loud parts too.”",
+   mine:w=>[hasNote(w,'family')?'“…and your Mam and Da will never want for anything I can give.”':'“…and I’ll learn every society name you ever teach me.”','“…and one day, a ballroom. Small. With a chandelier.”','“…and you’ll never have to count the coins alone again.”'],
+   wed:"A loud wedding in Bridgeport. Her sisters danced until dawn."},
+ clara:{her:"“I promise to argue with you every day of our lives, and to lose gracefully at least once a year. I promise to tell you the truth, always. And whatever I write next, I'll sign with my own name — and read it to you first.”",
+   mine:w=>[hasNote(w,'secret')?'“…and I’ll be the first to read every word, under whatever name you choose.”':'“…and I’ll never once tell you what a woman can’t do.”','“…and every Saturday, I’ll carry the trowel.”','“…and I’ll lose at chess with dignity, forever.”'],
+   wed:"A plain wedding in a Congregational church. Mrs. Abernathy cried harder than anyone."},
+ eleanor:{her:"“I promise never once to be sensible. I promise to drag you to every corner of the world we can afford, and several we can't. And when we're old, I'll race you down the path in Lincoln Park, and I'll win.”",
+   mine:w=>[hasNote(w,'runaway')?'“…and we’ll be on that ship together, the first year we can.”':'“…and I’ll fix your bicycle chain whenever it slips.”','“…and I’ll always back the long shot with you.”','“…and I’ll never ask you to stay home.”'],
+   wed:"A grand wedding her mother planned and Eleanor ruined, happily, by arriving on a bicycle."},
+ vivienne:{her:"“I promise never to perform for you. I promise you the truth, even when it's unflattering, especially then. And every morning, before the world wakes up, I'll walk with you by the lake without my gloves.”",
+   mine:w=>[hasNote(w,'rossetti')?'“…and I’ll read you Rossetti whenever the world gets too loud.”':'“…and I’ll always tell you when the soprano is flat.”','“…and you will never have to be a statue again.”','“…and I’ll meet you at the lake every dawn.”'],
+   wed:"A Prairie Avenue wedding, the society event of the season. She only smiled once, at you."}
+};
+const SPECIAL={
+ greta:w=>hasNote(w,'bakery')?['Greta’s','The sign went up on a spring morning. She was there at four, as promised.']:null,
+ nora:w=>['The ballroom','It was really just the parlor with the furniture pushed back. Nora danced in it anyway, every Saturday night.'],
+ clara:w=>hasNote(w,'secret')?['Her own name','C. W. Hale retired. The next article ran under Clara’s own name, and you framed it.']:['The professor','Clara wrote a rebuttal to the professor who said women couldn’t do mathematics. It was published.'],
+ eleanor:w=>['Across the sea','You took Eleanor to Europe. She sent her father a postcard from every port, each one more cheerful than the last.'],
+ vivienne:w=>hasNote(w,'failing')?['The house on Prairie Avenue','When the railroad shares finally collapsed, you were the one who kept the Ashford house standing.']:['Dawn','Every morning for forty years, you walked by the lake together before the city woke.']
+};

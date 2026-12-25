@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>King of the Court — v2 (testing)</title>
+<meta name="claude:search" content="A playable prototype of a Gilded Age life and courting simulation set in 1880s Chicago. The player taps places on an illustrated city map, works jobs through mini-games, earns money, and courts women through conversation trials with hidden effects and d20 skill checks. Parchment-and-ink period styling with cameo portraits, a notebook, and an ending slideshow of the player's life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="hud"><div class="d"><div class="tod" id="hTod">Morning</div><div class="dt" id="hDate">Spring 1885 · Monday</div></div><div><div class="money" id="hMoney">$3.00</div><div class="bank" id="hBank"></div></div><div class="row2"><span class="chip" id="hFood">Food 3 days</span><span class="chip" id="hCoal" hidden></span><span class="chip" id="hHp">Health 100</span><span class="chip" id="hCl">Clean</span><button class="chip" id="hJob" style="min-height:0;color:inherit;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px" aria-label="My weekly schedule"></button><span class="chip" id="hAge">Age 22</span><span class="chip hol" id="hHol" hidden></span></div></div>
+  <div id="mapwrap"><svg id="map" viewBox="0 0 1062 1054" role="img" aria-label="Map of Chicago"></svg></div>
+  <div id="tip"><span>Greyed-out places have nothing open right now.</span><button id="obt" aria-pressed="false">Obligations</button></div>
+  <div id="bar"><button id="bNote">Notebook</button><button id="bWait">Wait</button><button id="bHome">Go home &amp; sleep</button></div>
+</div>
+<div id="toasts"></div>
+
+<div id="ov" role="dialog" aria-modal="true"><div id="ovc"></div></div>
+<script src="js/core/config.js"></script>
+<script src="js/data/tuning.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/systems/skills.js"></script>
+<script src="js/systems/reputation.js"></script>
+<script src="js/systems/looks.js"></script>
+<script src="js/systems/activity-tags.js"></script>
+<script src="js/systems/rolls.js"></script>
+<script src="js/ui/reveal.js"></script>
+<script src="js/systems/health.js"></script>
+<script src="js/systems/training.js"></script>
+<script src="js/systems/place-registry.js"></script>
+<script src="js/data/careers.js"></script>
+<script src="js/data/year-reference.js"></script>
+<script src="js/systems/prestige.js"></script>
+<script src="js/data/library-catalog.js"></script>
+<script src="js/data/words.js"></script>
+<script src="js/data/encounters.js"></script>
+<script src="js/systems/encounters.js"></script>
+<script src="js/data/women-traits.js"></script>
+<script src="js/courting/her-view.js"></script>
+<script src="js/data/women.js"></script>
+<script src="js/ui/overlay.js"></script>
+<script src="js/courting/scene-engine.js"></script>
+<script src="js/systems/schedule.js"></script>
+<script src="js/systems/time.js"></script>
+<script src="js/ui/map.js"></script>
+<script src="js/systems/calendar.js"></script>
+<script src="js/systems/money.js"></script>
+<script src="js/systems/clothes.js"></script>
+<script src="js/systems/jobs.js"></script>
+<script src="js/systems/injury.js"></script>
+<script src="js/systems/places.js"></script>
+<script src="js/minigames/shell.js"></script>
+<script src="js/minigames/dock.js"></script>
+<script src="js/minigames/forge.js"></script>
+<script src="js/minigames/telegraph.js"></script>
+<script src="js/minigames/clerk.js"></script>
+<script src="js/minigames/trade.js"></script>
+<script src="js/minigames/bar.js"></script>
+<script src="js/minigames/races.js"></script>
+<script src="js/minigames/faro.js"></script>
+<script src="js/minigames/chuck-a-luck.js"></script>
+<script src="js/minigames/draw-poker.js"></script>
+<script src="js/minigames/gambling.js"></script>
+<script src="js/minigames/amateur/rhythm.js"></script>
+<script src="js/minigames/amateur/recitation.js"></script>
+<script src="js/minigames/amateur/juggling.js"></script>
+<script src="js/minigames/amateur/dancing.js"></script>
+<script src="js/minigames/amateur/card-trick.js"></script>
+<script src="js/women/greta.js"></script>
+<script src="js/women/nora.js"></script>
+<script src="js/women/clara.js"></script>
+<script src="js/women/eleanor.js"></script>
+<script src="js/women/vivienne.js"></script>
+<script src="js/courting/proposals.js"></script>
+<script src="js/courting/outings.js"></script>
+<script src="js/women/hannah.js"></script>
+<script src="js/women/maggie.js"></script>
+<script src="js/women/lillian.js"></script>
+<script src="js/women/addie.js"></script>
+<script src="js/women/jo.js"></script>
+<script src="js/women/isabel.js"></script>
+<script src="js/women/registry.js"></script>
+<script src="js/women/jokes.js"></script>
+<script src="js/women/memory.js"></script>
+<script src="js/courting/shared-stages.js"></script>
+<script src="js/courting/dates.js"></script>
+<script src="js/ui/endings.js"></script>
+<script src="js/ui/notebook.js"></script>
+<script src="js/ui/render.js"></script>
+<script src="js/ui/title.js"></script>
+<script src="js/courting/her-answer.js"></script>
+<script src="js/places/saloon.js"></script>
+<script src="js/places/turner-hall.js"></script>
+<script src="js/places/amateur-night.js"></script>
+<script src="js/places/library.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
