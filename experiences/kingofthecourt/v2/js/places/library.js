@@ -26,7 +26,7 @@ function libraryShelves(tab){
   const on=CATALOG.map((b,i)=>[b,i]).filter(([b])=>b.year<=year());
   const kind=b=>b.kind==='uni'?b.major:b.kind==='skill'?'Self-improvement':'Popular';
   const tabs=[...new Set(on.map(([b])=>kind(b)))];if(!tabs.includes(tab))tab=tabs[0];
-  openOv(`<h2>The shelves</h2><div class="tabs nbt">${tabs.map(t=>`<button data-t="${t}" class="${t===tab?'sel':''}">${t}</button>`).join('')}</div><div class="opts">${on.filter(([b])=>kind(b)===tab).map(([b,i])=>`<button data-b="${i}">${b.title}${b.author?`<small class="muted"> — ${b.author}</small>`:''}</button>`).join('')}</div><div class="row"><button id="cl">Back</button></div>`);
+  openOv(`<h2>The shelves</h2><div class="tabs">${tabs.map(t=>`<button data-t="${t}" class="${t===tab?'sel':''}">${t}</button>`).join('')}</div><div class="opts">${on.filter(([b])=>kind(b)===tab).map(([b,i])=>`<button data-b="${i}">${b.title}${b.author?`<small class="muted"> — ${b.author}</small>`:''}</button>`).join('')}</div><div class="row"><button id="cl">Back</button></div>`);
   $('#ovc').querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>libraryShelves(el.dataset.t));
   $('#ovc').querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>{const i=+el.dataset.b;S.loan={i,due:S.day+LIB.loanDays,need:bookLen(i),done:0};toast(`Borrowed ${CATALOG[i].title}. Due back ${WD[(S.day+LIB.loanDays)%7]} next week.`);openLoc('library')});
   $('#cl').onclick=()=>openLoc('library');
