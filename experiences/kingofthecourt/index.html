@@ -11,7 +11,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#efe4cc,#1b1512);--pa:light-dark(#f8f1e0,#2a211b);--ink:light-dark(#2a1a12,#f1e6d0);--mut:light-dark(#6f5a48,#b8a58c);--acc:light-dark(#8c1c2b,#e0697a);--brass:light-dark(#a67c2e,#d6ad5c);--grn:light-dark(#4f6b3a,#8fb36e);--lake:light-dark(#7fa3b0,#2c4a57);--land:light-dark(#e3d3ae,#3a2f24);--line:light-dark(#c9b48c,#4d3f31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
 button,.keys,.morse,.code{touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--pa);padding:8px 14px}
@@ -24,7 +25,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <body>
 
 <style>
-#app{max-width:720px;margin:0 auto;display:flex;flex-direction:column;min-height:100vh}
+#app{max-width:720px;margin:0 auto;display:flex;flex-direction:column;height:100vh;height:100dvh}
 #hud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 16px 10px;background:#2a1a12;color:#f1e6d0;border-bottom:3px solid #a67c2e}
 #hud .tod{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",serif;font-size:26px;line-height:1.1}
 #hud .tod svg{width:38px;height:38px;flex:none}
@@ -37,8 +38,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #hud .low{background:#8c1c2b;border-color:#e0697a;font-weight:600}
 #hud .bank{font-size:13px;color:#c9b48c;text-align:right}
 #hud [hidden]{display:none}
-#mapwrap{position:relative;flex:1;display:flex;align-items:center}
-#map{width:100%;height:auto;display:block}
+/* The map takes whatever height is left, so the screen never scrolls. */
+#mapwrap{position:relative;flex:1;min-height:0;display:flex;align-items:center}
+#map{width:100%;height:100%;display:block}
 #map .bld{cursor:pointer}
 #map .lbl{font:600 10px "Source Serif 4",serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px;text-anchor:middle}
 #map .dist{font:900 11px "Playfair Display",serif;fill:var(--mut);letter-spacing:.5px;text-anchor:middle}
@@ -47,15 +49,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #map .dim{fill:#ecd5a8;opacity:0;pointer-events:none;transition:opacity .2s}
 #map .bld:focus{outline:none}#map .bld:focus-visible .dim{opacity:.25;stroke:#2e2116;stroke-width:3}
 #map .ob .ring{opacity:1;animation:pulse 1.6s infinite}
-#tip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 0}
-#obt{flex:none;min-height:36px;padding:4px 12px;font-size:14px;border-radius:99px;background:var(--pa)}
 #obt[aria-pressed=true]{background:var(--brass);color:#2a1a12;border-color:var(--brass)}
 #oblist{padding:6px 16px 0;font-size:14px;color:var(--ink)}
 #map .off .dim{opacity:.62}
 @keyframes pulse{0%{r:42;opacity:1}100%{r:72;opacity:0}}
-#bar{display:flex;gap:8px;padding:10px 16px 16px;flex-wrap:wrap}
-#bar button{flex:1}
-#tip{padding:0 16px;color:var(--mut);font-size:14px}
+#bar{display:flex;gap:5px;padding:6px 8px 8px}
+#bar button{flex:1 1 auto;min-width:min-content;padding:2px 5px;font-size:13px;line-height:1.15}
+@media(max-width:350px){#bar{gap:4px;padding:6px 5px 8px}#bar button{font-size:12px;padding:2px 4px}}
 #toasts{position:fixed;top:92px;left:50%;transform:translateX(-50%);width:min(92vw,520px);display:flex;flex-direction:column;gap:6px;z-index:40;pointer-events:none}
 .toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:15px;box-shadow:0 4px 14px #0005;animation:tin .25s}
 @keyframes tin{from{opacity:0;transform:translateY(-6px)}}
@@ -63,15 +63,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div id="app">
   <div id="hud"><div class="d"><div class="tod" id="hTod">Morning</div><div class="dt" id="hDate">Spring 1885 · Monday</div></div><div><div class="money" id="hMoney">$3.00</div><div class="bank" id="hBank"></div></div><div class="row2"><span class="chip" id="hFood">Food 3 days</span><span class="chip" id="hCoal" hidden></span><span class="chip" id="hHp">Health 100</span><span class="chip" id="hCl">Clean</span><button class="chip" id="hJob" style="min-height:0;color:inherit;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px" aria-label="My weekly schedule"></button><span class="chip" id="hAge">Age 22</span><span class="chip hol" id="hHol" hidden></span></div></div>
   <div id="mapwrap"><svg id="map" viewBox="0 0 1062 1054" role="img" aria-label="Map of Chicago"></svg></div>
-  <div id="tip"><span>Greyed-out places have nothing open right now.</span><button id="obt" aria-pressed="false">Obligations</button></div>
-  <div id="bar"><button id="bNote">Notebook</button><button id="bWait">Wait</button><button id="bHome">Go home &amp; sleep</button></div>
+  <div id="bar"><button id="bMenu">Menu</button><button id="bNote">Notebook</button><button id="obt" aria-pressed="false">Obligations</button><button id="bWait">Wait</button><button id="bHome">Go home &amp; sleep</button></div>
 </div>
 <div id="toasts"></div>
 
 <style>
 #ov{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:30}
 #ov.open{display:flex}
-#ovc{background:var(--pa);width:min(100%,720px);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px 24px;border-top:4px solid var(--brass)}
+#ovc{background:var(--pa);width:min(100%,720px);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:18px 18px 24px;border-top:4px solid var(--brass)}
 @media(min-width:760px){#ov{align-items:center}#ovc{border-radius:18px}}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .opts button{text-align:left;background:var(--bg);border-color:var(--line)}
@@ -2012,7 +2011,7 @@ function title(){
    <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${(sv.startYear||1885)+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
    <button class="act" id="n1">New life: the broke laborer<small>$3 and a strong back.</small></button>
    <button class="act" id="n2" ${u.clerk?'':'disabled'}>New life: the clerk with savings<small>${u.clerk?'$25 saved, quick with numbers.':'Unlocked by marrying once.'}</small></button></div>
-   <p class="muted">Tap places on the map to work, shop and court. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p></div>`);
+   <p class="muted">Tap places on the map to work, shop and court. Greyed-out places have nothing open right now. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p><p><a href="../../index.html" style="color:var(--mut)">← Back to Home</a></p></div>`);
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);closeOv()};
   $('#n1').onclick=()=>begin('broke');$('#n2').onclick=()=>begin('clerk');
 }
@@ -2038,6 +2037,8 @@ function weekly(){
 $('#hJob').onclick=weekly;
 $('#obt').onclick=()=>{const b=$('#obt'),v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);try{localStorage.setItem('chi1885ob',v?'1':'')}catch(e){}if(S)render()};
 try{if(localStorage.getItem('chi1885ob'))$('#obt').setAttribute('aria-pressed','true')}catch(e){}
+/* Menu: save, then the title screen. Continue picks the life back up. */
+$('#bMenu').onclick=()=>{if(!ovOpen&&S&&!S.over){save();title()}};
 $('#bNote').onclick=()=>{if(!ovOpen&&S)notebook()};
 $('#bWait').onclick=()=>{if(!ovOpen&&S&&!S.over){if(S.blk===3){toast('It is late. Go home and sleep.');return}advance(1);render()}};
 $('#bHome').onclick=()=>{if(!ovOpen&&S&&!S.over)openLoc('home')};

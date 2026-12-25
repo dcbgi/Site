@@ -11,6 +11,8 @@ Newest first.
 - Topics where she tells you a secret don't come up again once you know it.
 - Proposal lines no longer say yes before the answer is decided.
 - Telegraph: the keys answer when your finger goes down and light up at once; fast tapping on buttons no longer zooms the page.
+- Menu button: saves and goes to the title screen; Continue picks the life back up. The title screen links back to the site's home page.
+- The game fits the screen without scrolling: the bottom buttons are one compact row, and the map takes the space that's left. The greyed-out note moved to the title screen.
 
 ### Repo
 - Deleted the first playthrough review (`tests/playthroughs/REVIEW.md`) at the designer's request.
