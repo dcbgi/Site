@@ -2,7 +2,7 @@
 function nextOcc(wdT,blk){for(let d=S.day;d<S.day+8;d++){if(d%7===wdT&&(d>S.day||blk>S.blk))return d}return S.day+7}
 function schedule(id,after){
   const w=S.women[id],P=WOMEN[id];
-  if(w.gone||S.dates.some(x=>x.who===id)){after&&after();return}
+  if(w.gone||S.dates.some(x=>x.who===id)){(after||closeOv)();return}
   if(liking(id)<TUNING.unlock.refuse){openOv(`<h2>${P.first}</h2><p>She makes a polite excuse when you ask to see her again.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}
   if(P.card&&!w.called){
     if(w.refused>S.day){openOv(`<h2>${P.first}</h2><p>Your last card was returned. Better to wait a while before trying again.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}

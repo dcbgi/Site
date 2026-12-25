@@ -4,6 +4,9 @@ Newest first.
 
 ## Not merged yet — King of the Court: conversations make sense in every branch; telegraph keys
 
+- Fixed: chance encounters on the way to or inside a place froze the game after you chose. The same bug broke Back, Borrow and Return at the library, Back at Turner Hall, and “Not tonight” at the saloon tables.
+- Every chance encounter has a way to decline.
+- Choices no longer show the name of the skill they test (encounters, conversations, interviews, faro).
 - Removed v1 and the v1 | v2 toggle. The hub tile opens v2, and the old v1 address forwards to it.
 
 ### v1 and v2

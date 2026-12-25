@@ -68,8 +68,10 @@ function actions(id){
   for(const f of [...(PLACE_ACTIONS[id]||[]),...(PLACE_ACTIONS['*']||[])])f(add,id);
   return A;
 }
+/* Also called from inside other pop-ups (encounters, Back buttons), so it must
+   not refuse when one is open. The map and Home button check that themselves. */
 function openLoc(id){
-  if(ovOpen||S.over)return;
+  if(S.over)return;
   const L=LOC[id],A=actions(id),here=womanAt(id);
   S.visited[id]=1;
   const who={greta:'A young woman with flour to her elbows is working the counter.',nora:'A red-haired shopgirl is working the glove counter.'};

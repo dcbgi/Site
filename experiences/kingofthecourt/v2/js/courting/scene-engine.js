@@ -14,7 +14,7 @@ function runScene(id,stages,onEnd){
     const opts=(st.opts||[]).filter(o=>!o.req||o.req());
     const pen=Math.max(0,age()-25);
     openOv(`<div class="scene">${portrait(id)}<div><p class="muted">${w.named?WOMEN[id].name:"A stranger"}</p><p class="say">${st.txt}</p></div></div>
-      <div class="opts">${opts.map((o,j)=>`<button data-j="${j}">${o.chk?chkTag(o.chk[0]):''}${o.t}</button>`).join('')}</div>`);
+      <div class="opts">${opts.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join('')}</div>`);
     $('#ovc').querySelectorAll('[data-j]').forEach(el=>el.onclick=()=>pick(opts,+el.dataset.j,pen,el));
   };
   const apply=o=>{w.fam=Math.max(0,Math.min(10,w.fam+land(o.f||0)));if(o.note)addNote(w,o.note[0],o.note[1],!remembers());if(o.fx)o.fx(w)};

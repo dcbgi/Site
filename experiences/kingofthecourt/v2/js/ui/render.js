@@ -12,7 +12,7 @@ function render(){
   if(ovOpen)return;
   if(S.hook.gam&&S.blk===2&&S.flags.gamDay!==S.day&&S.money>=1){S.flags.gamDay=S.day;
     choose('The tables are calling','You can hear the faro dealer from the street. Your hand is already in your pocket.',[
-      {t:chkTag('ner')+'Walk past',f:el=>{const ok=check('ner',12);if(ok)gain('ner',.2);else{S.money-=1;S.gamN++}
+      {t:'Walk past',f:el=>{const ok=check('ner',12);if(ok)gain('ner',.2);else{S.money-=1;S.gamN++}
         reveal(el,ok,null,()=>{toast(ok?'You keep walking.':'You lost a dollar at the faro table.');closeOv()})}},
       {t:'Go in',f:()=>{S.money-=1;S.gamN++;toast('You lost a dollar at the faro table.');closeOv()}}]);}
 }

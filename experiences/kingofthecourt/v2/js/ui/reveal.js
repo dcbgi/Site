@@ -10,7 +10,3 @@ function reveal(chosenEl,ok,pickedEl,then){
     else then();
   },1000);
 }
-
-/* Tag shown on an option that rests on chance: only the skill's name, or a
-   note that it might fail. */
-const chkTag=k=>`<span class="chk">${k?SK[k]:'Might fail'}</span> `;

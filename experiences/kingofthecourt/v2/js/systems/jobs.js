@@ -22,7 +22,7 @@ const JOBS={
 };
 function interview(k){
   const J=JOBS[k];
-  openOv(`<h2>Interview</h2><p class="say">${J.txt}</p><div class="opts">${J.o.map((o,i)=>`<button data-j="${i}">${chkTag(o[1])}${o[0]}</button>`).join('')}</div>`);
+  openOv(`<h2>Interview</h2><p class="say">${J.txt}</p><div class="opts">${J.o.map((o,i)=>`<button data-j="${i}">${o[0]}</button>`).join('')}</div>`);
   $('#ovc').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{
     const o=J.o[+b.dataset.j];let ok,line='';
     if(o[1]){ok=check(o[1],o[2],{nerve:true,dice:isDangerous(k)?[]:DICE.steady});if(ok)gain(o[1],.2)}

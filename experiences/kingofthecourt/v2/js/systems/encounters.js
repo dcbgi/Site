@@ -26,21 +26,21 @@ function encCheck(e){
 
 function showEncounter(e,next){
   (S.encDone=S.encDone||{})[e.id]=S.day;
-  openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="say">${e.txt}</p><div class="opts"><button id="eg">${chkTag(e.sk)}${e.go}</button>${e.alt?`<button id="ea">${e.alt}</button>`:''}</div>`);
+  openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="say">${e.txt}</p><div class="opts"><button id="eg">${e.go}</button><button id="ea">${e.alt}</button></div>`);
   const result=(txt)=>{openOv(`<p class="say">${txt}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=next};
   $('#eg').onclick=()=>{
     const ok=encCheck(e);
     if(ok){if(e.rep)repAdd(e.rep);if(e.okFx)e.okFx()}else if(e.fail)e.fail();
     reveal($('#eg'),ok,null,()=>result(ok?e.ok:e.bad));
   };
-  if(e.alt)$('#ea').onclick=()=>{if(e.altFx)e.altFx();next()};
+  $('#ea').onclick=()=>{if(e.altFx)e.altFx();next()};
 }
 
 /* Trigger points */
 function tapPlace(id){
   maybeEncounter('street',id,()=>{
     openLoc(id);
-    if(ovOpen&&rnd()<ENC_CHANCE){const pool=encPool('place',id);if(pool.length)setTimeout(()=>showEncounter(pool[Math.floor(rnd()*pool.length)],()=>openLoc(id)),500)}
+    if(ovOpen&&rnd()<ENC_CHANCE){const pool=encPool('place',id);const page=$('#ovc').firstElementChild;if(pool.length)setTimeout(()=>ovOpen&&$('#ovc').firstElementChild===page&&showEncounter(pool[Math.floor(rnd()*pool.length)],()=>openLoc(id)),500)}
   });
 }
 const afterShift=(job,next)=>maybeEncounter('work',job,next);
