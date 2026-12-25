@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: telegraph Acumen lowered (merged without a pull request)
 
 - A perfect telegraph shift raises Acumen by 0.1, down from 0.3 (0.07 × score + 0.03).
 
