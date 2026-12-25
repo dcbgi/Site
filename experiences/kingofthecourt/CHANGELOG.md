@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- Title screen: removed the “v2 (in progress)” label.
+
 ## King of the Court: notebook tabs, no scrolling, encounter fixes, v1 removed (merged without a pull request)
 
 - Fixed: chance encounters on the way to or inside a place froze the game after you chose. The same bug broke Back, Borrow and Return at the library, Back at Turner Hall, and “Not tonight” at the saloon tables.
