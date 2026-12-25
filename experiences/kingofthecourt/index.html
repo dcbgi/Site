@@ -625,7 +625,7 @@ function mgTrade(){
     const round=()=>{
       if(i>=3){S.money+=pl;S.jobs.trade=(S.jobs.trade||0)+1;gain('wit',.12*right+.1);advance(1);openOv(`<h2>The closing bell</h2><p class="big2">${pl>=0?'Up':'Down'} ${fmt(Math.abs(pl))}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=closeOv;return}
       const nw=NEWS[Math.floor(Math.random()*3)],src=SRC[Math.floor(Math.random()*4)],truthUp=Math.random()<.5,saysUp=Math.random()<src[1]?truthUp:!truthUp,mv=.1+Math.random()*.15;
-      const hint=sk('wit')>=3?(src[1]>=.7?' You trust this source.':' You doubt this source.'):'';
+      const hint='';
       const T=7+sk('wit'),t0=performance.now();
       openOv(`<h2>${nw[0]}</h2><div class="timer"><b id="tm" style="width:100%"></b></div><p class="say">“${saysUp?nw[1]:nw[2]}”</p><p class="muted">From ${src[0]}.${hint}</p><div class="row"><button class="pri" id="buy">Buy</button><button id="sell">Sell short</button><button id="pass">Pass</button></div>`);
       const res=pos=>{cancelAnimationFrame(raf);const g=pos*(truthUp?1:-1)*mv*stake;pl+=g;if(pos&&g>0)right++;i++;
@@ -1995,8 +1995,7 @@ function title(){
    <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${(sv.startYear||1885)+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
    <button class="act" id="n1">New life: the broke laborer<small>$3 and a strong back.</small></button>
    <button class="act" id="n2" ${u.clerk?'':'disabled'}>New life: the clerk with savings<small>${u.clerk?'$25 saved, quick with numbers.':'Unlocked by marrying once.'}</small></button></div>
-   <p class="muted">Tap places on the map to work, shop and court. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p>
-   <details style="text-align:left;margin-top:16px"><summary class="muted">Design notes to revisit</summary><ul class="notes"><li><b>Sickness</b> (typhoid etc.): talk through later.</li><li><b>Calling cards</b> for respectable and upper-class women: add when those women are in.</li><li><b>Winter heat:</b> boarding houses heated the parlor, not your room; coal or an overcoat could matter in winter.</li><li><b>Re-evaluate the work system.</b> Right now you can work a shift in every part of the day (e.g. telegraph three times). Options: an energy meter, one shift per job per day, or keeping evenings for courting and nightlife.</li></ul></details></div>`);
+   <p class="muted">Tap places on the map to work, shop and court. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p></div>`);
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);closeOv()};
   $('#n1').onclick=()=>begin('broke');$('#n2').onclick=()=>begin('clerk');
 }
