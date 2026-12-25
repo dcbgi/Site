@@ -5,8 +5,7 @@ function title(){
    <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${(sv.startYear||1885)+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
    <button class="act" id="n1">New life: the broke laborer<small>$3 and a strong back.</small></button>
    <button class="act" id="n2" ${u.clerk?'':'disabled'}>New life: the clerk with savings<small>${u.clerk?'$25 saved, quick with numbers.':'Unlocked by marrying once.'}</small></button></div>
-   <p class="muted">Tap places on the map to work, shop and court. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p>
-   <details style="text-align:left;margin-top:16px"><summary class="muted">Design notes to revisit</summary><ul class="notes"><li><b>Sickness</b> (typhoid etc.): talk through later.</li><li><b>Calling cards</b> for respectable and upper-class women: add when those women are in.</li><li><b>Winter heat:</b> boarding houses heated the parlor, not your room; coal or an overcoat could matter in winter.</li><li><b>Re-evaluate the work system.</b> Right now you can work a shift in every part of the day (e.g. telegraph three times). Options: an energy meter, one shift per job per day, or keeping evenings for courting and nightlife.</li></ul></details></div>`);
+   <p class="muted">Tap places on the map to work, shop and court. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p></div>`);
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);closeOv()};
   $('#n1').onclick=()=>begin('broke');$('#n2').onclick=()=>begin('clerk');
 }
