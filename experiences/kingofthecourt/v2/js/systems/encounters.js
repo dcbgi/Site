@@ -5,7 +5,11 @@
    Settled by a hidden skill check. */
 const ENC=TUNING.encounters, ENC_CHANCE=ENC.chance;
 
+/* Never back to back: after one, none for the rest of that part of the day or
+   the next two. */
+const encSlot=()=>S.day*4+S.blk;
 function encPool(trig,at){
+  if(S.encAt!=null&&encSlot()-S.encAt<3)return [];
   const done=S.encDone||{};
   return ENCOUNTERS.filter(e=>e.trig===trig&&!done[e.id]
     &&(trig==='street'||trig==='date'||e.at==='any'||e.at===at)
@@ -25,7 +29,7 @@ function encCheck(e){
 }
 
 function showEncounter(e,next){
-  (S.encDone=S.encDone||{})[e.id]=S.day;
+  (S.encDone=S.encDone||{})[e.id]=S.day;S.encAt=encSlot();
   openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="say">${e.txt}</p><div class="opts"><button id="eg">${e.go}</button><button id="ea">${e.alt}</button></div>`);
   const result=(txt)=>{openOv(`<p class="say">${txt}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=next};
   $('#eg').onclick=()=>{
