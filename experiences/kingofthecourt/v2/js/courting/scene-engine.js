@@ -22,6 +22,7 @@ function runScene(id,stages,onEnd){
   };
   const apply=o=>{w.fam=Math.max(0,Math.min(10,w.fam+land(o.f||0)));if(o.note)addNote(w,o.note[0],o.note[1],!remembers());if(o.fx)o.fx(w)};
   const pick=(opts,j,pen,el)=>{
+    if($('#leave'))$('#leave').disabled=true;   // no leaving while an answer is being settled
     const o=opts[j];let use=o,ok=true,picked=null;
     if(o.chk){
       const [k,dc]=o.chk;
