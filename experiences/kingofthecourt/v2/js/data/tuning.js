@@ -70,18 +70,16 @@ const TUNING={
     outOfFavor:-1                          // (draft)
   },
   notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like
-  courtship:{                          // (draft)
-    keptDate:.5, outingScale:.5, outingMax:1.5, giftScale:.5, giftMax:2,
-    remembered:.5, missedDate:-1.5, couldntPay:-5, seenWithAnother:-1, rumor:-.5
-  },
-  // answer values (spec): perfect 1.5, good 1, neutral 0, bad −1 — written on each answer as e:
+  /* What happens between you and a woman: see data/outcomes.js and data/feelings.js. */
+  oldScoring:{outingScale:.5, outingMax:1.5, giftScale:.5, giftMax:2, remembered:.5},   // women without an entry in FEELINGS, until their turn
   firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10
   herAnswer:{standingWeight:2, elopePerStanding:.15},   // (designer) her life = (wealth + 2×standing)/3; elope bar = needed + standing×0.15
   liking:{attraction:.6, courtship:.4},   // (designer) her overall view of you, 0–10
   unlock:{refuse:1, call:2, level5:3, level6:3.5, level8:5, level10:6},   // (designer) liking needed; refuse = below this she won't see you again
-  howItWent:{delighted:3, warmly:2, pleasant:.5, cooled:-1},     // (designer) total of the four values in one conversation
+  howItWent:{delighted:1, warmly:.5, pleasant:.1, cooled:-.5},     // (draft) all she felt in one conversation, added up
+  oldHowItWent:{delighted:3, warmly:2, pleasant:.5, cooled:-1},     // with oldScoring
   reputation:{start:5, poor:3, good:6,  // (designer) 0–10; below poor = poor, good and up = good
-    fired:-2, seenKissing:-1, seenCourtingAnother:-1, seenWithActress:-1, bribe:-.5},
+    fired:-2, seenKissing:-1, seenWithActress:-1, bribe:-.5},
   favor:{start:5, cold:3, warm:6},      // (designer) her family's favor, 0–10; + first impression on the first call
   parents:{lowMoneyLove:4},             // (designer) a family that cares little about money: love for money ≤ this
   elope:{repLoss:-2}                   // (draft)

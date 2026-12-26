@@ -11,10 +11,11 @@ function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()
    Every choice with an effect (fx) carries lasting or passing. Every
    choice worth points (e) carries charming, funny or ask. */
 const hasTag=(o,t)=>(o.tags||[]).includes(t);
-/* quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
-function runScene(id,stages,onEnd,{quiet=false}={}){
+/* start: what she already felt before a word was said (you couldn't pay, say).
+   quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
+function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
   logEvent('Talk',`with ${WOMEN[id].name}`);
-  const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=0;
+  const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start,hinted=quiet;
   let i=0;
   const step=()=>{
     while(i<stages.length){const st=typeof stages[i]==='function'?stages[i]():stages[i];if(st){show(st);return}i++}
@@ -41,10 +42,9 @@ function runScene(id,stages,onEnd,{quiet=false}={}){
       else if(o.fail)use=o.fail;   // its own way of going wrong
       else{
         /* Never pick a choice tagged lasting. */
-        const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!hasTag(x,'lasting')), cat=x=>{const v=(x.e||0)+(x.f||0);return v<0?'neg':v>0?'pos':'neu'};
-        const want=(q=>q<.5?'neg':q<.8?'neu':'pos')(rnd()), order={neg:['neg','neu','pos'],neu:['neu','neg','pos'],pos:['pos','neu','neg']}[want];
-        let c=null;for(const g of order){const l=pool.filter(x=>cat(x)===g);if(l.length){c=l[Math.floor(rnd()*l.length)];break}}
-        use=c||{tags:['charming'],e:-1,r:'You freeze, and the moment passes awkwardly.'};
+        const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!hasTag(x,'lasting'));
+        const c=feels(id)?littleFeeling(id,pool):oldFallback(pool);
+        use=c||{line:'froze',tags:['charming'],e:-1,r:'You freeze, and the moment passes awkwardly.'};
         if(c)picked=$('#ovc').querySelector(`[data-j="${opts.indexOf(c)}"]`);
       }
     }
@@ -56,17 +56,32 @@ function runScene(id,stages,onEnd,{quiet=false}={}){
   const respond=(use,html)=>{
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
     const r=typeof use.r==='function'?use.r(w):use.r;
-    total+=answerGrade(use.e||0);scoreAnswer(id,use);if(hasTag(use,'remembers'))court(id,TUNING.courtship.remembered);
+    const felt=answered(id,use);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
+    /* Once a conversation she lets slip a gift she'd love, like or hate: after an answer
+       that didn't sour things, or at the last chance. */
+    let hint='';if(!hinted&&(felt>=0||i>=stages.length-2)){hinted=true;hint=giftHint(id)}
     if(quiet&&!r&&!html){i++;return step()}
-    openOv(`<div class="scene">${portrait(id)}<div>${html}${r?`<p class="react">${r}</p>`:''}</div></div><div class="row"><button class="pri" id="cont">Continue</button></div>`);
+    openOv(`<div class="scene">${portrait(id)}<div>${html}${r?`<p class="react">${r}</p>`:''}${hint?`<p>${hint}</p>`:''}</div></div><div class="row"><button class="pri" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{i++;step()};
   };
   const finish=left=>{w.named=true;
     if(quiet)return onEnd&&onEnd(total,left===true);
-    const H=TUNING.howItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d===0?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
+    const H=feels(id)?TUNING.howItWent:TUNING.oldHowItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d>-.05?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
     const nn=w.notes.slice(notesBefore).filter(n=>!n.hide);
     openOv(`<h2>How it went</h2><p class="say">${mood}</p>${nn.length?`<p class="muted">Added to your notebook:</p><ul class="notes">${nn.map(n=>`<li>${n.t}</li>`).join('')}</ul>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>onEnd&&onEnd(d,left===true);
   };
   step();
+}
+/* A check failed, so the game speaks for you: one of the lines she'd care least about. */
+function littleFeeling(id,pool){
+  if(!pool.length)return null;
+  const size=x=>feelingSize(feelingAbout(id,x)),least=Math.min(...pool.map(size)),l=pool.filter(x=>size(x)===least);
+  return l[Math.floor(rnd()*l.length)];
+}
+function oldFallback(pool){
+  const cat=x=>{const v=(x.e||0)+(x.f||0);return v<0?'neg':v>0?'pos':'neu'};
+  const want=(q=>q<.5?'neg':q<.8?'neu':'pos')(rnd()),order={neg:['neg','neu','pos'],neu:['neu','neg','pos'],pos:['pos','neu','neg']}[want];
+  for(const g of order){const l=pool.filter(x=>cat(x)===g);if(l.length)return l[Math.floor(rnd()*l.length)]}
+  return null;
 }

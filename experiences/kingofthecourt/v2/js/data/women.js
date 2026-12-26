@@ -6,8 +6,7 @@ const WOMEN={
                     :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Hoffmann home'}],
    gift:{useful:2,fun:2,book:1,fashion:-1,showy:-2,romance:-1}},
  nora:{name:'Nora Quinn',first:'Nora',hair:'#b4472a',dress:'#6b2b4b',bg:'#f0d8cd',
-   slots:()=>outSlots(),
-   gift:{useful:-2,fun:1,book:0,fashion:3,showy:1,romance:2}},
+   slots:()=>outSlots()},
  clara:{name:'Clara Whitfield',first:'Clara',hair:'#6b4a32',dress:'#4a4f5c',bg:'#e5e1d6',specs:1,
    slots:w=>w.called?outSlots()
                     :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at Mrs. Abernathy’s boarding house'}],
@@ -20,20 +19,6 @@ const WOMEN={
    slots:w=>w.called?outSlots()
                     :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Ashford mansion on Prairie Avenue'}],
    gift:{poetry:5,book:2,romance:1,showy:-3,fashion:-1,useful:-1}}
-};
-const GIFTS={
- pin:{n:'A quality rolling pin',p:1.2,tags:['useful']},
- cook:{n:'A cookbook',p:1.0,tags:['useful','book']},
- novel:{n:'A romance novel',p:.6,tags:['romance','book']},
- dance:{n:'Dance hall tickets',p:.5,tags:['fun']},
- gloves:{n:'Fine kid gloves',p:2.5,tags:['fashion']},
- hat:{n:'A fashionable hat',p:4,tags:['fashion','showy']},
- perfume:{n:'French perfume',p:3,tags:['showy','fashion']},
- opera:{n:'Two opera tickets',flat:3,p:3,tags:['showy','opera']},
- sci:{n:'A book on geology',p:1.5,tags:['book','science']},
- compass:{n:'A brass pocket compass',p:2,tags:['travel']},
- poetry:{n:'A rare book of poetry',p:5,tags:['book','poetry','romance']},
- cards:{n:'A pack of calling cards',p:.5,tags:[],nogift:1}
 };
 /* What sets one woman apart in shared code. Shared code reads these rows and never
    checks for a woman by name: to give someone a quirk, add it here (see AGENTS.md).
@@ -63,21 +48,6 @@ const special=(id,what)=>((WAYS[id]||{}).special||{})[what];
 const noFamily=id=>!!(WAYS[id]||{}).noFamily;
 /* The women in the first version of the game, for saves from before lives had a roster. */
 const FIRST_WOMEN=['greta','nora','clara','eleanor','vivienne'];
-function giftScore(id,g){
-  const w=S.women[id];
-  const sp=special(id,g);if(sp)return sp.when(w)?sp.gift:sp.giftElse;
-  if(GIFTS[g].flat!=null)return GIFTS[g].flat;
-  return GIFTS[g].tags.reduce((a,t)=>a+(WOMEN[id].gift[t]||0),0);
-}
-function giftReact(id,g,v){
-  const f=WOMEN[id].first;
-  const sp=special(id,g);if(sp)return v>0?sp.yes:sp.no;
-  if(v>=3) return f+" lights up. She can't stop turning it over in her hands.";
-  if(v>=1) return f+" smiles. 'Thank you. Truly.'";
-  if(v===0) return f+" thanks you politely, and sets it aside.";
-  return f+"'s smile is a beat too late. 'You shouldn't have.' She means it.";
-}
-
 function portrait(id){
   const p=WOMEN[id]||{hair:'#5a4636',dress:'#3a3a3a',bg:'#e2d6c0'},sk=p.skin||'#f0d3b4',nk=p.skin||'#e9c9a8';
   const curls=(WAYS[id]||{}).curls?[[33,40],[67,40],[36,30],[64,30],[50,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${p.hair}"/>`).join(''):`<circle cx="50" cy="24" r="10" fill="${p.hair}"/>`;

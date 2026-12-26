@@ -1,20 +1,25 @@
 /* ---------- dates ---------- */
 function startDate(d){
   S.dates=S.dates.filter(x=>x!==d);
-  const id=d.who,w=S.women[id];let short='',shamed=false;
-  for(const o in S.women){const ow=S.women[o];if(o!==id&&ow.dates>=1&&!ow.gone&&rnd()<.3){court(o,TUNING.courtship.seenWithAnother);repAdd(TUNING.reputation.seenCourtingAnother);addNote(ow,'jeal'+S.day,`Heard I was seen courting ${WOMEN[id].first}.`);toast(`Word travels: ${WOMEN[o].first} heard you were out with ${WOMEN[id].first}.`)}}
-  if(Object.keys(S.women).some(o=>o!==id&&S.women[o].dates>=1&&!S.women[o].gone)&&rnd()<.15){court(id,TUNING.courtship.rumor);addNote(w,'jealB'+S.day,'She\'s heard rumors I\'m courting someone else.')}
-  /* Grubby or filthy: she cancels, and it counts as a missed date (designer). */
-  if(S.clean<50){court(id,TUNING.courtship.missedDate);addNote(w,'dirty'+S.day,`Turned up ${S.clean<25?'filthy':'grubby'}. She sent me away. Counts as a missed date.`);openOv(`<h2>${WOMEN[id].first}</h2><p class="say">She takes one look at you and shakes her head. “Not like that. Not today.”</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=closeOv;return}
+  const id=d.who,w=S.women[id];
+  for(const o in S.women){const ow=S.women[o];if(o!==id&&ow.dates>=1&&!ow.gone&&rnd()<.3){outcome(o,'seen_with_another');addNote(ow,'jeal'+S.day,`Heard I was seen courting ${WOMEN[id].first}.`);toast(`Word travels: ${WOMEN[o].first} heard you were out with ${WOMEN[id].first}.`)}}
+  if(Object.keys(S.women).some(o=>o!==id&&S.women[o].dates>=1&&!S.women[o].gone)&&rnd()<.15){outcome(id,'rumor_of_another');addNote(w,'jealB'+S.day,'She\'s heard rumors I\'m courting someone else.')}
+  const failed=failedCircumstance(d);
+  if(failed){const o=outcome(id,failed);return AFTER_FAIL[o.next](d,feelingSum(o),start=>goOnDate(d,start))}
+  S.money-=datePrice(d);goOnDate(d,0);
+}
+function goOnDate(d,start){
+  const id=d.who,w=S.women[id];
   const ways=WAYS[id]||{};
   if(ways.suit&&ways.suit[S.clothes])addNote(w,...ways.suit[S.clothes]);
   if(ways.seenOut){repAdd(TUNING.reputation[ways.seenOut.rep]);addNote(w,...ways.seenOut.note)}
-  if(d.kind==='out'&&VENUES[d.venue]&&vcost(d.venue)){const c=vcost(d.venue);if(S.money>=c)S.money-=c;
-    else if(putsUpWith(id)){addNote(w,'broke'+S.day,`I couldn't pay for ${VENUES[d.venue].l}. She paid, and let it go.`);short=` You need ${fmt(c)} and you don't have it. ${WOMEN[id].first} pays for both of you, and lets it go.`}
-    else{shamed=true;court(id,TUNING.courtship.couldntPay);addNote(w,'broke'+S.day,`I couldn't pay for ${VENUES[d.venue].l}. She had to pay. Mortifying.`);short=` You need ${fmt(c)} and you don't have it. ${WOMEN[id].first} has to pay for both of you. She thinks a great deal less of you for it.`}}
-  const stages=d.kind==='out'&&!NATIVE[id].includes(d.venue)?genericOut(id,d.venue):SCENES[id].date(d);
-  const CT=TUNING.courtship;if(!shamed)court(id,CT.keptDate);   // no credit for a date she had to pay for
-  if(d.kind==='out'){const p=(PREF[id]||{})[d.venue]||0;if(!shamed)court(id,Math.max(-CT.outingMax,Math.min(CT.outingMax,p*CT.outingScale)));if(d.venue==='park')exercise()}
+  const stages=d.kind==='out'&&!native(id,d.venue)?genericOut(id,d.venue):SCENES[id].date(d);
+  start+=feelingSum(outcome(id,'date_showed_up'));
+  if(d.kind==='out'){
+    if(feels(id))start+=feelingSum(outcome(id,'date_outing_'+howSheFinds(id,'outings',d.venue)));
+    else{const O=TUNING.oldScoring,p=(PREF[id]||{})[d.venue]||0;feel(id,{court:Math.max(-O.outingMax,Math.min(O.outingMax,p*O.outingScale))})}
+    if(d.venue==='park')exercise();
+  }
   if(d.kind==='call'&&!w.called){firstImpression(w);w.fam=Math.min(10,w.fam+sk('cha')/TUNING.firstImpression.charismaDivisor)}
   if(d.kind==='call')w.called=true;
   const begin=()=>runScene(id,stages,()=>{
@@ -23,8 +28,8 @@ function startDate(d){
     w.dates++;w.last=S.day;gain('cha',.15);advance(1);
     if(asked)return proposal(id);
     maybeEncounter('date',id,()=>schedule(id));
-  });
-  if(d.kind==='out'&&VENUES[d.venue])choose(`Out with ${WOMEN[id].first}`,travelText(id,d.venue)+short,[{t:'Continue',f:begin}]);else begin();
+  },{start});
+  if(d.kind==='out'&&VENUES[d.venue])choose(`Out with ${WOMEN[id].first}`,travelText(id,d.venue),[{t:'Continue',f:begin}]);else begin();
 }
 function proposal(id){
   const w=S.women[id];S.flags.pCheck=false;

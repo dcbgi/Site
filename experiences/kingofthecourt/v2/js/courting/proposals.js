@@ -22,9 +22,9 @@ const PROP={
      {t:'“I’d convert, for her.”',f:1,r:"“Would you now.”"},
      {t:'“Does it matter?”',f:-1,r:"Silence. Nora closes her eyes."}]},
    {txt:"Nora stands by the window, twisting her lace collar. Everyone looks at you.",opts:[
-     {t:'Go down on one knee, there in the kitchen.',chk:['ner',12],e:1,tags:['charming','passing'],fx:()=>{S.flags.pCheck=true},r:"Her little sisters shriek. Nora puts both hands over her mouth."},
-     {t:'Ask her quietly, just for her.',tags:['charming'],e:1,r:"The room goes quiet. She looks at nobody but you."},
-     {t:'Ask her father instead of her.',tags:['charming'],e:-1,r:"Nora's chin comes up. “I'm standing right here.”"}]}],
+     {line:'knee_kitchen',t:'Go down on one knee, there in the kitchen.',chk:['ner',12],tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Her little sisters shriek. Nora puts both hands over her mouth."},
+     {line:'ask_quietly',t:'Ask her quietly, just for her.',r:"The room goes quiet. She looks at nobody but you."},
+     {line:'ask_father',t:'Ask her father instead of her.',r:"Nora's chin comes up. “I'm standing right here.”"}]}],
  clara:w=>[
   {txt:"Clara takes off her spectacles and polishes them. A stall. “If I marry, I lose my school. You know that.”",opts:[
     {t:'“Then write. Full time. Under your own name.”',tags:['charming','remembers'],req:()=>hasNote(w,'secret'),e:1.5,r:"She puts the spectacles back on very slowly."},

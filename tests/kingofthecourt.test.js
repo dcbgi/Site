@@ -96,6 +96,59 @@ test("rules never read a choice's wording or code", () => {
   expect(found).toEqual([]);
 });
 
+/* The feelings data, loaded for real. */
+const read = (...f) => fs.readFileSync(path.join(JS, ...f), "utf8");
+const women = fs.readdirSync(path.join(JS, "data", "feelings"));
+const DATA = new Function(`${read("data", "outcomes.js")}${read("data", "gifts.js")}${read("data", "feelings.js")}
+  ${women.map((f) => read("data", "feelings", f)).join("\n")}; return {OUTCOMES, GIFTS, FEELINGS, FEELING_SIZES};`)();
+const linesIn = (src) => [...src.matchAll(/\bline:'(\w+)'/g)].map((m) => m[1]);
+const block = (src, id) => (src.match(new RegExp(`\\n ${id}:[\\s\\S]*?(?=\\n \\w+:|\\n\\};)`)) || [""])[0];
+const linesFor = (id) => [read("women", `${id}.js`), read("courting", "shared-stages.js"), read("courting", "circumstances.js"),
+  read("courting", "scene-engine.js"), block(read("women", "jokes.js"), id), block(read("women", "memory.js"), id),
+  block(read("courting", "proposals.js"), id)].flatMap(linesIn);
+
+describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
+  const F = DATA.FEELINGS[id], gifts = Object.keys(DATA.GIFTS).filter((g) => !DATA.GIFTS[g].nogift);
+
+  test("she has a feeling about every line she can hear, and none left over", () => {
+    expect([...new Set(linesFor(id))].sort()).toEqual(Object.keys(F.lines).sort());
+  });
+  test("answers only use the allowed sizes, and each has a reason", () => {
+    const wrong = Object.entries(F.lines).filter(([, [c, h, f, why]]) =>
+      [c, h, f].some((v) => v && !DATA.FEELING_SIZES.includes(Math.abs(v))) || !why);
+    expect(wrong).toEqual([]);
+  });
+  test("every gift is loved, liked or hated, with one loved", () => {
+    expect(typeof F.gifts.loved).toBe("string");
+    expect([F.gifts.loved, ...F.gifts.liked, ...F.gifts.hated].sort()).toEqual([...gifts].sort());
+  });
+  test("every gift can be learned three ways, and has its own thanks", () => {
+    expect(gifts.filter((g) => (F.hints[g] || []).length < 3 || !F.thanks[g])).toEqual([]);
+    expect(F.thanks.again).toBeTruthy();
+  });
+  test("her scenes carry no numbers", () => {
+    expect(code(path.join(JS, "women", `${id}.js`)).match(/[,{]e:-?[\d.]/g) || []).toEqual([]);
+  });
+});
+
+test("no two women feel the same about a line they share", () => {
+  const same = [], ids = Object.keys(DATA.FEELINGS);
+  ids.forEach((a, i) => ids.slice(i + 1).forEach((b) => {
+    for (const l of Object.keys(DATA.FEELINGS[a].lines)) {
+      const x = DATA.FEELINGS[a].lines[l], y = DATA.FEELINGS[b].lines[l];
+      if (y && [0, 1, 2].every((k) => x[k] === y[k])) same.push(`${a} and ${b}: ${l}`);
+    }
+  }));
+  expect(same).toEqual([]);
+});
+
+test("outcomes are named, never given amounts where they happen", () => {
+  const all = files(JS).filter((f) => !f.endsWith("words.js")).map((f) => [path.basename(f), code(f)]);
+  const named = all.flatMap(([, c]) => [...c.matchAll(/'((?:date|gift|seen|rumor)_\w+)'/g)].map((m) => m[1])).filter((n) => /^date_(circ|showed|missed)|^seen_|^rumor_/.test(n));
+  expect([...new Set(named)].filter((n) => !DATA.OUTCOMES[n])).toEqual([]);
+  expect(all.filter(([, c]) => /\b(?:court|charm|funny)\s*[-+]=|\.(?:court|charm|funny)=(?!=)/.test(c)).map(([f]) => f)).toEqual(["her-view.js"]);
+});
+
 const css = () => fs.readFileSync(path.join(JS, "..", "css", "style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 test("the page never scrolls; only what's inside a pop-up does", () => {

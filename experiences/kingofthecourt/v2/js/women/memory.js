@@ -1,3 +1,4 @@
+/* A right answer is marked right:1; old scoring gives it e:1.5, others look up her row. */
 /* Memory moments: she brings up something she told you before. Only comes up
    once you've heard that fact (whether or not it made it into your notebook).
    The right memory is perfect (and counts as remembering, for courtship);
@@ -10,10 +11,10 @@ const MEMORY={
    {t:'“Which boys?”',tags:['ask'],e:-1,r:"“Which boys.” She shakes her head."},
    {t:'“Children will be children.”',e:0,r:"“Mm.”"}]})],
  nora:[MEM('hat',{id:'nora',out:"“I walked past the store's front window twice today,” Nora says, and sighs.",txt:"Nora glances at the front window display and away again, too quickly.",opts:[
-   {t:'“Still saving for the feathered hat?”',tags:['ask','remembers'],right:1,r:"“Two dollars to go.” She's pleased you noticed."},
-   {t:'“Still saving for those gloves?”',tags:['ask'],e:-1,r:"“I SELL gloves.” She rolls her eyes."},
-   {t:'“See something you like?”',tags:['ask'],e:-1,r:"“I told you already.” A little cooler."},
-   {t:'Say nothing.',e:0,r:""}]})],
+   {line:'remember_hat',t:'“Still saving for the feathered hat?”',right:1,r:"“Two dollars to go.” She's pleased you noticed."},
+   {line:'remember_gloves',t:'“Still saving for those gloves?”',r:"“I SELL gloves.” She rolls her eyes."},
+   {line:'see_something',t:'“See something you like?”',r:"“I told you already.” A little cooler."},
+   {t:'Say nothing.',r:""}]})],
  clara:[MEM('fossils',{id:'clara',out:1,txt:"Clara turns out her pocket. A smooth gray stone. “Guess where I found it.”",opts:[
    {t:'“On the lakeshore, hunting fossils.”',tags:['charming','remembers'],right:1,r:"“Correct. It's a crinoid stem.” She's delighted."},
    {t:'“In the schoolyard?”',tags:['ask'],e:-1,r:"“The schoolyard is gravel and children.”"},

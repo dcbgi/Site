@@ -24,14 +24,12 @@ onPlace('library',add=>{
 
 /* One tab per kind of book: university books by subject, then the rest. */
 function libraryShelves(tab){
-  const x=$('#ovc .swipe')?.scrollLeft||0;
+  const x=swipeAt();
   const on=CATALOG.map((b,i)=>[b,i]).filter(([b])=>b.year<=year());
   const kind=b=>b.kind==='uni'?b.major:b.kind==='skill'?'Self-improvement':'Popular';
   const tabs=[...new Set(on.map(([b])=>kind(b)))];if(!tabs.includes(tab))tab=tabs[0];
   openOv(`<h2>The shelves</h2><div class="tabs swipe">${tabs.map(t=>`<button data-t="${t}" class="${t===tab?'sel':''}">${t}</button>`).join('')}</div><div class="opts">${on.filter(([b])=>kind(b)===tab).map(([b,i])=>`<button data-b="${i}">${b.title}${b.author?`<small class="muted"> — ${b.author}</small>`:''}${hasRead(i)?'<small class="readmk">✓ Read</small>':''}</button>`).join('')}</div><div class="row"><button id="cl">Back</button></div>`);
-  /* keep the row where it was, then bring the open tab fully into view */
-  const row=$('#ovc .swipe'),on1=row.querySelector('.sel');row.scrollLeft=x;
-  row.scrollLeft=Math.max(Math.min(row.scrollLeft,on1.offsetLeft-row.offsetLeft-30),on1.offsetLeft-row.offsetLeft+on1.offsetWidth+30-row.clientWidth);
+  keepSwipe(x);
   $('#ovc').querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>libraryShelves(el.dataset.t));
   $('#ovc').querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>{const i=+el.dataset.b;S.loan={i,due:S.day+LIB.loanDays,need:bookLen(i),done:0};toast(`Borrowed ${CATALOG[i].title}. Due back ${dayOf(S.day+LIB.loanDays).name} next week.`);openLoc('library')});
   $('#cl').onclick=()=>openLoc('library');

@@ -20,9 +20,11 @@ const travelText=(id,v)=>(ARRIVE[id]||{})[v]
  ||`You call for ${WOMEN[id].first} ${CALL_FOR[id]}. ${FARE(v)?'You ride the cable car together to':'You set out together for'} ${GOING_TO[v]}.`;
 const HOME={greta:'bakery',nora:'bridgeport',clara:'nearnorth',eleanor:'nearnorth',vivienne:'prairie'};
 const courting=who=>!S.women[who].gone&&(S.women[who].called||S.women[who].dates>0||S.dates.some(x=>x.who===who));
-const NATIVE={greta:['park','dance'],nora:['show','ice'],clara:['lecture','dig'],eleanor:['races'],vivienne:['dawn']};
+const NATIVE={greta:['park','dance'],clara:['lecture','dig'],eleanor:['races'],vivienne:['dawn']};
+/* Has she her own scenes for this outing? */
+const native=(id,v)=>feels(id)||NATIVE[id].includes(v);
+/* OLD SCORING: women without an entry in FEELINGS yet. */
 const PREF={greta:{park:2,dance:3,show:1,ice:0,races:0,lecture:-2,opera:-2,dawn:0,dig:-1},
- nora:{show:3,ice:2,dance:2,park:0,races:1,lecture:-2,opera:3,dawn:-1,dig:-3},
  clara:{lecture:3,dig:3,park:1,opera:1,show:-1,dance:-1,ice:0,races:-2,dawn:1},
  eleanor:{races:3,park:2,dance:2,show:1,dig:1,lecture:0,opera:-1,ice:0,dawn:2},
  vivienne:{dawn:3,opera:1,lecture:1,park:0,show:-2,dance:-3,races:-1,ice:-1,dig:-1}};

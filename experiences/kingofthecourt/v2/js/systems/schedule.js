@@ -24,6 +24,6 @@ const dateGoesTo=d=>d.kind==='out'&&VENUES[d.venue]?VENUES[d.venue].place:null;
 const slotIdx=(d,b)=>d*3+b;
 function checkMissed(){
   S.dates=S.dates.filter(x=>{
-    if(slotIdx(x.day,x.blk)<slotIdx(S.day,S.blk)){const w=S.women[x.who];court(x.who,TUNING.courtship.missedDate);addNote(w,'stood'+x.day,`I missed our date (${dayOf(x.day).name}). She waited.`);toast(`You missed your date with ${WOMEN[x.who].first}.`);return false}
+    if(slotIdx(x.day,x.blk)<slotIdx(S.day,S.blk)){const w=S.women[x.who];outcome(x.who,'date_missed');addNote(w,'stood'+x.day,`I missed our date (${dayOf(x.day).name}). She waited.`);toast(`You missed your date with ${WOMEN[x.who].first}.`);return false}
     return true});
 }

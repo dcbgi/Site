@@ -27,20 +27,19 @@ const idOf=w=>Object.keys(S.women).find(k=>S.women[k]===w);
 /* Does she like you enough (TUNING.unlock level)? */
 const likes=(w,level)=>liking(idOf(w))>=TUNING.unlock[level];
 
-/* Courtship moves: gifts she likes or dislikes, outings she enjoys, keeping or
-   missing dates, remembering what you learned, being seen with another. */
-function court(id,n){const w=S.women[id];firstImpression(w);w.court=clamp10(w.court+n)}
-
-/* Conversation answers are tagged charming, funny or ask (getting to know her: moves
-   neither). Perfect +1.5, good +1, bad −1, neutral 0, landed by Nerve. */
+/* The one way her view of you changes: add up to three amounts, kept 0–10. */
+function feel(id,f){const w=S.women[id];firstImpression(w);
+  w.court=clamp10(w.court+(f.court||0));w.charm=clamp10(w.charm+(f.charm||0));w.funny=clamp10(w.funny+(f.funny||0));return f}
+/* Something happened: look it up and apply it. Returns its row. */
+function outcome(id,name){const o=OUTCOMES[name];logEvent('Outcome',`${WOMEN[id].name}: ${name}`);feel(id,o);if(o.rep)repAdd(o.rep);return o}
+/* OLD SCORING, for women without an entry in FEELINGS yet: answers tagged charming,
+   funny or ask, worth 1.5, 1, 0 or −1, landed by Nerve. Goes away with the last of them. */
 const KINDS=['charming','funny','ask'];
-const answerKind=o=>KINDS.find(k=>hasTag(o,k));
-/* Every answer's value is one of the designer's four: perfect 1.5, good 1, neutral 0, bad −1. */
-const answerGrade=e=>e||0;
-function scoreAnswer(id,o){
-  const w=S.women[id];firstImpression(w);
-  const k=answerKind(o),g=answerGrade(o.e||0);
-  if(!g||k==='ask')return;
-  const v=land(g);
-  if(k==='funny')w.funny=clamp10(w.funny+v);else w.charm=clamp10(w.charm+v);
+function oldScore(id,o){
+  const k=KINDS.find(x=>hasTag(o,x)),v=o.e&&k!=='ask'?land(o.e):0;
+  if(v)feel(id,k==='funny'?{funny:v}:{charm:v});
+  if(hasTag(o,'remembers'))feel(id,{court:TUNING.oldScoring.remembered});
+  return o.e||0;
 }
+/* What you said, and how she takes it: her own row for that line. Returns the total. */
+const answered=(id,o)=>feels(id)?feelingSum(feel(id,feelingAbout(id,o))):oldScore(id,o);

@@ -15,15 +15,15 @@ const JOKES={
     {t:'“Fritz should mind his manners.”',tags:['charming'],e:-1,r:"“Fritz has no manners. That's why I like him.”"}]}],
  nora:[
   {txt:"A dowager sweeps out without buying. Nora waits until the door shuts. “Six pairs tried on. Six! I should charge her rent.”",opts:[
-    {t:'“Start a tab: one glove-hour, four cents.”',tags:['funny'],chk:['hum',10],e:1,r:"She bites her lip so she won't laugh in front of the floorwalker."},
-    {t:'Do the dowager’s walk, nose in the air.',tags:['funny'],chk:['hum',13],e:1.5,r:"Nora has to duck behind the counter."},
-    {t:'“Rich people.”',tags:['charming'],e:1,r:"“Rich people,” she agrees darkly."},
-    {t:'“Maybe they didn’t fit.”',tags:['charming'],e:-1,r:"“Oh, they fit. They always fit.”"}]},
+    {line:'glove_hour',t:'“Start a tab: one glove-hour, four cents.”',chk:['hum',10],r:"She bites her lip so she won't laugh in front of the floorwalker."},
+    {line:'dowager_walk',t:'Do the dowager’s walk, nose in the air.',chk:['hum',13],r:"Nora has to duck behind the counter."},
+    {line:'rich_people',t:'“Rich people.”',r:"“Rich people,” she agrees darkly."},
+    {line:'didnt_fit',t:'“Maybe they didn’t fit.”',r:"“Oh, they fit. They always fit.”"}]},
   {txt:"“Tell me something funny. Quick. The floorwalker's in a mood and I'll die of it.”",opts:[
-    {t:'Tell her the one about the alderman and the goat.',tags:['funny'],chk:['hum',12],e:1.5,r:"She laughs out loud, then coughs to cover it."},
-    {t:'“The floorwalker’s mustache. That’s the joke.”',tags:['funny'],chk:['hum',10],e:1,r:"“Stop. Stop it. He'll hear.”"},
-    {t:'“I’m not much of a joker.”',e:0,r:"“Well, learn.”"},
-    {t:'Tell her a long story with no ending.',tags:['charming'],e:-1,r:"“...And?” “That's it.” “Ah.”"}]}],
+    {line:'alderman_goat',t:'Tell her the one about the alderman and the goat.',chk:['hum',12],r:"She laughs out loud, then coughs to cover it."},
+    {line:'mustache',t:'“The floorwalker’s mustache. That’s the joke.”',chk:['hum',10],r:"“Stop. Stop it. He'll hear.”"},
+    {line:'not_joker',t:'“I’m not much of a joker.”',r:"“Well, learn.”"},
+    {line:'no_ending',t:'Tell her a long story with no ending.',r:"“...And?” “That's it.” “Ah.”"}]}],
  clara:[
   {out:1,when:w=>hasNote(w,'debate'),txt:"Clara holds up a fossil. “Three hundred million years old. Older than the professor's opinions, if only just.”",opts:[
     {t:'“And it’s still more open-minded than he is.”',tags:['funny'],chk:['hum',11],e:1,r:"She laughs before she can stop herself. “Don't encourage me.”"},

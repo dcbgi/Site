@@ -7,7 +7,6 @@ Object.assign(WOMEN,{
  jo:{name:'Jo Kessler',first:'Jo',hair:'#d9a03a',dress:'#2a2a3a',bg:'#e8e0d0',slots:w=>w.called?outSlots():[{days:[5],blks:[2],kind:'call',label:'Saturday evening — supper after the show'}],gift:{fun:2,pickles:5,book:1,poetry:1,useful:1,showy:-2,romance:-1}},
  isabel:{name:'Isabel Crane',first:'Isabel',hair:'#5a3a1e',dress:'#2a4a3a',bg:'#e2e6dc',hat:1,card:1,receive:()=>S.clothes>=1&&S.rep>2,slots:w=>w.called?outSlots():[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Crane house on Prairie Avenue'}],gift:{horse:5,useful:1,travel:2,showy:-3,fashion:-2,romance:-1}}
 });
-Object.assign(GIFTS,{pickles:{n:'A jar of good pickles',p:.3,tags:['pickles']},western:{n:'A dime-novel western',p:.1,tags:['western','book']},comb:{n:'A fine curry comb for a horse',p:.6,tags:['horse']}});
 Object.assign(HOME,{hannah:'bridgeport',maggie:'bridgeport',addie:'nearnorth',lillian:'prairie',isabel:'prairie',jo:'theater'});
 Object.assign(NATIVE,{hannah:['races'],maggie:['dance'],lillian:['lecture'],addie:['park'],jo:['show'],isabel:['park']});
 Object.assign(PREF,{hannah:{races:3,dawn:2,park:2,show:2,dance:1,ice:1,dig:1,lecture:0,opera:-1},
@@ -23,11 +22,12 @@ function repeatNew(id){const w=S.women[id];runScene(id,[pickTopic(id,TOPICS[id](
   {t:'Say goodbye for now.',e:0,r:''}]}],()=>afterCasual(id))}
 /* Every woman's scenes, the same four names for each, so shared code never asks who she is.
    meet: the first meeting · again: seeing her at her usual place · date: her own date scenes
-   ready (optional): whether she can be met yet · opening (optional): how her outings begin */
+   ready (optional): whether she can be met yet · opening (optional): how her outings begin
+   sentAway (optional): how she calls off a date because you turned up dirty */
 const SCENES={
  greta:{meet:gretaMeet,again:gretaRepeat,date:d=>d.kind==='call'?gretaCall():gretaOut(d.venue),
   opening:V=>V.blks.includes(2)?{learn:["sleepy","Sleepy by evening. She’s up at four in the morning."],txt:"Greta stifles a yawn behind her hand. She's been up since four.",opts:sleepyOpts("“They're all long.”")}:null},
- nora:{meet:noraMeet,again:noraRepeat,date:d=>noraOut(d.venue)},
+ nora:{meet:noraMeet,again:noraRepeat,date:d=>noraOut(d.venue),sentAway:noraSentAway},
  clara:{meet:claraMeet,again:claraRepeat,date:claraDate},
  eleanor:{meet:eleanorMeet,again:eleanorRepeat,date:eleanorDate},
  vivienne:{meet:vivMeet,again:vivRepeat,date:vivDate,ready:vivGate},
