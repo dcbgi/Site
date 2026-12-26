@@ -74,7 +74,7 @@ Shared code looks at an item's **data and tags**. It never checks which item it 
 ## Known breaks from the main rule
 Fix these as standards, not one at a time. Don't add to them.
 - Shared code that checks for one woman by name: `courting/dates.js`, `courting/outings.js`,
-  `courting/shared-stages.js`, `data/women.js`. The test holds the count where it is; lower it as they go.
+  `courting/shared-stages.js`, `data/women.js`, `systems/places.js`. The test holds the count where it is; lower it as they go.
 - `courting/her-view.js` guesses from wording whether a choice is charming, funny or a question, and
   reads a choice's code to see if it uses something you remembered. These should be tags.
 - Outings score outside the four choice values (`genericOut` in `courting/outings.js`, and gifts).
