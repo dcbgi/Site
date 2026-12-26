@@ -2,6 +2,8 @@
  * King of the Court: rules the designer set for how the code works.
  *  - One calendar: only systems/calendar.js works out days, seasons and opening times.
  *  - Choice tags: every choice with an effect says whether it is lasting or passing.
+ *  - No special cases: shared code never checks for one woman by name.
+ * The standards are in experiences/kingofthecourt/AGENTS.md.
  */
 const fs = require("fs");
 const path = require("path");
@@ -61,4 +63,18 @@ test("every choice with an effect is tagged lasting or passing", () => {
       if (!/tags:\['(lasting|passing)'\],$/.test(src.slice(0, m.index))) missing.push(`${path.basename(f)}: ${src.slice(m.index, m.index + 50)}`);
   }
   expect(missing).toEqual([]);
+});
+
+// Known special cases, to be replaced by data. These numbers may only go down.
+const KNOWN = { "courting/dates.js": 9, "courting/outings.js": 2, "courting/shared-stages.js": 3, "data/women.js": 3 };
+
+test("shared code has no new special cases for one woman", () => {
+  const names = "greta|nora|clara|eleanor|vivienne|hannah|maggie|lillian|addie|jo|isabel";
+  const special = new RegExp(`(?:id|who|k)\\s*[!=]==?\\s*'(?:${names})'|\\[(?:'(?:${names})',?)+\\]\\.includes`, "g");
+  for (const f of files(JS)) {
+    const rel = path.relative(JS, f).split(path.sep).join("/");
+    if (rel.startsWith("women/")) continue; // each woman's own scenes
+    const n = (code(f).match(special) || []).length;
+    if (n > (KNOWN[rel] || 0)) throw new Error(`${rel} has ${n} special cases, ${KNOWN[rel] || 0} allowed. Use data or a tag instead (see AGENTS.md).`);
+  }
 });
