@@ -45,7 +45,8 @@ function runScene(id,stages,onEnd){
     const r=typeof use.r==='function'?use.r(w):use.r;
     total+=answerGrade(use.e||0);scoreAnswer(id,use,r);if(usesMemory(use))court(id,TUNING.courtship.remembered);
     openOv(`<div class="scene">${portrait(id)}<div>${html}${r?`<p class="react">${r}</p>`:''}</div></div><div class="row"><button class="pri" id="cont">Continue</button></div>`);
-    $('#cont').onclick=()=>{i++;step()};
+    /* `then`: what she says next if you picked this */
+    $('#cont').onclick=()=>{i++;if(use.then)stages.splice(i,0,use.then);step()};
   };
   const finish=left=>{w.named=true;
     const H=TUNING.howItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d===0?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';

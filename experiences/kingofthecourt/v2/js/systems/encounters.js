@@ -13,14 +13,14 @@ function encPool(trig,at){
   const done=S.encDone||{};
   return ENCOUNTERS.filter(e=>e.trig===trig&&!done[e.id]
     &&(trig==='street'||trig==='date'||e.at==='any'||e.at===at)
-    &&(e.season==null||e.season===season())&&(!e.when||e.when()));
+    &&(e.season==null||e.season===season())&&(!e.when||e.when(at)));
 }
 
 /* Maybe run an encounter, then call next(). */
 function maybeEncounter(trig,at,next){
   if(rnd()>=ENC_CHANCE)return next();
   const pool=encPool(trig,at);if(!pool.length)return next();
-  showEncounter(pool[Math.floor(rnd()*pool.length)],next);
+  showEncounter(pool[Math.floor(rnd()*pool.length)],next,at);
 }
 
 function encCheck(e){
@@ -28,14 +28,19 @@ function encCheck(e){
   return check(e.sk,ENC.dc[e.diff],{nerve:true,dice:e.sk==='ref'?DICE.physical:e.sk==='hum'?DICE.joke:[]});
 }
 
-function showEncounter(e,next){
+/* Text can be a function of `who`: the woman it involves (e.who picks her; on a
+   date it's the woman you're with). `then`: what follows a success, with choices. */
+function showEncounter(e,next,at){
+  const who=e.who?e.who(at):e.trig==='date'&&S.women[at]?at:null,say=x=>typeof x==='function'?x(who):x;
   (S.encDone=S.encDone||{})[e.id]=S.day;S.encAt=encSlot();
-  openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="say">${e.txt}</p><div class="opts"><button id="eg">${e.go}</button><button id="ea">${e.alt}</button></div>`);
+  openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="say">${say(e.txt)}</p><div class="opts"><button id="eg">${e.go}</button><button id="ea">${e.alt}</button></div>`);
   const result=(txt)=>{openOv(`<p class="say">${txt}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=next};
+  const more=t=>{openOv(`<p class="say">${t.txt}</p><div class="opts">${t.opts.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join('')}</div>`);
+    $('#ovc').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const o=t.opts[+b.dataset.j];if(o.fx)o.fx();result(o.r)})};
   $('#eg').onclick=()=>{
     const ok=encCheck(e);
-    if(ok){if(e.rep)repAdd(e.rep);if(e.okFx)e.okFx()}else if(e.fail)e.fail();
-    reveal($('#eg'),ok,null,()=>result(ok?e.ok:e.bad));
+    if(ok){if(e.rep)repAdd(e.rep);if(e.okFx)e.okFx(who)}else if(e.fail)e.fail();
+    reveal($('#eg'),ok,null,()=>ok&&e.then?more(e.then(who)):result(say(ok?e.ok:e.bad)));
   };
   $('#ea').onclick=()=>{if(e.altFx)e.altFx();next()};
 }

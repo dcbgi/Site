@@ -44,6 +44,7 @@ function giftScore(id,g){
 }
 function giftReact(id,g,v){
   const f=WOMEN[id].first;
+  if(id==='nora'&&noraGift(g,v))return noraGift(g,v);
   if(id==='greta'&&g==='opera') return v>0?"She goes completely still. Then, very quietly: 'Lohengrin. You remembered.' She doesn't let go of your hand for a long while.":"'Opera? What do you take me for, a Prairie Avenue lady?' She hands them back.";
   if(v>=3) return f+" lights up. She can't stop turning it over in her hands.";
   if(v>=1) return f+" smiles. 'Thank you. Truly.'";
