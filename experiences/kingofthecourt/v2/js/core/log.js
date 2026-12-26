@@ -18,7 +18,7 @@ function logEvent(kind,text){
 function logScreen(){const o=$('#ovc');if(!o.querySelector('.title'))logEvent('Screen',o.innerText)}
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('button,.bld');
-  if(b&&!b.closest('.keys,#bugov,#bBug'))logEvent('Tapped',b.innerText||b.getAttribute('aria-label')||b.textContent);
+  if(b&&!b.closest('.keys,#bugov,.bugb'))logEvent('Tapped',b.innerText||b.getAttribute('aria-label')||b.textContent);
 },true);
 window.addEventListener('error',e=>logEvent('ERROR',`${e.message} (${String(e.filename).split('/').pop()}:${e.lineno})`));
 window.addEventListener('unhandledrejection',e=>logEvent('ERROR',e.reason));
