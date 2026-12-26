@@ -54,6 +54,42 @@ const G_TOPICS=[
    {t:'“Better than your father’s.”',chk:['ner',12],e:1.5,r:"She glances over her shoulder, then grins like a thief. “Don't you dare say that louder.”"},
    {t:'“I don’t really like caraway.”',e:-1,r:"“Then you have no taste. Next.”"}]}
 ];
+const N_TOPICS=[
+ {learn:["bored", "Gets bored at the counter. Lights up when someone interesting comes in."],txt:"Nora is restacking gloves that don't need restacking. “Back again? People will talk.”",opts:[
+   {t:'“Let them.”',e:1,r:"“Ooh.” She likes that."},
+   {t:'“I needed gloves.”',e:0,r:"“You have gloves on.”"},
+   {t:'Tell her the gossip you overheard on the omnibus.',chk:['cha',11],e:1,note:['gossip','Loves gossip, especially about society families.'],r:"She leans right over the counter. “Tell me everything.”"}]},
+ {learn:["novels", "Reads penny romance novels under the counter."],txt:"She's reading a penny romance under the counter. She slaps it shut when she sees you.",opts:[
+   {t:'“What’s it about?”',e:1,note:['novels','Reads penny romance novels under the counter.'],r:"“A governess and a duke. He's very rude. She's very brave.” She sighs happily."},
+   {t:'“Caught you.”',e:1,r:"“You saw nothing.” She tucks it in her apron."},
+   {t:'“Those books rot your brain.”',e:-1,r:"“Then mine's rotted. Good day.”"},
+   {t:'Guess the ending, perfectly.',chk:['acu',11],e:1.5,note:['novels','Reads penny romance novels under the counter.'],r:"“You've READ it?” She's scandalized and thrilled."}]},
+ {learn:["customers", "Resents the rich ladies she serves, but studies them closely."],txt:"A grand lady sweeps out after making Nora fetch eleven pairs of gloves. Nora's smile drops like a stone.",opts:[
+   {t:'“She’d be nothing without her husband’s money.”',e:1,r:"“Exactly!” Then, guiltily: “Don't tell anyone I said exactly.”"},
+   {t:'“Don’t let her get to you.”',e:1,r:"“She doesn't. Much.”"},
+   {t:'Do your own impression of the lady.',chk:['cha',12],e:1.5,r:"Nora has to hide behind a display of muffs."},
+   {t:'“The customer’s always right.”',e:-1,r:"“Spoken like a man who's never stood here for ten hours.”"}]},
+ {out:"“You know the feathered hat in the front window at the store?” Nora says. “I'm saving for it. Don't laugh.”",learn:["hat", "Saving for the feathered hat in the front window."],txt:"She catches you looking at the front window. “The feathered hat? I'm saving for it. Don't laugh.”",opts:[
+   {t:'“It was made for you.”',e:1,note:['hat','Saving for the feathered hat in the front window.'],r:"She glows. “Was it? I think so too.”"},
+   {t:'“How long have you been saving?”',e:1,note:['hat','Saving for the feathered hat in the front window.'],r:"“Since Easter. Two more months, if Mam doesn't need it.”"},
+   {t:'“That’s a lot of feathers.”',e:-1,r:"“It's exactly the right amount of feathers.”"},
+   {t:'“The bird would want you to have it.”',chk:['hum',11],e:1.5,note:['hat','Saving for the feathered hat in the front window.'],r:"She laughs so hard that people look over."}]},
+ {learn:["ambition", "Good at running things. Wants more than the glove counter."],txt:"She's showing a new girl how to fold gloves, bossing her kindly but completely.",opts:[
+   {t:'“You’ll be running this place in a year.”',e:1.5,note:['ambition','Wants to rise. Lit up when I said she could run the store.'],r:"She blinks. “...Do you think so?” She stands a little straighter."},
+   {t:'“Teach me too.”',e:1,r:"She does. You are hopeless at it."},
+   {t:'Wait quietly until she’s done.',e:0,r:"“Sorry. Training.” She seems pleased you waited."},
+   {t:'“Bit bossy, aren’t you?”',e:-1,r:"“Someone has to be.” Cold."}]},
+ {learn:["works", "Works ten-hour days on her feet, six days a week."],txt:"The afternoon rush. She's run off her feet, three customers at once.",opts:[
+   {t:'Carry a stack of boxes to the wrapping desk for her.',chk:['mig',10],e:1,r:"“My hero,” she says, mostly joking."},
+   {t:'“I’ll come back when it’s quieter.”',e:1,r:"She mouths <i>thank you</i> over a customer's shoulder."},
+   {t:'Keep chatting anyway.',e:-1,r:"The floorwalker glares. So does Nora."},
+   {t:'Buy something small to help her sales count.',req:()=>S.money>=.5,e:1,fx:()=>{S.money-=.5},r:"She rings it up with a wink. “Every sale counts.”"}]},
+ {out:1,learn:["society", "Reads the society pages every day. Knows every rich family in Chicago."],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
+   {t:'“Tell me.”',e:1,note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"She does, in thrilling detail, down to the color of the punch."},
+   {t:'Mention a detail she missed.',chk:['acu',11],e:1.5,note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"“No! The SECOND daughter?” She grabs your sleeve."},
+   {t:'“I don’t read the society pages.”',e:-1,r:"“Then what DO you read?”"},
+   {t:'“Waste of good ink.”',e:-1,r:"Her face closes. “Some of us like to dream, you know.”"}]}
+];
 /* A topic is set where you usually meet her. It can also come up on an outing
    only if it's marked `out`: 1 if the opening works anywhere, or a string with
    the opening to use instead. `no` lists outings it doesn't fit; options marked

@@ -3,7 +3,7 @@ function giftStage(id){
   return ()=>{
     const have=Object.keys(S.inv).filter(k=>S.inv[k]>0&&!GIFTS[k].nogift);
     if(!have.length)return null;
-    return {txt:`You have something for ${WOMEN[id].first}…`,opts:[...have.map(g=>{const v=giftScore(id,g);return {t:`Give her ${GIFTS[g].n.toLowerCase()}.`,e:v,fx:()=>{S.inv[g]--;{const CT=TUNING.courtship;court(id,Math.max(-CT.giftMax,Math.min(CT.giftMax,v*CT.giftScale)))}},r:giftReact(id,g,v),then:id==='nora'?noraGiftThen(g,v):null}}),{t:'Keep it for another time.',e:0,r:''}]};
+    return {txt:`You have something for ${WOMEN[id].first}…`,opts:[...have.map(g=>{const v=giftScore(id,g);return {t:`Give her ${GIFTS[g].n.toLowerCase()}.`,e:v,fx:()=>{S.inv[g]--;{const CT=TUNING.courtship;court(id,Math.max(-CT.giftMax,Math.min(CT.giftMax,v*CT.giftScale)))}},r:giftReact(id,g,v)}}),{t:'Keep it for another time.',e:0,r:''}]};
   };
 }
 function partStage(id){

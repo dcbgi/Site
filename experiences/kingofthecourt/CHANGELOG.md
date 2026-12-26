@@ -7,8 +7,6 @@ Newest first.
 - Saving: the game now saves whenever you're back on the map or at a place, and when you leave the page. Her answer to a proposal is saved the moment she gives it. Before, refreshing after a refusal undid it and left a proposal waiting for the next date.
 - A failed choice can no longer turn into a proposal.
 - "Say goodbye and go" at every step of a conversation, date or proposal. Leaving a proposal before the answer means no answer is given.
-- Nora's conversations rewritten: your answers lead to follow-ups, you can ask about her, she asks about you, and the first, second and later dates differ. She talks about money and wanting to be rich, says what she's looking for, tells you what she likes about you (from how she really sees you) and what worries her, and has her own reaction to each gift. New: options can carry a `then` (what she says next).
-- Encounters: the stuck cart now says whose father he is, and you choose whether to say you know her. Several only happen where and when they fit (the last horsecar only on the way home, bank and store ones only during opening hours, lecture ones only on lecture night, church only on Sundays), and those about a date use her name.
 - Report log: each option on its own, money and health in the headings, who you're talking to, choices that failed and what was said instead, proposal answers, and when a save was loaded.
 
 ## King of the Court: reports are sent from inside the game (merged without a pull request)
