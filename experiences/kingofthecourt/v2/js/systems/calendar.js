@@ -14,7 +14,7 @@ const dayOf=(d,start=(typeof S!=='undefined'&&S&&S.startYear)||1885)=>{
 };
 const today=()=>dayOf(S.day);
 const wd=()=>today().day, season=()=>today().season, year=()=>today().year, holiday=()=>today().holiday;
-const PAYDAY=5, RENT_DAY=6;
+const PAYDAY=4, RENT_DAY=6;   // checks are written Friday morning; rent is due Sunday
 
 /* When each place or event is open. days / weekType / seasons / blks not listed: all.
    holidays:false = shut on holidays. say: what you're told when it's shut. */
@@ -53,6 +53,8 @@ function whyNot(rule,d=S.day,blk){
   return '';
 }
 const closed=what=>whyNot(WHEN[what],S.day,S.blk);
+/* The next day it's open in the coming week, not counting today; null if there's none. */
+const nextOpen=what=>{for(let d=S.day+1;d<=S.day+7;d++)if(!whyNot(WHEN[what],d))return d;return null};
 
 /* Job shifts. A shift needs its workplace open that day, and is never on a holiday.
    starts: parts of the day a shift can start · long: parts it takes

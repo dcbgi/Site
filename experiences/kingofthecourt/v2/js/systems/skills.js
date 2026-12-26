@@ -3,11 +3,12 @@
    for the whole life). Skills run 0–10. */
 const SK={mig:'Might',odd:'Odds',ner:'Nerve',acu:'Acumen',ref:'Reflexes',cha:'Charisma',hum:'Humor',sta:'Stamina'};
 
-function newSkills(){
+function newSkills(trait){
   const s={};
   const K=TUNING.skills,rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   for(const k in SK)s[k]=rand(K.startMin,K.startMax);
   s.odd=rand(K.oddsMin,K.oddsMax);
+  if(trait)s[trait.sk]=Math.min(K.max,s[trait.sk]+trait.add);
   return s;
 }
 

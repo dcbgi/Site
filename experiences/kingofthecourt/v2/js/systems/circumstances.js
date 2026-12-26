@@ -23,6 +23,7 @@ const NEEDS={
  plainer_than:{fail:'alreadyowned',      met:n=>(S.clothes||0)<n,           say:()=>'You already dress at least this well.'},
  no_paper_yet:{fail:'alreadyowned',      met:()=>S.paper!==S.day,           say:()=>'You already have today’s paper.'},
  no_book_out: {fail:'alreadyborrowed',   met:()=>!S.loan,                   say:()=>'You already have a book out. One at a time.'},
+ candle:      {fail:'toolate',           met:()=>S.readNight!==S.day,       say:()=>'Your candle has burned down. No more tonight.'},
  no_date_with:{fail:'datealreadyset',    met:id=>!hasDate(id),              say:id=>`You already have a date set with ${WOMEN[id].first}.`},
  reputation:  {fail:'poorreputation',    met:n=>S.rep>n,                    say:()=>'Your name isn’t good enough.'},
  gambled_max: {fail:'gambler',           met:n=>S.gamN<=n,                  say:()=>'You gamble.'},

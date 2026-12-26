@@ -17,6 +17,8 @@ const OUTCOMES={
  seen_with_another:{court:-1,rep:-1},              // (draft)
  rumor_of_another:{court:-.5},                     // (draft)
  seen_kissing:{family:-3,rep:-1},   // (draft)
+ helped_her_father:{family:1},                     // (draft) you met him by chance and did him a good turn
+ told_her_father:{family:.5},                      // (draft) and said you know his daughter
  /* Circumstance checks: the situation you turned up in, not something you said. */
  date_circumstance_check_fail_insufficientfunds:{court:-5,charm:-1,next:'ask_her_to_pay'},
  date_circumstance_check_fail_ungroomed:{court:-3,next:'date_off'}

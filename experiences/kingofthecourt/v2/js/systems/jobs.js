@@ -4,34 +4,50 @@ const hireChance=k=>HIRE[k][season()]*(S.flags.badRec>S.day?.5:1);
 const WEEKLY=['smithy','telegraph','clerk'];
 const lc=s=>s[0].toLowerCase()+s.slice(1);
 const TITLE={dock:'Dock laborer',smithy:'Blacksmith’s striker',telegraph:'Telegraph operator',clerk:'Shop clerk',bartend:'Bartender'};
-const EXPECT={dock:'Monday to Saturday, morning and afternoon (not in winter)',smithy:'Monday to Saturday, morning and afternoon',telegraph:'One shift a day, Monday to Saturday: morning, afternoon or evening',clerk:'Monday to Saturday afternoons',bartend:'Friday and Saturday evenings'};
-function hire(k){delete S.flags['quit_'+k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${TITLE[k]}. Expected: ${lc(EXPECT[k])}.`)}
+const EXPECT={dock:'Monday to Saturday, morning and afternoon (not in winter)',smithy:'Monday to Saturday, morning and afternoon',telegraph:'one shift a day, Monday to Saturday: morning, afternoon or evening',clerk:'Monday to Saturday afternoons',bartend:'Friday and Saturday evenings'};
+function hire(k){delete S.left[k];delete S.word[k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${TITLE[k]}. Expected: ${EXPECT[k]}.`)}
 /* What a job needs besides an opening and a shift. */
 const JOB_NEEDS={smithy:{muscle:3}};
-function quitJob(k){
-  if(S.owed[k]){S.money+=S.owed[k];toast(`Collected ${fmt(S.owed[k])} in wages owed.`);delete S.owed[k]}
-  delete S.hired[k];S.ban[k]=S.day+14;S.flags['quit_'+k]=1;
-  (S.flags.fired=S.flags.fired||[]).push(`Quit as ${lc(TITLE[k])} (${SEAS[season()]} ${year()}).`);toast(`You quit as ${lc(TITLE[k])}.`);
+/* However it ends, wages earned so far go on Friday's check, and they won't want you back for a while. */
+function leaveJob(k,how){
+  delete S.hired[k];delete S.word[k];S.left[k]=how;S.ban[k]=S.day+TUNING.jobs[how+'Days'];
+  (S.flags.fired=S.flags.fired||[]).push(`${how==='quit'?'Quit':'Let go'} as ${lc(TITLE[k])} (${SEAS[season()]} ${year()}).`);
 }
-function dateClash(blocks){for(let b=S.blk;b<S.blk+blocks;b++){const d=S.dates.find(x=>x.day===S.day&&x.blk===b&&b>S.blk);if(d)return d}return null}
-function work(blocks,fn){
-  const d=dateClash(blocks);
-  if(d){choose('A date conflicts',`Working this shift means missing your date with ${WOMEN[d.who].first} (${BL[d.blk].toLowerCase()}).`,[{t:'Work anyway',f:fn},{t:'Never mind',f:closeOv}]);return}
-  fn();
+function quitJob(k){leaveJob(k,'quit');toast(`You quit as ${lc(TITLE[k])}.`)}
+const LEFT_SAY={quit:'“You walked out on us. No.”',fired:'“You had your chance here.”'};
+const lastPay=k=>S.owed[k]>0||S.checks[k]?' “Your last check will be here Friday.”':'';
+/* A missed shift is only a mark in the boss's book. You hear about it when you next turn up
+   while he's there: a warning, or that you no longer have the job. */
+function bossWord(id){
+  const k=Object.keys(S.word).find(k=>S.hired[k]&&SHIFTS[k].at===id);if(!k||closed(id))return false;
+  const word=S.word[k];delete S.word[k];
+  if(word==='fired'){const pay=lastPay(k);leaveJob(k,'fired');repAdd(TUNING.reputation.fired);S.flags.badRec=S.day+14;
+    choose(TITLE[k],`“Twice you were meant to be here, and twice you weren’t. You’re done.”${pay}`,[{t:'Continue',f:()=>openLoc(id)}])}
+  else choose(TITLE[k],'“You missed your shift. That’s your warning. Miss another this season and you’re out.”',[{t:'Continue',f:()=>openLoc(id)}]);
+  return true;
 }
+/* What a shift pays, worst to best, before the years are added on. */
+const PAY={dock:[.8,1.6],smithy:[1.1,2.4],telegraph:[.35,.8],clerk:[.45,1],bartend:[.5,1.2]};
+const paysText=k=>`pays ${PAY[k].map(n=>fmt(todays(n))).join('–')}`;
 const JNAME={dock:'the docks',smithy:'the forge',telegraph:'the telegraph office',bartend:'the saloon',clerk:'the State Street store'};
 /* Skill gains for one shift, from TUNING.jobGain. */
 const shiftGains=(job,q)=>Object.entries(TUNING.jobGain[job]).map(([k,[m,b]])=>[k,m*q+b]);
-function payout(job,q,pay,gains){
+/* The work is done: something may happen on the job, then the boss gives his verdict. */
+function payout(job,q,pay,gains){maybeEncounter('work',job,g=>shiftOver(job,q,todays(pay),gains,g.extraShift||0))}
+/* extra: the share of another man's shift you worked as well. It takes the next part of the day. */
+function shiftOver(job,q,pay,gains,extra){
+  const more=todays(extra*(PAY[job][0]+PAY[job][1])/2);pay=cents(pay+more);
   S.worked[job]=S.day;
-  S.shifts=S.shiftsDay===S.day?S.shifts+1:1;S.shiftsDay=S.day;if(job==='dock'||job==='smithy'){S.heavyDay=S.day;S.clean=Math.max(0,S.clean-30)}else if(job!=='trade')S.clean=Math.max(0,S.clean-8);
+  S.shifts=(S.shiftsDay===S.day?S.shifts:0)+(extra?2:1);S.shiftsDay=S.day;if(job==='dock'||job==='smithy'){S.heavyDay=S.day;S.clean=Math.max(0,S.clean-30)}else S.clean=Math.max(0,S.clean-8);
   const weekly=WEEKLY.includes(job);
-  if(weekly)S.owed[job]=(S.owed[job]||0)+pay;else S.money+=pay;S.jobs[job]=(S.jobs[job]||0)+1;for(const[k,v]of gains)gain(k,v);
+  if(weekly)S.owed[job]=cents((S.owed[job]||0)+pay);else earn(pay);S.jobs[job]=(S.jobs[job]||0)+1;for(const[k,v]of gains)gain(k,v);
   const grade=q>=.85?'Excellent work.':q>=.6?'Solid work.':q>=.3?'A rough shift.':'A poor showing.';
   markWorked();
   if(['dock','smithy'].includes(job))gain('sta',TUNING.growth.physicalShiftStamina);
   if(isDangerous(job))gain('ner',TUNING.growth.dangerousShiftNerve);
   const injured=isDangerous(job)?dangerousMoment(job):null;
-  openOv(`<h2>${grade}</h2><p class="big2">${weekly?`Earned ${fmt(pay)}`:`Paid ${fmt(pay)}`}</p>${weekly?`<p class="muted">Added to your wages, paid Saturday evening. Owed so far: ${fmt(S.owed[job])}.</p>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);
-  $('#cont').onclick=()=>afterShift(job,()=>{injured?injuryScreen(injured):closeOv()});
+  const friday=wd()<PAYDAY?'Friday':'next Friday';
+  advance(SHIFTS[job].long+(extra?1:0));
+  openOv(`<h2>${grade}</h2><p class="big2">${weekly?`Earned ${fmt(pay)}`:`Paid ${fmt(pay)}`}</p>${extra?`<p class="muted">${fmt(more)} of that is for the extra shift.</p>`:''}${weekly?`<p class="muted">It goes on your next check, ${fmt(S.owed[job])} so far. Collect it here from ${friday}.</p>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);
+  $('#cont').onclick=()=>{injured?injuryScreen(injured):closeOv()};
 }

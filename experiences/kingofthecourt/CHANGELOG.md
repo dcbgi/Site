@@ -4,6 +4,18 @@ Newest first.
 
 ## Not merged yet
 
+- Fights are played: three rounds of green and red circles. Winning two or more adds 1d4 to the hidden roll. Encounters come between rounds and change the odds.
+- Work encounters come before you're told how the shift went, date encounters before the evening starts. Working another man's shift pays, and takes the next part of the day.
+- Encounters only happen where and when they fit; nothing happens at a closed place. The landlady's rent rise is gone. The horse tip decides Saturday's first race, if it's real.
+- Three fathers can be met by helping with a stuck cart. They introduce themselves, and you can say you know their daughter.
+- Pay from the forge, telegraph and store comes as numbered checks, collected at the job from Friday. Last checks wait after you quit or are let go.
+- You pay the rent yourself on Sunday. Unpaid rent adds up; two Sundays owing and you're out. Changing meals starts once Sunday's rent is paid.
+- Prices and wages rise 3% a year; the boarding house 50¢ a week each year.
+- You learn about a missed shift, or being let go, at work. They won't take you back for 21 days if fired, 14 if you quit; the game never says how long.
+- No warning when work and a date clash. Mornings only mention the rent, a pickpocket or a collapse.
+- Half a sitting of reading a night. No hiring when a place is closed.
+- Each character starts with a trait: the laborer +2 Might, the clerk +2 Acumen.
+- Endings no longer contradict an elopement or a wife's death. Gloves bought from Nora are yours. Typos fixed.
 - An encounter from your first day no longer comes back later.
 - Circumstance checks everywhere: buying, tickets, gambling, trading, jobs, rent, medicine, calling cards, dates and choices that cost money all list what they need and go through one check with a named result. Every price is written once, in `data/items.js`. Things you can't do are still greyed out with the reason. Skill checks give back named results too.
 - Pain medication shows its price and is greyed out when you can't afford it. So is draw poker when you have under 50¢.

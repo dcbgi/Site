@@ -22,13 +22,14 @@ function goOnDate(d,start){
   }
   if(d.kind==='call'&&!w.called){firstImpression(w);favor(id,sk('cha')/TUNING.firstImpression.charismaDivisor)}
   if(d.kind==='call')w.called=true;
-  const begin=()=>runScene(id,stages,()=>{
+  const scene=()=>runScene(id,stages,()=>{
     /* cleared before time passes: that saves the game, and a leftover would propose for you next time */
     const asked=S.flags.propose===id;S.flags.propose=null;
     w.dates++;w.last=S.day;gain('cha',.15);advance(1);
     if(asked)return proposal(id);
-    maybeEncounter('date',id,()=>schedule(id));
+    schedule(id);
   },{start});
+  const begin=()=>maybeEncounter('date',id,scene,[id,d]);
   if(d.kind==='out'&&VENUES[d.venue])choose(`Out with ${WOMEN[id].first}`,travelText(id,d.venue),[{t:'Continue',f:begin}]);else begin();
 }
 function proposal(id){
@@ -46,7 +47,7 @@ function proposal(id){
   },{quiet:true});
 }
 function vows(id){
-  const w=S.women[id],her=VOW[id].her,mine=VOW[id].mine(w);
+  const w=S.women[id],her=S.flags.eloped===id&&VOW[id].herEloped||VOW[id].her,mine=VOW[id].mine(w);
   openOv(`<div class="slide"><div class="yr">${year()}</div><h2>The wedding</h2>${portrait(id)}<p class="say">${her}</p><p class="muted">Your vow:</p><div class="opts">${mine.map((m,i)=>`<button data-i="${i}">${m}</button>`).join('')}</div></div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{setUnlock('clerk');ending('married',id)});
 }

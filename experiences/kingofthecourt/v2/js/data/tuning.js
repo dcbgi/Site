@@ -62,6 +62,11 @@ const TUNING={
     oddsDc:{easy:12, normal:16, hard:20},   // (draft) d20 + Nerve + Odds die
     repSmall:.15, repBig:.30           // (designer)
   },
+  economy:{inflation:.03, rentRise:.5},   // (designer) prices and wages rise 3% a year; the boarding house 50¢ a week each year
+  jobs:{quitDays:14, firedDays:21},    // (designer) how long before they'd take you back; never shown
+  fight:{rounds:3, green:5, red:3, show:[950,800,650], gap:150,   // (draft) circles per round, how long each stays up (ms), pause between
+    roundsForBonus:2, bonusDie:4},     // (designer) win at least 2 of 3 rounds: +1d4 on the roll that decides it
+  races:{tipReal:.5},                  // (draft) chance that a tip you overhear is real
   luck:{faroVoid:24, racesWin:26, tradeHalve:24},   // (draft) d20 + Nerve + Odds die
   gambling:{nerveGain:.15, habitPerGame:.05},   // (existing) per night at the tables
   prestige:{

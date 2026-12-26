@@ -60,6 +60,13 @@ runs what comes next.
 At a place, a failed circumstance check greys the action out and shows why. On a date, the failure is a row in
 `OUTCOMES`, and its `next` says what the game does. Never compare money, or take it, by hand.
 
+**Prices and wages.** Tables hold the starting (1880s) amount. Whoever shows or charges one goes through
+`todays(n)` in `v2/js/systems/economy.js`, which adds the years. Rent and paychecks are in the same file.
+
+**Encounters.** A row in `v2/js/data/encounters.js`. One at a place never plays when the place is closed; `on` is a
+calendar rule for anything the opening hours don't settle. `gives` is what it changes for the shift or fight
+it happens in.
+
 **Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
 (`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
 for every woman.
@@ -83,6 +90,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every gift is loved, liked or hated, and can be learned | `tests/kingofthecourt.test.js` |
 | No amounts or old scoring outside the tables | `tests/kingofthecourt.test.js` |
 | Money and other needs are circumstance checks, never compared by hand; every need and item exists | `tests/kingofthecourt.test.js` |
+| Prices go through `todays`; encounters happen at places and jobs that exist | `tests/kingofthecourt.test.js` |
 | Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |

@@ -56,9 +56,9 @@ function turnerEventAction(add,ev){
   if(ev.k==='fixed4')return add('Attend the freethinkers\' lecture',`${priceOf('turner_lecture')} · takes the evening`,ITEMS.turner_lecture,()=>{gain('acu',GAIN);advance(1);toast('Darwin, Paine and Ingersoll, argued until the janitor turns off the gas.');closeOv()});
   if(ev.k==='amateur'){
     add('Perform at amateur night','Free for performers · takes this part of the day',{},()=>amateurNight());
-    return add('Watch amateur night',`${price(ev.c)} · takes this part of the day`,{money:ev.c},()=>{advance(1);toast('A tenor, a man with performing dogs, and a boy who recites the whole of "Casabianca."');closeOv()});
+    return add('Watch amateur night',`${price(todays(ev.c))} · takes this part of the day`,{money:todays(ev.c)},()=>{advance(1);toast('A tenor, a man with performing dogs, and a boy who recites the whole of "Casabianca."');closeOv()});
   }
-  add(`Attend: ${ev.n}`,`${ev.c?price(ev.c):'Free'} · takes this part of the day`,{money:ev.c},()=>{advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
+  add(`Attend: ${ev.n}`,`${ev.c?price(todays(ev.c)):'Free'} · takes this part of the day`,{money:todays(ev.c)},()=>{advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
 }
 
 /* The week's bill, one line per day. */

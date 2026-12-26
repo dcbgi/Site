@@ -9,25 +9,30 @@ function actions(id){
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk>S.blk)notice(d.kind==='call'?`Call on ${WOMEN[d.who].first}`:`Call for ${WOMEN[d.who].first}`,`You're expected here today, in the ${BL[d.blk].toLowerCase()}.`);
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk===S.blk)add(d.kind==='call'?`Call on ${WOMEN[d.who].first}`:`Call for ${WOMEN[d.who].first}`,d.label,{},()=>startDate(d));
   if(LOC[id].hood){const live=ALLW.filter(k=>HOME[k]===id),now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk>=S.blk).map(d=>d.who);for(const who of live)if(courting(who)&&!now.includes(who))notice(`Call on ${WOMEN[who].first}`,'You’re not expected today.');if(id!=='prairie'&&!live.some(courting))notice('Walk the streets','Nothing for you here right now.')}
-  const job=(k,label,sub,n,mg)=>{
-    if(!S.hired[k]&&S.ban[k]>S.day&&S.flags['quit_'+k]){const left=S.ban[k]-S.day,till=dayOf(S.ban[k]);return notice(`${TITLE[k]} — won't rehire you`,`You quit here. They won't take you back for ${left} more day${left>1?'s':''} (until ${till.seasonName} ${till.year}).`)}
+  const job=(k,label,sub,mg)=>{
+    if(S.checks[k])add('Collect your pay',checkList(k),{open:id},()=>{collectPay(k);closeOv()});
     if(!S.hired[k]){
+      if(S.ban[k]>S.day)return notice(`${TITLE[k]} — not hiring you`,LEFT_SAY[S.left[k]]||LEFT_SAY.quit);
       if(!can({hiring:k}))return add(`${TITLE[k]} — not hiring`,'',{hiring:k});
-      return add(`Take the job: ${TITLE[k]}`,`Help wanted · expected ${lc(EXPECT[k])} · ${sub}`,{hiring:k,...JOB_NEEDS[k]},()=>{hire(k);closeOv()})}
-    add(label,sub,{...(isDangerous(k)?{unhurt:true}:{}),shift:k,...JOB_NEEDS[k]},()=>work(n,mg));
-    add(`Quit: ${TITLE[k]}`,`They won't rehire you for 2 seasons.`,{},()=>choose(`Quit as ${lc(TITLE[k])}?`,`You won't be able to work at ${JNAME[k]} again for 2 seasons (14 days).`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
+      return add(`Take the job: ${TITLE[k]}`,`Help wanted · expected ${EXPECT[k]} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()})}
+    add(label,`${sub} · ${paysText(k)}`,{...(isDangerous(k)?{unhurt:true}:{}),shift:k,...JOB_NEEDS[k]},mg);
+    add(`Quit: ${TITLE[k]}`,'Think it over. A boss remembers.',{open:id},()=>choose(`Quit as ${lc(TITLE[k])}?`,`“Walk out and don’t expect to walk back in.”${lastPay(k)}`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
   };
-  if(id==='home'){add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'} Rent (${fmt(rentAmt())}) is due Sunday.`,{},()=>{sleep();closeOv()});
+  if(id==='home'){
+    if(S.rentDue>0)add('Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
+    add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
     add('Wash up at the basin','Free · takes this part of the day',ITEMS.wash_at_basin,()=>{S.clean=Math.min(100,S.clean+30);advance(1);toast('You scrub up at the basin.');closeOv()});
     add('Bath and laundry',`${priceOf('bath_and_laundry')} · no time taken`,ITEMS.bath_and_laundry,()=>{S.clean=100;toast('Bathed, shaved, and your clothes are fresh.');closeOv()});
-    add(S.board?'Switch to room only':'Switch to room and board',S.board?'$2.00 a week · buy your own food':'$3.25 a week · breakfast and supper included',{},()=>{S.board=!S.board;toast(S.board?'The landlady will feed you now. $3.25 a week.':'Room only from now on. $2.00 a week.');closeOv()});if(b<3)add('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()})}
+    {const now=boardNext(),wait=now!==S.board?`${now?'Meals start':'Meals stop'} once Sunday’s rent is paid`:'from next week, once Sunday’s rent is paid';
+     add(now?'Ask for room only':'Ask for room and board',`${fmt(rentFor(!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{},()=>{S.boardNext=!now;toast(S.boardNext===S.board?'Things stay as they are.':`“From next week, then. Once I’ve had Sunday’s rent.”`);closeOv()})}
+    if(b<3)add('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()})}
   if(b===3&&id!=='home'){notice('Closed for the night','It\'s late. Everything is shut. Go home and sleep.');return A}
-  if(id==='docks'){job('dock','Load freight','Morning & afternoon · timing game · pays $0.80–1.60',2,mgDock)}
-  if(id==='smithy'){job('smithy','Work the forge','Morning & afternoon · precision game · pays $1.10–2.40',2,mgForge)}
-  if(id==='telegraph'){job('telegraph','Telegraph shift','This part of the day · Morse rhythm game · pays $0.35–0.80',1,mgMorse)}
+  if(id==='docks'){job('dock','Load freight','Morning & afternoon · timing game',mgDock)}
+  if(id==='smithy'){job('smithy','Work the forge','Morning & afternoon · precision game',mgForge)}
+  if(id==='telegraph'){job('telegraph','Telegraph shift','This part of the day · Morse rhythm game',mgMorse)}
   const paper=()=>add('Buy a paper from the newsboy',`${priceOf('newspaper')} · today’s news and help-wanted ads, kept in your notebook · no time taken`,{open:id,...ITEMS.newspaper},()=>{S.paper=S.day;gain('hum',TUNING.growth.paperHumor);toast('Bought today’s paper.');closeOv()});
   if(id==='store'){
-    job('clerk','Clerk shift','Afternoon · make change against the clock · pays $0.45–1.00',1,mgClerk);
+    job('clerk','Clerk shift','Afternoon · make change against the clock',mgClerk);
     add('Buy a week of groceries',`${priceOf('groceries_week')} · 7 days of food · no time taken`,ITEMS.groceries_week,()=>{eat(7,'Bought a week of groceries');closeOv()});
     add('Buy a month of provisions',`${priceOf('groceries_month')} · 28 days of food · no time taken`,ITEMS.groceries_month,()=>{eat(28,'Bought a month of provisions');closeOv()});
     add('Shop for gifts','No time taken',{open:'store'},()=>shop());
@@ -38,9 +43,9 @@ function actions(id){
     add(who&&S.women[who].met?`Buy bread and see ${WOMEN[who].first}`:'Buy a loaf of bread',`Takes the morning · ${priceOf('bread')} · 2 days of food`,ITEMS.bread,()=>{eat(2,'Bought a loaf');advance(1);who?talkTo(who):closeOv()});
     paper();
   }
-  if(id==='trade'){add('Trade on the floor','Morning · read the news, buy or sell · stake up to $10',ITEMS.trading_floor,()=>work(1,()=>mgTrade()))}
+  if(id==='trade'){add('Trade on the floor','Morning · read the news, buy or sell · stake up to $10',ITEMS.trading_floor,mgTrade)}
   if(id==='bank'){add('Deposit or withdraw',`Cash ${fmt(S.money)} · in the bank ${fmt(S.bank)} · no time taken`,{open:'bank'},()=>bankUI())}
-  if(id==='saloon'){job('bartend','Tend bar','Evening · memory game · pays $0.50–1.20 plus tips',1,()=>{saloonVisit();mgBar()})}
+  if(id==='saloon'){job('bartend','Tend bar','Evening · memory game · tips on top',()=>{saloonVisit();mgBar()})}
   if(id==='saloon'){add('Gamble','Evening · faro, chuck-a-luck or draw poker',ITEMS.saloon_tables,()=>{saloonVisit();gambleMenu()})}
   if(id==='opera'){add('Buy two opera tickets',`${priceOf('opera_tickets')} · a gift`,ITEMS.opera_tickets,()=>{S.inv.opera=(S.inv.opera||0)+1;toast('Bought two opera tickets.');closeOv()})}
   /* Women you can simply walk up to here. */
@@ -54,7 +59,7 @@ function actions(id){
     else music('From the gallery',T.distant)})}
   if(id==='park'||id==='beer'){add(id==='park'&&s===3?'Skate on the pond':'Stroll','Pass this part of the day',{open:id},()=>{if(id==='park')exercise();advance(1);closeOv()})}
   if(id==='tailor'){
-    for(const [lv,n,pr,sub] of CLOTHES.slice(1)){add(`${n} — ${fmt(pr)}`,sub,{open:'tailor',plainer_than:lv,money:pr},()=>{S.clothes=lv;toast(`You're now wearing ${n.toLowerCase()}.`);closeOv()})}}
+    for(const [lv,n,pr,sub] of CLOTHES.slice(1)){add(`${n} — ${fmt(todays(pr))}`,sub,{open:'tailor',plainer_than:lv,money:todays(pr)},()=>{S.clothes=lv;toast(`You're now wearing ${n.toLowerCase()}.`);closeOv()})}}
   if(id==='coal'){
     add('Buy a week of coal',`${priceOf('coal_week')} · 7 nights of heat in winter`,ITEMS.coal_week,()=>{S.coal+=7;toast(`Coal for ${S.coal} nights.`);closeOv()});
     add('Buy a month of coal',`${priceOf('coal_month')} · 28 nights of heat in winter`,ITEMS.coal_month,()=>{S.coal+=28;toast(`Coal for ${S.coal} nights.`);closeOv()});
@@ -72,6 +77,7 @@ function actions(id){
    not refuse when one is open. The map and Home button check that themselves. */
 function openLoc(id){
   if(S.over)return;
+  if(bossWord(id))return;
   const L=LOC[id],A=actions(id),here=womanAt(id);
   S.visited[id]=1;autosave();
   const who={greta:'A young woman with flour to her elbows is working the counter.',nora:'A red-haired shopgirl is working the glove counter.'};

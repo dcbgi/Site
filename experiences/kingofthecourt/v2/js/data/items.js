@@ -9,6 +9,8 @@ const ITEMS={
  newspaper:       {no_paper_yet:true,money:()=>PAPER_PRICES.find(([y])=>year()<y)[1]},
  groceries_week:  {open:'store',money:1.5},
  groceries_month: {open:'store',money:5},
+ /* half a session by candlelight, once a night */
+ night_reading:   {candle:true},
  bread:           {open:'bakery',money:.2},
  trading_floor:   {open:'trade',holds:10},
  saloon_tables:   {open:'saloon',holds:.25},
@@ -27,3 +29,5 @@ const ITEMS={
  laudanum:        {money:TUNING.injury.laudanumCost},
  laudanum_habit:  {money:.4}
 };
+/* A plain number is the starting price: it rises with the years (systems/economy.js). */
+for(const k in ITEMS){const n=ITEMS[k].money;if(typeof n==='number')ITEMS[k].money=()=>todays(n)}

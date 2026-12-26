@@ -189,6 +189,23 @@ test("every need and item is one the game knows", () => {
   expect([...new Set(items)].sort()).toEqual(rows.map((r) => r[1]).sort());
 });
 
+test("prices and wages rise with the years: nobody reads a starting price directly", () => {
+  const found = [];
+  for (const f of files(JS).filter((x) => !/words\.js$|economy\.js$/.test(x)))
+    for (const m of code(f).match(/GIFTS\[[^\]]+\]\.p\b|(?<!todays\()\bev\.c\b(?!\?)|fmt\(pr\)|money:pr\b/g) || []) found.push(`${path.basename(f)}: ${m}`);
+  expect(found).toEqual([]); // use todays(n), giftPrice(gift) or priceOf(item): systems/economy.js
+});
+
+test("every encounter happens somewhere the game knows", () => {
+  const C = calendar(0), places = [...Object.keys(C.WHEN), "home", "opera"], jobs = [...Object.keys(C.SHIFTS), "trade", "brawl"];
+  const rows = read("data", "encounters.js").split("\n").filter((l) => /^ \{id:/.test(l));
+  const wrong = rows.filter((l) => {
+    const trig = l.match(/trig:'(\w+)'/)[1], at = [...((l.match(/[,]at:(\[[^\]]*\]|'\w+')/) || [])[1] || "").matchAll(/\w+/g)].map((m) => m[0]);
+    return trig === "place" || trig === "work" ? !at.length || at.some((a) => !(trig === "place" ? places : jobs).includes(a)) : at.length > 0;
+  });
+  expect(wrong.map((l) => l.slice(0, 40))).toEqual([]);
+});
+
 test("outcomes are named, never given amounts where they happen", () => {
   const all = files(JS).filter((f) => !f.endsWith("words.js")).map((f) => [path.basename(f), code(f)]);
   const named = all.flatMap(([, c]) => [...c.matchAll(/'((?:date|gift|seen|rumor)_\w+)'/g)].map((m) => m[1])).filter((n) => /^date_(circ|showed|missed)|^seen_|^rumor_/.test(n));

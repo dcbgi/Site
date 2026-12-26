@@ -85,5 +85,5 @@ const SPECIAL={
  nora:w=>['The ballroom','It was really just the parlor with the furniture pushed back. Nora danced in it anyway, every Saturday night.'],
  clara:w=>hasNote(w,'secret')?['Her own name','C. W. Hale retired. The next article ran under Clara’s own name, and you framed it.']:['The professor','Clara wrote a rebuttal to the professor who said women couldn’t do mathematics. It was published.'],
  eleanor:w=>['Across the sea','You took Eleanor to Europe. She sent her father a postcard from every port, each one more cheerful than the last.'],
- vivienne:w=>hasNote(w,'failing')?['The house on Prairie Avenue','When the railroad shares finally collapsed, you were the one who kept the Ashford house standing.']:['Dawn','Every morning for forty years, you walked by the lake together before the city woke.']
+ vivienne:w=>hasNote(w,'failing')&&!hasNote(w,'eloped')?['The house on Prairie Avenue','When the railroad shares finally collapsed, you were the one who kept the Ashford house standing.']:['Dawn','Every morning for forty years, you walked by the lake together before the city woke.']
 };

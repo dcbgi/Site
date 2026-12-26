@@ -14,10 +14,11 @@ const DICE={risky:['odd'],steady:['acu'],physical:['ref'],joke:['hum']};
 
 /* Nerve is a big factor in interaction checks and risky activities
    (docs/SPEC.txt → N nerve): pass nerve:true and Nerve is added to the roll
-   on top of the check's own skill (not twice when the check is Nerve). */
-function skillCheck(k,dc,{dice=[],adv=false,nerve=false}={}){
+   on top of the check's own skill (not twice when the check is Nerve).
+   bonus: earned beforehand, like the rounds of a fight. */
+function skillCheck(k,dc,{dice=[],adv=false,nerve=false,bonus=0}={}){
   const r1=d20(),r=adv?Math.max(r1,d20()):r1;
-  const tot=r+sk(k)+clo(k)+(nerve&&k!=='ner'?sk('ner'):0)+dice.reduce((t,d)=>t+die(sk(d)),0);
+  const tot=r+bonus+sk(k)+clo(k)+(nerve&&k!=='ner'?sk('ner'):0)+dice.reduce((t,d)=>t+die(sk(d)),0);
   return named(k,r===20||(r!==1&&tot>=dc));
 }
 /* The result by name, the same shape as a circumstance check: 'nerve_check_pass', 'nerve_check_fail'. */

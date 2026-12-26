@@ -5,6 +5,7 @@ const hasCash=n=>S.money+HALF_CENT>=n;
 /* The only ways money leaves you. */
 const spend=n=>{S.money=cents(S.money-n)};
 const spendSavings=n=>{const c=Math.min(S.money,n);spend(c);S.bank=cents(S.bank-(n-c));return n-c};   // cash first; returns what the bank covered
+const earn=n=>{S.money=cents(S.money+n)};
 const lose=n=>{const l=Math.min(S.money,n);spend(l);return l};                                         // up to what you have
 function bankUI(amt){
   amt=amt==null?1:Math.max(0,Math.round(amt*100)/100);

@@ -24,7 +24,7 @@ const NATIVE={nora:Object.keys(VENUES),greta:['park','dance'],clara:['lecture','
 /* Has she her own scenes for this outing? */
 const native=(id,v)=>NATIVE[id].includes(v);
 const TOPICS={greta:()=>G_TOPICS,nora:()=>N_TOPICS,clara:()=>C_TOPICS,eleanor:()=>E_TOPICS,vivienne:()=>V_TOPICS};
-const FARE=v=>['park','dig','dawn'].includes(v)?0:.1;const vcost=v=>VENUES[v].c+FARE(v);
+const FARE=v=>['park','dig','dawn'].includes(v)?0:.1;const vcost=v=>todays(VENUES[v].c+FARE(v));
 const outSlots=()=>Object.entries(VENUES).map(([v,x])=>({days:x.days,blks:x.blks,open:x.open,kind:'out',venue:v,label:`${WD[x.days[0]]} ${BL[x.blks[0]].toLowerCase()} — ${x.l} · ${vcost(v)?fmt(vcost(v))+(FARE(v)?' incl. cable car':''):'free'}`}));
 /* An outing she has no scenes of her own for: how she takes it (VIEWS), something from
    her usual topics, and whatever's on her mind. */
