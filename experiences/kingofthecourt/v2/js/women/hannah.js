@@ -40,7 +40,7 @@ function hannahMeet(){
      {t:'“Want me to handle him?”',e:1,r:"“No. But stand there. Look large.”"},
      {t:'Stay out of it.',e:0,r:"She sorts it out herself, in a mix of languages the coal man won't forget."}]},
    {txt:"“Hannah,” she says, shouldering the sack. “Lindqvist. My uncle's house is in Bridgeport. He does not like visitors.”",opts:[
-     {t:'“Might I call on you anyway?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Sunday. After church. He will glare. It is how he says hello.”":"“I do not know you. Maybe I will, later.”"},
+     {t:'“Might I call on you anyway?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Sunday. After church. He will glare. It is how he says hello.”":"“I do not know you. Maybe I will, later.”"},
      {t:'“Good luck with the coal.”',e:0,r:"“Luck is not needed. Shoulders are needed.”"}]}
   ],()=>afterCasual('hannah'));
 }
@@ -65,14 +65,14 @@ function hannahDate(d){
    giftStage('hannah'),partStage('hannah')];
   return [
    {learn:["horses","Ignores the betting at the races. Watches the horses' legs."],txt:"At Washington Park, Hannah has no interest in the betting. She stands at the rail watching the horses' legs, muttering in Swedish.",opts:[
-     {t:'Ask her which horse will win.',e:1,fx:()=>{if(rnd()<.6)toast('Her horse wins. She is unbearable about it for an hour.')},r:"She points without hesitation. “That one. Good legs. Stupid face, but good legs.”"},
+     {t:'Ask her which horse will win.',e:1,tags:['passing'],fx:()=>{if(rnd()<.6)toast('Her horse wins. She is unbearable about it for an hour.')},r:"She points without hesitation. “That one. Good legs. Stupid face, but good legs.”"},
      {t:'Stand quietly with her at the rail.',e:1,r:"She leans on your arm without seeming to notice."},
      {t:'Talk over her muttering.',e:-1,r:"She stops muttering. She stops talking at all."},
      {t:'Bet a dollar on the long shot.',chk:['ner',11],e:1,r:"“Stupid face. Bad legs,” she says. She's right."}]},
    ()=>hasNote(w,'minnesota')&&!S.flags.hMinn?{txt:"“The farmer in Minnesota wrote again,” she says. “He sent a photograph.” She shows you. “He looks like a potato.”",opts:[
-     {t:'“Don’t go.”',e:1.5,fx:()=>{S.flags.hMinn=1},r:"She doesn't answer. She tears the photograph in two, very carefully."},
-     {t:'“Potatoes can be very nice.”',e:1,fx:()=>{S.flags.hMinn=1},r:"She laughs so hard she has to sit down on the grass."},
-     {t:'“You should honor your father’s wishes.”',e:-1,fx:()=>{S.flags.hMinn=1},r:"“Then you are no help at all.”"},
-     {t:'“What do you want?”',e:1.5,fx:()=>{S.flags.hMinn=1},note:['stay','She doesn’t want Minnesota. She wants to stay, and build things.'],r:"No one has asked her that. “To stay,” she says slowly. “To build things. Houses. Here.”"}]}:pickTopic('hannah',H_TOPICS,'races'),
+     {t:'“Don’t go.”',e:1.5,tags:['lasting'],fx:()=>{S.flags.hMinn=1},r:"She doesn't answer. She tears the photograph in two, very carefully."},
+     {t:'“Potatoes can be very nice.”',e:1,tags:['lasting'],fx:()=>{S.flags.hMinn=1},r:"She laughs so hard she has to sit down on the grass."},
+     {t:'“You should honor your father’s wishes.”',e:-1,tags:['lasting'],fx:()=>{S.flags.hMinn=1},r:"“Then you are no help at all.”"},
+     {t:'“What do you want?”',e:1.5,tags:['lasting'],fx:()=>{S.flags.hMinn=1},note:['stay','She doesn’t want Minnesota. She wants to stay, and build things.'],r:"No one has asked her that. “To stay,” she says slowly. “To build things. Houses. Here.”"}]}:pickTopic('hannah',H_TOPICS,'races'),
    giftStage('hannah'),partStage('hannah')];
 }

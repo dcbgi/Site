@@ -16,9 +16,9 @@ function notebook(tab='life',who){
   const status=w=>w.gone?'Lost to another man.':w.dates?`Courting · ${w.dates} outing${w.dates>1?'s':''}`:'Acquaintance';
   const TABS={
    life:['My life',()=>'<div class="skg">'+Object.keys(SK).map(k=>`<div class="skl"><span>${SK[k]}</span><i><b style="width:${S.sk[k]*10}%"></b></i><span>${sk(k)}</span></div>`).join('')+'</div>'
-    +fold(sec('Dates',[...S.dates].sort((a,b)=>a.day-b.day||a.blk-b.blk).map(d=>`<b>${WOMEN[d.who].first}</b>: ${d.label} (${WD[d.day%7]}${d.day===S.day?', today':''}). Show up at ${LOC[HOME[d.who]].n}.`),'None set.'),1)
+    +fold(sec('Dates',[...S.dates].sort((a,b)=>a.day-b.day||a.blk-b.blk).map(d=>`<b>${WOMEN[d.who].first}</b>: ${d.label} (${dayOf(d.day).name} ${BL[d.blk].toLowerCase()}${d.day===S.day?', today':''}). Starts at <b>${startPlace(d)}</b>: call for her there.`),'None set.'),1)
     +fold(sec('Work',[...Object.keys(S.hired).map(k=>`<b>${TITLE[k]}</b> at ${JNAME[k]}. Expected: ${EXPECT[k]}.${VARIANT==='A'&&S.miss[k]?` Missed ${S.miss[k]} shift${S.miss[k]>1?'s':''} this season (one more and you're out).`:''}`),...Object.keys(S.owed).filter(k=>S.owed[k]>0).map(k=>`Wages owed as ${lc(TITLE[k])}: ${fmt(S.owed[k])} (paid Saturday).`)],'Unemployed.'))
-    +(S.loan?fold(sec('Library book',[`${bookName(S.loan.i)}, ${S.loan.done}/${S.loan.need} read, due ${WD[S.loan.due%7]}${S.loan.due<S.day?' (overdue)':''}.`])):'')
+    +(S.loan?fold(sec('Library book',[`${bookName(S.loan.i)}, ${S.loan.done}/${S.loan.need} read, due ${dayOf(S.loan.due).name}${S.loan.due<S.day?' (overdue)':''}.`])):'')
     +fold(sec('Me',[S.looks&&looksText(S.looks)+'.',`Wearing: ${CLOTHES[S.clothes||0][1].toLowerCase()}, ${S.clean>=50?'clean':S.clean>=25?'grubby':'filthy'}.`,S.inj&&`Hurt: ${S.injName}. Heals in ${S.inj} day${S.inj>1?'s':''}.`,S.hook.laud&&'I need the laudanum every night now.',S.hook.gam&&'The faro tables are hard to walk past.',`Lodging: ${S.board?'room and board, $3.25 a week':'room only, $2.00 a week'}.`]))
     +fold(sec('Carrying',Object.entries(S.inv).filter(([,n])=>n>0).map(([g,n])=>GIFTS[g].n+(n>1?' ×'+n:''))))
     +fold(sec('Work so far',[...Object.entries(S.jobs).filter(([,n])=>n>0).map(([j,n])=>`Worked ${DID[j]||j} ${n} time${n>1?'s':''}.`),...(S.flags.fired||[])]))],
@@ -26,13 +26,13 @@ function notebook(tab='life',who){
     const has=Number.isInteger(S.paper),today=has&&S.paper===S.day,P=has&&paperOn(S.paper);
     return (today?sec('Help wanted',Object.keys(S.open).filter(k=>!S.hired[k]&&S.open[k]>=S.day).map(k=>`<b>${TITLE[k]}</b> wanted at ${JNAME[k]}.`),'Nothing today.'):sec('Help wanted',[],'Buy today’s paper for the ads, at the bakery or the State Street store.'))
      +(S.turnerRead===Math.floor(S.day/7)?sec('This week at Turner Hall',turnerRows()):'')
-     +sec('Heard around town',(S.heard||[]).map(h=>`${h.t} <small class="muted">${h.day===S.day?'Today':`${WD[h.day%7]}, ${SEAS[Math.floor(h.day/7)%4]} ${(S.startYear||1885)+Math.floor(h.day/28)}`}</small>`),'Nothing yet.')
-     +(has?`<p class="mast">${today?'In today’s paper':'In your last paper'}<small>${WD[S.paper%7]} · ${SEAS[P.s]} ${P.y}</small></p>`+sec('News',P.head)+sec('Talk of the town',P.talk):'')}],
+     +sec('Heard around town',(S.heard||[]).map(h=>`${h.t} <small class="muted">${h.day===S.day?'Today':`${dayOf(h.day).name}, ${dayOf(h.day).seasonName} ${dayOf(h.day).year}`}</small>`),'Nothing yet.')
+     +(has?`<p class="mast">${today?'In today’s paper':'In your last paper'}<small>${dayOf(S.paper).name} · ${SEAS[P.s]} ${P.y}</small></p>`+sec('News',P.head)+sec('Talk of the town',P.talk):'')}],
    cards:['Cards',()=>{const k=who,w=S.women[k];
     if(w)return `<button id="allc">← All cards</button><div class="wc1">${portrait(k)}<div><h3>${WOMEN[k].name}</h3><p class="muted">${status(w)}</p></div></div><ul class="notes">${w.notes.filter(n=>!n.hide).map(n=>`<li>${n.t}</li>`).join('')}</ul>`+(sk('acu')>=TUNING.notes.giftsFrom?sec("Gifts she'd like",Object.keys(GIFTS).filter(g=>!GIFTS[g].nogift&&giftScore(k,g)>0).map(g=>GIFTS[g].n),'None that I know of.'):'');
     const met=Object.keys(S.women).filter(x=>S.women[x].met&&S.women[x].gone!=='refused');   // a refusal takes her out of the game
     return met.length?`<div class="wcards">${met.map(x=>`<button data-w="${x}" class="${S.women[x].gone?'gone':''}">${portrait(x)}<b>${WOMEN[x].name}</b><small>${status(S.women[x])}</small></button>`).join('')}</div>`:'<p class="muted">You haven’t met anyone yet.</p>'}],
-   city:['City directory',()=>{const seen=DIRECTORY.map(([h,ids])=>sec(h,ids.filter(k=>S.visited[k]).map(k=>`<b>${LOC[k].n}</b> — ${HOURS[k]}`))).join('');
+   city:['City directory',()=>{const seen=DIRECTORY.map(([h,ids])=>sec(h,ids.filter(k=>S.visited[k]).map(k=>`<b>${LOC[k].n}</b> — ${placeHours(k)}`))).join('');
     return `<p class="muted">Fills in as you visit. Morning 7–12 · Afternoon 12–6 · Evening 6–10.</p>${seen||'<ul class="notes"><li>Nowhere yet.</li></ul>'}`}]
   };
   openOv(`<h2>Notebook</h2><div class="tabs nbt">${Object.keys(TABS).map(t=>`<button data-t="${t}" class="${tab===t?'sel':''}">${TABS[t][0]}</button>`).join('')}</div>${TABS[tab][1]()}<div class="row"><button class="pri" id="cl">Close</button></div>`);

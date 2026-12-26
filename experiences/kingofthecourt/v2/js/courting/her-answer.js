@@ -16,6 +16,8 @@ const likingNeeded=id=>Math.min(10,herBar(id)+givesUp(id)*TRAITS[id].money/10);
 const herYes=id=>liking(id)>=likingNeeded(id);
 /* Eloping against her family: liking needed + standing × 0.15, capped at 10. */
 const elopeBar=id=>Math.min(10,likingNeeded(id)+TRAITS[id].standing*TUNING.herAnswer.elopePerStanding);
+/* Likes you enough to put up with a lot, the same bar as eloping: e.g. paying when you can't (designer). */
+const putsUpWith=id=>liking(id)>=elopeBar(id);
 /* Her parents (designer, option C): does your job, by their own ranking, and
    your home meet what they expect? Then reputation and their favor decide.
      meets:  yes, unless your reputation is poor or the visits went badly

@@ -57,4 +57,4 @@ const NEWS={
  1939:[[2,'War begins in Europe.'],[-1,'Hard times linger.']],1940:[[-1,'The war in Europe.']]
 };
 /* The paper as printed on a given day. */
-const paperOn=d=>{const y=(S.startYear||1885)+Math.floor(d/28),s=Math.floor(d/7)%4,l=NEWS[y]||[];return {y,s,head:l.filter(n=>n[0]===s).map(n=>n[1]),talk:l.filter(n=>n[0]===-1).map(n=>n[1])}};
+const paperOn=d=>{const {year:y,season:s}=dayOf(d),l=NEWS[y]||[];return {y,s,head:l.filter(n=>n[0]===s).map(n=>n[1]),talk:l.filter(n=>n[0]===-1).map(n=>n[1])}};

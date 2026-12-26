@@ -5,29 +5,29 @@ const PROP={
     {t:'“Then write. Full time. Under your own name.”',req:()=>hasNote(w,'secret'),e:1.5,r:"She puts the spectacles back on very slowly."},
     {t:'“You won’t need to work. I’ll provide.”',e:-1,r:"“That,” she says, “is exactly the problem.”"},
     {t:'“We’ll find a way, together.”',e:1,r:"“Together is a vague word.”"},
-    {t:'Lay out a plan: money, a study for her, a lawyer for her writing contracts.',chk:['acu',13],e:1.5,fx:()=>{S.flags.pCheck=true},r:"She listens like a scientist to a hypothesis. It holds."}]},
+    {t:'Lay out a plan: money, a study for her, a lawyer for her writing contracts.',chk:['acu',13],e:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"She listens like a scientist to a hypothesis. It holds."}]},
   {txt:"In the parlor doorway, Mrs. Abernathy pretends to dust. Clara doesn't notice. She is looking only at you.",opts:[
-    {t:'Ask her plainly.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"You ask. Your voice doesn't shake."},
-    {t:'Argue it like a debate. She’ll appreciate that.',chk:['acu',13],e:1,fx:()=>{S.flags.pCheck=true},r:"She tries to rebut you, and can't, and laughs."},
+    {t:'Ask her plainly.',chk:['ner',12],e:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"You ask. Your voice doesn't shake."},
+    {t:'Argue it like a debate. She’ll appreciate that.',chk:['acu',13],e:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"She tries to rebut you, and can't, and laughs."},
     {t:'Get flustered.',e:-1,r:"“Breathe,” she says, almost kindly."}]}],
  eleanor:w=>[
   {txt:"Walter Price sets down his newspaper. “My daughter has expensive tastes and no sense. What can you offer her?”",opts:[
     {t:`Your savings: ${fmt(worth())}.`,f:worth()>=60?1.5:-1,r:worth()>=60?"“Hm. Better than I expected.”":"“That wouldn't keep her in bicycles.”"},
     {t:'“The world, sir. She wants to see it. I’ll take her.”',req:()=>hasNote(w,'runaway'),e:1.5,f:-1,r:"From the hall, Eleanor makes a sound like a kettle."},
-    {t:'Talk about your plans for business.',chk:['acu',13],f:1,fx:()=>{S.flags.pCheck=true},r:"He listens. Grudgingly, he nods."},
+    {t:'Talk about your plans for business.',chk:['acu',13],f:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"He listens. Grudgingly, he nods."},
     {t:'“My love, sir.”',e:1,f:-1,r:"“Love doesn't pay a milliner.”"}]},
   {txt:"Eleanor bursts in without knocking. “Well? Did he say yes?”",opts:[
-    {t:'Go down on one knee right there in the study.',chk:['ner',12],e:1.5,fx:()=>{S.flags.pCheck=true},r:"Her father throws up his hands. Eleanor shrieks."},
+    {t:'Go down on one knee right there in the study.',chk:['ner',12],e:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Her father throws up his hands. Eleanor shrieks."},
     {t:'“Your father’s still thinking.”',e:0,r:"“Papa!”"},
     {t:'Let her father answer.',e:-1,r:"She glares at both of you."}]}],
  vivienne:w=>[
   {txt:"Mrs. Ashford does not offer you a seat. “You understand what this family requires.”",opts:[
     {t:`Your fortune: ${fmt(worth())}.`,f:worth()>=150?1.5:-1,r:worth()>=150?"For the first time, she looks at you with something like respect.":"“That is not a fortune. That is a tip.”"},
-    {t:'“I know about the railroad stock. I’ll marry her anyway, and I’ll help.”',req:()=>hasNote(w,'failing'),chk:['ner',13],e:1.5,f:1.5,fx:()=>{S.flags.pCheck=true},r:"Mrs. Ashford goes very pale. Then, slowly, she sits down."},
+    {t:'“I know about the railroad stock. I’ll marry her anyway, and I’ll help.”',req:()=>hasNote(w,'failing'),chk:['ner',13],e:1.5,f:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Mrs. Ashford goes very pale. Then, slowly, she sits down."},
     {t:'Flatter her.',f:-1,r:"“Please. I've been flattered by dukes.”"},
     {t:'“I love your daughter.”',e:1,f:-1,r:"Mrs. Ashford looks at you as if you'd tracked mud in."}]},
   {txt:"Vivienne stands by the window. She has taken off her gloves.",opts:[
-    {t:'Ask her, not her mother.',chk:['cha',13],e:1.5,fx:()=>{S.flags.pCheck=true},r:"“Thank you,” she says, before her mother can open her mouth. “No one else has.”"},
+    {t:'Ask her, not her mother.',chk:['cha',13],e:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"“Thank you,” she says, before her mother can open her mouth. “No one else has.”"},
     {t:'Promise her the lakefront at dawn, every morning.',req:()=>hasNote(w,'dawn'),e:1.5,r:"Her composure breaks completely, for just a moment."},
     {t:'Wait for her mother’s verdict.',e:-1,r:"Vivienne's face closes."}]}]
 };

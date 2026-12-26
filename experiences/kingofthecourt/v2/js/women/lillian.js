@@ -40,7 +40,7 @@ function lillianMeet(){
      {t:'“I have, actually.”',chk:['acu',11],e:1,r:"She gasps, then laughs."},
      {t:'“Must be nice to be rich.”',e:-1,r:"“It's mostly being looked at.”"}]},
    {txt:"The two girls are leaving. She glances after them, then back at you.",opts:[
-     {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Oh! Yes! Prairie Avenue. The new house. The one the Ashfords pretend isn't there.”":"“Oh — I'm not sure Mother would — perhaps later?”"},
+     {t:'“Might I call on you?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Oh! Yes! Prairie Avenue. The new house. The one the Ashfords pretend isn't there.”":"“Oh — I'm not sure Mother would — perhaps later?”"},
      {t:'Tip your hat.',e:0,r:"She waves, too eagerly, all the way out the door."}]}
   ],()=>afterCasual('lillian'));
 }
@@ -65,8 +65,8 @@ function lillianDate(d){
      {t:'Write her a summary she can pretend she followed.',chk:['acu',12],e:1.5,r:"She quotes it at dinner and gets it almost right."},
      {t:'Laugh.',e:-1,r:"She wakes to your laughter and is mortified."}]},
    ()=>hasNote(w,'books')&&!S.flags.lBooks?{txt:"“If I were a man,” she says suddenly, “Papa would make me partner. Instead he'll make me marry someone.”",opts:[
-     {t:'“Then marry someone who’ll let you run it.”',e:1.5,fx:()=>{S.flags.lBooks=1},r:"She looks at you a long time. She doesn't laugh."},
-     {t:'“Tell him you keep his books.”',e:1,fx:()=>{S.flags.lBooks=1},r:"“He'd die. Or he'd be proud. I don't know which frightens me more.”"},
-     {t:'“Some things just aren’t done.”',e:-1,fx:()=>{S.flags.lBooks=1},r:"“I know,” she says. “I know.”"}]}:pickTopic('lillian',L_TOPICS,'lecture'),
+     {t:'“Then marry someone who’ll let you run it.”',e:1.5,tags:['lasting'],fx:()=>{S.flags.lBooks=1},r:"She looks at you a long time. She doesn't laugh."},
+     {t:'“Tell him you keep his books.”',e:1,tags:['lasting'],fx:()=>{S.flags.lBooks=1},r:"“He'd die. Or he'd be proud. I don't know which frightens me more.”"},
+     {t:'“Some things just aren’t done.”',e:-1,tags:['lasting'],fx:()=>{S.flags.lBooks=1},r:"“I know,” she says. “I know.”"}]}:pickTopic('lillian',L_TOPICS,'lecture'),
    giftStage('lillian'),partStage('lillian')];
 }

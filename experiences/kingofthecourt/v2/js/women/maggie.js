@@ -12,7 +12,7 @@ const M_TOPICS=[
    {t:'“Biting is a fine quality in a man.”',e:1,r:"She laughs out loud. “You'd get along.”"}]},
  {when:w=>likes(w,'level6')&&!S.flags.shea,learn:["debts","Her late husband left gambling debts. A collector named Shea still comes around."],txt:"A heavy man in a bowler hat stops at the edge of the floor and tips it at Maggie. Her whole body goes rigid.",opts:[
    {t:'“Who’s that?”',e:1,r:"“Shea. My husband left me his friendship. And his debts.”"},
-   {t:'Walk over and stare him down.',chk:['ner',13],e:1.5,fx:()=>{S.flags.shea=1},r:"Shea leaves. Maggie watches you come back with an expression you can't read."},
+   {t:'Walk over and stare him down.',chk:['ner',13],e:1.5,tags:['lasting'],fx:()=>{S.flags.shea=1},r:"Shea leaves. Maggie watches you come back with an expression you can't read."},
    {t:'Pretend you didn’t see.',e:-1,r:"She notices you pretending."},
    {t:'“Want to leave?”',e:1,r:"“Yes. No. Dance with me so I don't have to look at him.”"}]},
  {out:1,learn:["cooking","Cannot cook to save her life, and finds this hilarious."],txt:"“I burned water last night,” she announces. “Actual water. The pot's ruined. Tommy applauded.”",opts:[
@@ -40,7 +40,7 @@ function maggieMeet(){
      {t:'“Before I ask what?”',chk:['hum',11],e:1,r:"She laughs. “Oh, I like you. That's a bad sign.”"},
      {t:'“One more dance?”',e:1,r:"“I thought you'd never ask.”"}]},
    {txt:"The band stops. “I've a son to get home to,” she says.",opts:[
-     {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Bridgeport. Sunday. Tommy will inspect you. Bring nothing sticky.”":"“Ask me again after another dance.”"},
+     {t:'“Might I call on you?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Bridgeport. Sunday. Tommy will inspect you. Bring nothing sticky.”":"“Ask me again after another dance.”"},
      {t:'“Next Wednesday, then.”',e:0,r:"“If my feet survive.”"}]}
   ],()=>afterCasual('maggie'));
 }
@@ -70,8 +70,8 @@ function maggieDate(d){
      {t:'“Let’s slow down.”',e:0,r:"“Slow down? I've been slowed down for two years.”"},
      {t:'Leave early.',e:-1,r:"She doesn't come with you."}]},
    ()=>hasNote(w,'debts')&&!S.flags.shea?{txt:"Shea is back, at the edge of the floor, smiling at Maggie like a man owed money.",opts:[
-     {t:'Walk over and tell him to leave her alone.',chk:['ner',13],e:1.5,fx:()=>{S.flags.shea=1},r:"He leaves. Maggie is very quiet for the rest of the night, and doesn't let go of your hand."},
-     {t:'Offer to pay something toward the debt.',req:()=>S.money>=5,e:1.5,fx:()=>{S.money-=5;S.flags.shea=1},r:"Five dollars buys a month of peace. Maggie is furious with you. And grateful. Mostly furious."},
+     {t:'Walk over and tell him to leave her alone.',chk:['ner',13],e:1.5,tags:['lasting'],fx:()=>{S.flags.shea=1},r:"He leaves. Maggie is very quiet for the rest of the night, and doesn't let go of your hand."},
+     {t:'Offer to pay something toward the debt.',req:()=>S.money>=5,e:1.5,tags:['lasting'],fx:()=>{S.money-=5;S.flags.shea=1},r:"Five dollars buys a month of peace. Maggie is furious with you. And grateful. Mostly furious."},
      {t:'Take her out the back way.',e:1,r:"“My hero,” she says, only half joking."},
      {t:'Ignore him.',e:-1,r:"She dances the rest of the night stiffly."}]}:pickTopic('maggie',M_TOPICS),
    giftStage('maggie'),partStage('maggie')];

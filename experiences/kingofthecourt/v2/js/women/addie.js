@@ -40,7 +40,7 @@ function addieMeet(){
      {t:'Ask how long she’s kept the books.',e:1,r:"“Since I was fourteen. Father's brilliant with food. Less so with arithmetic.”"},
      {t:'“Your father must be proud.”',e:0,r:"“He's mostly busy.”"}]},
    {txt:"“I'd better get back before Father sends a search party.”",opts:[
-     {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Sunday. Mother will feed you until you can't stand. Consider yourself warned.”":"“I'll think about it. I think about everything.”"},
+     {t:'“Might I call on you?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Sunday. Mother will feed you until you can't stand. Consider yourself warned.”":"“I'll think about it. I think about everything.”"},
      {t:'“Good day, Miss Monroe.”',e:0,r:"“Good day.” She's already reading her receipts."}]}
   ],()=>afterCasual('addie'));
 }
@@ -70,9 +70,9 @@ function addieDate(d){
      {t:'Cheat, obviously.',chk:['ner',12],e:1,r:"She catches you, and laughs so hard she has to lean on her mallet."},
      {t:'Complain about the rules.',e:-1,r:"She explains them again, slower, with relish."}]},
    ()=>hasNote(w,'medicine')&&!S.flags.aMed?{txt:"“There's a women's medical college in the city,” she says. “They'd take me. I'd need money, and Father's blessing, and courage. I have one of the three.”",opts:[
-     {t:'“Which one?”',e:1,fx:()=>{S.flags.aMed=1},r:"“Courage,” she says. “Obviously.”"},
-     {t:'“I’ll help you with the money.”',e:1.5,fx:()=>{S.flags.aMed=1},r:"“I didn't ask you for that.” But she's smiling."},
-     {t:'“Doctoring is hard work for a wife.”',e:-1,fx:()=>{S.flags.aMed=1},r:w=>hasNote(w,'foolsbook')?"She takes out the red book. She doesn't even pretend to hide it.":"She takes out a little red book and writes that down. “I collect foolish remarks,” she says."},
-     {t:'“Talk to your father. I’ll stand with you.”',chk:['cha',12],e:1.5,fx:()=>{S.flags.aMed=1},r:"She takes your hand on a public path, and doesn't care who sees."}]}:pickTopic('addie',A_TOPICS,'park'),
+     {t:'“Which one?”',e:1,tags:['lasting'],fx:()=>{S.flags.aMed=1},r:"“Courage,” she says. “Obviously.”"},
+     {t:'“I’ll help you with the money.”',e:1.5,tags:['lasting'],fx:()=>{S.flags.aMed=1},r:"“I didn't ask you for that.” But she's smiling."},
+     {t:'“Doctoring is hard work for a wife.”',e:-1,tags:['lasting'],fx:()=>{S.flags.aMed=1},r:w=>hasNote(w,'foolsbook')?"She takes out the red book. She doesn't even pretend to hide it.":"She takes out a little red book and writes that down. “I collect foolish remarks,” she says."},
+     {t:'“Talk to your father. I’ll stand with you.”',chk:['cha',12],e:1.5,tags:['lasting'],fx:()=>{S.flags.aMed=1},r:"She takes your hand on a public path, and doesn't care who sees."}]}:pickTopic('addie',A_TOPICS,'park'),
    giftStage('addie'),partStage('addie')];
 }

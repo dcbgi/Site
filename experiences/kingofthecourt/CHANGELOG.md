@@ -4,11 +4,17 @@ Newest first.
 
 ## Not merged yet
 
-- The day comes first: `systems/calendar.js` now says what kind of day it is (holiday, Sunday, Saturday, weekday), which places open on it, and where each woman is. Women aren't at closed places, and outings that can't happen aren't offered: no races in winter, no dance when Turner Hall is closed, no outings while Nora or Jo is working.
+- One calendar: `systems/calendar.js` is the only thing that decides when something can happen. It starts with the day (year, season, day, weekday or weekend, working day or holiday), then filters. Places, job shifts, the week view, opening hours, women's whereabouts, encounters and dates all read it. Opening hours on screen are written from the same table.
+- Holidays are never working days: no shifts at the telegraph or the bar either. The telegraph office is closed on holidays.
+- Possible dates are listed from the calendar: each day of the coming week, keeping what fits. No races in winter, no dance when Turner Hall is closed, no outings while Nora or Jo is working.
+- Every date says where it starts: when you choose it, when it's set, in the notebook, and at the place it's going on to.
+- Not having the money for a date: she pays, you're told, and it costs you much more with her (`couldntPay` −3 → −5), unless she likes you enough to elope.
+- Choice tags: every choice with an effect is tagged `lasting` or `passing`, and a failed choice never defaults to a lasting one.
+- You can't leave a conversation while an answer is being settled.
 - A woman who turns you down, or whose family does, is out of the game: no card, no dates, no meetings. Family refusals now sound final, and "How it went" no longer follows a proposal. Greta and Vivienne only appear in lives they're part of.
 - Having a date with Greta no longer stops you buying bread; the same for going to the opera with a date set with Vivienne.
 - A failed kiss has its own awkward moment, and she finds you less charming.
-- When any other choice fails, the game never picks one with a lasting effect (money, proposals, anything that changes the story), and actions are no longer worded as speech.
+- When any choice fails, actions are no longer worded as speech.
 - Outings: you call for her at home and arrive together. Nora's date lines fit the place and time of day.
 - Greta's yawn on evenings out has four answers instead of one bad one.
 

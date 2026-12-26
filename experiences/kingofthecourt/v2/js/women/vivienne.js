@@ -36,14 +36,14 @@ function vivMeet(){
      {t:'“Does it matter?”',e:1,r:"“To my mother, enormously. To me...” She doesn't finish."},
      {t:'Turn it around: “What do YOU do?”',chk:['ner',12],e:1.5,r:"No one has ever asked her that. She doesn't have an answer, and it shakes her."}]},
    {txt:"The bell rings for the next act.",opts:[
-     {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Leave your card. My mother will decide whether you exist.”":"“I don't think so. Not yet.”"},
+     {t:'“Might I call on you?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Leave your card. My mother will decide whether you exist.”":"“I don't think so. Not yet.”"},
      {t:'Bow and return to your seat.',e:0,r:"You feel her eyes on your back all the way down the corridor."}]}
   ],()=>afterCasual('vivienne'));
 }
 function vivRepeat(){
   const pool=V_TOPICS.filter((t,i)=>i!==3||(liking('vivienne')>=TUNING.unlock.level8&&S.jobs.trade>0));
   runScene('vivienne',[pickTopic('vivienne',pool),{txt:"The bell rings for the next act.",opts:[
-    {t:askLine('vivienne','“May I call on you?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card.”":"“Not yet.”"},
+    {t:askLine('vivienne','“May I call on you?”'),e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card.”":"“Not yet.”"},
     {t:'Bow and go.',e:0,r:"She inclines her head, exactly one inch."}]}],()=>afterCasual('vivienne'));
 }
 function vivDate(d){
@@ -67,8 +67,8 @@ function vivDate(d){
      {t:'Skip a stone across the water.',chk:['mig',10],e:1,r:"Seven skips. She laughs, really laughs, and tries it herself."},
      {t:'Talk about her family’s money.',e:-1,r:"The old mask slides back into place."}]},
    ()=>hasNote(w,'failing')&&!S.flags.vivTold?{txt:"She stops walking. “It's our railroad stock. It's failing, and everyone will know soon. Mother wants me married to money before they do.”",opts:[
-     {t:'“I’m not here for money. I never was.”',chk:['cha',12],e:1.5,fx:()=>{S.flags.vivTold=1},r:"She searches your face for the lie. She doesn't find one."},
-     {t:'“Then let me help.”',e:1.5,fx:()=>{S.flags.vivTold=1},r:"“How?” But she doesn't let go of your hand."},
-     {t:'“That changes things.”',e:-1,fx:()=>{S.flags.vivTold=1},r:"“Yes,” she says. “I thought it might.”"}]}:pickTopic('vivienne',V_TOPICS,'dawn'),
+     {t:'“I’m not here for money. I never was.”',chk:['cha',12],e:1.5,tags:['lasting'],fx:()=>{S.flags.vivTold=1},r:"She searches your face for the lie. She doesn't find one."},
+     {t:'“Then let me help.”',e:1.5,tags:['lasting'],fx:()=>{S.flags.vivTold=1},r:"“How?” But she doesn't let go of your hand."},
+     {t:'“That changes things.”',e:-1,tags:['lasting'],fx:()=>{S.flags.vivTold=1},r:"“Yes,” she says. “I thought it might.”"}]}:pickTopic('vivienne',V_TOPICS,'dawn'),
    giftStage('vivienne'),partStage('vivienne')];
 }

@@ -21,8 +21,8 @@ const E_TOPICS=[
    {t:'“Gambling’s a fool’s game.”',e:-1,r:"“Then I'm a fool. A happy one.”"},
    {t:'“I’ve played the faro tables.”',req:()=>S.gamN>0,e:1,r:"“Scandalous.” She sounds thrilled."}]},
  {learn:["vivienne","Knows Vivienne Ashford of Prairie Avenue. Could introduce me at the opera."],txt:"“You'd hate my friend Vivienne Ashford,” she says. “Or she'd hate you. She hates everyone. Prairie Avenue royalty. Sits in the family box at the opera every Wednesday and Saturday like a marble statue.”",opts:[
-   {t:'“Introduce me sometime.”',e:0,fx:()=>{S.flags.vivIntro=1},r:"“If you're brave. I'll tell her you're harmless.”"},
-   {t:'“She sounds lonely.”',e:1,fx:()=>{S.flags.vivIntro=1},r:"Eleanor looks at you, surprised. “...She is, rather. I'll introduce you. Mention my name at the opera.”"},
+   {t:'“Introduce me sometime.”',e:0,tags:['lasting'],fx:()=>{S.flags.vivIntro=1},r:"“If you're brave. I'll tell her you're harmless.”"},
+   {t:'“She sounds lonely.”',e:1,tags:['lasting'],fx:()=>{S.flags.vivIntro=1},r:"Eleanor looks at you, surprised. “...She is, rather. I'll introduce you. Mention my name at the opera.”"},
    {t:'“I’m only interested in you.”',chk:['cha',12],e:1.5,r:"She goes pink and looks away."},
    {t:'“Never heard of her.”',e:0,r:"“You will.”"}]}
 ];
@@ -40,14 +40,14 @@ function eleanorMeet(){
      {t:'“Race you next time.”',chk:['ner',11],e:1.5,r:"“Monday. Seven sharp. Don't be slow.”"},
      {t:'“Price — as in Price Dry Goods?”',e:0,r:"“The very same. Please don't be impressed.”"}]},
    {txt:"She brushes off her skirt. “Well. I'd better go before someone recognizes me.”",opts:[
-     {t:'“Might I call on you properly?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Properly! Leave your card with Mother, then. Good luck.”":"“Let's see if you survive another crash first.”"},
+     {t:'“Might I call on you properly?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Properly! Leave your card with Mother, then. Good luck.”":"“Let's see if you survive another crash first.”"},
      {t:'“Until next time.”',e:0,r:season()===3?"She's already skating off.":"She's already pedaling off."}]}
   ],()=>afterCasual('eleanor'));
 }
 function eleanorRepeat(){
   const pool=E_TOPICS.filter((t,i)=>i!==4||(liking('eleanor')>=TUNING.unlock.level8&&S.roster.includes('vivienne')&&!S.women.vivienne.met&&!S.flags.vivIntro));
   runScene('eleanor',[pickTopic('eleanor',pool),{txt:"She checks her watch. “I'm due home before Mother notices.”",opts:[
-    {t:askLine('eleanor','“May I call on you?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card. Mother decides.”":"“Ask me again when I'm not late.”"},
+    {t:askLine('eleanor','“May I call on you?”'),e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card. Mother decides.”":"“Ask me again when I'm not late.”"},
     {t:'“Go — I’ll see you here.”',e:0,r:"She waves without looking back."}]}],()=>afterCasual('eleanor'));
 }
 function eleanorDate(d){
@@ -71,7 +71,7 @@ function eleanorDate(d){
    giftStage('eleanor'),partStage('eleanor')];
   return [
    {learn:["bold","Bets big and laughs when she loses."],txt:"Washington Park on race day: silk colors, dust, ten thousand people shouting. Eleanor grips your arm. “Who do we back?”",opts:[
-     {t:'Back the long shot, with a dollar of yours.',chk:['ner',12],e:1.5,req:()=>S.money>=1,fx:()=>{S.money-=1;if(rnd()<.35){S.money+=4;toast('The long shot came in! You won $4.')}},r:"You both scream yourselves hoarse."},
+     {t:'Back the long shot, with a dollar of yours.',chk:['ner',12],e:1.5,req:()=>S.money>=1,tags:['lasting'],fx:()=>{S.money-=1;if(rnd()<.35){S.money+=4;toast('The long shot came in! You won $4.')}},r:"You both scream yourselves hoarse."},
      {t:'Back the favorite, safely.',e:-1,r:"“Coward,” she says fondly."},
      {t:'Refuse to bet.',e:-1,r:"“Then why did you come?”"},
      {t:'Let her pick the horse.',e:1,r:"Her horse comes in last. She's thrilled anyway."}]},

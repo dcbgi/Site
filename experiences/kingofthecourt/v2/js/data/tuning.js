@@ -72,7 +72,7 @@ const TUNING={
   notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like
   courtship:{                          // (draft)
     keptDate:.5, outingScale:.5, outingMax:1.5, giftScale:.5, giftMax:2,
-    remembered:.5, missedDate:-1.5, couldntPay:-3, seenWithAnother:-1, rumor:-.5
+    remembered:.5, missedDate:-1.5, couldntPay:-5, seenWithAnother:-1, rumor:-.5
   },
   // answer values (spec): perfect 1.5, good 1, neutral 0, bad −1 — written on each answer as e:
   firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10

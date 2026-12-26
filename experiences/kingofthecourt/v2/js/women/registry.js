@@ -1,11 +1,11 @@
 /* ---------- registries for the new six ---------- */
 Object.assign(WOMEN,{
- hannah:{name:'Hannah Lindqvist',first:'Hannah',hair:'#ead68f',dress:'#3b5a7a',bg:'#e4ecf2',slots:w=>w.called?outSlots():[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at her uncle’s house in Bridgeport'}],gift:{useful:2,book:1,western:5,fun:1,showy:-2,fashion:-1,science:1,pickles:1}},
- maggie:{name:'Maggie Doyle',first:'Maggie',hair:'#3a2a22',dress:'#5a4a6a',bg:'#ece2ea',slots:w=>w.called?outSlots():[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at the Keane house in Bridgeport'}],gift:{fun:3,useful:1,fashion:1,showy:-1,romance:0,book:0,pickles:1}},
- lillian:{name:'Lillian Shaw',first:'Lillian',hair:'#c48a4a',dress:'#7a3a6a',bg:'#f2e2d2',card:1,receive:()=>S.clothes>=1&&S.clean>=50,slots:w=>w.called?outSlots():[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at the Shaw house on Prairie Avenue'}],gift:{fashion:2,showy:2,book:1,science:2,fun:2,romance:1,useful:-1}},
- addie:{name:'Addie Monroe',first:'Addie',hair:'#1e1410',dress:'#5a6a3a',bg:'#e6e2d4',skin:'#8a5a3c',slots:w=>w.called?outSlots():[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at the Monroe house'}],gift:{book:2,science:3,fun:1,romance:1,poetry:1,fashion:0,showy:-2,useful:1}},
- jo:{name:'Jo Kessler',first:'Jo',hair:'#d9a03a',dress:'#2a2a3a',bg:'#e8e0d0',slots:w=>w.called?outSlots():[{wd:5,blk:2,kind:'call',label:'Saturday evening — supper after the show'}],gift:{fun:2,pickles:5,book:1,poetry:1,useful:1,showy:-2,romance:-1}},
- isabel:{name:'Isabel Crane',first:'Isabel',hair:'#5a3a1e',dress:'#2a4a3a',bg:'#e2e6dc',hat:1,card:1,receive:()=>S.clothes>=1&&S.rep>2,slots:w=>w.called?outSlots():[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at the Crane house on Prairie Avenue'}],gift:{horse:5,useful:1,travel:2,showy:-3,fashion:-2,romance:-1}}
+ hannah:{name:'Hannah Lindqvist',first:'Hannah',hair:'#ead68f',dress:'#3b5a7a',bg:'#e4ecf2',slots:w=>w.called?outSlots():[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at her uncle’s house in Bridgeport'}],gift:{useful:2,book:1,western:5,fun:1,showy:-2,fashion:-1,science:1,pickles:1}},
+ maggie:{name:'Maggie Doyle',first:'Maggie',hair:'#3a2a22',dress:'#5a4a6a',bg:'#ece2ea',slots:w=>w.called?outSlots():[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Keane house in Bridgeport'}],gift:{fun:3,useful:1,fashion:1,showy:-1,romance:0,book:0,pickles:1}},
+ lillian:{name:'Lillian Shaw',first:'Lillian',hair:'#c48a4a',dress:'#7a3a6a',bg:'#f2e2d2',card:1,receive:()=>S.clothes>=1&&S.clean>=50,slots:w=>w.called?outSlots():[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Shaw house on Prairie Avenue'}],gift:{fashion:2,showy:2,book:1,science:2,fun:2,romance:1,useful:-1}},
+ addie:{name:'Addie Monroe',first:'Addie',hair:'#1e1410',dress:'#5a6a3a',bg:'#e6e2d4',skin:'#8a5a3c',slots:w=>w.called?outSlots():[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Monroe house'}],gift:{book:2,science:3,fun:1,romance:1,poetry:1,fashion:0,showy:-2,useful:1}},
+ jo:{name:'Jo Kessler',first:'Jo',hair:'#d9a03a',dress:'#2a2a3a',bg:'#e8e0d0',slots:w=>w.called?outSlots():[{days:[5],blks:[2],kind:'call',label:'Saturday evening — supper after the show'}],gift:{fun:2,pickles:5,book:1,poetry:1,useful:1,showy:-2,romance:-1}},
+ isabel:{name:'Isabel Crane',first:'Isabel',hair:'#5a3a1e',dress:'#2a4a3a',bg:'#e2e6dc',hat:1,card:1,receive:()=>S.clothes>=1&&S.rep>2,slots:w=>w.called?outSlots():[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Crane house on Prairie Avenue'}],gift:{horse:5,useful:1,travel:2,showy:-3,fashion:-2,romance:-1}}
 });
 Object.assign(GIFTS,{pickles:{n:'A jar of good pickles',p:.3,tags:['pickles']},western:{n:'A dime-novel western',p:.1,tags:['western','book']},comb:{n:'A fine curry comb for a horse',p:.6,tags:['horse']}});
 Object.assign(HOME,{hannah:'bridgeport',maggie:'bridgeport',addie:'nearnorth',lillian:'prairie',isabel:'prairie',jo:'theater'});
@@ -20,70 +20,70 @@ Object.assign(TOPICS,{hannah:()=>H_TOPICS,maggie:()=>M_TOPICS,lillian:()=>L_TOPI
 const DATEFN={hannah:hannahDate,maggie:maggieDate,lillian:lillianDate,addie:addieDate,jo:joDate,isabel:isabelDate};
 const ASKN={hannah:["“Sunday. He will glare. It is how he says hello.”","“Maybe. Later.”"],maggie:["“Sunday. Tommy will inspect you.”","“Another dance first.”"],lillian:["“Oh! Yes! Leave your card with Mother.”","“Perhaps... later?”"],addie:["“Sunday. Mother will feed you. You've been warned.”","“I'm still thinking about it.”"],jo:["“Saturday. After the show. Bring pickles.”","“Come to a few more shows first.”"],isabel:["“Leave a card. Father will be rude.”","“Not yet.”"]};
 function repeatNew(id){const w=S.women[id];runScene(id,[pickTopic(id,TOPICS[id]().filter(t=>!t.when||t.when(w))),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
-  {t:askLine(id,'“May I call on you?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?ASKN[id][0]:ASKN[id][1]},
+  {t:askLine(id,'“May I call on you?”'),e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?ASKN[id][0]:ASKN[id][1]},
   {t:'Say goodbye for now.',e:0,r:''}]}],()=>afterCasual(id))}
 const MEETFN={hannah:hannahMeet,maggie:maggieMeet,lillian:lillianMeet,addie:addieMeet,jo:joMeet,isabel:isabelMeet};
 Object.assign(PROP,{
  hannah:w=>[
   {txt:hasNote(w,'minnesota')?"Uncle Lars sits at the kitchen table, the Minnesota letter in front of him.":"Uncle Lars sits at the kitchen table, a letter in front of him. “Her father has promised her to a farmer in Minnesota,” he says. “By post.”",opts:[
-    {t:'“She should choose for herself, sir.”',chk:['ner',12],e:1.5,fx:()=>{S.flags.pCheck=true},r:"Lars looks at Hannah. Hannah looks at Lars. Something passes between them in Swedish without a word."},
+    {t:'“She should choose for herself, sir.”',chk:['ner',12],e:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Lars looks at Hannah. Hannah looks at Lars. Something passes between them in Swedish without a word."},
     {t:'Say the one Swedish word you know that matters: “Gott.”',req:()=>hasNote(w,'gott'),f:1,r:"Lars laughs out loud. You've never heard him laugh."},
     {t:`Show him your savings: ${fmt(worth())}.`,f:worth()>=25?1:-1,r:worth()>=25?"He nods slowly.":"He shakes his head."},
     {t:'“I’ll write to the farmer myself.”',req:()=>hasNote(w,'minnesota'),e:1,f:1,r:"Hannah snorts. Lars almost does."}]},
   {txt:"Hannah stands by the stove, arms folded, waiting.",opts:[
-    {t:'Ask her plainly.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"She hears you out without blinking."},
+    {t:'Ask her plainly.',chk:['ner',12],e:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"She hears you out without blinking."},
     {t:'Ask her in Swedish, as best you can.',req:()=>hasNote(w,'swedish1'),e:1.5,r:"Your Swedish is terrible. She has never looked so happy."},
     {t:'Let Lars decide for her.',e:-1,r:"Hannah's jaw tightens."}]}],
  maggie:w=>[
   {txt:"Mrs. Keane sends Tommy out to the yard. “She's buried one husband,” she says. “I'll not have her bury another man's debts.”",opts:[
     {t:`Show her your savings: ${fmt(worth())}.`,f:worth()>=30?1.5:-1,r:worth()>=30?"Mrs. Keane's eyebrows rise.":"“That's not much.”"},
-    {t:'“I’ll settle with Shea. Today.”',req:()=>hasNote(w,'debts')&&worth()>=20,e:1.5,f:1.5,fx:()=>{if(S.money>=20)S.money-=20;else{S.bank-=20-S.money;S.money=0}},r:"Twenty dollars and a hard conversation later, Shea is gone for good. Mrs. Keane hugs you without warning."},
+    {t:'“I’ll settle with Shea. Today.”',req:()=>hasNote(w,'debts')&&worth()>=20,e:1.5,f:1.5,tags:['lasting'],fx:()=>{if(S.money>=20)S.money-=20;else{S.bank-=20-S.money;S.money=0}},r:"Twenty dollars and a hard conversation later, Shea is gone for good. Mrs. Keane hugs you without warning."},
     {t:'“I don’t gamble.”',f:S.gamN===0?1:-1,r:S.gamN===0?"“Good.”":"“That's not what I hear.”"},
-    {t:'Win her over.',chk:['cha',12],f:1,fx:()=>{S.flags.pCheck=true},r:"Mrs. Keane allows herself a small smile."}]},
+    {t:'Win her over.',chk:['cha',12],f:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Mrs. Keane allows herself a small smile."}]},
   {txt:"Maggie, before you can say a word: “He comes with me. Tommy. Forever. Say it out loud.”",opts:[
     {t:'“He comes with you. Forever.”',e:1.5,r:"Her eyes fill, and she laughs at herself for it."},
-    {t:'Go outside and ask Tommy’s permission first.',chk:['ner',12],e:1.5,fx:()=>{S.flags.pCheck=true},r:"Tommy considers carefully, and gives you his best rock."},
+    {t:'Go outside and ask Tommy’s permission first.',chk:['ner',12],e:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Tommy considers carefully, and gives you his best rock."},
     {t:'“Of course.”',e:1,r:"“Say it properly.”"}]}],
  lillian:w=>[
   {txt:"“I came up from nothing,” Big Ed says. “Pig blood to the elbows. I'll not have my girl marry down.”",opts:[
     {t:`Your savings: ${fmt(worth())}.`,f:worth()>=80?1.5:-1,r:worth()>=80?"“Huh. Not bad.”":"“That wouldn't buy a decent hog.”"},
     {t:'“She’ll run Shaw Packing one day. She already keeps your books.”',req:()=>hasNote(w,'books'),e:1.5,f:-1,r:"Big Ed goes very red, then very quiet. Lillian honks in terror from the doorway."},
-    {t:'Talk refrigerated railcars until he grins.',chk:['acu',13],f:1.5,fx:()=>{S.flags.pCheck=true},r:"He slaps the table. “Now THAT'S a son-in-law.”"},
+    {t:'Talk refrigerated railcars until he grins.',chk:['acu',13],f:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"He slaps the table. “Now THAT'S a son-in-law.”"},
     {t:'“Old money won’t have her, sir. I will.”',e:1,f:1,r:"Big Ed looks at you a long while."}]},
   {txt:"Mrs. Shaw wrings her hands. “But what will the Ashfords say?”",opts:[
-    {t:'“Who cares what the Ashfords say?”',chk:['ner',12],e:1.5,f:1,fx:()=>{S.flags.pCheck=true},r:"Lillian honks. Mrs. Shaw gasps. Big Ed roars."},
+    {t:'“Who cares what the Ashfords say?”',chk:['ner',12],e:1.5,f:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Lillian honks. Mrs. Shaw gasps. Big Ed roars."},
     {t:'“Nothing we’ll be able to hear over our own happiness.”',e:1,r:"Mrs. Shaw dabs her eyes."},
     {t:'“They’ll approve.”',e:-1,r:"Everyone in the room knows that's a lie."}]}],
  addie:w=>[
   {txt:"Mr. Monroe sits across from you. “You know what this marriage will cost. Some doors will close for both of you. Tell me why it's worth it.”",opts:[
-    {t:'Speak from the heart.',chk:['cha',13],f:1.5,fx:()=>{S.flags.pCheck=true},r:"He listens to every word, then takes off his spectacles and wipes them."},
+    {t:'Speak from the heart.',chk:['cha',13],f:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"He listens to every word, then takes off his spectacles and wipes them."},
     {t:'“Because she’s the best person I know.”',f:1,r:"“She is. I'm glad you know it.”"},
     {t:`Your savings: ${fmt(worth())}.`,f:worth()>=40?1:-1,r:"He waves it off. “Money's the easy part.”"},
     {t:'“Times are changing, sir.”',f:-1,r:"“Not as fast as you think, son.”"}]},
   {txt:hasNote(w,'foolsbook')?"Addie is in the doorway with her red book. “I'm deciding,” she says, “which book you go in.”":"Addie is in the doorway with a little red book. “I write down the foolish things men say to me,” she says. “I'm deciding which book you go in.”",opts:[
-    {t:'“Write me in a new one.”',chk:['hum',12],e:1.5,fx:()=>{S.flags.pCheck=true},r:"She closes the red book and doesn't open it again."},
+    {t:'“Write me in a new one.”',chk:['hum',12],e:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"She closes the red book and doesn't open it again."},
     {t:'“Medical school first, or the wedding first? Or both at once?”',req:()=>hasNote(w,'medicine'),e:1.5,r:"She drops the book."},
-    {t:'Ask her plainly.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"She hears you out with a perfectly straight face, and then doesn't."}]}],
+    {t:'Ask her plainly.',chk:['ner',12],e:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"She hears you out with a perfectly straight face, and then doesn't."}]}],
  jo:w=>[
   {txt:"Jo sits on her costume trunk. “Marry an actress,” she says, “and every respectable door in this city closes on you. Are you sure?”",opts:[
-    {t:'“Let them close.”',chk:['ner',12],e:1.5,fx:()=>{repAdd(-2);S.flags.pCheck=true},r:"She stares at you. “You fool,” she says, tenderly."},
+    {t:'“Let them close.”',chk:['ner',12],e:1.5,tags:['lasting'],fx:()=>{repAdd(-2);S.flags.pCheck=true},r:"She stares at you. “You fool,” she says, tenderly."},
     {t:'“We’ll find new doors.”',e:1,r:"“Or make them.”"},
     {t:'“I’ll help with Liesl. Always.”',req:()=>hasNote(w,'liesl'),e:1.5,r:"She can't speak for a moment."},
     {t:'“Would you give up the stage?”',e:-1,r:"“No.” Instantly."}]},
   {txt:"She holds out the pickle jar. “Last chance to run.”",opts:[
     {t:'Take a pickle.',e:1.5,r:"She laughs and cries at once."},
-    {t:'Ask her plainly.',chk:['cha',12],e:1,fx:()=>{S.flags.pCheck=true},r:"For once, Jo Kessler has no line ready."},
+    {t:'Ask her plainly.',chk:['cha',12],e:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"For once, Jo Kessler has no line ready."},
     {t:'Laugh.',e:1,r:"“Well?”"}]}],
  isabel:w=>[
   {txt:"“My daughter has refused three men,” says Silas Crane. “Why should you be any different?”",opts:[
-    {t:'Answer well.',chk:['cha',13],f:1,fx:()=>{S.flags.pCheck=true},r:"He grunts. From him, applause."},
+    {t:'Answer well.',chk:['cha',13],f:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"He grunts. From him, applause."},
     {t:`Your fortune: ${fmt(worth())}.`,f:worth()>=150?1.5:-1,r:worth()>=150?"He nods.":"He doesn't bother answering."},
     {t:'“Because I asked her what she wants.”',req:()=>hasNote(w,'kentucky'),e:1.5,f:-1,r:"Silas Crane looks at his daughter. She looks back at him, and doesn't look away."},
     {t:'“I talk less than they did.”',e:1,r:"Isabel, in the corner, nearly smiles."}]},
   {txt:"Isabel is at the window. She says nothing. She's waiting.",opts:[
     {t:'Say nothing. Offer your hand.',e:1.5,r:"She takes it."},
     {t:'“After your birthday. Kentucky. I’ll wait.”',req:()=>hasNote(w,'kentucky'),e:1.5,r:"She closes her eyes."},
-    {t:'Ask her plainly.',chk:['ner',12],e:1,fx:()=>{S.flags.pCheck=true},r:"She listens to every word."},
+    {t:'Ask her plainly.',chk:['ner',12],e:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"She listens to every word."},
     {t:'Make a long speech.',e:-1,r:"Too many words. You see it on her face."}]}]
 });
 Object.assign(RES,{

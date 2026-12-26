@@ -13,7 +13,7 @@ function encPool(trig,at){
   const done=S.encDone||{};
   return ENCOUNTERS.filter(e=>e.trig===trig&&!done[e.id]
     &&(trig==='street'||trig==='date'||e.at==='any'||e.at===at)
-    &&(e.season==null||e.season===season())&&(!e.when||e.when()));
+    &&(!e.on||!whyNot(e.on,S.day,S.blk))&&(!e.when||e.when()));
 }
 
 /* Maybe run an encounter, then call next(). */

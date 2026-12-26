@@ -18,7 +18,7 @@ function gretaMeet(){
      {t:'“Charge him interest.”',chk:['hum',12],e:1.5,r:"“Interest!” She points a floury finger at you. “You sound like a Board of Trade man.” She's laughing."},
      {t:'“He looks like he’s worth more than a roll a day.”',e:1,r:"She laughs out loud. “Don't tell him that.”",note:['fritz','Her little brother Fritz is a thief and a menace. She adores him.']}]},
    {txt:"“Well. Bread's paid for. Anything else?”",opts:[
-     {t:'“Might I call on you sometime?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Sunday. After church. Papa will be home — he'll want a look at you.”":"“You've bought one loaf. Buy a few more first.”"},
+     {t:'“Might I call on you sometime?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Sunday. After church. Papa will be home — he'll want a look at you.”":"“You've bought one loaf. Buy a few more first.”"},
      {t:'“Just the bread. Good day, Miss.”',e:0,r:"“Good day.” You catch her watching you go."}]}
   ],()=>afterCasual('greta'));
 }
@@ -83,7 +83,7 @@ const N_TOPICS=[
    {t:'Carry a stack of boxes to the wrapping desk for her.',chk:['mig',10],e:1,r:"“My hero,” she says, mostly joking."},
    {t:'“I’ll come back when it’s quieter.”',e:1,r:"She mouths <i>thank you</i> over a customer's shoulder."},
    {t:'Keep chatting anyway.',e:-1,r:"The floorwalker glares. So does Nora."},
-   {t:'Buy something small to help her sales count.',req:()=>S.money>=.5,e:1,fx:()=>{S.money-=.5},r:"She rings it up with a wink. “Every sale counts.”"}]},
+   {t:'Buy something small to help her sales count.',req:()=>S.money>=.5,e:1,tags:['lasting'],fx:()=>{S.money-=.5},r:"She rings it up with a wink. “Every sale counts.”"}]},
  {out:1,learn:["society", "Reads the society pages every day. Knows every rich family in Chicago."],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
    {t:'“Tell me.”',e:1,note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"She does, in thrilling detail, down to the color of the punch."},
    {t:'Mention a detail she missed.',chk:['acu',11],e:1.5,note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"“No! The SECOND daughter?” She grabs your sleeve."},
@@ -108,7 +108,7 @@ const askLine=(id,t)=>S.women[id].called?'“Will you come out with me?”':t;
 const askReply=w=>w.canAsk?'“Yes. When?”':'“Not just now.”';
 function gretaRepeat(){
   runScene('greta',[pickTopic('greta',G_TOPICS),{txt:"“Papa's in the back. So — what are you after?”",opts:[
-     {t:askLine('greta','“Might I call on you this Sunday?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":"“Ask me again when I know your name properly.”"},
+     {t:askLine('greta','“Might I call on you this Sunday?”'),e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":"“Ask me again when I know your name properly.”"},
      {t:'“Just the rye.”',e:0,r:"“Just the rye.” She almost sounds disappointed."}]}
   ],()=>afterCasual('greta'));
 }
@@ -187,8 +187,8 @@ function gretaOut(venue){
       {t:'“Fritz is family. He’ll treat you right.”',e:-1,r:"“That's not the point.”"},
       {t:'“That’s how these things are done.”',e:-1,r:"“I know how things are done.” Cold."}]};
     if(hasNote(w,'opera')&&!S.flags.gOpera)return {txt:"You mention, carefully, that you saw a Lohengrin stub in her mirror.",opts:[
-      {t:'“If you ever wanted to go again, I’d take you.”',chk:['cha',13],adv:'opera',e:1.5,fx:()=>{S.flags.gOpera=1},note:['operayes','Snuck into Lohengrin at sixteen. She cried the whole third act. Would love to go again.'],r:"Very quietly: “I snuck in. I was sixteen. I cried the whole third act.” She doesn't look at you. “Yes. I'd like that.”"},
-      {t:'“What did you love about it?”',e:1,fx:w=>{S.flags.gOpera=1},r:w=>likes(w,'level8')?"“The swan. The music. All of it.” Then, embarrassed: “Don't tell Papa.”":"She changes the subject. Not yet."},
+      {t:'“If you ever wanted to go again, I’d take you.”',chk:['cha',13],adv:'opera',e:1.5,tags:['lasting'],fx:()=>{S.flags.gOpera=1},note:['operayes','Snuck into Lohengrin at sixteen. She cried the whole third act. Would love to go again.'],r:"Very quietly: “I snuck in. I was sixteen. I cried the whole third act.” She doesn't look at you. “Yes. I'd like that.”"},
+      {t:'“What did you love about it?”',e:1,tags:['lasting'],fx:w=>{S.flags.gOpera=1},r:w=>likes(w,'level8')?"“The swan. The music. All of it.” Then, embarrassed: “Don't tell Papa.”":"She changes the subject. Not yet."},
       {t:'Tease her about it.',e:-1,r:"Her face shuts like a door."}]};
     return {txt:"“Tell me something about your week,” she says. “And make it interesting.”",opts:[
       {t:'Tell her about the worst crate you ever lifted.',req:()=>S.jobs.dock>0,e:1,r:"She laughs at the right parts."},

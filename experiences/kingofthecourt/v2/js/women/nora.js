@@ -14,16 +14,16 @@ function noraMeet(){
    {txt:"“Can I help you, sir? Gloves? We've a kid leather that would make you look like a railroad baron.”",opts:[
      {t:'“Do I look like a railroad baron?”',e:1,r:"“Not yet.” A dimple."},
      {t:'“I’m only looking.”',e:0,r:"“Everyone's only looking.”"},
-     {t:'“I’ll take a pair.” ($2.50)',req:()=>S.money>=2.5,e:1,fx:()=>{S.money-=2.5},note:['spend','Lit up when I bought the expensive gloves.'],r:"She lights up and wraps them like a present."},
+     {t:'“I’ll take a pair.” ($2.50)',req:()=>S.money>=2.5,e:1,tags:['lasting'],fx:()=>{S.money-=2.5},note:['spend','Lit up when I bought the expensive gloves.'],r:"She lights up and wraps them like a present."},
      {t:'“What part of town are you from?”',e:-1,note:['touchy','Touchy about where she comes from.'],r:"Her smile tightens. “The part that sells gloves.”"}]},
    {txt:"The floorwalker is drifting your way. She lowers her voice. “Quick, then. Anything else?”",opts:[
-     {t:'“Would you let me take you to a show?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Saturday. Vaudeville. And I like a box seat, if you're asking.”":hasNote(w,'spend')?"“One pair of gloves doesn't buy you an evening,” she teases, and turns to the next customer.":"“Buy something first,” she teases, and turns to the next customer."},
+     {t:'“Would you let me take you to a show?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Saturday. Vaudeville. And I like a box seat, if you're asking.”":hasNote(w,'spend')?"“One pair of gloves doesn't buy you an evening,” she teases, and turns to the next customer.":"“Buy something first,” she teases, and turns to the next customer."},
      {t:'Tip your hat and go.',e:0,r:"She watches you to the door."}]}
   ],()=>afterCasual('nora'));
 }
 function noraRepeat(){
   runScene('nora',[pickTopic('nora',N_TOPICS),{txt:"“Well?” she says. “Floorwalker's coming.”",opts:[
-     {t:'“Let me take you out.”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“I thought you'd never ask.”":"“Maybe. Ask me nicer next time.”"},
+     {t:'“Let me take you out.”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“I thought you'd never ask.”":"“Maybe. Ask me nicer next time.”"},
      {t:'“Just saying hello.”',e:0,r:"“Hello, then.”"}]}
   ],()=>afterCasual('nora'));
 }

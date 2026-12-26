@@ -40,7 +40,7 @@ function joMeet(){
      {t:'Say something rude, cheerfully.',chk:['ner',12],e:1.5,r:"“Oh, I like you,” she says, appalled."},
      {t:'“Why sing, then?”',e:1,r:"“Because I'm good at it. And it pays for... things.”"}]},
    {txt:"The stage manager bellows for her.",opts:[
-     {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Call on a vaudeville singer? Your mother would faint.” She considers. “Saturday, after the show. Stage door. Bring pickles.”":"“Come back to a few more shows first.”"},
+     {t:'“Might I call on you?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Call on a vaudeville singer? Your mother would faint.” She considers. “Saturday, after the show. Stage door. Bring pickles.”":"“Come back to a few more shows first.”"},
      {t:'“I’ll see the show again.”',e:0,r:"“Front row. I'll be watching for you. Maybe.”"}]}
   ],()=>afterCasual('jo'));
 }
@@ -65,8 +65,8 @@ function joDate(d){
      {t:'Stand and applaud in the middle of the song.',chk:['ner',12],e:1,r:"Scandalous. She nearly breaks character laughing."},
      {t:'Whistle.',e:-1,r:"“Stage-door Johnny,” she mouths at you, not kindly."}]},
    ()=>hasNote(w,'liesl')&&!S.flags.jLiesl?{txt:"“Liesl wrote,” she says, waving a letter. “She came top in French. Top! My sister, the lady.”",opts:[
-     {t:'“You did that.”',e:1.5,fx:()=>{S.flags.jLiesl=1},r:"Jo turns away fast so you won't see her face."},
-     {t:'“We should visit her.”',e:1.5,fx:()=>{S.flags.jLiesl=1},r:"“In Milwaukee? With you?” She looks at you as if you'd offered her the moon."},
-     {t:'“Does she know where the money comes from?”',e:-1,fx:()=>{S.flags.jLiesl=1},r:"“No. And she never will.” A door closes."}]}:pickTopic('jo',J_TOPICS),
+     {t:'“You did that.”',e:1.5,tags:['lasting'],fx:()=>{S.flags.jLiesl=1},r:"Jo turns away fast so you won't see her face."},
+     {t:'“We should visit her.”',e:1.5,tags:['lasting'],fx:()=>{S.flags.jLiesl=1},r:"“In Milwaukee? With you?” She looks at you as if you'd offered her the moon."},
+     {t:'“Does she know where the money comes from?”',e:-1,tags:['lasting'],fx:()=>{S.flags.jLiesl=1},r:"“No. And she never will.” A door closes."}]}:pickTopic('jo',J_TOPICS),
    giftStage('jo'),partStage('jo')];
 }

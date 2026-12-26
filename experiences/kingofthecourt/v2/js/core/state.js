@@ -7,7 +7,7 @@ function newState(bg){
     rep:TUNING.reputation.start,inj:0,laudN:0,gamN:0,hook:{laud:false,gam:false},missedRent:0,inv:{},dates:[],jobs:{},
     women:Object.fromEntries(ALLW.map(k=>[k,W()])),roster:[...ALLW].sort(()=>Math.random()-.5).slice(0,3+Math.floor(Math.random()*5)),flags:{},over:false};
 }
-const wd=()=>S.day%7, season=()=>Math.floor(S.day/7)%4, year=()=>(S.startYear||1885)+Math.floor(S.day/28), age=()=>S.startAge+Math.floor(S.day/28);
+const age=()=>S.startAge+today().years;
 const hungry=()=>!S.board&&S.food<=0;
 const hpPen=()=>S.health<25?2:S.health<50?1:0;
 const dirtPen=()=>S.clean<25?2:S.clean<50?1:0;

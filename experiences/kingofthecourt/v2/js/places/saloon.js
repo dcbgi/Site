@@ -4,12 +4,12 @@
 function saloonVisit(){gain('hum',TUNING.growth.saloonVisitHumor)}
 
 onPlace('saloon',add=>{
-  const ev=S.blk===2;
+  const ev=!closed('saloon');
   const why=!ev?'The pool tables are busy in the evening only.':S.money<TUNING.pool.price?`You need ${Math.round(TUNING.pool.price*100)}¢.`:'';
   add('Play pool',`${Math.round(TUNING.pool.price*100)}¢ a rack · takes the evening`,!why,why,()=>{
     S.money-=TUNING.pool.price;saloonVisit();gain('ref',GAIN);advance(1);toast('A few racks at the back table.');closeOv()});
 
-  const fw=wd()!==5||!ev?'Fights are Saturday nights, in the back room.':injuredBlock();
+  const fw=closed('fights')||injuredBlock();
   add('Fight in the back room','Saturday evening · bare knuckles · a purse for the winner',!fw,fw,()=>work(1,brawl));
 });
 

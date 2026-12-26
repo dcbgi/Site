@@ -6,7 +6,6 @@
    resets its progress. Late books cost 1¢ a day, paid on return.
    University books need school, which v2 leaves out; for now they count like
    any other book. One book out at a time (draft). */
-const libOpen=()=>wd()!==6&&S.blk<3&&!holiday();
 const bookName=i=>`${CATALOG[i].title}${CATALOG[i].author?' by '+CATALOG[i].author:''}`;
 const LIB=TUNING.library;
 /* Finished books, including one read but not yet returned. */
@@ -14,7 +13,7 @@ const hasRead=i=>!!(S.read&&S.read[i]!=null||S.loan&&S.loan.i===i&&S.loan.done>=
 const bookLen=i=>{S.bookLen=S.bookLen||{};return S.bookLen[i]=S.bookLen[i]||LIB.sessionsMin+Math.floor(rnd()*(LIB.sessionsMax-LIB.sessionsMin+1))};
 
 onPlace('library',add=>{
-  if(!libOpen()){add('The library is closed','',false,wd()===6?'Closed on Sunday.':S.blk===3?'Closed for the night.':`Closed for ${holiday()}.`,null);return}
+  const shut=closed('library');if(shut){add('The library is closed','',false,shut,null);return}
   if(S.loan){
     const late=Math.max(0,S.day-S.loan.due),fee=late*LIB.lateFeePerDay;
     add(`Return ${CATALOG[S.loan.i].title}`,`${S.loan.done}/${S.loan.need} read${late?` · ${late} day${late>1?'s':''} late, ${Math.round(fee*100)}¢`:''} · no time taken`,S.money>=fee,`You need ${Math.round(fee*100)}¢ for the late fee.`,()=>{
@@ -34,7 +33,7 @@ function libraryShelves(tab){
   const row=$('#ovc .swipe'),on1=row.querySelector('.sel');row.scrollLeft=x;
   row.scrollLeft=Math.max(Math.min(row.scrollLeft,on1.offsetLeft-row.offsetLeft-30),on1.offsetLeft-row.offsetLeft+on1.offsetWidth+30-row.clientWidth);
   $('#ovc').querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>libraryShelves(el.dataset.t));
-  $('#ovc').querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>{const i=+el.dataset.b;S.loan={i,due:S.day+LIB.loanDays,need:bookLen(i),done:0};toast(`Borrowed ${CATALOG[i].title}. Due back ${WD[(S.day+LIB.loanDays)%7]} next week.`);openLoc('library')});
+  $('#ovc').querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>{const i=+el.dataset.b;S.loan={i,due:S.day+LIB.loanDays,need:bookLen(i),done:0};toast(`Borrowed ${CATALOG[i].title}. Due back ${dayOf(S.day+LIB.loanDays).name} next week.`);openLoc('library')});
   $('#cl').onclick=()=>openLoc('library');
 }
 

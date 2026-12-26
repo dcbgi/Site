@@ -5,7 +5,6 @@ const WEEKLY=['smithy','telegraph','clerk'];
 const lc=s=>s[0].toLowerCase()+s.slice(1);
 const TITLE={dock:'Dock laborer',smithy:'Blacksmith’s striker',telegraph:'Telegraph operator',clerk:'Shop clerk',bartend:'Bartender'};
 const EXPECT={dock:'Monday to Saturday, morning and afternoon (not in winter)',smithy:'Monday to Saturday, morning and afternoon',telegraph:'One shift a day, Monday to Saturday: morning, afternoon or evening',clerk:'Monday to Saturday afternoons',bartend:'Friday and Saturday evenings'};
-const expected=k=>{const w=wd(),hol=!!holiday();if(k==='bartend')return w===4||w===5;if(w===6)return false;if(k==='telegraph')return true;if(hol)return false;if(k==='dock')return season()!==3;return true};
 function hire(k){delete S.flags['quit_'+k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${TITLE[k]}. Expected: ${lc(EXPECT[k])}.`)}
 function dateClash(blocks){for(let b=S.blk;b<S.blk+blocks;b++){const d=S.dates.find(x=>x.day===S.day&&x.blk===b&&b>S.blk);if(d)return d}return null}
 function work(blocks,fn){

@@ -34,14 +34,13 @@ function turnerWeek(){
 }
 /* Today's event and its part of the day, or null. */
 function turnerToday(){
-  const d=wd();if(d===6)return null;
+  const d=wd();if(whyNot(WHEN.turner))return null;
   if(TURNER_FIXED[d])return {...TURNER_FIXED[d],k:'fixed'+d};
   const e=turnerWeek()[d];return {...TURNER_POOL[e.k],k:e.k,blk:e.blk};
 }
-const turnerOpen=()=>wd()!==6&&S.blk<3&&!holiday();
 
 onPlace('turner',add=>{
-  if(!turnerOpen()){add('The hall is closed','',false,wd()===6?'Closed on Sunday.':`Closed for ${holiday()}.`,null);return}
+  const shut=closed('turner');if(shut){add('The hall is closed','',false,shut,null);return}
   const ev=turnerToday(),now=ev&&ev.blk===S.blk;
   add('Read the weekly bill','What\'s on at the hall this week · no time taken',true,'',turnerBill);
   if(now)turnerEventAction(add,ev);
@@ -66,7 +65,8 @@ function turnerEventAction(add,ev){
 
 /* The week's bill, one line per day. */
 function turnerRows(){
-  const ev=turnerWeek();return [0,1,2,3,4,5].map(d=>{
+  const ev=turnerWeek(),start=S.day-wd();return WHEN.turner.days.map(d=>{
+    const shut=whyNot(WHEN.turner,start+d);if(shut)return `<b>${WD[d]}</b>: ${lc(shut).replace(/\.$/,'')}`;
     const e=TURNER_FIXED[d]?TURNER_FIXED[d]:{...TURNER_POOL[ev[d].k],blk:ev[d].blk};
     return `<b>${WD[d]}</b> ${BL[e.blk].toLowerCase()}: ${e.n}`});
 }

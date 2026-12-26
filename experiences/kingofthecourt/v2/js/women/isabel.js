@@ -40,7 +40,7 @@ function isabelMeet(){
      {t:'“Does he like me?”',chk:['ner',12],e:1,r:"“He's undecided.” A pause. “So am I.”"},
      {t:'Introduce yourself.',e:1,r:"“Isabel Crane.” Nothing more."}]},
    {txt:"She gathers the reins.",opts:[
-     {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Prairie Avenue. The Crane house. Father will be rude. Come anyway.”":"“No.” A pause. “Not yet.”"},
+     {t:'“Might I call on you?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Prairie Avenue. The Crane house. Father will be rude. Come anyway.”":"“No.” A pause. “Not yet.”"},
      {t:'Step aside for Ezekiel.',e:0,r:"She nods. It might mean anything."}]}
   ],()=>afterCasual('isabel'));
 }
@@ -65,8 +65,8 @@ function isabelDate(d){
      {t:'Refuse the horse.',e:-1,r:"She rides alone."},
      {t:'Admit you can’t ride and ask her to teach you.',e:1,r:"She's a patient teacher. Shockingly patient. The horse less so."}]},
    ()=>hasNote(w,'kentucky')&&!S.flags.iKy?{txt:"“Seven months,” she says. Nothing else. You know what she means.",opts:[
-     {t:'“I’ll still be here.”',e:1.5,fx:()=>{S.flags.iKy=1},r:"She looks at you a long while, then holds out her gloved hand to be shaken, like a contract."},
-     {t:'“Seven months is a long time.”',e:-1,fx:()=>{S.flags.iKy=1},r:"“Yes.”"},
-     {t:'Say nothing, and ride on beside her.',e:1.5,fx:()=>{S.flags.iKy=1},r:"The best conversation you've ever had with her."}]}:pickTopic('isabel',I_TOPICS),
+     {t:'“I’ll still be here.”',e:1.5,tags:['lasting'],fx:()=>{S.flags.iKy=1},r:"She looks at you a long while, then holds out her gloved hand to be shaken, like a contract."},
+     {t:'“Seven months is a long time.”',e:-1,tags:['lasting'],fx:()=>{S.flags.iKy=1},r:"“Yes.”"},
+     {t:'Say nothing, and ride on beside her.',e:1.5,tags:['lasting'],fx:()=>{S.flags.iKy=1},r:"The best conversation you've ever had with her."}]}:pickTopic('isabel',I_TOPICS),
    giftStage('isabel'),partStage('isabel')];
 }

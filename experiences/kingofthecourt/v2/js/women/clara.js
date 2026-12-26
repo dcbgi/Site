@@ -40,12 +40,12 @@ function claraMeet(){
      {t:'Make your work sound grander than it is.',e:-1,r:"Her eyebrow climbs. She doesn't believe a word, and lets you see it."},
      {t:'“Someone who’ll be back next Saturday to see what you dig up.”',chk:['hum',12],e:1,r:"“Bring a trowel, then.”"}]},
    {txt:"She tucks the magnifying glass away. “I should get back before Mrs. Abernathy sends out a search party.”",opts:[
-     {t:'“Might I call on you?”',e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"She considers. “Sunday afternoon. Mrs. Abernathy will be watching. She always is.”":"“I don't know you yet. Come and dig sometime.”"},
+     {t:'“Might I call on you?”',e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"She considers. “Sunday afternoon. Mrs. Abernathy will be watching. She always is.”":"“I don't know you yet. Come and dig sometime.”"},
      {t:'Wish her good hunting and go.',e:0,r:"“Good afternoon.” She's already back on her knees."}]}
   ],()=>afterCasual('clara'));
 }
 function claraRepeat(){runScene('clara',[pickTopic('clara',C_TOPICS),{txt:"She closes her notebook. “Well?”",opts:[
-  {t:askLine('clara','“May I call on you?”'),e:0,fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Sunday afternoon. Mrs. Abernathy will be watching.”":"“Not yet. I'm still deciding about you.”"},
+  {t:askLine('clara','“May I call on you?”'),e:0,tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Sunday afternoon. Mrs. Abernathy will be watching.”":"“Not yet. I'm still deciding about you.”"},
   {t:'“Same time next Saturday?”',e:0,r:"“The rocks aren't going anywhere.”"}]}],()=>afterCasual('clara'))}
 function claraDate(d){
   const w=S.women.clara;

@@ -2,6 +2,12 @@
 /* Does a fact she tells you make it into your notebook? (designer, Acumen):
    1–2 → 50%, 3–4 → 70%, 5+ → always. The game always knows it either way. */
 function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()<(a>=N.midFrom?N.mid:N.low)}
+/* CHOICE TAGS. Rules about choices look at their tags, never at what's inside them.
+     lasting: changes the story, your money, or where things stand between you, beyond
+              good / neutral / bad. The game never picks one for you.
+     passing: does something small that doesn't outlive the moment.
+   Every choice with an effect (fx) carries one or the other. */
+const hasTag=(o,t)=>(o.tags||[]).includes(t);
 /* quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
 function runScene(id,stages,onEnd,{quiet=false}={}){
   logEvent('Talk',`with ${WOMEN[id].name}`);
@@ -23,6 +29,7 @@ function runScene(id,stages,onEnd,{quiet=false}={}){
   };
   const apply=o=>{w.fam=Math.max(0,Math.min(10,w.fam+land(o.f||0)));if(o.note)addNote(w,o.note[0],o.note[1],!remembers());if(o.fx)o.fx(w)};
   const pick=(opts,j,pen,el)=>{
+    if($('#leave'))$('#leave').disabled=true;   // no leaving while an answer is being settled
     const o=opts[j];let use=o,ok=true,picked=null;
     if(o.chk){
       const [k,dc]=o.chk;
@@ -30,8 +37,8 @@ function runScene(id,stages,onEnd,{quiet=false}={}){
       if(ok)gain(k,TUNING.skills.checkSuccessGain);
       else if(o.fail)use=o.fail;   // its own way of going wrong
       else{
-        /* Never pick anything with consequences for you: no money, no proposals, nothing with a lasting effect. */
-        const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!x.noauto&&!x.fx), cat=x=>{const v=(x.e||0)+(x.f||0);return v<0?'neg':v>0?'pos':'neu'};
+        /* Never pick a choice tagged lasting. */
+        const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!hasTag(x,'lasting')), cat=x=>{const v=(x.e||0)+(x.f||0);return v<0?'neg':v>0?'pos':'neu'};
         const want=(q=>q<.5?'neg':q<.8?'neu':'pos')(rnd()), order={neg:['neg','neu','pos'],neu:['neu','neg','pos'],pos:['pos','neu','neg']}[want];
         let c=null;for(const g of order){const l=pool.filter(x=>cat(x)===g);if(l.length){c=l[Math.floor(rnd()*l.length)];break}}
         use=c||{e:-1,r:'You freeze, and the moment passes awkwardly.'};

@@ -2,22 +2,22 @@
 const WOMEN={
  greta:{name:'Greta Hoffmann',first:'Greta',hair:'#d8b25e',dress:'#46613c',bg:'#efe2bf',
    slots:w=>w.called?outSlots()
-                    :[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at the Hoffmann home'}],
+                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Hoffmann home'}],
    gift:{useful:2,fun:2,book:1,fashion:-1,showy:-2,romance:-1}},
  nora:{name:'Nora Quinn',first:'Nora',hair:'#b4472a',dress:'#6b2b4b',bg:'#f0d8cd',
    slots:()=>outSlots(),
    gift:{useful:-2,fun:1,book:0,fashion:3,showy:1,romance:2}},
  clara:{name:'Clara Whitfield',first:'Clara',hair:'#6b4a32',dress:'#4a4f5c',bg:'#e5e1d6',specs:1,
    slots:w=>w.called?outSlots()
-                    :[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at Mrs. Abernathy’s boarding house'}],
+                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at Mrs. Abernathy’s boarding house'}],
    gift:{book:2,science:4,useful:1,fashion:-2,showy:-3,romance:-1,travel:1,poetry:1}},
  eleanor:{name:'Eleanor Price',first:'Eleanor',hair:'#7a4425',dress:'#2f5d6b',bg:'#e2ebe6',hat:1,card:1,receive:()=>S.clothes>=1&&S.clean>=50&&S.rep>2,
    slots:w=>w.called?outSlots()
-                    :[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at the Price home'}],
+                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Price home'}],
    gift:{travel:4,fun:2,fashion:1,romance:1,book:1,science:1}},
  vivienne:{name:'Vivienne Ashford',first:'Vivienne',hair:'#2b1d18',dress:'#4b1f3a',bg:'#e8dde4',card:1,receive:()=>S.clothes>=2&&worth()>=50&&S.rep>3,
    slots:w=>w.called?outSlots()
-                    :[{wd:6,blk:1,kind:'call',label:'Sunday afternoon — call at the Ashford mansion on Prairie Avenue'}],
+                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Ashford mansion on Prairie Avenue'}],
    gift:{poetry:5,book:2,romance:1,showy:-3,fashion:-1,useful:-1}}
 };
 const GIFTS={
