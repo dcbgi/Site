@@ -141,3 +141,5 @@ button.rv-pick{background:#f6e2a8;border-color:#b8860b;opacity:1}
 .opts button:disabled{opacity:.6}
 /* job titles: cut off with … so the chip shares a row with Clean and Age */
 #hud #hJob{display:block;max-width:calc(min(100vw,720px) - 190px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quiet{min-height:36px;padding:4px 16px;font-size:14px;border-radius:99px;border-color:var(--mut);color:var(--mut)}
+#bugtx{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}

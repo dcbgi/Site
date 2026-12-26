@@ -21,7 +21,7 @@ function unlocks(){try{return JSON.parse(localStorage.getItem('chi1885v2u'))||{}
 function setUnlock(k){try{const u=unlocks();u[k]=1;localStorage.setItem('chi1885v2u',JSON.stringify(u))}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>({S}));
 
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;const T=$('#toasts');T.append(d);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>d.remove(),4200)}
+function toast(t){logEvent('Note',t);const d=document.createElement('div');d.className='toast';d.textContent=t;const T=$('#toasts');T.append(d);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>d.remove(),4200)}
 /* A note is something you know about her. hide = you heard it but it didn't
    make it into your notebook (Acumen; see remembers()). The game still knows it. */
 function addNote(w,k,t,hide){if(!w.notes.some(n=>n.k===k)){w.notes.push(hide?{k,t,hide:1}:{k,t});return true}return false}
