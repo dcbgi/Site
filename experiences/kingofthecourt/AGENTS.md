@@ -1,0 +1,115 @@
+# King of the Court: how to build this game
+
+A life sim set in Chicago, starting in the 1880s. The game is in `v2/` (plain JavaScript, no build
+step). "The designer" owns the game and makes the design decisions.
+
+This file is only about **how to work and how to code**. What happens in the game (dates, jobs,
+characters, prices) is a design decision and doesn't go here.
+
+## 1. Before you write any code
+For every request, in this order:
+1. Reply with what you understood: what will change, what won't, and anything you had to assume.
+2. Wait for the designer to confirm it.
+3. Build only what was confirmed. Anything else you think of is a suggestion, not a change.
+4. Report back against that same list: done, not done, and any number or wording you made up.
+
+## 2. Define a standard, never patch a case
+When something goes wrong in one place, ask what rule should have covered it.
+1. If a standard exists, make the code or data follow it.
+2. If none exists, define one, use it everywhere it applies, write it here, and add a test.
+3. Remove the old way. There are never two mechanisms for the same job.
+
+Shared code looks at an item's **data and tags**. It never names one item, and never guesses from an
+item's wording or its code.
+
+## 3. The standards
+
+**Time.** `v2/js/systems/calendar.js` alone decides when something can happen. Start with the day,
+then filter: year → season → day → weekday or weekend → working day or holiday → part of the day.
+To change when something happens, edit its row in `WHEN`, `SHIFTS`, `WHEREABOUTS` or `VENUES`.
+
+**Choices.** Everything the game needs to know about a choice is in its tags
+(`v2/js/courting/scene-engine.js`):
+
+| Tag | Meaning | Needed on |
+|---|---|---|
+| `lasting` / `passing` | does its effect outlive the moment? | every choice with an effect (`fx`) or a price (`needs`) |
+
+When a choice fails, the game says the line she'd care least about, and never a `lasting` one.
+
+**What she feels.** The code only names what happened. Tables hold every amount, and only
+`courting/her-view.js` changes what she thinks of you.
+- *Something you say:* the choice has an id (`line:'...'`). Each woman has her own numbers for it, with a
+  reason, in `v2/js/data/feelings/<her id>.js`. A line can be shared, but no two women feel the same about it.
+- *Anything else* (showing up, outings, gifts, not being able to pay): a named row in `v2/js/data/outcomes.js`.
+- *What her family thinks:* the same as her lines, with `fam:'...'` on the choice and a table for each family in
+  `v2/js/data/families.js`.
+- *Her own words* for the moments every woman has are in her file in `v2/js/women/`; the moments are listed
+  in `courting/own-moments.js`.
+
+To add a woman or a line, fill in the same tables. The tests say what's missing.
+
+**Checks.** There are two kinds. Both give back a named result, `{pass, outcome}`, and `follow(check,{pass,fail})`
+runs what comes next.
+- *Circumstance checks* (`v2/js/systems/circumstances.js`): can you do this, as things stand? Money, opening hours,
+  shifts, being hurt, clothes. No dice. Whatever needs something lists it, like `{open:'bakery',money:.2}`, and
+  `circumstanceCheck` answers `circumstance_check_pass` or `circumstance_check_fail_insufficientfunds`. Passing pays
+  the price. Things to buy are rows in `v2/js/data/items.js`. A new kind of need is a row in `NEEDS`.
+- *Skill checks* (`skillCheck` in `v2/js/systems/rolls.js`): dice. They answer `nerve_check_pass`, `might_check_fail`.
+
+At a place, a failed circumstance check greys the action out and shows why. On a date, the failure is a row in
+`OUTCOMES`, and its `next` says what the game does. Never compare money, or take it, by hand.
+
+**Prices and wages.** Tables hold the starting (1880s) amount. Whoever shows or charges one goes through
+`todays(n)` in `v2/js/systems/economy.js`, which adds the years. Rent and paychecks are in the same file.
+
+**Encounters.** A row in `v2/js/data/encounters.js`. One at a place never plays when the place is closed; `on` is a
+calendar rule for anything the opening hours don't settle. `gives` is what it changes for the shift or fight
+it happens in.
+
+**Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
+(`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
+for every woman.
+
+**Numbers.** Tuning numbers live in `v2/js/data/tuning.js`, each marked as the designer's or a draft.
+
+**Theme.** New code uses the theme: the colors defined at the top of `v2/css/style.css`. Need a color
+that isn't there? Ask to add it to the theme; don't write it by hand. White isn't in the theme.
+
+**Scrolling.** The browser page never scrolls, on the main screen or on a pop-up. The main screen
+always fits. Menus and lists may scroll inside their own pop-up.
+
+## 4. Every rule needs a check
+A rule that relies on someone remembering it isn't finished. When you add a rule, add the check too.
+
+| Rule | Checked by |
+|---|---|
+| One calendar; holidays aren't working days | `tests/kingofthecourt.test.js` |
+| Choice tags are present; wording and code are never read | `tests/kingofthecourt.test.js` |
+| Every line has a feeling and a reason for every woman, in the allowed sizes, never the same for two | `tests/kingofthecourt.test.js` |
+| Every gift is loved, liked or hated, and can be learned | `tests/kingofthecourt.test.js` |
+| No amounts or old scoring outside the tables | `tests/kingofthecourt.test.js` |
+| Money and other needs are circumstance checks, never compared by hand; every need and item exists | `tests/kingofthecourt.test.js` |
+| Prices go through `todays`; encounters happen at places and jobs that exist | `tests/kingofthecourt.test.js` |
+| Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
+| Shared code never names a woman | `tests/kingofthecourt.test.js` |
+| Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
+| The page never scrolls | `tests/kingofthecourt.test.js` |
+| Confirm the request first; report against it | The written list in steps 1 and 4 of section 1 |
+| Existing saves keep working | Load an old save before every merge |
+
+Run `npm test` from the repo root. GitHub runs it on every change to `release` and `main`.
+
+## 5. Talking to the designer
+The designer also plays the game, and the interactions are partly a surprise. Don't give away
+intimate details of them: say what kind of thing changed, not the lines, a woman's secrets or what
+she likes. Show details only when the designer asks for them.
+
+## 6. Getting changes out
+Work on a branch → `release` when the designer approves → `main` (the live site) only when they say
+so. Update `CHANGELOG.md` with every change. Undecided questions go in `docs/OPEN_DECISIONS.md`;
+decided but unbuilt work goes in `docs/PROPOSALS.md`.
+
+## 7. Still to bring up to standard
+- Older colors written by hand, including a few whites.
+- Code comments point to `docs/SPEC.txt`, which isn't in the repo.

@@ -27,8 +27,7 @@ const TUNING={
     theaterHumor:.05, theaterComicHumor:.1
   },
   rolls:{
-    die:{min:1,max:10},                // (spec) skill dice d1–d10
-    nerveLandingScale:10               // (spec) good × (1 + dN/10), bad × (1 − dN/10)
+    die:{min:1,max:10}                 // (spec) skill dice d1–d10
   },
   health:{                             // (draft) per night
     rest:6, hungry:-12, dirty:-2, cold:-12, overwork:-10, heavy:-4,
@@ -50,7 +49,8 @@ const TUNING={
   },
   amateur:{base:.5},                   // (draft) gain = activity × (base + score)
   pool:{price:.1},                     // (draft)
-  brawl:{dc:14, winMin:1.2, winMax:3.6, lose:.4},   // (draft)
+  brawl:{dc:{won:23, lost:27},   // what the last roll has to beat, by who had the better of the rounds: at average skills you win about 60% or 25% (designer)
+    winMin:1.2, winMax:3.6, lose:.4},   // (draft)
   library:{
     loanDays:7,                        // (spec)
     sessionsMin:2, sessionsMax:5,      // (spec)
@@ -63,6 +63,12 @@ const TUNING={
     oddsDc:{easy:12, normal:16, hard:20},   // (draft) d20 + Nerve + Odds die
     repSmall:.15, repBig:.30           // (designer)
   },
+  economy:{inflation:.03, rentRise:.5},   // (designer) prices and wages rise 3% a year; the boarding house 50¢ a week each year
+  jobs:{quitDays:14, firedDays:21},    // (designer) how long before they'd take you back; never shown
+  fight:{rounds:3, green:5, red:3, show:[700,550,450], gap:120,   // (draft) circles per round, how long each stays up (ms), pause between
+    roundsForBonus:2, bonusDie:4},     // (designer) win at least 2 of 3 rounds: +1d4 on the roll that decides it
+  pickpocket:{holds:10, chance:.05, share:.3},   // (existing) once a day, on your way somewhere with this much cash
+  races:{tipReal:.5},                  // (draft) chance that a tip you overhear is real
   luck:{faroVoid:24, racesWin:26, tradeHalve:24},   // (draft) d20 + Nerve + Odds die
   gambling:{nerveGain:.15, habitPerGame:.05},   // (existing) per night at the tables
   prestige:{
@@ -70,18 +76,15 @@ const TUNING={
     outOfFavor:-1                          // (draft)
   },
   notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like
-  courtship:{                          // (draft)
-    keptDate:.5, outingScale:.5, outingMax:1.5, giftScale:.5, giftMax:2,
-    remembered:.5, missedDate:-1.5, couldntPay:-3, seenWithAnother:-1, rumor:-.5
-  },
-  // answer values (spec): perfect 1.5, good 1, neutral 0, bad −1 — written on each answer as e:
+  /* What happens between you and a woman: see data/outcomes.js and data/feelings.js. */
   firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10
   herAnswer:{standingWeight:2, elopePerStanding:.15},   // (designer) her life = (wealth + 2×standing)/3; elope bar = needed + standing×0.15
   liking:{attraction:.6, courtship:.4},   // (designer) her overall view of you, 0–10
   unlock:{refuse:1, call:2, level5:3, level6:3.5, level8:5, level10:6},   // (designer) liking needed; refuse = below this she won't see you again
-  howItWent:{delighted:3, warmly:2, pleasant:.5, cooled:-1},     // (designer) total of the four values in one conversation
+  howItWent:{delighted:1, warmly:.5, pleasant:.1, cooled:-.5},     // (draft) all she felt in one conversation, added up
+  heart:{looksWeight:.5},                                          // (draft) your looks count this much when she says what she likes about you
   reputation:{start:5, poor:3, good:6,  // (designer) 0–10; below poor = poor, good and up = good
-    fired:-2, seenKissing:-1, seenCourtingAnother:-1, seenWithActress:-1, bribe:-.5},
+    fired:-2, seenWithActress:-1, bribe:-.5},
   favor:{start:5, cold:3, warm:6},      // (designer) her family's favor, 0–10; + first impression on the first call
   parents:{lowMoneyLove:4},             // (designer) a family that cares little about money: love for money ≤ this
   elope:{repLoss:-2}                   // (draft)

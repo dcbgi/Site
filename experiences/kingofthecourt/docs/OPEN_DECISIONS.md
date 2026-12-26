@@ -12,11 +12,11 @@ COURTING
 - Proposing away from her home plays the family scene written for her home.
   Accepted for now; revisit.
 
+PACE
+- With the smaller numbers, winning someone takes longer: about 11 to 23 dates
+  with Nora choosing well, depending on your job. Is that right?
+
 SKILLS
-- How Nerve changes how an answer lands. Using A; revisit B after
-  playtesting (die = dN, N = Nerve 1–10):
-    A "every level helps":  good gain × (1 + die/10);       bad −1 + die/10
-    B "centered on 5":      good gain × (1 + (die−3)/10);   bad −1 + (die−3)/10
 - How Nerve and Charisma combine on paired checks.
 - Charisma: a Charisma die on social checks like the other skills?
 - Skill growth shape: steady (now) or slowing as a skill gets higher. "Keep

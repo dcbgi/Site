@@ -27,28 +27,14 @@ const idOf=w=>Object.keys(S.women).find(k=>S.women[k]===w);
 /* Does she like you enough (TUNING.unlock level)? */
 const likes=(w,level)=>liking(idOf(w))>=TUNING.unlock[level];
 
-/* Courtship moves: gifts she likes or dislikes, outings she enjoys, keeping or
-   missing dates, remembering what you learned, being seen with another. */
-function court(id,n){const w=S.women[id];firstImpression(w);w.court=clamp10(w.court+n)}
-
-/* Conversation answers are charming, funny, or getting-to-know-her (moves
-   neither). Perfect +1.5, good +1, bad −1, neutral 0, landed by Nerve. */
-function answerKind(o,react){
-  if(o.k)return o.k;
-  if(o.chk&&o.chk[0]==='hum')return 'funny';
-  if(o.chk&&o.chk[0]==='cha')return 'charming';
-  if(/\?[”"]?$/.test((o.t||'').replace(/<[^>]+>/g,'').trim()))return 'know';
-  if((o.e||0)>0&&/laugh|grin|snort|giggle|honk|chuckle/i.test(react||''))return 'funny';
-  return 'charming';
-}
-/* Every answer's value is one of the designer's four: perfect 1.5, good 1, neutral 0, bad −1. */
-const answerGrade=e=>e||0;
-function scoreAnswer(id,o,react){
-  const w=S.women[id];firstImpression(w);
-  const k=answerKind(o,react),g=answerGrade(o.e||0);
-  if(!g||k==='know')return;
-  const v=land(g);
-  if(k==='funny')w.funny=clamp10(w.funny+v);else w.charm=clamp10(w.charm+v);
-}
-/* An option that only shows when you've learned something about her. */
-const usesMemory=o=>!!(o.req&&/hasNote/.test(o.req.toString()));
+/* The one way her view of you changes: add up to three amounts, kept 0–10. */
+function feel(id,f){const w=S.women[id];firstImpression(w);
+  w.court=clamp10(w.court+(f.court||0));w.charm=clamp10(w.charm+(f.charm||0));w.funny=clamp10(w.funny+(f.funny||0));return f}
+/* Something happened: look it up and apply it. Returns its row. */
+function outcome(id,name){const o=OUTCOMES[name];logEvent('Outcome',`${WOMEN[id].name}: ${name}`);feel(id,o);if(o.family)favor(id,o.family);if(o.rep)repAdd(o.rep);return o}
+/* Her family's favor, 0–10: the one way it changes. */
+const favor=(id,n)=>{const w=S.women[id];w.fam=clamp10(w.fam+n)};
+/* What her family makes of a line said in front of them (fam: its id in FAMILIES). */
+const familyFeels=(id,o)=>o.fam?FAMILIES[id][o.fam][0]:0;
+/* What you said, and how she takes it: her own row for that line. Returns the total. */
+const answered=(id,o)=>feelingSum(feel(id,feelingAbout(id,o)));

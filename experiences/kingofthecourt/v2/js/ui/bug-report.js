@@ -49,7 +49,7 @@ async function packSave(s){
 /* Where the game is, and what it's being played on. */
 function bugWhere(){
   const s=bugState(),out=[];
-  if(s)out.push(`${WD[s.day%7]} ${BL[s.blk]}, ${SEAS[Math.floor(s.day/7)%4]} ${(s.startYear||1885)+Math.floor(s.day/28)}${s.over?' (this life is over)':''}`,`Cash ${fmt(s.money)}, bank ${fmt(s.bank||0)}, health ${Math.round(s.health)}`,`Jobs: ${Object.keys(s.hired||{}).map(k=>TITLE[k]).join(', ')||'none'}`);
+  if(s)out.push(`${dayOf(s.day).name} ${BL[s.blk]}, ${dayOf(s.day).seasonName} ${dayOf(s.day,s.startYear||1885).year}${s.over?' (this life is over)':''}`,`Cash ${fmt(s.money)}, bank ${fmt(s.bank||0)}, health ${Math.round(s.health)}`,`Jobs: ${Object.keys(s.hired||{}).map(k=>TITLE[k]).join(', ')||'none'}`);
   else out.push('No saved game.');
   return [...out,navigator.userAgent,`Screen ${innerWidth}×${innerHeight}`,new Date().toString()].join('\n').slice(0,2000);
 }

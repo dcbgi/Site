@@ -1,0 +1,232 @@
+/**
+ * King of the Court: rules the designer set for how the code works.
+ *  - One calendar: only systems/calendar.js works out days, seasons and opening times.
+ *  - Choice tags: the game reads a choice's tags, never its wording or code.
+ *  - No special cases: shared code never names one woman.
+ *  - Screens: the page never scrolls, and styles use the theme's colors.
+ * The standards are in experiences/kingofthecourt/AGENTS.md.
+ */
+const fs = require("fs");
+const path = require("path");
+
+const JS = path.join(__dirname, "..", "experiences", "kingofthecourt", "v2", "js");
+const files = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((f) =>
+  f.isDirectory() ? files(path.join(dir, f.name)) : f.name.endsWith(".js") ? [path.join(dir, f.name)] : []);
+const code = (f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+
+function calendar(day, blk = 0) {
+  const src = fs.readFileSync(path.join(JS, "systems", "calendar.js"), "utf8");
+  const S = { day, blk, startYear: 1886 };
+  return new Function("S", "WD", "SEAS", `${src}; return {dayOf, WHEN, whyNot, closed, noShift, expected, onShift, placeHours, SHIFTS};`)(
+    S, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], ["Spring", "Summer", "Autumn", "Winter"]);
+}
+const HOLIDAYS = [4, 9, 17, 23];
+
+test("only the calendar does date arithmetic", () => {
+  const bad = files(JS).filter((f) => !f.endsWith("calendar.js") && !f.endsWith("words.js"))
+    .filter((f) => /%\s*7\b|%\s*4\)?\]|\/\s*28\b/.test(code(f)));
+  expect(bad).toEqual([]);
+});
+
+test("a holiday is never a working day, for any job", () => {
+  for (const d of HOLIDAYS) {
+    const C = calendar(d);
+    expect(C.dayOf(d).holiday).not.toBe("");
+    for (const k of Object.keys(C.SHIFTS)) expect([k, d, C.expected(k)]).toEqual([k, d, false]);
+  }
+});
+
+test("shifts fall on the right days", () => {
+  const C = calendar(0);
+  const days = (k, from = 0) => [0, 1, 2, 3, 4, 5, 6].filter((i) => C.expected(k, from + i));
+  expect(days("clerk", 28 * 2 + 7)).toEqual([0, 1, 3, 4, 5]); // Independence Day on Wednesday
+  expect(days("bartend")).toEqual([5]); // Decoration Day on Friday
+  expect(days("bartend", 7)).toEqual([4, 5]);
+  expect(days("dock", 21)).toEqual([]); // frozen river
+  expect(C.onShift("dock", 0, 1)).toBe(true);
+  expect(C.onShift("clerk", 0, 0)).toBe(false);
+});
+
+test("places open when they should", () => {
+  expect(calendar(6, 0).closed("store")).toBe("Closed on Sunday.");
+  expect(calendar(9, 1).closed("store")).toBe("Closed for Independence Day.");
+  expect(calendar(9, 2).closed("saloon")).toBe("");
+  expect(calendar(26, 1).closed("races")).toBe("No racing in winter.");
+  expect(calendar(5, 0).closed("trade")).toBe("The exchange is closed on weekends.");
+  expect(calendar(0).placeHours("store")).toBe("Mon–Sat · 7am–6pm");
+});
+
+test("every choice with an effect is tagged lasting or passing", () => {
+  const missing = [];
+  for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting")))) {
+    const src = code(f);
+    for (const m of src.matchAll(/(?<![\w.])fx:/g))
+      if (!/tags:\[[^\]]*'(lasting|passing)'\],$/.test(src.slice(0, m.index))) missing.push(`${path.basename(f)}: ${src.slice(m.index, m.index + 50)}`);
+  }
+  // Paying for a choice is lasting too.
+  for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting"))))
+    for (const m of code(f).matchAll(/needs:\{(?:money|savings):[^}]*\}(?!\)),?(.{0,170})/g)) if (!m[1].includes("'lasting'")) missing.push(`${path.basename(f)}: ${m[0]}`);
+  expect(missing).toEqual([]);
+});
+
+test("the old scoring is gone: no points, kinds or categories written on a choice, gift or woman", () => {
+  const found = [];
+  for (const f of files(JS).filter((x) => !x.endsWith("words.js"))) {
+    for (const m of code(f).match(/[,{]e:|[,{ ]f:-?\d|\bland\(|tags:\[[^\]]*'(?!lasting'|passing')\w+'|\bPREF\b|\boldS\w+|[,{]gift:\{/g) || []) found.push(`${path.basename(f)}: ${m}`);
+  }
+  expect(found).toEqual([]); // what a line is worth goes in FEELINGS, everything else in OUTCOMES
+});
+
+test("every line she reacts to has an id", () => {
+  // Without one she feels nothing: only for asking, leaving, and answers meant for her family.
+  const missing = [];
+  for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting"))))
+    for (const m of code(f).match(/\{(?:t|line):[^{}]*?\bchk:\[[^{}]*/g) || []) if (!/\bfam:|\bline:/.test(m)) missing.push(`${path.basename(f)}: ${m.slice(0, 60)}`);
+  expect(missing).toEqual([]);
+});
+
+test("shared code never names one woman", () => {
+  const names = "greta|nora|clara|eleanor|vivienne|hannah|maggie|lillian|addie|jo|isabel";
+  const named = new RegExp(`['"](?:${names})['"]|\\.women\\.(?:${names})\\b|\\b(?:greta|nora|clara|eleanor|viv|hannah|maggie|lillian|addie|jo|isabel)(?:Meet|Repeat|Out|Call|Date|Gate)\\b`, "g");
+  const found = [];
+  for (const f of files(JS)) {
+    const rel = path.relative(JS, f).split(path.sep).join("/");
+    if (rel.startsWith("women/") || rel.startsWith("data/")) continue; // her own scenes, and data rows
+    for (const m of code(f).match(named) || []) found.push(`${rel}: ${m}`);
+  }
+  expect(found).toEqual([]); // use a row in WAYS or SCENES, or a tag: see AGENTS.md
+});
+
+test("rules never read a choice's wording or code", () => {
+  const found = files(path.join(JS, "courting")).concat(files(path.join(JS, "systems")))
+    .filter((f) => /\.toString\(\)|\/laugh/.test(code(f))).map((f) => path.basename(f));
+  expect(found).toEqual([]);
+});
+
+/* The feelings data, loaded for real. */
+const read = (...f) => fs.readFileSync(path.join(JS, ...f), "utf8");
+const women = fs.readdirSync(path.join(JS, "data", "feelings"));
+const DATA = new Function(`${read("data", "outcomes.js")}${read("data", "gifts.js")}${read("data", "feelings.js")}
+  ${women.map((f) => read("data", "feelings", f)).join("\n")}; return {OUTCOMES, GIFTS, FEELINGS, FEELING_SIZES};`)();
+const linesIn = (src) => [...src.matchAll(/\bline:'(\w+)'/g)].map((m) => m[1]);
+const block = (src, id) => (src.match(new RegExp(`\\n ${id}:[\\s\\S]*?(?=\\n \\w+:|\\n\\};)`)) || [""])[0];
+// Outings she has her own scenes for; the rest use the shared one in outings.js.
+const natives = (id) => ((read("courting", "outings.js").match(/const NATIVE=\{.*/) + read("women", "registry.js").match(/Object\.assign\(NATIVE,.*/)).match(new RegExp(`\\b${id}:(\\[[^\\]]*\\]|Object\\.keys\\(VENUES\\))`)) || [])[1] || "";
+const allVenues = [...read("courting", "outings.js").match(/const VENUES=\{[\s\S]*?\};/)[0].matchAll(/^(?:const VENUES=\{| )(\w+):\{place/gm)].map((m) => m[1]);
+const ownVenues = (id) => natives(id).startsWith("Object") ? allVenues : [...natives(id).matchAll(/'(\w+)'/g)].map((m) => m[1]);
+const linesFor = (id) => [...(ownVenues(id).length < allVenues.length ? [read("courting", "outings.js")] : []), read("courting", "own-moments.js"), block(read("women", "registry.js").split("Object.assign(PROP")[1], id), read("women", `${id}.js`), read("courting", "shared-stages.js"), read("courting", "circumstances.js"),
+  read("courting", "scene-engine.js"), block(read("women", "jokes.js"), id), block(read("women", "memory.js"), id),
+  block(read("courting", "proposals.js"), id)].flatMap(linesIn);
+
+test("every woman has a table of feelings", () => {
+  const all = [...read("data", "women.js").match(/ALLW=\[([^\]]*)/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]);
+  expect(Object.keys(DATA.FEELINGS).sort()).toEqual(all.sort());
+});
+
+describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
+  const F = DATA.FEELINGS[id], gifts = Object.keys(DATA.GIFTS).filter((g) => !DATA.GIFTS[g].nogift);
+
+  test("she has a feeling about every line she can hear, and none left over", () => {
+    expect([...new Set(linesFor(id))].sort()).toEqual(Object.keys(F.lines).sort());
+  });
+  test("answers only use the allowed sizes, and each has a reason", () => {
+    const wrong = Object.entries(F.lines).filter(([, [c, h, f, why]]) =>
+      [c, h, f].some((v) => v && !DATA.FEELING_SIZES.includes(Math.abs(v))) || !why);
+    expect(wrong).toEqual([]);
+  });
+  test("every gift is loved, liked or hated, with one loved", () => {
+    expect(typeof F.gifts.loved).toBe("string");
+    expect([F.gifts.loved, ...F.gifts.liked, ...F.gifts.hated].sort()).toEqual([...gifts].sort());
+  });
+  test("every gift can be learned three ways, and has its own thanks", () => {
+    expect(gifts.filter((g) => (F.hints[g] || []).length < 3 || !F.thanks[g])).toEqual([]);
+    expect(F.thanks.again).toBeTruthy();
+  });
+  test("she has her own words for every moment: heart, turned away, and outings without her own scenes", () => {
+    const src = read("women", `${id}.js`), views = (src.match(new RegExp(`VIEWS\\.${id}=\\{[\\s\\S]*?\\n\\};`)) || [""])[0];
+    expect(src).toMatch(`HEARTS.${id}={`);
+    expect(src).toMatch(`SENT_AWAY.${id}={`);
+    expect([...views.matchAll(/^ (\w+):"/gm)].map((m) => m[1]).sort()).toEqual(allVenues.filter((v) => !ownVenues(id).includes(v)).sort());
+  });
+});
+
+test("no two women feel the same about a line they share", () => {
+  const same = [], ids = Object.keys(DATA.FEELINGS);
+  ids.forEach((a, i) => ids.slice(i + 1).forEach((b) => {
+    for (const l of Object.keys(DATA.FEELINGS[a].lines)) {
+      const x = DATA.FEELINGS[a].lines[l], y = DATA.FEELINGS[b].lines[l];
+      if (y && [0, 1, 2].every((k) => x[k] === y[k])) same.push(`${a} and ${b}: ${l}`);
+    }
+  }));
+  expect(same).toEqual([]);
+});
+
+describe("her family", () => {
+  const D = new Function(`${read("data", "families.js")}; return {FAMILIES, FAMILY_SIZES};`)();
+  const said = (id) => [read("women", `${id}.js`), block(read("women", "registry.js").split("Object.assign(PROP")[1], id), block(read("courting", "proposals.js"), id)]
+    .flatMap((s) => [...s.matchAll(/\bfam:'(\w+)'/g)].map((m) => m[1]));
+  test.each(Object.keys(DATA.FEELINGS))("%s's family has an opinion of every line said to them, in the allowed sizes, with a reason", (id) => {
+    expect([...new Set(said(id))].sort()).toEqual(Object.keys(D.FAMILIES[id]).sort());
+    expect(Object.entries(D.FAMILIES[id]).filter(([, [n, why]]) => !D.FAMILY_SIZES.includes(Math.abs(n)) || !why)).toEqual([]);
+  });
+});
+
+test("whether you can afford or do something is a circumstance check, never written by hand", () => {
+  const found = [];
+  for (const f of files(JS).filter((x) => !/words\.js$|systems.(money|circumstances)\.js$/.test(x)))
+    for (const m of code(f).match(/(?:S\.(?:money|bank)|worth\(\))\s*(?:[<>]=?(?! ?0\?)|-=)|S\.money\s*=(?!=)|S\.inv(?:\.\w+|\[\w+\])\s*(?:>|--)|You need (?:at least )?(?:\$\{|\$?\d)/g) || []) found.push(`${path.basename(f)}: ${m}`);
+  expect(found).toEqual([]); // list what it needs (NEEDS in systems/circumstances.js)
+});
+
+test("every need and item is one the game knows", () => {
+  const src = read("systems", "circumstances.js"), kinds = [...src.match(/const NEEDS=\{[\s\S]*?\n\};/)[0].matchAll(/^ (\w+):\s*\{fail/gm)].map((m) => m[1]);
+  const rows = [...read("data", "items.js").matchAll(/^ (\w+):\s*\{(.*)\}/gm)];
+  const all = files(JS).filter((f) => !f.endsWith("words.js")).map(code).join("\n");
+  const used = [...rows.map((r) => r[2]), ...[...all.matchAll(/\b(?:needs|shows|receive):\{([^{}]*)\}/g)].map((m) => m[1])]
+    .flatMap((r) => [...r.matchAll(/(?:^|,)(\w+):/g)].map((m) => m[1]));
+  expect(used.filter((k) => !kinds.includes(k))).toEqual([]);
+  const items = [...all.matchAll(/\bITEMS\.(\w+)|priceOf\('(\w+)'\)/g)].map((m) => m[1] || m[2]);
+  expect([...new Set(items)].sort()).toEqual(rows.map((r) => r[1]).sort());
+});
+
+test("prices and wages rise with the years: nobody reads a starting price directly", () => {
+  const found = [];
+  for (const f of files(JS).filter((x) => !/words\.js$|economy\.js$/.test(x)))
+    for (const m of code(f).match(/GIFTS\[[^\]]+\]\.p\b|(?<!todays\()\bev\.c\b(?!\?)|fmt\(pr\)|money:pr\b/g) || []) found.push(`${path.basename(f)}: ${m}`);
+  expect(found).toEqual([]); // use todays(n), giftPrice(gift) or priceOf(item): systems/economy.js
+});
+
+test("every encounter happens somewhere the game knows", () => {
+  const C = calendar(0), places = [...Object.keys(C.WHEN), "home", "opera"], jobs = [...Object.keys(C.SHIFTS), "trade", "brawl"];
+  const rows = read("data", "encounters.js").split("\n").filter((l) => /^ \{id:/.test(l));
+  const wrong = rows.filter((l) => {
+    const trig = l.match(/trig:'(\w+)'/)[1], at = [...((l.match(/[,]at:(\[[^\]]*\]|'\w+')/) || [])[1] || "").matchAll(/\w+/g)].map((m) => m[0]);
+    return trig === "place" || trig === "work" ? !at.length || at.some((a) => !(trig === "place" ? places : jobs).includes(a)) : at.length > 0;
+  });
+  expect(wrong.map((l) => l.slice(0, 40))).toEqual([]);
+});
+
+test("outcomes are named, never given amounts where they happen", () => {
+  const all = files(JS).filter((f) => !f.endsWith("words.js")).map((f) => [path.basename(f), code(f)]);
+  const named = all.flatMap(([, c]) => [...c.matchAll(/'((?:date|gift|seen|rumor)_\w+)'/g)].map((m) => m[1])).filter((n) => /^date_(circ|showed|missed)|^seen_|^rumor_/.test(n));
+  expect([...new Set(named)].filter((n) => !DATA.OUTCOMES[n])).toEqual([]);
+  expect(all.filter(([, c]) => /\b(?:court|charm|funny)\s*[-+]=|\.(?:court|charm|funny)=(?!=)/.test(c)).map(([f]) => f)).toEqual(["her-view.js"]);
+});
+
+const css = () => fs.readFileSync(path.join(JS, "..", "css", "style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+
+test("the page never scrolls; only what's inside a pop-up does", () => {
+  expect(css()).toMatch(/html,body\{[^}]*overflow:hidden/);
+  expect(css()).toMatch(/#ovc\{[^}]*overflow:auto/);
+});
+
+// Colors written by hand from before this rule. These numbers may only go down.
+const OLD_COLORS = { css: 46, white: 6 };
+
+test("new styles use the theme's colors, and never white", () => {
+  const hand = css().replace(/:root[^{]*\{[^}]*\}/g, "").match(/#[0-9a-f]{3,8}\b(?![^{}]*\{)/gi) || [];
+  const all = [css(), ...files(JS).filter((f) => !f.endsWith("words.js")).map(code)].join("\n");
+  const white = all.match(/#fff(?:fff)?\b|(?:fill|color|background|stroke)[:=]["']?white\b/gi) || [];
+  expect(hand.length).toBeLessThanOrEqual(OLD_COLORS.css);
+  expect(white.length).toBeLessThanOrEqual(OLD_COLORS.white);
+});

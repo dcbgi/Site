@@ -10,7 +10,7 @@ const prestige=k=>{const C=CAREERS[k];const P=TUNING.prestige;return Math.max(0,
 /* The careers people can see you in: jobs you hold, the trading floor if you've
    traded in the last two weeks, fighting if you've fought in the last two weeks. */
 function careersSeen(){
-  const c=Object.keys(S.hired).filter(k=>CAREERS[k]);
+  const c=Object.keys(S.hired).filter(k=>CAREERS[k]&&S.word[k]!=='fired');
   if(S.jobs.trade&&S.day-(S.lastTrade??-99)<=14)c.push('trade');
   if(S.lastBrawl!=null&&S.day-S.lastBrawl<=14)c.push('brawl');
   return c;

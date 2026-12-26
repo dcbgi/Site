@@ -7,7 +7,7 @@ let LOG=[];try{LOG=JSON.parse(localStorage.getItem(LOGKEY))||[]}catch(e){}
 function logEvent(kind,text){
   try{
     const x=String(text).trim().replace(/\s*\n\s*/g,' | ').replace(/\s+/g,' ').slice(0,2000);if(!x)return;
-    const at=typeof S!=='undefined'&&S?`${WD[wd()]} ${BL[S.blk]}, ${SEAS[season()]} ${year()} · ${fmt(S.money)}, health ${Math.round(S.health)}`:'';
+    const at=typeof S!=='undefined'&&S?`${today().name} ${BL[S.blk]}, ${today().seasonName} ${year()} · ${fmt(S.money)}, health ${Math.round(S.health)}`:'';
     const last=LOG[LOG.length-1];
     if(last&&last.k===kind&&last.x===x&&last.at===at)last.n=(last.n||1)+1;
     else LOG.push({at,k:kind,x});
