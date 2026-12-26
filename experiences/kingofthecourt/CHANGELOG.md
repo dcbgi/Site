@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: shorter job chip in the top bar (merged without a pull request)
 
 - Top bar: the job chip cuts long lists of titles off with “…” so it takes one short line. Tapping it still opens the week, which names every job.
 
