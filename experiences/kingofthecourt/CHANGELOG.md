@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: saving, a way out of conversations, clearer log (PR #37)
 
 - Saving: the game now saves whenever you're back on the map or at a place, and when you leave the page. Her answer to a proposal is saved the moment she gives it. Before, refreshing after a refusal undid it and left a proposal waiting for the next date.
 - A failed choice can no longer turn into a proposal.
