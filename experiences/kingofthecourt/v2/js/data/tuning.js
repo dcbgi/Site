@@ -49,7 +49,8 @@ const TUNING={
   },
   amateur:{base:.5},                   // (draft) gain = activity × (base + score)
   pool:{price:.1},                     // (draft)
-  brawl:{dc:14, winMin:1.2, winMax:3.6, lose:.4},   // (draft)
+  brawl:{dc:{won:23, lost:27},   // what the last roll has to beat, by who had the better of the rounds: at average skills you win about 60% or 25% (designer)
+    winMin:1.2, winMax:3.6, lose:.4},   // (draft)
   library:{
     loanDays:7,                        // (spec)
     sessionsMin:2, sessionsMax:5,      // (spec)
@@ -64,8 +65,9 @@ const TUNING={
   },
   economy:{inflation:.03, rentRise:.5},   // (designer) prices and wages rise 3% a year; the boarding house 50¢ a week each year
   jobs:{quitDays:14, firedDays:21},    // (designer) how long before they'd take you back; never shown
-  fight:{rounds:3, green:5, red:3, show:[950,800,650], gap:150,   // (draft) circles per round, how long each stays up (ms), pause between
+  fight:{rounds:3, green:5, red:3, show:[700,550,450], gap:120,   // (draft) circles per round, how long each stays up (ms), pause between
     roundsForBonus:2, bonusDie:4},     // (designer) win at least 2 of 3 rounds: +1d4 on the roll that decides it
+  pickpocket:{holds:10, chance:.05, share:.3},   // (existing) once a day, on your way somewhere with this much cash
   races:{tipReal:.5},                  // (draft) chance that a tip you overhear is real
   luck:{faroVoid:24, racesWin:26, tradeHalve:24},   // (draft) d20 + Nerve + Odds die
   gambling:{nerveGain:.15, habitPerGame:.05},   // (existing) per night at the tables

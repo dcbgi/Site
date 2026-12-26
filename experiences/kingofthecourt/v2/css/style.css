@@ -108,11 +108,16 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .title .sub{color:var(--mut);margin:6px 0 22px}
 
 .mg{margin-top:12px}
-/* the fight: circles that swell and fade for as long as they can be hit (--life) */
+/* the fight: faint ripples that spread and are gone (--life). The button is the part you can hit; it doesn't move. */
 .ring3{position:relative;height:min(46vh,320px);background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
-.punch{color-scheme:light;position:absolute;width:76px;height:76px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--brass);color:var(--bg);font-size:30px;line-height:1;touch-action:none;animation:punch var(--life) both}
-.punch.go{background:var(--grn)}.punch.no{background:var(--acc)}.punch.hit{outline:5px solid var(--brass);opacity:.5}
-@keyframes punch{0%{transform:scale(.5)}35%{transform:scale(1.12)}100%{transform:scale(.8)}}
+.punch{position:absolute;width:88px;height:88px;min-height:0;padding:0;border:0;border-radius:50%;background:none;color:var(--c);font-size:22px;line-height:1;touch-action:none;animation:fadeout var(--life) ease-in both}
+.punch.go{--c:var(--grn)}.punch.no{--c:var(--acc)}
+.punch::before,.punch::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);animation:ripple var(--life) ease-out both}
+.punch::before{background:color-mix(in srgb,var(--c) 28%,transparent)}
+.punch::after{animation-delay:calc(var(--life)*.18)}
+.punch.hit{color:var(--brass)}.punch.hit::before,.punch.hit::after{border-color:var(--brass)}
+@keyframes ripple{from{transform:scale(.15)}to{transform:scale(1)}}
+@keyframes fadeout{0%,45%{opacity:.85}100%{opacity:0}}
 .tbar{position:relative;height:44px;background:var(--bg);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .tbar .z{position:absolute;top:0;bottom:0;background:var(--grn);opacity:.7}
 .tbar .m{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--acc)}

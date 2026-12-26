@@ -14,8 +14,8 @@ onPlace('saloon',add=>{
 function brawl(){
   saloonVisit();
   mgFight(({won:rounds,shift,quit})=>{
-    const B=TUNING.brawl,F=TUNING.fight,bonus=shift+(rounds>=F.roundsForBonus?1+Math.floor(rnd()*F.bonusDie):0);
-    const won=!quit&&skillCheck('mig',B.dc,{nerve:true,dice:[...DICE.physical,...DICE.risky],bonus}).pass;
+    const B=TUNING.brawl,F=TUNING.fight,ahead=rounds>=F.roundsForBonus,bonus=shift+(ahead?1+Math.floor(rnd()*F.bonusDie):0);
+    const won=!quit&&skillCheck('mig',B.dc[ahead?'won':'lost'],{nerve:true,dice:[...DICE.physical,...DICE.risky],bonus}).pass;
     const purse=todays(won?B.winMin+rnd()*(B.winMax-B.winMin):B.lose);
     earn(purse);S.jobs.brawl=(S.jobs.brawl||0)+1;S.lastBrawl=S.day;
     gain(won?'mig':'ref',.05);gain('sta',TUNING.growth.physicalShiftStamina);gain('ner',TUNING.growth.dangerousShiftNerve);markWorked();

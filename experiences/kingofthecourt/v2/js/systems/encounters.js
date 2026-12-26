@@ -51,8 +51,16 @@ function showEncounter(e,next,at){
   $('#ea').onclick=()=>{if(e.altFx)e.altFx();next(gives('alt'))};
 }
 
+/* Carrying a lot of cash through the streets, by day. Rolled on the first trip of the day. */
+function pickpocket(){
+  const P=TUNING.pickpocket;if(S.outDay===S.day||whyNot(DAYLIGHT,S.day,S.blk))return;
+  S.outDay=S.day;
+  if(can({holds:P.holds})&&rnd()<P.chance)toast(`A pickpocket on the streetcar took ${fmt(lose(cents(S.money*P.share)))} from you.`);
+}
+
 /* Trigger points */
 function tapPlace(id){
+  pickpocket();
   maybeEncounter('street',id,()=>{
     openLoc(id);
     if(ovOpen&&rnd()<ENC_CHANCE){const pool=encPool('place',id);const page=$('#ovc').firstElementChild;if(pool.length)setTimeout(()=>ovOpen&&$('#ovc').firstElementChild===page&&showEncounter(pool[Math.floor(rnd()*pool.length)],()=>openLoc(id),id),500)}
