@@ -139,3 +139,5 @@ button.rv-ok{animation:rvOk .9s ease forwards;opacity:1}
 button.rv-bad{animation:rvBad .9s ease forwards;opacity:1}
 button.rv-pick{background:#f6e2a8;border-color:#b8860b;opacity:1}
 .opts button:disabled{opacity:.6}
+/* job titles: cut off with … so the chip shares a row with Clean and Age */
+#hud #hJob{display:block;max-width:calc(min(100vw,720px) - 190px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

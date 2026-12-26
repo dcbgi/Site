@@ -4,7 +4,7 @@ Newest first.
 
 ## Not merged yet
 
-- Top bar: with more than one job, the job chip shows the number of jobs instead of every title. Tapping it still opens the week, which names them.
+- Top bar: the job chip cuts long lists of titles off with “…” so it takes one short line. Tapping it still opens the week, which names every job.
 
 ## King of the Court: telegraph Acumen lowered (merged without a pull request)
 
