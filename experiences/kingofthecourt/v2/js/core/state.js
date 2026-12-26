@@ -16,6 +16,12 @@ const eat=(d,cost,what)=>{S.money-=cost;S.food=Math.min(42,S.food+d);toast(`${wh
 function rnd(){let a=(S.seed+S.day*7919+(S.rc++)*104729)|0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
 const d20=()=>1+Math.floor(rnd()*20);
 function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify(S))}catch(e){}}
+/* Saves whenever you're back on the map or at a place, and when the page is
+   hidden. Never in the middle of a conversation or a job: a refresh there goes
+   back to just before it, instead of leaving it half done. */
+function autosave(){if(S&&!S.over)save()}
+window.addEventListener('pagehide',()=>{if(!ovOpen)autosave()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!ovOpen)autosave()});
 function load(){try{return JSON.parse(localStorage.getItem(SAVEKEY))}catch(e){return null}}
 function unlocks(){try{return JSON.parse(localStorage.getItem('chi1885v2u'))||{}}catch(e){return {}}}
 function setUnlock(k){try{const u=unlocks();u[k]=1;localStorage.setItem('chi1885v2u',JSON.stringify(u))}catch(e){}}
