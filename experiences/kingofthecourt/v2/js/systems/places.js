@@ -73,7 +73,7 @@ function actions(id){
 function openLoc(id){
   if(S.over)return;
   const L=LOC[id],A=actions(id),here=womanAt(id);
-  S.visited[id]=1;
+  S.visited[id]=1;autosave();
   const who={greta:'A young woman with flour to her elbows is working the counter.',nora:'A red-haired shopgirl is working the glove counter.'};
   openOv(`<h2>${L.n}</h2><p class="muted">${WD[wd()]} ${BL[S.blk].toLowerCase()} · ${SEAS[season()]} ${year()}${holiday()?' · '+holiday():''}</p><p class="muted"><b>Hours:</b> ${HOURS[id]}</p>${here.filter(w=>S.women[w].met).map(w=>`<p>${WOMEN[w].first} is here.</p>`).join('')}
   <div class="acts">${A.map((a,i)=>`<button class="act" data-i="${i}" ${a.ok?'':'disabled'}>${a.label}<small>${a.ok?a.sub:a.why}</small></button>`).join('')}<button class="act" id="cl">Back to the map</button></div>`);

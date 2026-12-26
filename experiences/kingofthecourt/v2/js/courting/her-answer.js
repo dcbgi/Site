@@ -38,10 +38,19 @@ function decide(id){
   if(parentsSay(id))return 'yes';
   return liking(id)>=elopeBar(id)?'elope':'veto';
 }
-function refused(id,why){
-  const w=S.women[id];w.gone=true;addNote(w,'refused',why);
-  if(S.roster.every(k=>S.women[k].gone)){S.over=true;setTimeout(()=>ending('alone'),300)}
+/* Her answer takes effect and is saved the moment she gives it, so a refresh
+   can't undo it. A yes is remembered until the vows are said. */
+function settleAnswer(id,out){
+  const w=S.women[id];
+  if(out==='elope'){repAdd(TUNING.elope.repLoss);S.flags.eloped=id;addNote(w,'eloped','We eloped. Her family has cut her off.')}
+  if(out==='yes'||out==='elope')S.flags.vows=id;
+  else{w.gone=true;addNote(w,'refused',out==='no'?'She turned down my proposal.':'Her family refused me.')}
+  logEvent('Answer',`${WOMEN[id].name}: ${{yes:'yes',elope:'yes, without her family',no:'she said no',veto:'her family said no'}[out]}`);
+  save();
 }
+function aloneNow(){if(S.roster.every(k=>S.women[k].gone)){S.over=true;setTimeout(()=>ending('alone'),300)}}
+/* After loading: pick up an answer that was given but not played out. */
+function resumeAnswer(){if(S.flags.vows)vows(S.flags.vows);else aloneNow()}
 
 /* Propose at any time: wherever she is and you've met her. */
 onPlace('*',(add,id)=>{

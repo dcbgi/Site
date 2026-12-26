@@ -2,6 +2,13 @@
 
 Newest first.
 
+## Not merged yet
+
+- Saving: the game now saves whenever you're back on the map or at a place, and when you leave the page. Her answer to a proposal is saved the moment she gives it. Before, refreshing after a refusal undid it and left a proposal waiting for the next date.
+- A failed choice can no longer turn into a proposal.
+- "Say goodbye and go" at every step of a conversation, date or proposal. Leaving a proposal before the answer means no answer is given.
+- Report log: each option on its own, money and health in the headings, who you're talking to, choices that failed and what was said instead, proposal answers, and when a save was loaded.
+
 ## King of the Court: reports are sent from inside the game (merged without a pull request)
 
 - Reports: type what you didn't like and tap Send; the site creates the GitHub issue itself (`/api/bug-report.js` at the repo root), with the latest events going back up to 50,000 characters and the compressed save. The old filled-in GitHub link is gone. Download still works as a backup.

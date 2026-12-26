@@ -16,8 +16,10 @@ function startDate(d){
   if(d.kind==='call'&&!w.called){firstImpression(w);w.fam=Math.min(10,w.fam+sk('cha')/TUNING.firstImpression.charismaDivisor)}
   if(d.kind==='call')w.called=true;
   runScene(id,stages,()=>{
+    /* cleared before time passes: that saves the game, and a leftover would propose for you next time */
+    const asked=S.flags.propose===id;S.flags.propose=null;
     w.dates++;w.last=S.day;gain('cha',.15);advance(1);
-    if(S.flags.propose===id){S.flags.propose=null;return proposal(id)}
+    if(asked)return proposal(id);
     maybeEncounter('date',id,()=>schedule(id));
   });
 }
@@ -49,15 +51,14 @@ function proposal(id){
      {t:'Ask her quietly, just for her.',e:1,r:"The room goes quiet. She looks at nobody but you."},
      {t:'Ask her father instead of her.',e:-1,r:"Nora's chin comes up. “I'm standing right here.”"}]}];
   st.push(()=>{
-    const out=decide(id);S.flags.accepted=out==='yes'||out==='elope';S.flags.outcome=out;
+    const out=decide(id);S.flags.accepted=out==='yes'||out==='elope';S.flags.outcome=out;settleAnswer(id,out);
     const txt=out==='yes'?RES[id][0]:out==='veto'?RES[id][1]:out==='no'?`${WOMEN[id].first} looks at you a long moment, then shakes her head. “No. I'm sorry.”`:`Her family says no. ${WOMEN[id].first} takes your hand anyway. “Then we'll go without their blessing.”`;
     return {txt,opts:[{t:S.flags.accepted?'Take her hand.':'Leave with your hat in your hands.',e:0}]};
   });
-  runScene(id,st,()=>{
-    const out=S.flags.outcome;
-    if(out==='elope'){repAdd(TUNING.elope.repLoss);S.flags.eloped=id;addNote(w,'eloped','We eloped. Her family has cut her off.')}
+  runScene(id,st,(d,left)=>{
+    if(left)return closeOv();   // left before asking: no answer given
     if(S.flags.accepted)return vows(id);
-    refused(id,out==='no'?'She turned down my proposal.':'Her family refused me.');closeOv();
+    closeOv();aloneNow();
   });
 }
 function vows(id){
