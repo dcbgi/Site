@@ -242,6 +242,11 @@ const TOTAL_WORDS = {
 };
 
 // ─── Date logic ──────────────────────────────────────────────────────────────
+// This page is archived as the 2026 Advent Calendar: it always shows
+// December 2026 (all doors open now that it's past), whatever today's date.
+// To run a new year, make a copy of this folder and change this number.
+const ADVENT_YEAR = 2026;
+
 // Which December the page shows: in November and December it's this year's;
 // from January through October it's last year's, so your recap is still
 // there after New Year.
@@ -426,7 +431,7 @@ function initAdvent() {
   // A log link (#log=YEAR.code) opens that year's December; otherwise the
   // current one. The link's log is combined with anything already saved here.
   const fromLink = readLogHash(location.hash);
-  const year = fromLink ? fromLink.year : calendarYear();
+  const year = fromLink ? fromLink.year : ADVENT_YEAR;
   const limit = preview ? 24 : unlockedThrough(new Date(), year);
   let opened = loadOpened(year);
   let done = loadDone(year);
