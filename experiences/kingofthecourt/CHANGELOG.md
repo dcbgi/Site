@@ -4,6 +4,7 @@ Newest first.
 
 ## Not merged yet
 
+- An encounter from your first day no longer comes back later.
 - Circumstance checks everywhere: buying, tickets, gambling, trading, jobs, rent, medicine, calling cards, dates and choices that cost money all list what they need and go through one check with a named result. Every price is written once, in `data/items.js`. Things you can't do are still greyed out with the reason. Skill checks give back named results too.
 - Pain medication shows its price and is greyed out when you can't afford it. So is draw poker when you have under 50¢.
 - Her family has its own table: a favor and a reason for every line said in front of them, only .25, .5, .75 or 1. Nerve no longer changes them.

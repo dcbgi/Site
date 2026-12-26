@@ -11,7 +11,7 @@ const encSlot=()=>S.day*4+S.blk;
 function encPool(trig,at){
   if(S.encAt!=null&&encSlot()-S.encAt<3)return [];
   const done=S.encDone||{};
-  return ENCOUNTERS.filter(e=>e.trig===trig&&!done[e.id]
+  return ENCOUNTERS.filter(e=>e.trig===trig&&!(e.id in done)
     &&(trig==='street'||trig==='date'||e.at==='any'||e.at===at)
     &&(!e.on||!whyNot(e.on,S.day,S.blk))&&(!e.when||e.when())&&can(e.needs));
 }
