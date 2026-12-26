@@ -1,17 +1,18 @@
 /* A running log of the last things that happened, for bug reports: screens
    shown, what was tapped, pop-up notes and errors. Kept in its own slot so it
    survives a refresh when the game freezes. It never leaves the phone unless
-   the player downloads or sends a report (ui/bug-report.js). */
-const LOGKEY='chi1885v2log',LOG_MAX=150;
+   the player sends or downloads a report (ui/bug-report.js). */
+const LOGKEY='chi1885v2log',LOG_MAX=60000;   // characters kept; a report uses the last 50,000
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem(LOGKEY))||[]}catch(e){}
 function logEvent(kind,text){
   try{
-    const x=String(text).replace(/\s+/g,' ').trim().slice(0,400);if(!x)return;
+    const x=String(text).replace(/\s+/g,' ').trim().slice(0,2000);if(!x)return;
     const at=typeof S!=='undefined'&&S?`${WD[wd()]} ${BL[S.blk]}, ${SEAS[season()]} ${year()}`:'';
     const last=LOG[LOG.length-1];
     if(last&&last.k===kind&&last.x===x&&last.at===at)last.n=(last.n||1)+1;
     else LOG.push({at,k:kind,x});
-    LOG=LOG.slice(-LOG_MAX);localStorage.setItem(LOGKEY,JSON.stringify(LOG));
+    let n=0,i=LOG.length;while(i>0&&(n+=LOG[i-1].x.length+12)<=LOG_MAX)i--;
+    if(i)LOG=LOG.slice(i);localStorage.setItem(LOGKEY,JSON.stringify(LOG));
   }catch(e){}
 }
 /* The title screen isn't part of the story. */

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## Not merged yet
+
+- Reports: type what you didn't like and tap Send; the site creates the GitHub issue itself (`/api/bug-report.js` at the repo root), with the latest events going back up to 50,000 characters and the compressed save. The old filled-in GitHub link is gone. Download still works as a backup.
+- The log keeps about 60,000 characters and no longer cuts long screens at 400.
+
 ## King of the Court: bug button, no pre-highlighted options (merged without a pull request)
 
 - “Report a bug” (🐞 at the end of the top bar's chips and in the corner of every pop-up, even a frozen one): the player describes the problem, then downloads a text file, opens a filled-in GitHub issue, or both. The file has the latest save (encoded, to avoid spoilers) and a log of the last 150 screens, taps, notes and errors; the issue has a compressed save and the latest events that fit. The log stays on the device and survives a refresh.

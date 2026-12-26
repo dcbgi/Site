@@ -38,6 +38,7 @@ A personal portfolio website that showcases projects I've built. The entire site
 | `experiences/codecracker/` | Break-the-code game — `index.html`, `style.css`, `script.js` |
 | `experiences/advent/` | December advent calendar — `index.html`, `style.css`, `script.js` |
 | `experiences/kingofthecourt/` | King of the Court, an 1885 Chicago courting life sim — the game is in `v2/`; `index.html` only forwards old links there |
+| `api/bug-report.js` | Vercel function: turns a King of the Court report into a GitHub issue. Needs `GITHUB_ISSUES_TOKEN` set in Vercel |
 | `tests/projects.test.js` | Jest tests for project data schema and rendering logic |
 
 ---
