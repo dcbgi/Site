@@ -158,10 +158,16 @@ function gretaCall(){
      {t:'Shake his hand and go.',e:0,r:"He watches you all the way to the corner."}]}
   ];
 }
+/* She's yawning: evenings out, wherever you go. */
+const sleepyOpts=long=>[
+  {t:'“Long day?”',e:0,r:long},
+  {t:'Offer her your arm to lean on.',e:1,r:"She takes it, and leans harder than she'd admit."},
+  {t:'“We can make it an early night.”',e:1,r:"“We can not. I put on the good shoes.”"},
+  {t:'“You should have stayed home.”',e:-1,r:"“Then go home.” She doesn't lean on you after that."}];
 function gretaOut(venue){
   const w=S.women.greta,ev=venue==='dance',win=season()===3;
   const st=[];
-  if(ev)st.push({learn:["sleepy", "Sleepy by evening. She’s up at four in the morning."],txt:"Turner Hall is loud and bright. Greta stifles a yawn behind her hand — she's been up since four.",opts:[{t:'“Long day?”',e:-1,note:['sleepy','Sleepy by evening. She\'s up at four in the morning.'],r:"“They're all long. Dance with me before I fall asleep standing.”"}]});
+  if(ev)st.push({learn:["sleepy", "Sleepy by evening. She’s up at four in the morning."],txt:"Turner Hall is loud and bright. Greta stifles a yawn behind her hand — she's been up since four.",opts:sleepyOpts("“They're all long. Dance with me before I fall asleep standing.”")});
   st.push(ev?
    {learn:["dance", "Loves to dance, polkas especially."],txt:"The band strikes up a polka. “Can you dance, or do you just stand there looking handsome?”",opts:[
      {t:'Sweep her onto the floor.',chk:['mig',11],e:1.5,r:"You spin her until she's breathless and laughing. “Again!”"},

@@ -32,9 +32,9 @@ const PROP={
     {t:'Wait for her mother’s verdict.',e:-1,r:"Vivienne's face closes."}]}]
 };
 const RES={
- greta:["Heinrich looks at his daughter for a long moment. Then he stands, and holds out his hand. “Ja. Take her. God help you.”","Heinrich shakes his head. “Not yet. Show me more.” Greta's jaw is tight."],
- nora:["Mrs. Quinn crosses herself. “Well. God be good to the both of you.” The kitchen erupts.","Mrs. Quinn sighs. “Not yet, lad. Come back with more behind you.”"],
- clara:["Clara puts down her spectacles. “Yes. Provisionally. Pending further evidence.” She is crying, and furious about it.","“Not yet,” Clara says. “I need more data.” She isn't joking, quite."],
+ greta:["Heinrich looks at his daughter for a long moment. Then he stands, and holds out his hand. “Ja. Take her. God help you.”","Heinrich shakes his head. “No. That is my answer.” Greta's jaw is tight."],
+ nora:["Mrs. Quinn crosses herself. “Well. God be good to the both of you.” The kitchen erupts.","Mrs. Quinn sighs. “No, lad. I'm sorry. That's the end of it.”"],
+ clara:["Clara puts down her spectacles. “Yes. Provisionally. Pending further evidence.” She is crying, and furious about it.","“No,” Clara says. “I've been over it and over it. No.” She isn't joking."],
  eleanor:["Walter Price sighs like a man signing a bad contract. “Fine. Take her. Take her bicycle too.”","“Absolutely not,” says Walter Price. Eleanor slams the door so hard the pictures shake."],
  vivienne:["Mrs. Ashford closes her eyes. “Very well.” Vivienne doesn't wait for her to open them again.","“No,” says Mrs. Ashford. Vivienne does not argue. She simply looks at you, and you can see the hope go out."]
 };

@@ -3,11 +3,19 @@ const VENUES={park:{l:'a walk in Lincoln Park',wd:6,blk:1,c:0,d:'Lincoln Park on
  ice:{l:'the ice cream parlor',wd:6,blk:1,c:.2,d:'The ice cream parlor: marble tables, strawberry ice, a lot of courting couples pretending not to look at each other.'},
  dawn:{l:'the lakefront at dawn',wd:6,blk:0,c:0,d:'The lakefront at dawn, empty and gray and enormous.'},
  lecture:{l:'a public lecture',wd:3,blk:2,c:.1,d:'A packed public lecture on electricity, gaslight hissing overhead.'},
- dance:{l:'the dance at Turner Hall',wd:2,blk:2,c:.25,d:'Turner Hall on a Wednesday night: a loud band, a louder crowd, polkas until ten.'},
+ dance:{at:'turner',l:'the dance at Turner Hall',wd:2,blk:2,c:.25,d:'Turner Hall on a Wednesday night: a loud band, a louder crowd, polkas until ten.'},
  dig:{l:'fossil hunting on the lakeshore',wd:5,blk:1,c:0,d:'The gravel shore below Lincoln Park, wind off the lake, cold hands.'},
- races:{l:'the races at Washington Park',wd:5,blk:1,c:.5,d:'Washington Park on race day: silks, dust, ten thousand people shouting.'},
- show:{l:'vaudeville on State Street',wd:5,blk:2,c:.5,d:'Vaudeville on State Street: jugglers, a tenor, a trained dog, cheap seats and cigar smoke.'},
- opera:{l:'the opera',wd:5,blk:2,c:1.5,d:'The opera house: two gallery seats, gilt and velvet far below you.'}};
+ races:{at:'races',seasons:[0,1,2],l:'the races at Washington Park',wd:5,blk:1,c:.5,d:'Washington Park on race day: silks, dust, ten thousand people shouting.'},
+ show:{at:'theater',l:'vaudeville on State Street',wd:5,blk:2,c:.5,d:'Vaudeville on State Street: jugglers, a tenor, a trained dog, cheap seats and cigar smoke.'},
+ opera:{at:'opera',l:'the opera',wd:5,blk:2,c:1.5,d:'The opera house: two gallery seats, gilt and velvet far below you.'}};
+/* Outings start at her door: you call for her, then travel and arrive together. */
+const CALL_FOR={greta:'above the bakery',nora:'at the Quinns’ in Bridgeport',clara:'at Mrs. Abernathy’s',eleanor:'at the Price house',
+ vivienne:'at the Ashford mansion',hannah:'at her uncle’s house in Bridgeport',maggie:'at the Keane house in Bridgeport',lillian:'at the Shaw house',
+ addie:'at the Monroe house',jo:'at the theater',isabel:'at the Crane house'};
+const GOING_TO={park:'Lincoln Park',ice:'the ice cream parlor',dawn:'the lakefront',lecture:'the lecture hall',dance:'Turner Hall',dig:'the lakeshore',
+ races:'Washington Park',show:'the theater on State Street',opera:'the opera house'};
+const travelText=(id,v)=>id==='jo'&&v==='show'?'You walk Jo to the stage door. She has kept you a seat in the front row.'
+ :`You call for ${WOMEN[id].first} ${CALL_FOR[id]}. ${FARE(v)?'You ride the cable car together to':'You set out together for'} ${GOING_TO[v]}.`;
 const HOME={greta:'bakery',nora:'bridgeport',clara:'nearnorth',eleanor:'nearnorth',vivienne:'prairie'};
 const courting=who=>!S.women[who].gone&&(S.women[who].called||S.women[who].dates>0||S.dates.some(x=>x.who===who));
 const NATIVE={greta:['park','dance'],nora:['show','ice'],clara:['lecture','dig'],eleanor:['races'],vivienne:['dawn']};
@@ -26,7 +34,7 @@ function genericOut(id,venue){
   const mood=pv>=3?`${P.first} is glowing.`:pv>=1?`${P.first} seems to be enjoying herself.`:pv===0?`${P.first} is polite about it.`:pv>=-1?`${P.first} looks a little bored.`:`${P.first} plainly hates it.`;
   const nt=pv>=2?[`v_${venue}`,`Loved ${V.l}.`]:pv<=-1?[`v_${venue}`,`Didn’t care for ${V.l}.`]:[`v_${venue}`,`Didn’t mind ${V.l}.`];
   const st=[];
-  if(id==='greta'&&V.blk===2)st.push({learn:["sleepy","Sleepy by evening. She’s up at four in the morning."],txt:"Greta stifles a yawn behind her hand. She's been up since four.",opts:[{t:'“Long day?”',e:-1,r:"“They're all long.”"}]});
+  if(id==='greta'&&V.blk===2)st.push({learn:["sleepy","Sleepy by evening. She’s up at four in the morning."],txt:"Greta stifles a yawn behind her hand. She's been up since four.",opts:sleepyOpts("“They're all long.”")});
   st.push({learn:nt,txt:`${V.d} ${mood}`,opts:[
     {t:'Make sure she’s having a good time.',e:pv+1,r:pv>=1?'She is.':'She appreciates the effort, at least.'},
     {t:'Make the whole outing about her.',chk:['cha',12],e:pv+2,r:'For a while she forgets where she is.'},

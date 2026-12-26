@@ -38,7 +38,8 @@ function actions(id){
   }
   if(id==='bakery'){
     const w=S.women.greta,why=closedDay()||(b!==0?'The bakery sells out by noon.':'');
-    add(w.met?'Buy bread and see Greta':'Buy a loaf of bread','Takes the morning · 20¢ · 2 days of food',!why&&S.money>=.2&&!(w.met&&S.dates.some(x=>x.who==='greta')),why||(S.money<.2?'You need 20¢.':'You already have a date set with Greta.'),()=>{eat(2,.2,'Bought a loaf');advance(1);w.met?gretaRepeat():gretaMeet()});
+    const talk=womanAt('bakery').includes('greta')&&!S.dates.some(x=>x.who==='greta');   // otherwise you just buy bread
+    add(talk&&w.met?'Buy bread and see Greta':'Buy a loaf of bread','Takes the morning · 20¢ · 2 days of food',!why&&S.money>=.2,why||'You need 20¢.',()=>{eat(2,.2,'Bought a loaf');advance(1);if(!talk)return closeOv();w.met?gretaRepeat():gretaMeet()});
     paper(why);
   }
   if(id==='trade'){const why=(wd()>=5?'The exchange is closed on weekends.':'')||(holiday()?`Closed for ${holiday()}.`:'')||(b!==0?'Trading happens in the morning session.':'')||(S.money<10?'You need $10 to stake.':'');add('Trade on the floor','Morning · read the news, buy or sell · stake up to $10',!why,why,()=>work(1,()=>mgTrade()))}
@@ -49,8 +50,9 @@ function actions(id){
   const ML={clara:'Wander down to the water',eleanor:'Walk along the bicycle path',isabel:'Walk the bridle path',hannah:'Linger a while',addie:'Linger a while'};
   const MF={clara:[claraMeet,claraRepeat],eleanor:[eleanorMeet,eleanorRepeat]};
   if(['park','coal','bank'].includes(id))for(const who of womanAt(id)){const w=S.women[who],P=WOMEN[who];add(w.met?`Talk with ${P.first}`:ML[who],'Takes this part of the day',!S.dates.some(x=>x.who===who),`You already have a date set with ${P.first}.`,()=>{if(id==='park')exercise();advance(1);w.met?(MF[who]?MF[who][1]():repeatNew(who)):(MF[who]?MF[who][0]():MEETFN[who]())})}
-  if(id==='opera'&&b===2&&[2,5].includes(wd())){const v=S.women.vivienne;add('Attend the opera','Gallery seat · 75¢ · takes the evening',S.money>=.75&&!S.dates.some(x=>x.who==='vivienne'),S.money<.75?'You need 75¢.':'You already have a call arranged with the Ashfords.',()=>{S.money-=.75;advance(1);
-    if(v.gone)choose('The opera','The Ashford box is dark tonight. You hear Miss Ashford is engaged.',[{t:'Enjoy the music',f:closeOv}]);
+  if(id==='opera'&&b===2&&[2,5].includes(wd())){const v=S.women.vivienne;add('Attend the opera','Gallery seat · 75¢ · takes the evening',S.money>=.75,'You need 75¢.',()=>{S.money-=.75;advance(1);
+    if(v.gone===true)choose('The opera','The Ashford box is dark tonight. You hear Miss Ashford is engaged.',[{t:'Enjoy the music',f:closeOv}]);
+    else if(!available('vivienne')||S.dates.some(x=>x.who==='vivienne'))choose('The opera','From the gallery the stage looks very small, but the sound carries all the way up.',[{t:'Enjoy the music',f:closeOv}]);
     else if(v.met)vivRepeat();else if(vivGate())vivMeet();
     else choose('From the gallery','Far below and across, in a gilded box, a dark-haired young woman sits perfectly still through the whole first act. The Ashfords of Prairie Avenue, someone whispers.',[{t:'Enjoy the music',f:closeOv}])})}
   if(id==='park'||id==='beer'){const why=id==='beer'&&s===3?'Closed for the winter.':'';add(id==='park'&&s===3?'Skate on the pond':'Stroll','Pass this part of the day',!why,why,()=>{if(id==='park')exercise();advance(1);closeOv()})}
@@ -64,7 +66,7 @@ function actions(id){
   if(id==='ice'){const why=b===0||b===3?'Opens at noon.':S.money<.1?'You need 10¢.':'';add('A dish of ice cream','10¢ · takes this part of the day',!why,why,()=>{const m=womanAt('ice')[0];S.money-=.1;advance(1);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{toast('Strawberry ice. Worth every cent.');closeOv()}})}
   if(id==='races'){const why=s===3?'No racing in winter.':wd()!==5||b!==1?'Races run on Saturday afternoons.':S.money<.25?'You need at least 25¢.':'';add('Bet on the races','Saturday afternoon · gambling',!why,why,()=>mgRaces())}
   if(id==='theater'){const why=wd()!==5||b!==2?'Shows are on Saturday evenings.':S.money<.5?'You need 50¢.':'';add('See the show','50¢ · takes the evening',!why,why,()=>{const m=womanAt('theater')[0];S.money-=.5;advance(1);gain('hum',TUNING.growth.theaterHumor);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{gain('hum',TUNING.growth.theaterComicHumor);toast('Jugglers, a tenor, a dog act, a comic in a checked suit. You laugh more than you expected.');closeOv()}})}
-  if(id==='prairie')add('Look at the mansions',S.women.vivienne.met?'The Ashford mansion is here. You may only call when invited.':'The richest families in Chicago live here.',false,S.women.vivienne.met?'You may only call at the Ashfords\' when invited.':'Private homes.',null);
+  if(id==='prairie')add('Look at the mansions',S.women.vivienne.met&&available('vivienne')?'The Ashford mansion is here. You may only call when invited.':'The richest families in Chicago live here.',false,S.women.vivienne.met&&available('vivienne')?'You may only call at the Ashfords\' when invited.':'Private homes.',null);
   for(const f of [...(PLACE_ACTIONS[id]||[]),...(PLACE_ACTIONS['*']||[])])f(add,id);
   return A;
 }

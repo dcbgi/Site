@@ -30,7 +30,7 @@ function notebook(tab='life',who){
      +(has?`<p class="mast">${today?'In today’s paper':'In your last paper'}<small>${WD[S.paper%7]} · ${SEAS[P.s]} ${P.y}</small></p>`+sec('News',P.head)+sec('Talk of the town',P.talk):'')}],
    cards:['Cards',()=>{const k=who,w=S.women[k];
     if(w)return `<button id="allc">← All cards</button><div class="wc1">${portrait(k)}<div><h3>${WOMEN[k].name}</h3><p class="muted">${status(w)}</p></div></div><ul class="notes">${w.notes.filter(n=>!n.hide).map(n=>`<li>${n.t}</li>`).join('')}</ul>`+(sk('acu')>=TUNING.notes.giftsFrom?sec("Gifts she'd like",Object.keys(GIFTS).filter(g=>!GIFTS[g].nogift&&giftScore(k,g)>0).map(g=>GIFTS[g].n),'None that I know of.'):'');
-    const met=Object.keys(S.women).filter(x=>S.women[x].met);
+    const met=Object.keys(S.women).filter(x=>S.women[x].met&&S.women[x].gone!=='refused');   // a refusal takes her out of the game
     return met.length?`<div class="wcards">${met.map(x=>`<button data-w="${x}" class="${S.women[x].gone?'gone':''}">${portrait(x)}<b>${WOMEN[x].name}</b><small>${status(S.women[x])}</small></button>`).join('')}</div>`:'<p class="muted">You haven’t met anyone yet.</p>'}],
    city:['City directory',()=>{const seen=DIRECTORY.map(([h,ids])=>sec(h,ids.filter(k=>S.visited[k]).map(k=>`<b>${LOC[k].n}</b> — ${HOURS[k]}`))).join('');
     return `<p class="muted">Fills in as you visit. Morning 7–12 · Afternoon 12–6 · Evening 6–10.</p>${seen||'<ul class="notes"><li>Nowhere yet.</li></ul>'}`}]

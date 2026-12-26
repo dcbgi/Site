@@ -15,13 +15,14 @@ function startDate(d){
   if(d.kind==='out'){const p=(PREF[id]||{})[d.venue]||0;court(id,Math.max(-CT.outingMax,Math.min(CT.outingMax,p*CT.outingScale)));if(d.venue==='park')exercise()}
   if(d.kind==='call'&&!w.called){firstImpression(w);w.fam=Math.min(10,w.fam+sk('cha')/TUNING.firstImpression.charismaDivisor)}
   if(d.kind==='call')w.called=true;
-  runScene(id,stages,()=>{
+  const begin=()=>runScene(id,stages,()=>{
     /* cleared before time passes: that saves the game, and a leftover would propose for you next time */
     const asked=S.flags.propose===id;S.flags.propose=null;
     w.dates++;w.last=S.day;gain('cha',.15);advance(1);
     if(asked)return proposal(id);
     maybeEncounter('date',id,()=>schedule(id));
   });
+  if(d.kind==='out'&&VENUES[d.venue])choose(`Out with ${WOMEN[id].first}`,travelText(id,d.venue),[{t:'Continue',f:begin}]);else begin();
 }
 function proposal(id){
   const w=S.women[id];S.flags.pCheck=false;
@@ -59,7 +60,7 @@ function proposal(id){
     if(left)return closeOv();   // left before asking: no answer given
     if(S.flags.accepted)return vows(id);
     closeOv();aloneNow();
-  });
+  },{quiet:true});
 }
 function vows(id){
   const w=S.women[id],her=VOW[id].her,mine=VOW[id].mine(w);

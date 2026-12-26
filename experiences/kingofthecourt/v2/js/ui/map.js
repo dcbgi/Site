@@ -34,18 +34,3 @@ function buildMap(){
   $('#map').innerHTML=`<image href="${MAPIMG}" width="1062" height="1054"/>${Object.entries(LOC).map(([id,L])=>bld(id,L)).join('')}`;
   for(const id in LOC){const g=$('#m-'+id);g.onclick=()=>{if(!ovOpen&&S)tapPlace(id)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!ovOpen&&S)tapPlace(id)}}}
 }
-function womanAt(loc){
-  const out=[];
-  if(loc==='bakery'&&S.blk===0&&wd()!==6&&!S.women.greta.gone)out.push('greta');
-  if(loc==='store'&&S.blk===1&&wd()!==6&&!S.women.nora.gone)out.push('nora');
-  if(loc==='park'&&S.blk===1&&wd()===5&&!S.women.clara.gone)out.push('clara');
-  if(loc==='park'&&S.blk===0&&[0,2,4].includes(wd())&&!S.women.eleanor.gone)out.push('eleanor');
-  if(loc==='opera'&&S.blk===2&&[2,5].includes(wd())&&!S.women.vivienne.gone)out.push('vivienne');
-  if(loc==='coal'&&S.blk===0&&[1,3].includes(wd()))out.push('hannah');
-  if(loc==='turner'&&S.blk===2&&wd()===2)out.push('maggie');
-  if(loc==='ice'&&S.blk===1&&[1,3,5].includes(wd()))out.push('lillian');
-  if(loc==='bank'&&S.blk===0&&[0,2].includes(wd()))out.push('addie');
-  if(loc==='park'&&S.blk===0&&wd()===6)out.push('isabel');
-  if(loc==='theater'&&S.blk===2&&wd()===5)out.push('jo');
-  return out.filter(id=>S.roster.includes(id)&&!S.women[id].gone);
-}

@@ -11,10 +11,12 @@ function schedule(id,after){
     if(!P.receive()){w.refused=S.day+7;addNote(w,'refused'+S.day,'My card was returned: "not at home." Her mother judged me not good enough to receive.');openOv(`<h2>Not at home</h2><p>You leave your card at the door. The next day it comes back with the corner turned down: <i>Not at home.</i> Her mother has declined to receive you.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}
     toast('Your card was received. You may call.');
   }
-  const slots=P.slots(w).map(s=>({...s,day:nextOcc(s.wd,s.blk)})).filter(s=>!S.dates.some(x=>x.day===s.day&&x.blk===s.blk));
+  const slots=P.slots(w).map(s=>({...s,day:nextOcc(s.wd,s.blk)})).filter(s=>canGo(id,s)&&!S.dates.some(x=>x.day===s.day&&x.blk===s.blk));
   openOv(`<h2>See ${P.first} again?</h2><p class="muted">A date is set for the next time that day comes around.</p><div class="acts">${slots.map((s,i)=>`<button class="act" data-i="${i}">${s.label}<small>${s.day===S.day?'Today':'In '+(s.day-S.day)+' day'+(s.day-S.day>1?'s':'')} · ${SEAS[Math.floor(s.day/7)%4]}</small></button>`).join('')}<button class="act" data-i="-1">Not now</button></div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const k=+el.dataset.i;if(k>=0){const s=slots[k];S.dates.push({who:id,day:s.day,blk:s.blk,kind:s.kind,venue:s.venue||'',label:s.label});toast(`Date set: ${s.label}. Call for her at ${LOC[HOME[id]].n}.`)}after?after():closeOv()});
 }
+/* She's gone for good: any date you'd set with her is off. */
+const dropDates=id=>{S.dates=S.dates.filter(x=>x.who!==id)};
 const slotIdx=(d,b)=>d*3+b;
 function checkMissed(){
   S.dates=S.dates.filter(x=>{

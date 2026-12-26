@@ -88,11 +88,11 @@ Object.assign(PROP,{
 });
 Object.assign(RES,{
  hannah:["Lars tears the Minnesota letter in half, slowly, and feeds it to the stove. Hannah laughs out loud.","Lars says one word. Hannah doesn't translate it, which tells you everything."],
- maggie:["Mrs. Keane crosses herself, then hugs you so hard your ribs creak. Tommy gives you his best rock.","“Not yet,” says Mrs. Keane. Maggie walks you to the door and, for once, doesn't joke."],
- lillian:["Big Ed booms with laughter and sends for champagne. Lillian honks with joy and doesn't cover her mouth.","“Not yet, son,” says Big Ed. “Come back richer.” Lillian looks at the floor."],
- addie:["Mr. Monroe shakes your hand for a long time. “Then you'll stand by her. Every day.” Addie writes something in a brand-new book.","“Not yet,” Mr. Monroe says, gently. Addie doesn't write anything down, which is worse."],
- jo:["Jo laughs, and cries, and eats a pickle, all at once. “Fine,” she says. “Fine. Yes.”","“Not yet,” Jo says. “I've been left before. I need to be sure.”"],
- isabel:["Isabel takes your hand. “Yes,” she says. One word. From her, it's a sonnet.","Isabel shakes her head, once. “Not yet.” Silas goes back to his newspaper."]});
+ maggie:["Mrs. Keane crosses herself, then hugs you so hard your ribs creak. Tommy gives you his best rock.","“No,” says Mrs. Keane. Maggie walks you to the door and, for once, doesn't joke."],
+ lillian:["Big Ed booms with laughter and sends for champagne. Lillian honks with joy and doesn't cover her mouth.","“No, son,” says Big Ed. “And that's final.” Lillian looks at the floor."],
+ addie:["Mr. Monroe shakes your hand for a long time. “Then you'll stand by her. Every day.” Addie writes something in a brand-new book.","“No,” Mr. Monroe says, gently. Addie doesn't write anything down, which is worse."],
+ jo:["Jo laughs, and cries, and eats a pickle, all at once. “Fine,” she says. “Fine. Yes.”","“No,” Jo says. “I've been left before. I can't do it twice.”"],
+ isabel:["Isabel takes your hand. “Yes,” she says. One word. From her, it's a sonnet.","“No,” says Silas Crane, and goes back to his newspaper. Isabel looks at her gloves."]});
 Object.assign(NEED,{lillian:()=>worth()<80?27:22,isabel:()=>worth()<150&&!hasNote(S.women.isabel,'kentucky')?30:22});
 Object.assign(VOW,{
  hannah:{her:"“I promise to fix what breaks, and to tell you when it is you who broke it. I promise fika every Sunday, even when we are poor. And I promise I will never, ever go to Minnesota.”",mine:w=>[hasNote(w,'build')||hasNote(w,'stay')?'“…and one day we’ll build a house together, with our own hands.”':'“…and I’ll learn every Swedish word you teach me.”','“…and we’ll see a real cowboy together. I reckon.”','“…and you’ll never carry the coal alone.”'],wed:"A Lutheran wedding in Bridgeport. Uncle Lars wept through the whole thing and denied it after."},

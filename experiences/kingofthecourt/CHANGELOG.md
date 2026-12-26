@@ -2,6 +2,16 @@
 
 Newest first.
 
+## Not merged yet
+
+- The day comes first: `systems/calendar.js` now says what kind of day it is (holiday, Sunday, Saturday, weekday), which places open on it, and where each woman is. Women aren't at closed places, and outings that can't happen aren't offered: no races in winter, no dance when Turner Hall is closed, no outings while Nora or Jo is working.
+- A woman who turns you down, or whose family does, is out of the game: no card, no dates, no meetings. Family refusals now sound final, and "How it went" no longer follows a proposal. Greta and Vivienne only appear in lives they're part of.
+- Having a date with Greta no longer stops you buying bread; the same for going to the opera with a date set with Vivienne.
+- A failed kiss has its own awkward moment, and she finds you less charming.
+- When any other choice fails, the game never picks one with a lasting effect (money, proposals, anything that changes the story), and actions are no longer worded as speech.
+- Outings: you call for her at home and arrive together. Nora's date lines fit the place and time of day.
+- Greta's yawn on evenings out has four answers instead of one bad one.
+
 ## King of the Court: saving, a way out of conversations, clearer log (PR #37)
 
 - Saving: the game now saves whenever you're back on the map or at a place, and when you leave the page. Her answer to a proposal is saved the moment she gives it. Before, refreshing after a refusal undid it and left a proposal waiting for the next date.

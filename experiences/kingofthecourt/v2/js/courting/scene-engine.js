@@ -2,7 +2,8 @@
 /* Does a fact she tells you make it into your notebook? (designer, Acumen):
    1–2 → 50%, 3–4 → 70%, 5+ → always. The game always knows it either way. */
 function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()<(a>=N.midFrom?N.mid:N.low)}
-function runScene(id,stages,onEnd){
+/* quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
+function runScene(id,stages,onEnd,{quiet=false}={}){
   logEvent('Talk',`with ${WOMEN[id].name}`);
   const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=0;
   let i=0;
@@ -27,8 +28,10 @@ function runScene(id,stages,onEnd){
       const [k,dc]=o.chk;
       ok=check(k,dc+pen,{nerve:true,adv:!!(o.adv&&hasNote(w,o.adv)),dice:k==='hum'?DICE.joke:[]});
       if(ok)gain(k,TUNING.skills.checkSuccessGain);
+      else if(o.fail)use=o.fail;   // its own way of going wrong
       else{
-        const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!x.noauto), cat=x=>{const v=(x.e||0)+(x.f||0);return v<0?'neg':v>0?'pos':'neu'};
+        /* Never pick anything with consequences for you: no money, no proposals, nothing with a lasting effect. */
+        const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!x.noauto&&!x.fx), cat=x=>{const v=(x.e||0)+(x.f||0);return v<0?'neg':v>0?'pos':'neu'};
         const want=(q=>q<.5?'neg':q<.8?'neu':'pos')(rnd()), order={neg:['neg','neu','pos'],neu:['neu','neg','pos'],pos:['pos','neu','neg']}[want];
         let c=null;for(const g of order){const l=pool.filter(x=>cat(x)===g);if(l.length){c=l[Math.floor(rnd()*l.length)];break}}
         use=c||{e:-1,r:'You freeze, and the moment passes awkwardly.'};
@@ -37,17 +40,19 @@ function runScene(id,stages,onEnd){
     }
     if(!o.chk){respond(use,'');return}
     const plain=x=>(x.t||'nothing').replace(/<[^>]+>/g,'');
-    logEvent('Choice',ok?`${plain(o)} It worked.`:`${plain(o)} It failed, so the game said this instead: ${plain(use)}`);
-    reveal(el,ok,picked,()=>respond(use,ok||!picked?'':`<p class="muted">Before you can think, you find yourself saying:</p><p><b>${(use.t||'…').replace(/<[^>]+>/g,'')}</b></p>`));
+    logEvent('Choice',ok?`${plain(o)} It worked.`:`${plain(o)} It failed${picked?`, so the game chose this instead: ${plain(use)}`:'.'}`);
+    reveal(el,ok,picked,()=>respond(use,ok||!picked?'':`<p class="muted">${/^“/.test(plain(use))?'Before you can think, you find yourself saying:':'Before you can think, you do this instead:'}</p><p><b>${(use.t||'…').replace(/<[^>]+>/g,'')}</b></p>`));
   };
   const respond=(use,html)=>{
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
     const r=typeof use.r==='function'?use.r(w):use.r;
     total+=answerGrade(use.e||0);scoreAnswer(id,use,r);if(usesMemory(use))court(id,TUNING.courtship.remembered);
+    if(quiet&&!r&&!html){i++;return step()}
     openOv(`<div class="scene">${portrait(id)}<div>${html}${r?`<p class="react">${r}</p>`:''}</div></div><div class="row"><button class="pri" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{i++;step()};
   };
   const finish=left=>{w.named=true;
+    if(quiet)return onEnd&&onEnd(total,left===true);
     const H=TUNING.howItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d===0?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
     const nn=w.notes.slice(notesBefore).filter(n=>!n.hide);
     openOv(`<h2>How it went</h2><p class="say">${mood}</p>${nn.length?`<p class="muted">Added to your notebook:</p><ul class="notes">${nn.map(n=>`<li>${n.t}</li>`).join('')}</ul>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);

@@ -16,7 +16,7 @@ function ending(kind,id){
     if(Math.random()<.12){const wy=y0+8+Math.floor(Math.random()*15);if(wy<dy)sl.push({y:wy,h:`${P.first} passed away`,x:'The house went very quiet. (In the full game, you would court again here — a new set of widows and spinsters.)'})}
     sl.push({y:dy,h:'The end of your life',x:`You died in ${dy}, aged ${deathAge}. ${P.first} was beside you, holding your hand.`});
   }else{
-    if(kind==='alone')sl.push({y:y0,h:'Alone',x:'Every prospect married someone else. The years went by quickly after that.'});
+    if(kind==='alone')sl.push({y:y0,h:'Alone',x:S.roster.some(k=>S.women[k].gone==='refused')?'There was no one left to court. The years went by quickly after that.':'Every prospect married someone else. The years went by quickly after that.'});
     sl.push({y:dy,h:'The end of your life',x:`You died in ${dy}, aged ${deathAge}, unmarried.`});
   }
   let i=0;
