@@ -31,24 +31,16 @@ const likes=(w,level)=>liking(idOf(w))>=TUNING.unlock[level];
    missing dates, remembering what you learned, being seen with another. */
 function court(id,n){const w=S.women[id];firstImpression(w);w.court=clamp10(w.court+n)}
 
-/* Conversation answers are charming, funny, or getting-to-know-her (moves
+/* Conversation answers are tagged charming, funny or ask (getting to know her: moves
    neither). Perfect +1.5, good +1, bad −1, neutral 0, landed by Nerve. */
-function answerKind(o,react){
-  if(o.k)return o.k;
-  if(o.chk&&o.chk[0]==='hum')return 'funny';
-  if(o.chk&&o.chk[0]==='cha')return 'charming';
-  if(/\?[”"]?$/.test((o.t||'').replace(/<[^>]+>/g,'').trim()))return 'know';
-  if((o.e||0)>0&&/laugh|grin|snort|giggle|honk|chuckle/i.test(react||''))return 'funny';
-  return 'charming';
-}
+const KINDS=['charming','funny','ask'];
+const answerKind=o=>KINDS.find(k=>hasTag(o,k));
 /* Every answer's value is one of the designer's four: perfect 1.5, good 1, neutral 0, bad −1. */
 const answerGrade=e=>e||0;
-function scoreAnswer(id,o,react){
+function scoreAnswer(id,o){
   const w=S.women[id];firstImpression(w);
-  const k=answerKind(o,react),g=answerGrade(o.e||0);
-  if(!g||k==='know')return;
+  const k=answerKind(o),g=answerGrade(o.e||0);
+  if(!g||k==='ask')return;
   const v=land(g);
   if(k==='funny')w.funny=clamp10(w.funny+v);else w.charm=clamp10(w.charm+v);
 }
-/* An option that only shows when you've learned something about her. */
-const usesMemory=o=>!!(o.req&&/hasNote/.test(o.req.toString()));

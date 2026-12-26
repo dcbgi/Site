@@ -6,7 +6,10 @@ function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()
      lasting: changes the story, your money, or where things stand between you, beyond
               good / neutral / bad. The game never picks one for you.
      passing: does something small that doesn't outlive the moment.
-   Every choice with an effect (fx) carries one or the other. */
+     charming / funny / ask: what the answer is, so which of her opinions of you it moves.
+     remembers: uses something you learned about her.
+   Every choice with an effect (fx) carries lasting or passing. Every
+   choice worth points (e) carries charming, funny or ask. */
 const hasTag=(o,t)=>(o.tags||[]).includes(t);
 /* quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
 function runScene(id,stages,onEnd,{quiet=false}={}){
@@ -41,7 +44,7 @@ function runScene(id,stages,onEnd,{quiet=false}={}){
         const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!hasTag(x,'lasting')), cat=x=>{const v=(x.e||0)+(x.f||0);return v<0?'neg':v>0?'pos':'neu'};
         const want=(q=>q<.5?'neg':q<.8?'neu':'pos')(rnd()), order={neg:['neg','neu','pos'],neu:['neu','neg','pos'],pos:['pos','neu','neg']}[want];
         let c=null;for(const g of order){const l=pool.filter(x=>cat(x)===g);if(l.length){c=l[Math.floor(rnd()*l.length)];break}}
-        use=c||{e:-1,r:'You freeze, and the moment passes awkwardly.'};
+        use=c||{tags:['charming'],e:-1,r:'You freeze, and the moment passes awkwardly.'};
         if(c)picked=$('#ovc').querySelector(`[data-j="${opts.indexOf(c)}"]`);
       }
     }
@@ -53,7 +56,7 @@ function runScene(id,stages,onEnd,{quiet=false}={}){
   const respond=(use,html)=>{
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
     const r=typeof use.r==='function'?use.r(w):use.r;
-    total+=answerGrade(use.e||0);scoreAnswer(id,use,r);if(usesMemory(use))court(id,TUNING.courtship.remembered);
+    total+=answerGrade(use.e||0);scoreAnswer(id,use);if(hasTag(use,'remembers'))court(id,TUNING.courtship.remembered);
     if(quiet&&!r&&!html){i++;return step()}
     openOv(`<div class="scene">${portrait(id)}<div>${html}${r?`<p class="react">${r}</p>`:''}</div></div><div class="row"><button class="pri" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{i++;step()};

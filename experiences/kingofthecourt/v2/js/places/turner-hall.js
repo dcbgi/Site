@@ -52,7 +52,7 @@ onPlace('turner',add=>{
 function turnerEventAction(add,ev){
   const d=wd();
   if(ev.k==='fixed0')return add('Join the gymnastics class','Takes the evening',true,'',()=>{gymnastics();advance(1);toast('The Turnwart drills you until your arms shake.');closeOv()});
-  if(ev.k==='fixed2'){const p=TUNING.turner.priceDance,why=S.money<p?`You need ${fmt(p)}.`:'';return add('Go to the dance',`${fmt(p)} · takes the evening`,!why,why,()=>{const m=womanAt('turner')[0];S.money-=p;advance(1);gain('cha',.1);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{toast('You dance until your feet ache.');closeOv()}})}
+  if(ev.k==='fixed2'){const p=TUNING.turner.priceDance,why=S.money<p?`You need ${fmt(p)}.`:'';return add('Go to the dance',`${fmt(p)} · takes the evening`,!why,why,()=>{const m=hereToTalk('turner');S.money-=p;advance(1);gain('cha',.1);if(m)talkTo(m);else{toast('You dance until your feet ache.');closeOv()}})}
   if(ev.k==='fixed4'){const p=TUNING.turner.priceLecture,why=S.money<p?`You need ${fmt(p)}.`:'';return add('Attend the freethinkers\' lecture',`${fmt(p)} · takes the evening`,!why,why,()=>{S.money-=p;gain('acu',GAIN);advance(1);toast('Darwin, Paine and Ingersoll, argued until the janitor turns off the gas.');closeOv()})}
   if(ev.k==='amateur'){
     const why=S.money<ev.c?`You need ${fmt(ev.c)}.`:'';

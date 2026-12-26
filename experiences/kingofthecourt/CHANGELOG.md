@@ -4,7 +4,10 @@ Newest first.
 
 ## Not merged yet
 
-- `AGENTS.md`: the rules for writing code here, starting with "define a standard, never patch one case". Tests check the ones a test can check.
+- `AGENTS.md`: how to work and how to code here, starting with "confirm the request" and "define a standard, never patch a case". Every rule names its check.
+- Shared code no longer names any one woman: her quirks are rows in `WAYS`, her scenes are in `SCENES`.
+- Whether an answer is charming, funny or a question is now a tag on the choice, not guessed from its wording. Scores are unchanged.
+- Tests also run on changes to `release`.
 - One calendar: `systems/calendar.js` is the only thing that decides when something can happen. It starts with the day (year, season, day, weekday or weekend, working day or holiday), then filters. Places, job shifts, the week view, opening hours, women's whereabouts, encounters and dates all read it. Opening hours on screen are written from the same table.
 - Holidays are never working days: no shifts at the telegraph or the bar either. The telegraph office is closed on holidays.
 - Possible dates are listed from the calendar: each day of the coming week, keeping what fits. No races in winter, no dance when Turner Hall is closed, no outings while Nora or Jo is working.

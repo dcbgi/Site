@@ -6,7 +6,7 @@ function actions(id){
   for(const d of S.dates)if(d.day===S.day&&d.blk>=S.blk&&HOME[d.who]!==id&&dateGoesTo(d)===id)add(`Your date with ${WOMEN[d.who].first}`,'',false,`${BL[d.blk]} · starts at ${startPlace(d)}. Go there to call for her.`,null);
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk>S.blk)add(d.kind==='call'?`Call on ${WOMEN[d.who].first}`:`Call for ${WOMEN[d.who].first}`,'',false,`You're expected here today, in the ${BL[d.blk].toLowerCase()}.`,null);
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk===S.blk)add(d.kind==='call'?`Call on ${WOMEN[d.who].first}`:`Call for ${WOMEN[d.who].first}`,d.label,true,'',()=>startDate(d));
-  if(LOC[id].hood){const now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk>=S.blk).map(d=>d.who);for(const who of LOC[id].hood)if(courting(who)&&!now.includes(who))add(`Call on ${WOMEN[who].first}`,'',false,'You’re not expected today.',null);if(id!=='prairie'&&!LOC[id].hood.some(courting))add('Walk the streets','',false,'Nothing for you here right now.',null)}
+  if(LOC[id].hood){const live=ALLW.filter(k=>HOME[k]===id),now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk>=S.blk).map(d=>d.who);for(const who of live)if(courting(who)&&!now.includes(who))add(`Call on ${WOMEN[who].first}`,'',false,'You’re not expected today.',null);if(id!=='prairie'&&!live.some(courting))add('Walk the streets','',false,'Nothing for you here right now.',null)}
   const job=(k,why,label,sub,n,mg)=>{
     const qban=S.ban[k]&&S.ban[k]>S.day;
     if(!S.hired[k]&&qban&&S.flags['quit_'+k]){add(`${TITLE[k]} — won't rehire you`,'',false,`You quit here. They won't take you back for ${S.ban[k]-S.day} more day${S.ban[k]-S.day>1?'s':''} (until ${dayOf(S.ban[k]).seasonName} ${dayOf(S.ban[k]).year}).`,null);return}
@@ -34,12 +34,10 @@ function actions(id){
     add('Buy a month of provisions','$5.00 · 28 days of food · no time taken',!sw&&S.money>=5,sw||'You need $5.00.',()=>{eat(28,5,'Bought a month of provisions');closeOv()});
     add('Shop for gifts','No time taken',!sw,sw,shop);
     paper(sw);
-    if(womanAt('store').length){const w=S.women.nora;add(w.met?'Visit Nora at the glove counter':'Browse the glove counter','Takes this part of the day',!S.dates.some(x=>x.who==='nora'),'You already have a date set with Nora.',()=>{advance(1);w.met?noraRepeat():noraMeet()})}
   }
   if(id==='bakery'){
-    const w=S.women.greta,why=closed('bakery');
-    const talk=womanAt('bakery').includes('greta')&&!S.dates.some(x=>x.who==='greta');   // otherwise you just buy bread
-    add(talk&&w.met?'Buy bread and see Greta':'Buy a loaf of bread','Takes the morning · 20¢ · 2 days of food',!why&&S.money>=.2,why||'You need 20¢.',()=>{eat(2,.2,'Bought a loaf');advance(1);if(!talk)return closeOv();w.met?gretaRepeat():gretaMeet()});
+    const why=closed('bakery'),who=hereToTalk('bakery');   // if nobody's free to talk, you just buy bread
+    add(who&&S.women[who].met?`Buy bread and see ${WOMEN[who].first}`:'Buy a loaf of bread','Takes the morning · 20¢ · 2 days of food',!why&&S.money>=.2,why||'You need 20¢.',()=>{eat(2,.2,'Bought a loaf');advance(1);who?talkTo(who):closeOv()});
     paper(why);
   }
   if(id==='trade'){const why=closed('trade')||(S.money<10?'You need $10 to stake.':'');add('Trade on the floor','Morning · read the news, buy or sell · stake up to $10',!why,why,()=>work(1,()=>mgTrade()))}
@@ -47,14 +45,15 @@ function actions(id){
   if(id==='saloon'){const bw=noShift('bartend',S.day,b);job('bartend',bw,'Tend bar','Evening · memory game · pays $0.50–1.20 plus tips',1,()=>{saloonVisit();mgBar()})}
   if(id==='saloon'){const why=closed('saloon')?'The tables open in the evening.':S.money<.25?'You need at least 25¢.':'';add('Gamble','Evening · faro, chuck-a-luck or draw poker',!why,why,()=>{saloonVisit();gambleMenu()})}
   if(id==='opera'){const why=closed('boxoffice');add('Buy two opera tickets','$3.00 · a gift',!why&&S.money>=3,why||'You need $3.00.',()=>{S.money-=3;S.inv.opera=(S.inv.opera||0)+1;toast('Bought two opera tickets.');closeOv()})}
-  const ML={clara:'Wander down to the water',eleanor:'Walk along the bicycle path',isabel:'Walk the bridle path',hannah:'Linger a while',addie:'Linger a while'};
-  const MF={clara:[claraMeet,claraRepeat],eleanor:[eleanorMeet,eleanorRepeat]};
-  if(['park','coal','bank'].includes(id))for(const who of womanAt(id)){const w=S.women[who],P=WOMEN[who];add(w.met?`Talk with ${P.first}`:ML[who],'Takes this part of the day',!S.dates.some(x=>x.who===who),`You already have a date set with ${P.first}.`,()=>{if(id==='park')exercise();advance(1);w.met?(MF[who]?MF[who][1]():repeatNew(who)):(MF[who]?MF[who][0]():MEETFN[who]())})}
-  if(id==='opera'&&!closed('operashow')){const v=S.women.vivienne;add('Attend the opera','Gallery seat · 75¢ · takes the evening',S.money>=.75,'You need 75¢.',()=>{S.money-=.75;advance(1);
-    if(v.gone===true)choose('The opera','The Ashford box is dark tonight. You hear Miss Ashford is engaged.',[{t:'Enjoy the music',f:closeOv}]);
-    else if(!available('vivienne')||S.dates.some(x=>x.who==='vivienne'))choose('The opera','From the gallery the stage looks very small, but the sound carries all the way up.',[{t:'Enjoy the music',f:closeOv}]);
-    else if(v.met)vivRepeat();else if(vivGate())vivMeet();
-    else choose('From the gallery','Far below and across, in a gilded box, a dark-haired young woman sits perfectly still through the whole first act. The Ashfords of Prairie Avenue, someone whispers.',[{t:'Enjoy the music',f:closeOv}])})}
+  /* Women you can simply walk up to here. */
+  for(const who of womanAt(id)){const how=(WAYS[who]||{}).approach;if(how)add(how[S.women[who].met?1:0],'Takes this part of the day',!hasDate(who),`You already have a date set with ${WOMEN[who].first}.`,()=>{if(id==='park')exercise();advance(1);talkTo(who)})}
+  if(id==='opera'&&!closed('operashow')){const who=Object.keys(WHEREABOUTS).find(k=>WHEREABOUTS[k].at==='opera'),v=S.women[who],T=WAYS[who].opera;
+    add('Attend the opera','Gallery seat · 75¢ · takes the evening',S.money>=.75,'You need 75¢.',()=>{S.money-=.75;advance(1);
+    const music=(h,t)=>choose(h,t,[{t:'Enjoy the music',f:closeOv}]);
+    if(v.gone===true)music('The opera',T.engaged);
+    else if(!available(who)||hasDate(who))music('The opera','From the gallery the stage looks very small, but the sound carries all the way up.');
+    else if(v.met||SCENES[who].ready())talkTo(who);
+    else music('From the gallery',T.distant)})}
   if(id==='park'||id==='beer'){const why=closed(id);add(id==='park'&&s===3?'Skate on the pond':'Stroll','Pass this part of the day',!why,why,()=>{if(id==='park')exercise();advance(1);closeOv()})}
   if(id==='tailor'){const why=closed('tailor');
     for(const [lv,n,pr,sub] of CLOTHES.slice(1)){const have=S.clothes>=lv;add(`${n} — ${fmt(pr)}`,sub,!why&&!have&&S.money>=pr,why||(have?'You already dress at least this well.':`You need ${fmt(pr)}.`),()=>{S.money-=pr;S.clothes=lv;toast(`You're now wearing ${n.toLowerCase()}.`);closeOv()})}}
@@ -63,10 +62,11 @@ function actions(id){
     add('Buy a month of coal','$2.50 · 28 nights of heat in winter',S.money>=2.5&&!cw,cw||'You need $2.50.',()=>{S.money-=2.5;S.coal+=28;toast(`Coal for ${S.coal} nights.`);closeOv()});
   }
   if(id==='lecture'){const why=closed('lecture')?closed('lecture'):S.money<.1?'You need 10¢.':'';add('Attend the lecture','10¢ · takes the evening',!why,why,()=>{S.money-=.1;advance(1);gain('acu',.15);toast('A lecture on electricity.');closeOv()})}
-  if(id==='ice'){const why=closed('ice')?closed('ice'):S.money<.1?'You need 10¢.':'';add('A dish of ice cream','10¢ · takes this part of the day',!why,why,()=>{const m=womanAt('ice')[0];S.money-=.1;advance(1);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{toast('Strawberry ice. Worth every cent.');closeOv()}})}
+  if(id==='ice'){const why=closed('ice')?closed('ice'):S.money<.1?'You need 10¢.':'';add('A dish of ice cream','10¢ · takes this part of the day',!why,why,()=>{const m=hereToTalk('ice');S.money-=.1;advance(1);if(m)talkTo(m);else{toast('Strawberry ice. Worth every cent.');closeOv()}})}
   if(id==='races'){const why=closed('races')?closed('races'):S.money<.25?'You need at least 25¢.':'';add('Bet on the races','Saturday afternoon · gambling',!why,why,()=>mgRaces())}
-  if(id==='theater'){const why=closed('theater')?closed('theater'):S.money<.5?'You need 50¢.':'';add('See the show','50¢ · takes the evening',!why,why,()=>{const m=womanAt('theater')[0];S.money-=.5;advance(1);gain('hum',TUNING.growth.theaterHumor);if(m&&!S.dates.some(x=>x.who===m)){S.women[m].met?repeatNew(m):MEETFN[m]()}else{gain('hum',TUNING.growth.theaterComicHumor);toast('Jugglers, a tenor, a dog act, a comic in a checked suit. You laugh more than you expected.');closeOv()}})}
-  if(id==='prairie')add('Look at the mansions',S.women.vivienne.met&&available('vivienne')?'The Ashford mansion is here. You may only call when invited.':'The richest families in Chicago live here.',false,S.women.vivienne.met&&available('vivienne')?'You may only call at the Ashfords\' when invited.':'Private homes.',null);
+  if(id==='theater'){const why=closed('theater')?closed('theater'):S.money<.5?'You need 50¢.':'';add('See the show','50¢ · takes the evening',!why,why,()=>{const m=hereToTalk('theater');S.money-=.5;advance(1);gain('hum',TUNING.growth.theaterHumor);if(m)talkTo(m);else{gain('hum',TUNING.growth.theaterComicHumor);toast('Jugglers, a tenor, a dog act, a comic in a checked suit. You laugh more than you expected.');closeOv()}})}
+  if(id==='prairie'){const who=Object.keys(WAYS).find(k=>WAYS[k].house&&S.women[k].met&&available(k)),T=who?WAYS[who].house:['The richest families in Chicago live here.','Private homes.'];
+    add('Look at the mansions',T[0],false,T[1],null)}
   for(const f of [...(PLACE_ACTIONS[id]||[]),...(PLACE_ACTIONS['*']||[])])f(add,id);
   return A;
 }

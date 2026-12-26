@@ -1,8 +1,9 @@
 /**
  * King of the Court: rules the designer set for how the code works.
  *  - One calendar: only systems/calendar.js works out days, seasons and opening times.
- *  - Choice tags: every choice with an effect says whether it is lasting or passing.
- *  - No special cases: shared code never checks for one woman by name.
+ *  - Choice tags: the game reads a choice's tags, never its wording or code.
+ *  - No special cases: shared code never names one woman.
+ *  - Screens: the page never scrolls, and styles use the theme's colors.
  * The standards are in experiences/kingofthecourt/AGENTS.md.
  */
 const fs = require("fs");
@@ -60,23 +61,55 @@ test("every choice with an effect is tagged lasting or passing", () => {
   for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting")))) {
     const src = code(f);
     for (const m of src.matchAll(/(?<![\w.])fx:/g))
-      if (!/tags:\['(lasting|passing)'\],$/.test(src.slice(0, m.index))) missing.push(`${path.basename(f)}: ${src.slice(m.index, m.index + 50)}`);
+      if (!/tags:\[[^\]]*'(lasting|passing)'\],$/.test(src.slice(0, m.index))) missing.push(`${path.basename(f)}: ${src.slice(m.index, m.index + 50)}`);
   }
   expect(missing).toEqual([]);
 });
 
-// Known special cases, to be replaced by data. These numbers may only go down.
-const KNOWN = { "courting/dates.js": 9, "courting/outings.js": 2, "courting/shared-stages.js": 3, "data/women.js": 3, "systems/places.js": 3 };
+test("every choice worth points is tagged charming, funny or ask", () => {
+  const missing = [];
+  for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting")))) {
+    for (const o of code(f).split(/(?=\{t:)/).slice(1)) {
+      const head = o.replace(/r:[\s\S]*/, "");
+      if (!/[,}]e:(?!0[,}])/.test(head) && !/,right:1/.test(head)) continue;
+      if (((head.match(/tags:\[([^\]]*)\]/) || [])[1] || "").match(/'(charming|funny|ask)'/g)?.length !== 1) missing.push(`${path.basename(f)}: ${o.slice(0, 60)}`);
+    }
+  }
+  expect(missing).toEqual([]);
+});
 
-test("shared code has no new special cases for one woman", () => {
+test("shared code never names one woman", () => {
   const names = "greta|nora|clara|eleanor|vivienne|hannah|maggie|lillian|addie|jo|isabel";
-  const special = new RegExp(`(?:id|who|k)\\s*[!=]==?\\s*'(?:${names})'|\\[(?:'(?:${names})',?)+\\]\\.includes`, "g");
-  const tooMany = [];
+  const named = new RegExp(`['"](?:${names})['"]|\\.women\\.(?:${names})\\b|\\b(?:greta|nora|clara|eleanor|viv|hannah|maggie|lillian|addie|jo|isabel)(?:Meet|Repeat|Out|Call|Date|Gate)\\b`, "g");
+  const found = [];
   for (const f of files(JS)) {
     const rel = path.relative(JS, f).split(path.sep).join("/");
-    if (rel.startsWith("women/")) continue; // each woman's own scenes
-    const n = (code(f).match(special) || []).length;
-    if (n > (KNOWN[rel] || 0)) tooMany.push(`${rel}: ${n} special cases, ${KNOWN[rel] || 0} allowed`);
+    if (rel.startsWith("women/") || rel.startsWith("data/")) continue; // her own scenes, and data rows
+    for (const m of code(f).match(named) || []) found.push(`${rel}: ${m}`);
   }
-  expect(tooMany).toEqual([]); // use data or a tag instead: see AGENTS.md
+  expect(found).toEqual([]); // use a row in WAYS or SCENES, or a tag: see AGENTS.md
+});
+
+test("rules never read a choice's wording or code", () => {
+  const found = files(path.join(JS, "courting")).concat(files(path.join(JS, "systems")))
+    .filter((f) => /\.toString\(\)|\/laugh/.test(code(f))).map((f) => path.basename(f));
+  expect(found).toEqual([]);
+});
+
+const css = () => fs.readFileSync(path.join(JS, "..", "css", "style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+
+test("the page never scrolls; only what's inside a pop-up does", () => {
+  expect(css()).toMatch(/html,body\{[^}]*overflow:hidden/);
+  expect(css()).toMatch(/#ovc\{[^}]*overflow:auto/);
+});
+
+// Colors written by hand from before this rule. These numbers may only go down.
+const OLD_COLORS = { css: 46, white: 6 };
+
+test("new styles use the theme's colors, and never white", () => {
+  const hand = css().replace(/:root[^{]*\{[^}]*\}/g, "").match(/#[0-9a-f]{3,8}\b(?![^{}]*\{)/gi) || [];
+  const all = [css(), ...files(JS).filter((f) => !f.endsWith("words.js")).map(code)].join("\n");
+  const white = all.match(/#fff(?:fff)?\b|(?:fill|color|background|stroke)[:=]["']?white\b/gi) || [];
+  expect(hand.length).toBeLessThanOrEqual(OLD_COLORS.css);
+  expect(white.length).toBeLessThanOrEqual(OLD_COLORS.white);
 });

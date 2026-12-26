@@ -1,81 +1,82 @@
-# King of the Court: rules for anyone writing code here
+# King of the Court: how to build this game
 
-A life sim set in Chicago, starting in the 1880s. The game is in `v2/` (plain JavaScript, no
-build step). "The designer" is the person who owns this game and makes the design decisions.
+A life sim set in Chicago, starting in the 1880s. The game is in `v2/` (plain JavaScript, no build
+step). "The designer" owns the game and makes the design decisions.
 
-## The main rule
+This file is only about **how to work and how to code**. What happens in the game (dates, jobs,
+characters, prices) is a design decision and doesn't go here.
 
-**Define a standard, then follow it. Never patch one case as it comes up.**
+## 1. Before you write any code
+For every request, in this order:
+1. Reply with what you understood: what will change, what won't, and anything you had to assume.
+2. Wait for the designer to confirm it.
+3. Build only what was confirmed. Anything else you think of is a suggestion, not a change.
+4. Report back against that same list: done, not done, and any number or wording you made up.
 
+## 2. Define a standard, never patch a case
 When something goes wrong in one place, ask what rule should have covered it.
-
-1. If a standard exists, fix the data or the code so it follows the standard.
+1. If a standard exists, make the code or data follow it.
 2. If none exists, define one, use it everywhere it applies, write it here, and add a test.
 3. Remove the old way. There are never two mechanisms for the same job.
 
-Shared code looks at an item's **data and tags**. It never checks which item it is
-(`if (id === 'jo')`), and never guesses from an item's wording or its code.
+Shared code looks at an item's **data and tags**. It never names one item, and never guesses from an
+item's wording or its code.
 
-## The standards
+## 3. The standards
 
-### Time: one calendar
-- `v2/js/systems/calendar.js` alone decides when something can happen.
-- Start with the day, then filter: year → season → day → weekday or weekend → working day or
-  holiday → part of the day.
-- A holiday can fall on any day and is never a working day. Saturday is a weekend day, and also a
-  working day for jobs that work Saturdays.
-- To change when something happens, edit its row in `WHEN`, `SHIFTS`, `WHEREABOUTS` or `VENUES`.
-  Opening hours on screen are written from the same rows.
+**Time.** `v2/js/systems/calendar.js` alone decides when something can happen. Start with the day,
+then filter: year → season → day → weekday or weekend → working day or holiday → part of the day.
+To change when something happens, edit its row in `WHEN`, `SHIFTS`, `WHEREABOUTS` or `VENUES`.
 
-### Choices: tags
-- Every choice with an effect (`fx`) is tagged:
-  - `lasting`: changes the story, your money, or where things stand, beyond good, neutral or bad.
-  - `passing`: something small that doesn't outlive the moment.
-- When a choice fails, the game never picks a `lasting` one for you. It checks the tag.
-- A choice that needs its own way of failing gets a `fail` outcome (see the kiss).
-- A choice is worth 1.5 (perfect), 1 (good), 0 (neutral) or −1 (bad). Nothing else.
-- Succeeding at a choice doesn't mean she likes it. A well-delivered line she hates is still a miss.
-- There is always a way to leave a conversation or an encounter.
+**Choices.** Everything the game needs to know about a choice is in its tags
+(`v2/js/courting/scene-engine.js`):
 
-### Dates
-- Every date starts where you call for her. You travel and arrive together.
-- Always tell the player where a date starts: when choosing it, once it's set, in the notebook, and
-  at the place it goes on to. Hold this for every woman and every outing.
-- Only offer dates that can happen. `possibleDates` lists them from the calendar.
-- If you can't pay, she pays and it costs you a lot with her, unless she likes you enough to elope.
-- A woman who refuses you, or whose family does, is out of the game: no card, meetings or dates.
+| Tag | Meaning | Needed on |
+|---|---|---|
+| `lasting` / `passing` | does its effect outlive the moment? | every choice with an effect (`fx`) |
+| `charming` / `funny` / `ask` | what kind of answer it is | every choice worth points (`e`) |
+| `remembers` | uses something learned about her | choices that do |
 
-### What the player sees
-- Never show skill names, checks, gains or effects on choices.
-- Never two encounters back to back.
-- The main screen never scrolls. Keep the dark sepia look; don't add white or pale areas.
+When a choice fails, the game never picks a `lasting` one instead. It checks the tag.
 
-### Numbers
-- Tuning numbers live in `v2/js/data/tuning.js`. Mark each as the designer's or a draft.
+**Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
+(`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
+for every woman.
 
-## Working with the designer
-- Do what was asked. Don't guess at intent, and don't add features nobody asked for. Ideas are
-  welcome as suggestions.
-- Saying what they like about a character is not a request to change her.
-- Show new or changed lines for the women in chat before they go in the game.
-- Never reveal the women's secrets or hidden traits. The designer plays the game too and wants
-  the surprise.
-- Say plainly which numbers and lines you made up.
+**Numbers.** Tuning numbers live in `v2/js/data/tuning.js`, each marked as the designer's or a draft.
 
-## Getting changes out
-- Work on a branch. Finished work goes to `release` when the designer approves it. `release` goes to
-  `main` only when they say so; `main` is the live site.
-- Update `CHANGELOG.md` with every change. Undecided questions go in `docs/OPEN_DECISIONS.md`;
-  decided but unbuilt work goes in `docs/PROPOSALS.md`.
-- Existing saves must keep working.
-- Run `npm test` from the repo root. `tests/kingofthecourt.test.js` checks the standards above
-  that a test can check. A new standard gets a new test.
+**Theme.** New code uses the theme: the colors defined at the top of `v2/css/style.css`. Need a color
+that isn't there? Ask to add it to the theme; don't write it by hand. White isn't in the theme.
 
-## Known breaks from the main rule
-Fix these as standards, not one at a time. Don't add to them.
-- Shared code that checks for one woman by name: `courting/dates.js`, `courting/outings.js`,
-  `courting/shared-stages.js`, `data/women.js`, `systems/places.js`. The test holds the count where it is; lower it as they go.
-- `courting/her-view.js` guesses from wording whether a choice is charming, funny or a question, and
-  reads a choice's code to see if it uses something you remembered. These should be tags.
-- Outings score outside the four choice values (`genericOut` in `courting/outings.js`, and gifts).
+**Scrolling.** The browser page never scrolls, on the main screen or on a pop-up. The main screen
+always fits. Menus and lists may scroll inside their own pop-up.
+
+## 4. Every rule needs a check
+A rule that relies on someone remembering it isn't finished. When you add a rule, add the check too.
+
+| Rule | Checked by |
+|---|---|
+| One calendar; holidays aren't working days | `tests/kingofthecourt.test.js` |
+| Choice tags are present; wording and code are never read | `tests/kingofthecourt.test.js` |
+| Shared code never names a woman | `tests/kingofthecourt.test.js` |
+| Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
+| The page never scrolls | `tests/kingofthecourt.test.js` |
+| Confirm the request first; report against it | The written list in steps 1 and 4 of section 1 |
+| Existing saves keep working | Load an old save before every merge |
+
+Run `npm test` from the repo root. GitHub runs it on every change to `release` and `main`.
+
+## 5. Talking to the designer
+The designer also plays the game, and the interactions are partly a surprise. Don't give away
+intimate details of them: say what kind of thing changed, not the lines, a woman's secrets or what
+she likes. Show details only when the designer asks for them.
+
+## 6. Getting changes out
+Work on a branch → `release` when the designer approves → `main` (the live site) only when they say
+so. Update `CHANGELOG.md` with every change. Undecided questions go in `docs/OPEN_DECISIONS.md`;
+decided but unbuilt work goes in `docs/PROPOSALS.md`.
+
+## 7. Still to bring up to standard
+- Outings and gifts score outside the normal answer values (`genericOut` in `courting/outings.js`).
+- Older colors written by hand, including a few whites.
 - Code comments point to `docs/SPEC.txt`, which isn't in the repo.

@@ -1,4 +1,5 @@
 /* ---------- women ---------- */
+const ALLW=['greta','nora','clara','eleanor','vivienne','hannah','maggie','lillian','addie','jo','isabel'];
 const WOMEN={
  greta:{name:'Greta Hoffmann',first:'Greta',hair:'#d8b25e',dress:'#46613c',bg:'#efe2bf',
    slots:w=>w.called?outSlots()
@@ -28,23 +29,49 @@ const GIFTS={
  gloves:{n:'Fine kid gloves',p:2.5,tags:['fashion']},
  hat:{n:'A fashionable hat',p:4,tags:['fashion','showy']},
  perfume:{n:'French perfume',p:3,tags:['showy','fashion']},
- opera:{n:'Two opera tickets',p:3,tags:['showy','opera']},
+ opera:{n:'Two opera tickets',flat:3,p:3,tags:['showy','opera']},
  sci:{n:'A book on geology',p:1.5,tags:['book','science']},
  compass:{n:'A brass pocket compass',p:2,tags:['travel']},
  poetry:{n:'A rare book of poetry',p:5,tags:['book','poetry','romance']},
  cards:{n:'A pack of calling cards',p:.5,tags:[],nogift:1}
 };
+/* What sets one woman apart in shared code. Shared code reads these rows and never
+   checks for a woman by name: to give someone a quirk, add it here (see AGENTS.md).
+   approach  what the button says at her usual place, before and after you've met
+   suit      what she makes of your clothes, by suit level: a note
+   seenOut   what being seen with her does to your reputation, and the note
+   noFamily  nobody to ask for her hand
+   special   a gift or outing that means something once she likes you enough
+   opera, house  what you see at the opera, or outside her house, before you know her
+   curls     portrait */
+const WAYS={
+ greta:{special:{opera:{when:w=>hasNote(w,'opera')&&likes(w,'level8'),gift:6,giftElse:-2,out:4,
+   yes:"She goes completely still. Then, very quietly: 'Lohengrin. You remembered.' She doesn't let go of your hand for a long while.",no:"'Opera? What do you take me for, a Prairie Avenue lady?' She hands them back."}},
+  suit:{2:['suit2','Teased me about my fancy tailored suit. “Who are you trying to impress?”']}},
+ nora:{curls:1,approach:['Browse the glove counter','Visit Nora at the glove counter'],
+  suit:{1:['suit1','Noticed my Sunday suit. Approved.'],2:['suit2','Couldn’t stop admiring my tailored suit.']}},
+ clara:{noFamily:1,approach:['Wander down to the water','Talk with Clara']},
+ eleanor:{approach:['Walk along the bicycle path','Talk with Eleanor']},
+ vivienne:{opera:{engaged:'The Ashford box is dark tonight. You hear Miss Ashford is engaged.',distant:'Far below and across, in a gilded box, a dark-haired young woman sits perfectly still through the whole first act. The Ashfords of Prairie Avenue, someone whispers.'},
+  house:['The Ashford mansion is here. You may only call when invited.','You may only call at the Ashfords\' when invited.']},
+ isabel:{approach:['Walk the bridle path','Talk with Isabel']},
+ hannah:{approach:['Linger a while','Talk with Hannah']},
+ addie:{approach:['Linger a while','Talk with Addie']},
+ jo:{noFamily:1,seenOut:{rep:'seenWithActress',note:['repjo','People talk when I’m seen with an actress. My reputation takes the hit.']}}
+};
+const special=(id,what)=>((WAYS[id]||{}).special||{})[what];
+const noFamily=id=>!!(WAYS[id]||{}).noFamily;
+/* The women in the first version of the game, for saves from before lives had a roster. */
+const FIRST_WOMEN=['greta','nora','clara','eleanor','vivienne'];
 function giftScore(id,g){
   const w=S.women[id];
-  if(g==='opera'){
-    if(id==='greta') return hasNote(w,'opera')&&likes(w,'level8')?6:-2;
-    return 3;
-  }
+  const sp=special(id,g);if(sp)return sp.when(w)?sp.gift:sp.giftElse;
+  if(GIFTS[g].flat!=null)return GIFTS[g].flat;
   return GIFTS[g].tags.reduce((a,t)=>a+(WOMEN[id].gift[t]||0),0);
 }
 function giftReact(id,g,v){
   const f=WOMEN[id].first;
-  if(id==='greta'&&g==='opera') return v>0?"She goes completely still. Then, very quietly: 'Lohengrin. You remembered.' She doesn't let go of your hand for a long while.":"'Opera? What do you take me for, a Prairie Avenue lady?' She hands them back.";
+  const sp=special(id,g);if(sp)return v>0?sp.yes:sp.no;
   if(v>=3) return f+" lights up. She can't stop turning it over in her hands.";
   if(v>=1) return f+" smiles. 'Thank you. Truly.'";
   if(v===0) return f+" thanks you politely, and sets it aside.";
@@ -53,7 +80,7 @@ function giftReact(id,g,v){
 
 function portrait(id){
   const p=WOMEN[id]||{hair:'#5a4636',dress:'#3a3a3a',bg:'#e2d6c0'},sk=p.skin||'#f0d3b4',nk=p.skin||'#e9c9a8';
-  const curls=id==='nora'?[[33,40],[67,40],[36,30],[64,30],[50,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${p.hair}"/>`).join(''):`<circle cx="50" cy="24" r="10" fill="${p.hair}"/>`;
+  const curls=(WAYS[id]||{}).curls?[[33,40],[67,40],[36,30],[64,30],[50,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${p.hair}"/>`).join(''):`<circle cx="50" cy="24" r="10" fill="${p.hair}"/>`;
   return `<svg class="cam" viewBox="0 0 100 124" aria-hidden="true"><ellipse cx="50" cy="62" rx="46" ry="58" fill="${p.bg}" stroke="#a67c2e" stroke-width="4"/>
   <path d="M18 112 Q22 84 50 82 Q78 84 82 112 Q66 118 50 118 Q34 118 18 112Z" fill="${p.dress}"/>
   <rect x="44" y="64" width="12" height="18" fill="${nk}"/>${curls}

@@ -1,5 +1,4 @@
 /* ---------- state ---------- */
-const ALLW=['greta','nora','clara','eleanor','vivienne','hannah','maggie','lillian','addie','jo','isabel'];
 const W=()=>({met:false,fam:TUNING.favor.start,dates:0,last:-1,notes:[],gone:false,called:false});
 function newState(bg){
   return {seed:(Math.random()*1e9)|0,day:0,blk:0,rc:0,money:bg==='clerk'?25:3,food:3,coal:0,bank:0,clothes:0,health:100,clean:100,board:false,owed:{},seen:{},visited:{},hired:{},ban:{},open:{dock:4,telegraph:2},miss:{},worked:{},hiredOn:{},startAge:22,bg,

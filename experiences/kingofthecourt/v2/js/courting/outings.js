@@ -32,16 +32,16 @@ const outSlots=()=>Object.entries(VENUES).map(([v,x])=>({days:x.days,blks:x.blks
 function genericOut(id,venue){
   const V=VENUES[venue],w=S.women[id],P=WOMEN[id];
   let pv=PREF[id][venue]||0;
-  if(id==='greta'&&venue==='opera'&&hasNote(w,'opera')&&liking('greta')>=TUNING.unlock.level8)pv=4;
+  const sp=special(id,venue);if(sp&&sp.when(w))pv=sp.out;
   const mood=pv>=3?`${P.first} is glowing.`:pv>=1?`${P.first} seems to be enjoying herself.`:pv===0?`${P.first} is polite about it.`:pv>=-1?`${P.first} looks a little bored.`:`${P.first} plainly hates it.`;
   const nt=pv>=2?[`v_${venue}`,`Loved ${V.l}.`]:pv<=-1?[`v_${venue}`,`Didn’t care for ${V.l}.`]:[`v_${venue}`,`Didn’t mind ${V.l}.`];
   const st=[];
-  if(id==='greta'&&V.blks.includes(2))st.push({learn:["sleepy","Sleepy by evening. She’s up at four in the morning."],txt:"Greta stifles a yawn behind her hand. She's been up since four.",opts:sleepyOpts("“They're all long.”")});
+  if(SCENES[id].opening&&SCENES[id].opening(V))st.push(SCENES[id].opening(V));   // her own way of starting an outing
   st.push({learn:nt,txt:`${V.d} ${mood}`,opts:[
-    {t:'Make sure she’s having a good time.',e:pv+1,r:pv>=1?'She is.':'She appreciates the effort, at least.'},
-    {t:'Make the whole outing about her.',chk:['cha',12],e:pv+2,r:'For a while she forgets where she is.'},
-    {t:'Talk about yourself.',e:pv-1,r:'She listens. Mostly.'},
-    {t:pv<0?'Suggest you leave early.':'Stay till the very end.',e:pv<0?1:pv,r:pv<0?'“Oh, thank heavens.” You talk on the way home instead.':'Neither of you wants it to end.'}]});
+    {t:'Make sure she’s having a good time.',tags:['charming'],e:pv+1,r:pv>=1?'She is.':'She appreciates the effort, at least.'},
+    {t:'Make the whole outing about her.',tags:['charming'],chk:['cha',12],e:pv+2,r:'For a while she forgets where she is.'},
+    {t:'Talk about yourself.',tags:['charming'],e:pv-1,r:'She listens. Mostly.'},
+    {t:pv<0?'Suggest you leave early.':'Stay till the very end.',tags:['charming'],e:pv<0?1:pv,r:pv<0?'“Oh, thank heavens.” You talk on the way home instead.':'Neither of you wants it to end.'}]});
   st.push(()=>pickTopic(id,TOPICS[id](),venue));
   st.push(giftStage(id),partStage(id));
   return st;
