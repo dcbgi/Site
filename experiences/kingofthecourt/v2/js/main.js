@@ -3,6 +3,7 @@ $('#obt').onclick=()=>{const b=$('#obt'),v=b.getAttribute('aria-pressed')!=='tru
 try{if(localStorage.getItem('chi1885ob'))$('#obt').setAttribute('aria-pressed','true')}catch(e){}
 /* Menu: save, then the title screen. Continue picks the life back up. */
 $('#bMenu').onclick=()=>{if(!ovOpen&&S&&!S.over){save();title()}};
+$('#bBug').onclick=bugReport;
 $('#bNote').onclick=()=>{if(!ovOpen&&S)notebook()};
 $('#bWait').onclick=()=>{if(!ovOpen&&S&&!S.over){if(S.blk===3){toast('It is late. Go home and sleep.');return}advance(1);render()}};
 $('#bHome').onclick=()=>{if(!ovOpen&&S&&!S.over)openLoc('home')};

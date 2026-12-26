@@ -4,7 +4,7 @@ Newest first.
 
 ## Not merged yet
 
-- “Report a bug” on the title screen: the player describes the problem, then downloads a text file, opens a filled-in GitHub issue, or both. The file has the latest save (encoded, to avoid spoilers) and a log of the last 150 screens, taps, notes and errors; the issue has a compressed save and the latest events that fit. The log stays on the device and survives a refresh.
+- “Report a bug” (🐞 in the top bar, usable on top of any screen, even a frozen one): the player describes the problem, then downloads a text file, opens a filled-in GitHub issue, or both. The file has the latest save (encoded, to avoid spoilers) and a log of the last 150 screens, taps, notes and errors; the issue has a compressed save and the latest events that fit. The log stays on the device and survives a refresh.
 - On phones, no option is outlined in white when a prompt opens.
 
 ## King of the Court: shorter job chip in the top bar (merged without a pull request)

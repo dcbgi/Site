@@ -10,9 +10,8 @@ function title(){
    <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${SEAS[Math.floor(sv.day/7)%4]} ${(sv.startYear||1885)+Math.floor(sv.day/28)}, ${fmt(sv.money)}</small></button>`:''}
    <button class="act" id="n1">New life: the broke laborer<small>$3 and a strong back.</small></button>
    <button class="act" id="n2" ${u.clerk?'':'disabled'}>New life: the clerk with savings<small>${u.clerk?'$25 saved, quick with numbers.':'Unlocked by marrying once.'}</small></button></div>
-   <p class="muted">Tap places on the map to work, shop and court. Greyed-out places have nothing open right now. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p><p><a href="../../../index.html" style="color:var(--mut)">← Back to Home</a></p><p><button id="bug" class="quiet">Report a bug</button></p></div>`);
+   <p class="muted">Tap places on the map to work, shop and court. Greyed-out places have nothing open right now. Rent is due every Sunday. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p><p><a href="../../../index.html" style="color:var(--mut)">← Back to Home</a></p></div>`);
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);closeOv()};
-  $('#bug').onclick=bugReport;
   $('#n1').onclick=()=>begin('broke');$('#n2').onclick=()=>begin('clerk');
 }
 function begin(bg){S=newState(bg);S.startYear=nextStart;newYear();save();closeOv();toast(bg==='clerk'?`Spring ${S.startYear}. You have $25 saved and a room in a West Side boarding house.`:`Spring ${S.startYear}. You arrive in Chicago with $3 and 3 days of food. Rent is $2, due every Sunday.`)}

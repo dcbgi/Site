@@ -1,17 +1,23 @@
-/* Bug report: the player says what happened, and the report adds the latest
-   save and the log (core/log.js). Two ways out, either or both:
+/* Bug report, from the button in the top bar. It has its own layer above the
+   game's pop-ups, so it works on top of any screen (or a frozen one) and Back
+   returns to exactly what was there. The player says what happened, and the
+   report adds the game as it is right now and the log (core/log.js). It only
+   reads the game, never saves it. Two ways out, either or both:
    - Download: a text file with everything.
    - Send to GitHub: opens a new issue already filled in; the player submits it
      there. It has to fit in a web address, so it carries a compressed save and
      as many of the latest events as fit. */
 const BUG_ISSUES='https://github.com/dcbgi/Site/issues/new',BUG_URL_MAX=7000;
+const bugState=()=>S||load();   // the game in play, or the save if none is open
 const b64=bytes=>{let s='';for(const c of bytes)s+=String.fromCharCode(c);return btoa(s)};
 function bugReport(){
-  openOv(`<div class="bug"><h2>Report a bug</h2><p>What happened?</p><textarea id="bugtx" rows="5"></textarea><p class="muted">Your saved game and the last things that happened in it are added for you. Reports sent to GitHub are public, and you press Submit there.</p><div class="row"><button class="pri" id="bugdl">Download</button><button class="pri" id="buggh">Send to GitHub</button></div><div class="row"><button id="cl">Back</button></div></div>`);
+  const B=$('#bugov'),shut=()=>{B.hidden=true;B.innerHTML=''};
+  if(!B.hidden)return;
+  B.innerHTML=`<div class="bug"><h2>Report a bug</h2><p>What happened?</p><textarea id="bugtx" rows="5"></textarea><p class="muted">Your saved game and the last things that happened in it are added for you. Reports sent to GitHub are public, and you press Submit there.</p><div class="row"><button class="pri" id="bugdl">Download</button><button class="pri" id="buggh">Send to GitHub</button></div><div class="row"><button id="bugcl">Back</button></div></div>`;B.hidden=false;
   /* Compressed ahead of time: the new tab must open straight from the tap. */
   let packed='';
-  packSave(load()).then(z=>{packed=z}).catch(()=>{});
-  $('#cl').onclick=title;
+  packSave(bugState()).then(z=>{packed=z}).catch(()=>{});
+  $('#bugcl').onclick=shut;
   $('#buggh').onclick=()=>{window.open(bugIssueUrl($('#bugtx').value,packed),'_blank','noopener')};
   $('#bugdl').onclick=()=>{
     const u=URL.createObjectURL(new Blob([bugText($('#bugtx').value)],{type:'text/plain'})),a=document.createElement('a'),d=new Date(),z=n=>String(n).padStart(2,'0');
@@ -26,7 +32,7 @@ async function packSave(s){
 }
 /* Where the saved game is, and what it's being played on. */
 function bugWhere(){
-  const s=load(),out=['WHERE THE GAME IS'];
+  const s=bugState(),out=['WHERE THE GAME IS'];
   if(s)out.push(`${WD[s.day%7]} ${BL[s.blk]}, ${SEAS[Math.floor(s.day/7)%4]} ${(s.startYear||1885)+Math.floor(s.day/28)}${s.over?' (this life is over)':''}`,`Cash ${fmt(s.money)}, bank ${fmt(s.bank||0)}, health ${Math.round(s.health)}`,`Jobs: ${Object.keys(s.hired||{}).map(k=>TITLE[k]).join(', ')||'none'}`);
   else out.push('No saved game.');
   return [...out,'','PHONE',navigator.userAgent,`Screen ${innerWidth}×${innerHeight}`];
@@ -37,7 +43,7 @@ function bugLog(log,cut){
   return out.length?out:['Nothing logged yet.'];
 }
 function bugText(what){
-  const s=load();
+  const s=bugState();
   return ['KING OF THE COURT — BUG REPORT','','WHAT HAPPENED',what.trim()||'(left blank)','',...bugWhere(),`Reported ${new Date().toString()}`,'','LAST THINGS THAT HAPPENED (newest at the bottom)',...bugLog(LOG,400),'',
     /* Encoded so opening the file doesn't give away what the women hide. */
     'SAVE (encoded; contains spoilers)',s?b64(new TextEncoder().encode(JSON.stringify(s))):'none',''].join('\n');
