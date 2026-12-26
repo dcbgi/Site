@@ -40,27 +40,25 @@ function turnerToday(){
 }
 
 onPlace('turner',add=>{
-  const shut=closed('turner');if(shut){add('The hall is closed','',false,shut,null);return}
+  const shut=closed('turner');if(shut)return add.notice('The hall is closed',shut);
   const ev=turnerToday(),now=ev&&ev.blk===S.blk;
-  add('Read the weekly bill','What\'s on at the hall this week · no time taken',true,'',turnerBill);
+  add('Read the weekly bill','What\'s on at the hall this week · no time taken',{},()=>turnerBill());
   if(now)turnerEventAction(add,ev);
-  const gymBusy=now&&ev.gym;
-  add('Gymnastics in the gym','Takes this part of the day',!gymBusy,`The gym is in use tonight (${gymBusy?ev.n.toLowerCase():''}).`,()=>{gymnastics();advance(1);toast('Rings, bars and the vaulting horse.');closeOv()});
-  add('Spar in the gym','Gloved sparring · takes this part of the day',!gymBusy,`The gym is in use tonight (${gymBusy?ev.n.toLowerCase():''}).`,()=>{sparring();advance(1);toast('A few rounds in padded gloves.');closeOv()});
+  const gym={gym_free:now&&ev.gym?ev:null};
+  add('Gymnastics in the gym','Takes this part of the day',gym,()=>{gymnastics();advance(1);toast('Rings, bars and the vaulting horse.');closeOv()});
+  add('Spar in the gym','Gloved sparring · takes this part of the day',gym,()=>{sparring();advance(1);toast('A few rounds in padded gloves.');closeOv()});
 });
 
 function turnerEventAction(add,ev){
   const d=wd();
-  if(ev.k==='fixed0')return add('Join the gymnastics class','Takes the evening',true,'',()=>{gymnastics();advance(1);toast('The Turnwart drills you until your arms shake.');closeOv()});
-  if(ev.k==='fixed2'){const p=TUNING.turner.priceDance,why=S.money<p?`You need ${fmt(p)}.`:'';return add('Go to the dance',`${fmt(p)} · takes the evening`,!why,why,()=>{const m=hereToTalk('turner');S.money-=p;advance(1);gain('cha',.1);if(m)talkTo(m);else{toast('You dance until your feet ache.');closeOv()}})}
-  if(ev.k==='fixed4'){const p=TUNING.turner.priceLecture,why=S.money<p?`You need ${fmt(p)}.`:'';return add('Attend the freethinkers\' lecture',`${fmt(p)} · takes the evening`,!why,why,()=>{S.money-=p;gain('acu',GAIN);advance(1);toast('Darwin, Paine and Ingersoll, argued until the janitor turns off the gas.');closeOv()})}
+  if(ev.k==='fixed0')return add('Join the gymnastics class','Takes the evening',{},()=>{gymnastics();advance(1);toast('The Turnwart drills you until your arms shake.');closeOv()});
+  if(ev.k==='fixed2')return add('Go to the dance',`${priceOf('turner_dance')} · takes the evening`,ITEMS.turner_dance,()=>{const m=hereToTalk('turner');advance(1);gain('cha',.1);if(m)talkTo(m);else{toast('You dance until your feet ache.');closeOv()}});
+  if(ev.k==='fixed4')return add('Attend the freethinkers\' lecture',`${priceOf('turner_lecture')} · takes the evening`,ITEMS.turner_lecture,()=>{gain('acu',GAIN);advance(1);toast('Darwin, Paine and Ingersoll, argued until the janitor turns off the gas.');closeOv()});
   if(ev.k==='amateur'){
-    const why=S.money<ev.c?`You need ${fmt(ev.c)}.`:'';
-    add('Perform at amateur night','Free for performers · takes this part of the day',true,'',amateurNight);
-    return add('Watch amateur night',`${fmt(ev.c)} · takes this part of the day`,!why,why,()=>{S.money-=ev.c;advance(1);toast('A tenor, a man with performing dogs, and a boy who recites the whole of "Casabianca."');closeOv()});
+    add('Perform at amateur night','Free for performers · takes this part of the day',{},()=>amateurNight());
+    return add('Watch amateur night',`${price(ev.c)} · takes this part of the day`,{money:ev.c},()=>{advance(1);toast('A tenor, a man with performing dogs, and a boy who recites the whole of "Casabianca."');closeOv()});
   }
-  const why=S.money<ev.c?`You need ${fmt(ev.c)}.`:'';
-  add(`Attend: ${ev.n}`,`${ev.c?fmt(ev.c):'Free'} · takes this part of the day`,!why,why,()=>{S.money-=ev.c;advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
+  add(`Attend: ${ev.n}`,`${ev.c?price(ev.c):'Free'} · takes this part of the day`,{money:ev.c},()=>{advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
 }
 
 /* The week's bill, one line per day. */

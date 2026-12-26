@@ -4,6 +4,10 @@ Newest first.
 
 ## Not merged yet
 
+- Circumstance checks everywhere: buying, tickets, gambling, trading, jobs, rent, medicine, calling cards, dates and choices that cost money all list what they need and go through one check with a named result. Every price is written once, in `data/items.js`. Things you can't do are still greyed out with the reason. Skill checks give back named results too.
+- Pain medication shows its price and is greyed out when you can't afford it. So is draw poker when you have under 50¢.
+- Her family has its own table: a favor and a reason for every line said in front of them, only .25, .5, .75 or 1. Nerve no longer changes them.
+- Removed: the unused job interviews and the old hiring variant.
 - New scoring for all eleven women: every line has its own courtship, charm and funny numbers for each woman, only .10, .15, .25 or .5. Perfect, good, neutral and bad are gone, and so is every other old way of scoring an answer, gift or outing.
 - Showing up is +.25. An outing she loves is +.5 and one she hates is −.5 (draft).
 - Gifts: 21 of them, in tabs at the store. Every woman loves one (+2), likes some (+.5) and hates the rest (−1), and thanks you for each in her own way. A second one of the same is worth nothing.
@@ -11,7 +15,7 @@ Newest first.
 - Circumstance checks at the start of a date: being short of money (you ask her to cover it) and being dirty (she calls it off, in her own way).
 - Every woman tells you what she's looking for and what she likes about you, and has her own reaction to every outing.
 - A failed skill check says the line she'd care least about, never a lasting one.
-- Nerve no longer changes the size of what a woman feels. It still helps with skill checks and with her family.
+- Nerve no longer changes the size of what a woman feels. It still helps with skill checks.
 - `AGENTS.md`: how to work and how to code here, starting with "confirm the request" and "define a standard, never patch a case". Every rule names its check.
 - Shared code no longer names any one woman: her quirks are rows in `WAYS`, her scenes are in `SCENES`.
 - Tests also run on changes to `release`.

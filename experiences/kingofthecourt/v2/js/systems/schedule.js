@@ -5,9 +5,9 @@ function schedule(id,after){
   if(liking(id)<TUNING.unlock.refuse){openOv(`<h2>${P.first}</h2><p>She makes a polite excuse when you ask to see her again.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}
   if(P.card&&!w.called){
     if(w.refused>S.day){openOv(`<h2>${P.first}</h2><p>Your last card was returned. Better to wait a while before trying again.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}
-    if(!(S.inv.cards>0)){openOv(`<h2>A calling card</h2><p>A family like the ${P.name.split(' ')[1]}s won't receive a caller who hasn't first left his card, and you have none.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}
-    S.inv.cards--;
-    if(!P.receive()){w.refused=S.day+7;addNote(w,'refused'+S.day,'My card was returned: "not at home." Her mother judged me not good enough to receive.');openOv(`<h2>Not at home</h2><p>You leave your card at the door. The next day it comes back with the corner turned down: <i>Not at home.</i> Her mother has declined to receive you.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}
+    if(!can({item:'cards'})){openOv(`<h2>A calling card</h2><p>A family like the ${P.name.split(' ')[1]}s won't receive a caller who hasn't first left his card, and you have none.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}
+    payFor({item:'cards'});
+    if(!can(P.receive)){w.refused=S.day+7;addNote(w,'refused'+S.day,'My card was returned: "not at home." Her mother judged me not good enough to receive.');openOv(`<h2>Not at home</h2><p>You leave your card at the door. The next day it comes back with the corner turned down: <i>Not at home.</i> Her mother has declined to receive you.</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>{after?after():closeOv()};return}
     toast('Your card was received. You may call.');
   }
   const slots=possibleDates(id);

@@ -9,10 +9,10 @@ const WOMEN={
  clara:{name:'Clara Whitfield',first:'Clara',hair:'#6b4a32',dress:'#4a4f5c',bg:'#e5e1d6',specs:1,
    slots:w=>w.called?outSlots()
                     :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at Mrs. Abernathy’s boarding house'}]},
- eleanor:{name:'Eleanor Price',first:'Eleanor',hair:'#7a4425',dress:'#2f5d6b',bg:'#e2ebe6',hat:1,card:1,receive:()=>S.clothes>=1&&S.clean>=50&&S.rep>2,
+ eleanor:{name:'Eleanor Price',first:'Eleanor',hair:'#7a4425',dress:'#2f5d6b',bg:'#e2ebe6',hat:1,card:1,receive:{dressed:1,clean:50,reputation:2},
    slots:w=>w.called?outSlots()
                     :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Price home'}]},
- vivienne:{name:'Vivienne Ashford',first:'Vivienne',hair:'#2b1d18',dress:'#4b1f3a',bg:'#e8dde4',card:1,receive:()=>S.clothes>=2&&worth()>=50&&S.rep>3,
+ vivienne:{name:'Vivienne Ashford',first:'Vivienne',hair:'#2b1d18',dress:'#4b1f3a',bg:'#e8dde4',card:1,receive:{dressed:2,has_saved:50,reputation:3},
    slots:w=>w.called?outSlots()
                     :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Ashford mansion on Prairie Avenue'}]}
 };

@@ -36,7 +36,7 @@ const WHEN={
  lecture:{days:[3],blks:[2],say:{day:'Lectures are on Thursday evenings.',blk:'Lectures are on Thursday evenings.'}},
  theater:{days:[5],blks:[2],say:{day:'Shows are on Saturday evenings.',blk:'Shows are on Saturday evenings.'}},
  races:{days:[5],blks:[1],seasons:NOT_WINTER,say:{season:'No racing in winter.',day:'Races run on Saturday afternoons.',blk:'Races run on Saturday afternoons.'}},
- saloon:{blks:[2]},
+ saloon:{blks:[2],say:{blk:'The saloon opens in the evening.'}},
  fights:{days:[5],blks:[2],say:{day:'Fights are Saturday nights, in the back room.',blk:'Fights are Saturday nights, in the back room.'}},
  ice:{blks:[1,2],say:{blk:'Opens at noon.'}},
  park:{blks:[0,1,2]},

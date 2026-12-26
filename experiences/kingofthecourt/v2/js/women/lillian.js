@@ -48,10 +48,10 @@ function lillianDate(d){
   const w=S.women.lillian;
   if(d.kind==='call')return [
    {learn:["bigEd","Her father, Big Ed Shaw, is loud, proud of his money, and secretly terrified of old money."],txt:"The Shaw house is brand new, enormous, and smells of fresh paint. Big Ed Shaw pumps your hand. “Shaw! Of Shaw Packing!” As if you might not know.",opts:[
-     {t:'Talk hog prices and freight with him.',chk:['acu',12],f:1.5,r:"He sits down, delighted. You've found the way in."},
-     {t:'Match his volume.',f:1,r:"He likes that."},
-     {t:'Be quietly, perfectly formal.',f:-1,r:"He goes stiff, as if you're judging him. You might be."},
-     {t:'“What a magnificent house.”',f:1,r:"He gives you the full tour. All forty rooms."}]},
+     {t:'Talk hog prices and freight with him.',chk:['acu',12],fam:'talk_hog_prices_and_freight',r:"He sits down, delighted. You've found the way in."},
+     {t:'Match his volume.',fam:'match_his_volume',r:"He likes that."},
+     {t:'Be quietly, perfectly formal.',fam:'be_quietly_perfectly_formal',r:"He goes stiff, as if you're judging him. You might be."},
+     {t:'“What a magnificent house.”',fam:'what_a_magnificent_house',r:"He gives you the full tour. All forty rooms."}]},
    {learn:["tutor","Her mother has hired a man to teach her conversation. Lillian hates him."],txt:"Mrs. Shaw has hired a conversation tutor for Lillian. He's sitting in the corner, taking notes on you.",opts:[
      {line:'introduce_yourself_to_the_tutor',t:'Introduce yourself to the tutor, warmly.',r:"He's flustered. Lillian is fascinated."},
      {line:'ask_the_tutors_advice_on',t:'Ask the tutor’s advice on conversation, out loud.',chk:['cha',12],r:"Lillian honks so loudly the tutor drops his pencil."},

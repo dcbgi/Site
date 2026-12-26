@@ -50,10 +50,10 @@ function vivDate(d){
   const w=S.women.vivienne;
   if(d.kind==='call')return [
    {learn:["mansion","The Ashford mansion is short of servants. Something is wrong there."],txt:"The Ashford mansion: a butler, a marble hall, and a silence you can hear. You notice half the rooms are shut up. Mrs. Ashford receives you without standing.",opts:[
-     {t:'Perfect manners, every fork in place.',chk:['cha',13],f:1.5,r:"Mrs. Ashford can find nothing to fault. She looks annoyed by it."},
-     {t:`Let her know you have ${fmt(worth())} to your name.`,f:worth()>=100?1.5:-1,r:worth()>=100?"Her eyes sharpen with interest.":"She doesn't bother to answer."},
-     {t:'“What a lovely home.”',f:0,r:"“Thank you.” She has heard it a thousand times."},
-     {line:'speak_honestly_about_your_work',t:'Speak honestly about your work.',f:-1,r:"Mrs. Ashford's lip curls. Vivienne, very slightly, smiles."}]},
+     {t:'Perfect manners, every fork in place.',chk:['cha',13],fam:'perfect_manners_every_fork_in',r:"Mrs. Ashford can find nothing to fault. She looks annoyed by it."},
+     {t:`Let her know you have ${fmt(worth())} to your name.`,shows:{has_saved:100},enough:{fam:'savings_enough',r:"Her eyes sharpen with interest."},short:{fam:'savings_short',r:"She doesn't bother to answer."}},
+     {t:'“What a lovely home.”',fam:'what_a_lovely_home',r:"“Thank you.” She has heard it a thousand times."},
+     {line:'speak_honestly_about_your_work',t:'Speak honestly about your work.',fam:'speak_honestly_about_your_work',r:"Mrs. Ashford's lip curls. Vivienne, very slightly, smiles."}]},
    {learn:["piano","Plays piano when ordered to. Wants the truth about her playing, not praise."],txt:"At her mother's command, Vivienne plays the piano. Mid-phrase, she stops and turns. “Well? The truth.”",opts:[
      {line:'beautiful_perfect',t:'“Beautiful. Perfect.”',r:"“That's what they all say.”"},
      {line:'the_left_hand_rushes_in',t:'“The left hand rushes in the middle. The rest was lovely.”',r:"A silence. Then, quietly: “Thank you. No one ever tells me.”"},

@@ -31,6 +31,10 @@ const likes=(w,level)=>liking(idOf(w))>=TUNING.unlock[level];
 function feel(id,f){const w=S.women[id];firstImpression(w);
   w.court=clamp10(w.court+(f.court||0));w.charm=clamp10(w.charm+(f.charm||0));w.funny=clamp10(w.funny+(f.funny||0));return f}
 /* Something happened: look it up and apply it. Returns its row. */
-function outcome(id,name){const o=OUTCOMES[name];logEvent('Outcome',`${WOMEN[id].name}: ${name}`);feel(id,o);if(o.rep)repAdd(o.rep);return o}
+function outcome(id,name){const o=OUTCOMES[name];logEvent('Outcome',`${WOMEN[id].name}: ${name}`);feel(id,o);if(o.family)favor(id,o.family);if(o.rep)repAdd(o.rep);return o}
+/* Her family's favor, 0–10: the one way it changes. */
+const favor=(id,n)=>{const w=S.women[id];w.fam=clamp10(w.fam+n)};
+/* What her family makes of a line said in front of them (fam: its id in FAMILIES). */
+const familyFeels=(id,o)=>o.fam?FAMILIES[id][o.fam][0]:0;
 /* What you said, and how she takes it: her own row for that line. Returns the total. */
 const answered=(id,o)=>feelingSum(feel(id,feelingAbout(id,o)));

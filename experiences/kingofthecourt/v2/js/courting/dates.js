@@ -4,9 +4,10 @@ function startDate(d){
   const id=d.who,w=S.women[id];
   for(const o in S.women){const ow=S.women[o];if(o!==id&&ow.dates>=1&&!ow.gone&&rnd()<.3){outcome(o,'seen_with_another');addNote(ow,'jeal'+S.day,`Heard I was seen courting ${WOMEN[id].first}.`);toast(`Word travels: ${WOMEN[o].first} heard you were out with ${WOMEN[id].first}.`)}}
   if(Object.keys(S.women).some(o=>o!==id&&S.women[o].dates>=1&&!S.women[o].gone)&&rnd()<.15){outcome(id,'rumor_of_another');addNote(w,'jealB'+S.day,'She\'s heard rumors I\'m courting someone else.')}
-  const failed=failedCircumstance(d);
-  if(failed){const o=outcome(id,failed);return AFTER_FAIL[o.next](d,feelingSum(o),start=>goOnDate(d,start))}
-  S.money-=datePrice(d);goOnDate(d,0);
+  const go=start=>goOnDate(d,start);
+  follow(circumstanceCheck(dateNeeds(d),'date_'),{
+    pass:()=>{payFor(dateNeeds(d));go(0)},
+    fail:c=>{const o=outcome(id,c.outcome);AFTER_FAIL[o.next](d,feelingSum(o),go)}});
 }
 function goOnDate(d,start){
   const id=d.who,w=S.women[id];
@@ -19,7 +20,7 @@ function goOnDate(d,start){
     start+=feelingSum(outcome(id,'date_outing_'+howSheFinds(id,'outings',d.venue)));
     if(d.venue==='park')exercise();
   }
-  if(d.kind==='call'&&!w.called){firstImpression(w);w.fam=Math.min(10,w.fam+sk('cha')/TUNING.firstImpression.charismaDivisor)}
+  if(d.kind==='call'&&!w.called){firstImpression(w);favor(id,sk('cha')/TUNING.firstImpression.charismaDivisor)}
   if(d.kind==='call')w.called=true;
   const begin=()=>runScene(id,stages,()=>{
     /* cleared before time passes: that saves the game, and a leftover would propose for you next time */
@@ -31,7 +32,7 @@ function goOnDate(d,start){
   if(d.kind==='out'&&VENUES[d.venue])choose(`Out with ${WOMEN[id].first}`,travelText(id,d.venue),[{t:'Continue',f:begin}]);else begin();
 }
 function proposal(id){
-  const w=S.women[id];S.flags.pCheck=false;
+  const w=S.women[id];
   const st=PROP[id](w);
   st.push(()=>{
     const out=decide(id);S.flags.accepted=out==='yes'||out==='elope';S.flags.outcome=out;settleAnswer(id,out);

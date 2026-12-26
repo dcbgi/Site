@@ -17,13 +17,6 @@ PACE
   with Nora choosing well, depending on your job. Is that right?
 
 SKILLS
-- Nerve no longer changes what a woman feels about an answer (her own numbers do
-  that). It still sizes what her family feels, using A below. Keep that, or give
-  families tables of their own?
-- How Nerve changes how an answer lands with her family. Using A; revisit B after
-  playtesting (die = dN, N = Nerve 1–10):
-    A "every level helps":  good gain × (1 + die/10);       bad −1 + die/10
-    B "centered on 5":      good gain × (1 + (die−3)/10);   bad −1 + (die−3)/10
 - How Nerve and Charisma combine on paired checks.
 - Charisma: a Charisma die on social checks like the other skills?
 - Skill growth shape: steady (now) or slowing as a skill gets higher. "Keep

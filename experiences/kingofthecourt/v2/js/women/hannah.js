@@ -48,14 +48,14 @@ function hannahDate(d){
   const w=S.women.hannah;
   if(d.kind==='call')return [
    {learn:["lars","Her uncle Lars glares at everyone. It's how he says hello."],txt:"Uncle Lars opens the door, looks at you for a very long time, and says one word in Swedish. Behind him, Hannah says, “He says welcome.” She is lying.",opts:[
-     {t:'Shake his hand, hard.',f:1,r:"He squeezes back harder. It becomes a contest. He seems pleased."},
-     {line:'what_did_he_really_say',t:'“What did he really say?”',f:-1,r:"Hannah snorts. “He said ‘skinny.’”"},
-     {t:'Smile and wait.',f:1,r:"He grunts and stands aside."},
-     {t:'Greet him in Swedish.',req:()=>hasNote(w,'swedish1'),chk:['acu',11],f:1.5,r:"His eyebrows go up. He says something to Hannah. She goes pink."}]},
+     {t:'Shake his hand, hard.',fam:'shake_his_hand_hard',r:"He squeezes back harder. It becomes a contest. He seems pleased."},
+     {line:'what_did_he_really_say',t:'“What did he really say?”',fam:'what_did_he_really_say',r:"Hannah snorts. “He said ‘skinny.’”"},
+     {t:'Smile and wait.',fam:'smile_and_wait',r:"He grunts and stands aside."},
+     {t:'Greet him in Swedish.',req:()=>hasNote(w,'swedish1'),chk:['acu',11],fam:'greet_him_in_swedish',r:"His eyebrows go up. He says something to Hannah. She goes pink."}]},
    {learn:["fika","“Fika”: coffee and something sweet, with company. In her house it's close to sacred."],txt:"She sets out coffee and cardamom buns with great ceremony. “Fika,” she says, as if that explains everything.",opts:[
      {line:'whats_fika',t:'“What’s fika?”',r:"A long, serious explanation. It is clearly very important."},
-     {line:'eat_three_buns_without_stopping',t:'Eat three buns without stopping.',f:1,r:"Lars watches you eat with something approaching respect."},
-     {line:'refuse_politely_youre_not_hungry',t:'Refuse politely. You’re not hungry.',f:-1,r:"The room goes cold. Lars says something. Hannah doesn't translate."},
+     {line:'eat_three_buns_without_stopping',t:'Eat three buns without stopping.',fam:'eat_three_buns_without_stopping',r:"Lars watches you eat with something approaching respect."},
+     {line:'refuse_politely_youre_not_hungry',t:'Refuse politely. You’re not hungry.',fam:'refuse_politely_youre_not_hungry',r:"The room goes cold. Lars says something. Hannah doesn't translate."},
      {line:'ask_her_the_swedish_word',t:'Ask her the Swedish word for delicious.',chk:['cha',11],note:['gott','“Gott” means good, delicious. Lars nearly smiled when I said it.'],r:"“Gott.” You say it. Lars makes a noise that might be a laugh."}]},
    {learn:["cowboys","Wildly romantic about the American West, despite being sensible about everything else."],txt:"Lars leaves the room. Hannah leans in. “Tell me true. Have you seen a real cowboy?”",opts:[
      {line:'tell_her_a_tall_tale',t:'Tell her a tall tale about a cowboy you once met.',chk:['hum',12],r:"She hangs on every word and doesn't believe half of it. She loves it anyway."},

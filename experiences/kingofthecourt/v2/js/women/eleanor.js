@@ -54,24 +54,24 @@ function eleanorDate(d){
   const w=S.women.eleanor;
   if(d.kind==='call')return [
    {learn:["parlor","Her mother judges callers by their clothes and their prospects."],txt:"Mrs. Price receives you in a parlor so full of furniture you can barely move. Her eyes go straight to your suit.",opts:[
-     {t:'Compliment the room, carefully.',chk:['cha',11],f:1,r:"Mrs. Price warms, as far as she can."},
+     {t:'Compliment the room, carefully.',chk:['cha',11],fam:'compliment_the_room_carefully',r:"Mrs. Price warms, as far as she can."},
      {line:'talk_honestly_about_your_work',t:'Talk honestly about your work.',f:S.hired.dock||S.hired.bartend?-1:0,r:"Mrs. Price's smile becomes very fixed."},
-     {t:'Mention your savings at the bank.',req:()=>S.bank>=20,f:1,r:"“How prudent,” Mrs. Price says, meaning it."},
-     {t:'Ask after her health.',f:1,r:"Forty minutes on her nerves follow."}]},
+     {t:'Mention your savings at the bank.',needs:{banked:20},fam:'mention_your_savings_at_the',r:"“How prudent,” Mrs. Price says, meaning it."},
+     {t:'Ask after her health.',fam:'ask_after_her_health',r:"Forty minutes on her nerves follow."}]},
    {learn:["walter","Walter Price measures men by their bank accounts."],txt:"Walter Price arrives, still in his coat. “And what is it you do, young man?” He says 'young man' the way other men say 'pickpocket.'",opts:[
-     {t:`Tell him plainly. You have ${fmt(worth())} to your name.`,f:worth()>=50?1.5:worth()>=20?0:-1,r:worth()>=50?"He grunts. “Not nothing.”":"He doesn't bother to hide his opinion."},
-     {t:'Talk shop: wholesale prices, freight rates, the spring trade.',chk:['acu',12],f:1.5,r:"He sits down. You've found the only thing he loves."},
-     {t:'“I mean to rise, sir.”',f:0,r:"“Everyone means to.”"},
-     {line:'joke_about_it',t:'Joke about it.',f:-1,r:"Eleanor snorts. Her father does not."}]},
+     {t:`Tell him plainly. You have ${fmt(worth())} to your name.`,shows:{has_saved:50},enough:{fam:'savings_enough',r:"He grunts. “Not nothing.”"},short:{shows:{has_saved:20},enough:{fam:'savings_some',r:"He doesn't bother to hide his opinion."},short:{fam:'savings_short',r:"He doesn't bother to hide his opinion."}}},
+     {t:'Talk shop: wholesale prices, freight rates, the spring trade.',chk:['acu',12],fam:'talk_shop_wholesale_prices_freight',r:"He sits down. You've found the only thing he loves."},
+     {t:'“I mean to rise, sir.”',fam:'i_mean_to_rise_sir',r:"“Everyone means to.”"},
+     {line:'joke_about_it',t:'Joke about it.',fam:'joke_about_it',r:"Eleanor snorts. Her father does not."}]},
    {learn:["rescue","Desperate to escape her parents' parlor."],txt:"Behind her father's back, Eleanor catches your eye and mouths: <i>save me</i>.",opts:[
      {line:'invent_a_reason_for_a',t:'Invent a reason for a turn around the garden.',chk:['cha',12],r:"Thirty glorious minutes among the rosebushes. She talks the whole time."},
-     {line:'stay_perfectly_polite',t:'Stay perfectly polite.',f:1,r:"She sighs, very quietly."},
+     {line:'stay_perfectly_polite',t:'Stay perfectly polite.',fam:'stay_perfectly_polite',r:"She sighs, very quietly."},
      {line:'wink_at_her',t:'Wink at her.',r:"Her mother sees. So does she. Only one of them is pleased."},
      {line:'pretend_not_to_see',t:'Pretend not to see.',r:"She looks away, disappointed."}]},
    giftStage('eleanor'),partStage('eleanor')];
   return [
    {learn:["bold","Bets big and laughs when she loses."],txt:"Washington Park on race day: silk colors, dust, ten thousand people shouting. Eleanor grips your arm. “Who do we back?”",opts:[
-     {line:'back_the_long_shot_with',t:'Back the long shot, with a dollar of yours.',chk:['ner',12],req:()=>S.money>=1,tags:['lasting'],fx:()=>{S.money-=1;if(rnd()<.35){S.money+=4;toast('The long shot came in! You won $4.')}},r:"You both scream yourselves hoarse."},
+     {line:'back_the_long_shot_with',t:'Back the long shot, with a dollar of yours.',chk:['ner',12],needs:{money:1},tags:['lasting'],fx:()=>{if(rnd()<.35){S.money+=4;toast('The long shot came in! You won $4.')}},r:"You both scream yourselves hoarse."},
      {line:'back_the_favorite_safely',t:'Back the favorite, safely.',r:"“Coward,” she says fondly."},
      {line:'refuse_to_bet',t:'Refuse to bet.',r:"“Then why did you come?”"},
      {line:'let_her_pick_the_horse',t:'Let her pick the horse.',r:"Her horse comes in last. She's thrilled anyway."}]},

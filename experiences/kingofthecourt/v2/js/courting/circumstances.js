@@ -1,18 +1,14 @@
-/* CIRCUMSTANCE CHECKS, run when a date starts: can you go through with it as you are?
-   Each returns the name of the failure (a row in OUTCOMES) or nothing. The row's `next`
-   says which step below follows. The first failure is the one that counts. */
-const CIRCUMSTANCES=[
- d=>S.clean<50&&'date_circumstance_check_fail_ungroomed',
- d=>d.kind==='out'&&S.money<datePrice(d)&&'date_circumstance_check_fail_insufficientfunds'
-];
+/* What a date needs, checked when it starts (see systems/circumstances.js). A failure is a
+   named row in OUTCOMES, like date_circumstance_check_fail_ungroomed; the row's next says
+   which step below follows. The first failure is the one that counts. */
 const datePrice=d=>d.kind==='out'&&VENUES[d.venue]?vcost(d.venue):0;
-const failedCircumstance=d=>CIRCUMSTANCES.map(c=>c(d)).find(Boolean);
+const dateNeeds=d=>({clean:50,money:datePrice(d)});
 
 /* What follows a failure. go(start) carries on with the date; not calling it ends the date. */
 const AFTER_FAIL={
  /* You put in what you have and ask her for the rest. She's polite about it. */
  ask_her_to_pay(d,start,go){
-  const id=d.who,w=S.women[id],c=datePrice(d),have=S.money;S.money=0;
+  const id=d.who,w=S.women[id],c=datePrice(d),have=lose(c);
   addNote(w,'broke'+S.day,`I couldn't pay for ${VENUES[d.venue].l}. I had to ask her to cover it. Mortifying.`);
   runScene(id,[{txt:`You call for ${WOMEN[id].first} ${CALL_FOR[id]}. The two of you need ${fmt(c)}, and you have ${have>0?fmt(have):'nothing'}. You'll have to ask her to cover ${have>0?'the difference':'it'}.`,opts:[
     {t:'“I don’t have enough. Sorry.”',line:'short_sorry',r:'“No worries,” she says.'},

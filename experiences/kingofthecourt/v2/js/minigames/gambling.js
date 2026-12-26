@@ -2,7 +2,7 @@
    Gambling builds Nerve and can become a habit. */
 function gambleMenu(){
   choose('The back tables','Three games running tonight.',[
-    {t:'Faro',f:mgFaro},{t:'Chuck-a-luck',f:mgChuck},{t:'Draw poker',f:mgPoker},{t:'Not tonight',f:()=>openLoc('saloon')}]);
+    {t:'Faro',f:mgFaro},{t:'Chuck-a-luck',f:mgChuck},{t:'Draw poker',needs:ITEMS.poker_hand,f:mgPoker},{t:'Not tonight',f:()=>openLoc('saloon')}]);
 }
 function gambled(net){
   S.gamN++;gain('ner',TUNING.gambling.nerveGain);

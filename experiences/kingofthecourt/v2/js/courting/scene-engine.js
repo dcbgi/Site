@@ -6,8 +6,13 @@ function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()
      lasting: changes the story, your money, or where things stand between you, beyond
               what she feels about the line. The game never picks one for you.
      passing: does something small that doesn't outlive the moment.
-   Every choice with an effect (fx) carries lasting or passing. What she thinks of a
-   choice isn't here: line is its id, looked up in her own table (FEELINGS). */
+   Every choice with an effect (fx) or a price (needs) carries lasting or passing. What she thinks of a
+   choice isn't here: line is its id, looked up in her own table (FEELINGS);
+   fam is the same for her family (FAMILIES).
+   A choice can depend on how things stand (kinds of need are in NEEDS):
+     needs: only offered if you meet them; choosing it pays whatever they cost
+     shows: something about you comes out, like your savings. enough or short says how it goes. */
+const shown=o=>{while(o.shows)o={...o,shows:null,...(can(o.shows)?o.enough:o.short)};return o};
 const hasTag=(o,t)=>(o.tags||[]).includes(t);
 /* start: what she already felt before a word was said (you couldn't pay, say).
    quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
@@ -21,7 +26,7 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
   };
   let cur=null;
   const show=st=>{cur=st;
-    const opts=(st.opts||[]).filter(o=>!o.req||o.req());
+    const opts=(st.opts||[]).filter(o=>(!o.req||o.req())&&can(o.needs));
     const pen=Math.max(0,age()-25);
     openOv(`<div class="scene">${portrait(id)}<div><p class="muted">${w.named?WOMEN[id].name:"A stranger"}</p><p class="say">${st.txt}</p></div></div>
       <div class="opts">${opts.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join('')}</div>${i<stages.length-1?'<div class="row"><button id="leave" class="quiet">Say goodbye and go</button></div>':''}`);
@@ -29,22 +34,21 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
     if($('#leave'))$('#leave').onclick=()=>finish(true);
     $('#ovc').querySelectorAll('[data-j]').forEach(el=>el.onclick=()=>pick(opts,+el.dataset.j,pen,el));
   };
-  const apply=o=>{w.fam=Math.max(0,Math.min(10,w.fam+land(o.f||0)));if(o.note)addNote(w,o.note[0],o.note[1],!remembers());if(o.fx)o.fx(w)};
+  const apply=o=>{payFor(o.needs);favor(id,familyFeels(id,o));if(o.note)addNote(w,o.note[0],o.note[1],!remembers());if(o.fx)o.fx(w)};
   const pick=(opts,j,pen,el)=>{
     if($('#leave'))$('#leave').disabled=true;   // no leaving while an answer is being settled
     const o=opts[j];let use=o,ok=true,picked=null;
     if(o.chk){
-      const [k,dc]=o.chk;
-      ok=check(k,dc+pen,{nerve:true,adv:!!(o.adv&&hasNote(w,o.adv)),dice:k==='hum'?DICE.joke:[]});
-      if(ok)gain(k,TUNING.skills.checkSuccessGain);
-      else if(o.fail)use=o.fail;   // its own way of going wrong
-      else{
+      const [k,dc]=o.chk,c=skillCheck(k,dc+pen,{nerve:true,adv:!!(o.adv&&hasNote(w,o.adv)),dice:k==='hum'?DICE.joke:[]});
+      ok=c.pass;
+      follow(c,{pass:()=>gain(k,TUNING.skills.checkSuccessGain),fail:()=>{
+        if(o.fail){use=o.fail;return}   // its own way of going wrong
         /* Never pick a choice tagged lasting. */
         const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!hasTag(x,'lasting'));
-        const c=littleFeeling(id,pool);
-        use=c||{line:'froze',r:'You freeze, and the moment passes awkwardly.'};
-        if(c)picked=$('#ovc').querySelector(`[data-j="${opts.indexOf(c)}"]`);
-      }
+        const other=littleFeeling(id,pool);
+        use=other||{line:'froze',r:'You freeze, and the moment passes awkwardly.'};
+        if(other)picked=$('#ovc').querySelector(`[data-j="${opts.indexOf(other)}"]`);
+      }});
     }
     if(!o.chk){respond(use,'');return}
     const plain=x=>(x.t||'nothing').replace(/<[^>]+>/g,'');
@@ -52,6 +56,7 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
     reveal(el,ok,picked,()=>respond(use,ok||!picked?'':`<p class="muted">${/^“/.test(plain(use))?'Before you can think, you find yourself saying:':'Before you can think, you do this instead:'}</p><p><b>${(use.t||'…').replace(/<[^>]+>/g,'')}</b></p>`));
   };
   const respond=(use,html)=>{
+    use=shown(use);
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
     const r=typeof use.r==='function'?use.r(w):use.r;
     const felt=answered(id,use);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
@@ -74,6 +79,6 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
 /* A check failed, so the game speaks for you: one of the lines she'd care least about. */
 function littleFeeling(id,pool){
   if(!pool.length)return null;
-  const size=x=>feelingSize(feelingAbout(id,x)),least=Math.min(...pool.map(size)),l=pool.filter(x=>size(x)===least);
+  const size=x=>feelingSize(feelingAbout(id,x))+Math.abs(familyFeels(id,shown(x))),least=Math.min(...pool.map(size)),l=pool.filter(x=>size(x)===least);
   return l[Math.floor(rnd()*l.length)];
 }

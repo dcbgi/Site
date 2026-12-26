@@ -49,9 +49,9 @@ function maggieDate(d){
   if(d.kind==='call')return [
    {learn:["mam","Lives with her mother, Mrs. Keane, who watches every man like a hawk."],txt:"Her mother, Mrs. Keane, opens the door, takes one look at you, and shouts over her shoulder: “Margaret! Another one!”",opts:[
      {line:'another_one',t:'“Another one?”',r:"From inside: “Ignore her!”"},
-     {t:'Charm her mother.',chk:['cha',11],f:1,r:"Mrs. Keane softens by one degree, which for her is enormous."},
-     {t:'A formal bow.',f:1,r:"“Hm. Manners.” She lets you in."},
-     {t:'Wipe your boots very thoroughly first.',f:1,r:"Mrs. Keane watches this with approval."}]},
+     {t:'Charm her mother.',chk:['cha',11],fam:'charm_her_mother',r:"Mrs. Keane softens by one degree, which for her is enormous."},
+     {t:'A formal bow.',fam:'a_formal_bow',r:"“Hm. Manners.” She lets you in."},
+     {t:'Wipe your boots very thoroughly first.',fam:'wipe_your_boots_very_thoroughly',r:"Mrs. Keane watches this with approval."}]},
    {learn:["tommyrocks","Tommy collects rocks and judges men by whether they'll look at his rocks."],txt:"Tommy, aged four, marches up and holds out a fistful of rocks. “These are mine.”",opts:[
      {line:'examine_each_rock_seriously',t:'Examine each rock seriously.',r:"Tommy explains every rock. Maggie leans in the doorway, watching, very quiet."},
      {line:'pat_his_head_and_turn',t:'Pat his head and turn back to Maggie.',r:"Maggie notices. She notices everything about how men treat Tommy."},
@@ -71,7 +71,7 @@ function maggieDate(d){
      {line:'leave_early',t:'Leave early.',r:"She doesn't come with you."}]},
    ()=>hasNote(w,'debts')&&!S.flags.shea?{txt:"Shea is back, at the edge of the floor, smiling at Maggie like a man owed money.",opts:[
      {line:'walk_over_and_tell_him',t:'Walk over and tell him to leave her alone.',chk:['ner',13],tags:['lasting'],fx:()=>{S.flags.shea=1},r:"He leaves. Maggie is very quiet for the rest of the night, and doesn't let go of your hand."},
-     {line:'offer_to_pay_something_toward',t:'Offer to pay something toward the debt.',req:()=>S.money>=5,tags:['lasting'],fx:()=>{S.money-=5;S.flags.shea=1},r:"Five dollars buys a month of peace. Maggie is furious with you. And grateful. Mostly furious."},
+     {line:'offer_to_pay_something_toward',t:'Offer to pay something toward the debt.',needs:{money:5},tags:['lasting'],fx:()=>{S.flags.shea=1},r:"Five dollars buys a month of peace. Maggie is furious with you. And grateful. Mostly furious."},
      {line:'take_her_out_the_back',t:'Take her out the back way.',r:"“My hero,” she says, only half joking."},
      {line:'ignore_him',t:'Ignore him.',r:"She dances the rest of the night stiffly."}]}:pickTopic('maggie',M_TOPICS),
    giftStage('maggie'),()=>heartScene('maggie'),partStage('maggie')];

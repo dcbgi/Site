@@ -48,15 +48,15 @@ function isabelDate(d){
   const w=S.women.isabel;
   if(d.kind==='call')return [
    {learn:["silas","Her father, the grain baron Silas Crane, is rude to everyone and fond of no one but her."],txt:"Silas Crane, the grain baron, does not look up from his newspaper. “Another one,” he says. “Speak.”",opts:[
-     {t:`Tell him your worth: ${fmt(worth())}.`,f:worth()>=100?1.5:-1,r:worth()>=100?"He lowers the paper an inch.":"He raises it again."},
-     {t:'Talk wheat futures with him.',chk:['acu',12],f:1.5,r:"He folds the newspaper. That's never happened, Isabel tells you later."},
-     {line:'im_here_for_isabel_sir',t:'“I’m here for Isabel, sir, not for you.”',chk:['ner',12],f:1,r:"A grunt that might be a laugh."},
+     {t:`Tell him your worth: ${fmt(worth())}.`,shows:{has_saved:100},enough:{fam:'savings_enough',r:"He lowers the paper an inch."},short:{fam:'savings_short',r:"He raises it again."}},
+     {t:'Talk wheat futures with him.',chk:['acu',12],fam:'talk_wheat_futures_with_him',r:"He folds the newspaper. That's never happened, Isabel tells you later."},
+     {line:'im_here_for_isabel_sir',t:'“I’m here for Isabel, sir, not for you.”',chk:['ner',12],fam:'im_here_for_isabel_sir',r:"A grunt that might be a laugh."},
      {line:'stammer',t:'Stammer.',r:"“Next,” says Silas Crane."}]},
    {learn:["fourwords","Says almost nothing in her parents' parlor. Her mother kicks her under the table."],txt:"Isabel has said four words since you arrived. Her mother keeps kicking her under the table.",opts:[
      {line:'ask_isabel_about_ezekiel',t:'Ask Isabel about Ezekiel.',r:"She talks for two full minutes. Her mother looks stunned."},
      {line:'carry_the_whole_conversation_yourself',t:'Carry the whole conversation yourself.',r:"She looks grateful, and slightly worn out by you."},
      {line:'draw_her_mother_off_so',t:'Draw her mother off so Isabel can breathe.',chk:['cha',11],r:"Isabel slips out of the room. Later, a note: “Thank you.”"},
-     {line:'ignore_isabel_and_charm_her',t:'Ignore Isabel and charm her mother.',f:1,r:"Her mother is charmed. Isabel stares at the wall."}]},
+     {line:'ignore_isabel_and_charm_her',t:'Ignore Isabel and charm her mother.',fam:'ignore_isabel_and_charm_her',r:"Her mother is charmed. Isabel stares at the wall."}]},
    giftStage('isabel'),partStage('isabel')];
   return [
    {learn:["ride","Brought a second horse for me. It was very large."],txt:"She has brought a second horse for you. It's very large, and it's looking at you the way Silas Crane does.",opts:[

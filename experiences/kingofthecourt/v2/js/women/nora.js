@@ -14,7 +14,7 @@ function noraMeet(){
    {txt:"“Can I help you, sir? Gloves? We've a kid leather that would make you look like a railroad baron.”",opts:[
      {line:'railroad_baron',t:'“Do I look like a railroad baron?”',r:"“Not yet.” A dimple."},
      {line:'only_looking',t:'“I’m only looking.”',r:"“Everyone's only looking.”"},
-     {line:'take_a_pair',t:'“I’ll take a pair.” ($2.50)',req:()=>S.money>=2.5,tags:['lasting'],fx:()=>{S.money-=2.5},note:['spend','Lit up when I bought the expensive gloves.'],r:"She lights up and wraps them like a present."},
+     {line:'take_a_pair',t:'“I’ll take a pair.” ($2.50)',needs:{money:2.5},tags:['lasting'],note:['spend','Lit up when I bought the expensive gloves.'],r:"She lights up and wraps them like a present."},
      {line:'what_part',t:'“What part of town are you from?”',note:['touchy','Touchy about where she comes from.'],r:"Her smile tightens. “The part that sells gloves.”"}]},
    {txt:"The floorwalker is drifting your way. She lowers her voice. “Quick, then. Anything else?”",opts:[
      {t:'“Would you let me take you to a show?”',tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“Saturday. Vaudeville. And I like a box seat, if you're asking.”":hasNote(w,'spend')?"“One pair of gloves doesn't buy you an evening,” she teases, and turns to the next customer.":"“Buy something first,” she teases, and turns to the next customer."},
@@ -56,7 +56,7 @@ const N_TOPICS=[
    {line:'carry_boxes',t:'Carry a stack of boxes to the wrapping desk for her.',chk:['mig',10],r:"“My hero,” she says, mostly joking."},
    {line:'come_back',t:'“I’ll come back when it’s quieter.”',r:"She mouths <i>thank you</i> over a customer's shoulder."},
    {line:'keep_chatting',t:'Keep chatting anyway.',r:"The floorwalker glares. So does Nora."},
-   {line:'buy_small',t:'Buy something small to help her sales count.',req:()=>S.money>=.5,tags:['lasting'],fx:()=>{S.money-=.5},r:"She rings it up with a wink. “Every sale counts.”"}]},
+   {line:'buy_small',t:'Buy something small to help her sales count.',needs:{money:.5},tags:['lasting'],r:"She rings it up with a wink. “Every sale counts.”"}]},
  {out:1,learn:["society", "Reads the society pages every day. Knows every rich family in Chicago."],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
    {line:'tell_me',t:'“Tell me.”',note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"She does, in thrilling detail, down to the color of the punch."},
    {line:'detail_missed',t:'Mention a detail she missed.',chk:['acu',11],note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"“No! The SECOND daughter?” She grabs your sleeve."},
@@ -143,7 +143,7 @@ const NORA_THERE={
   {learn:["boxes","Knows who owns every box at the opera."],txt:"Nora has forgotten the stage. She is reading the boxes from left to right like a page. “Palmers. Fields. Ashfords. That one's empty. Who leaves a box EMPTY?”",opts:[
     {line:'our_box',t:'“They’re keeping it for us.”',r:"She doesn't laugh. She looks at the empty box for a long time, and then at you."},
     {line:'who_sits',t:'“Which one would you take?”',r:"“Third from the left. You can see everybody, and everybody can see you.” She's clearly thought about it before."},
-    {line:'opera_glass',t:'Hand her the opera glasses you rented.',req:()=>S.money>=.1,tags:['lasting'],fx:()=>{S.money=Math.round((S.money-.1)*100)/100},r:"“Oh,” she breathes, and you don't get them back all night."},
+    {line:'opera_glass',t:'Hand her the opera glasses you rented.',needs:{money:.1},tags:['lasting'],r:"“Oh,” she breathes, and you don't get them back all night."},
     {line:'watch_stage',t:'“The opera’s that way.”',r:"“I know where it is,” she says, and faces front."}]},
   {learn:["crying","Cries at the opera, and will deny it."],txt:"The soprano dies, at length. When the lamps come up, Nora's face is wet and she is furious about it.",opts:[
     {line:'handkerchief',t:'Pass her your handkerchief without looking.',r:"She takes it without looking either. “There's something in the air up here,” she says."},

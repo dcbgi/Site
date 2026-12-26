@@ -6,9 +6,9 @@ const wouldLike=(id,g)=>['loved','liked'].includes(howSheFinds(id,'gifts',g));
 
 /* One option for each gift you're carrying. */
 function giftOption(id,g){
-  const w=S.women[id],t=`Give her ${lc(GIFTS[g].n)}.`,take=()=>{S.inv[g]--;(w.given=w.given||{})[g]=S.day};
+  const w=S.women[id],t=`Give her ${lc(GIFTS[g].n)}.`,take=()=>{(w.given=w.given||{})[g]=S.day};
   const how=gave(id,g)?'repeat':howSheFinds(id,'gifts',g);
-  return {t,mood:feelingSum(OUTCOMES['gift_'+how]),tags:['lasting'],fx:()=>{take();outcome(id,'gift_'+how);if(how!=='repeat')addNote(w,'gift_'+g,giftNote(how,g))},
+  return {t,needs:{item:g},mood:feelingSum(OUTCOMES['gift_'+how]),tags:['lasting'],fx:()=>{take();outcome(id,'gift_'+how);if(how!=='repeat')addNote(w,'gift_'+g,giftNote(how,g))},
     r:FEELINGS[id].thanks[how==='repeat'?'again':g]};
 }
 const giftNote=(how,g)=>`${{loved:'Would love',liked:'Would like',hated:'Has no use for'}[how]} ${lc(GIFTS[g].n)}.`;

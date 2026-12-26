@@ -80,18 +80,18 @@ function gretaCall(){
   const w=S.women.greta;
   return [
    {learn:["family", "Lives above the bakery with her father Heinrich and brothers Fritz and Karl. No mother at home."],txt:"Sunday afternoon, the Hoffmann home above the bakery. Fritz opens the door, still chewing. “Greta's busy. Who're you?”",opts:[
-     {t:'“I’ve come to call on your sister, if your father permits.”',f:1,r:"Fritz rolls his eyes and yells up the stairs. Somewhere above, Greta snorts."},
+     {t:'“I’ve come to call on your sister, if your father permits.”',fam:'ive_come_to_call_on',r:"Fritz rolls his eyes and yells up the stairs. Somewhere above, Greta snorts."},
      {line:'busy_then_ill_wait_ive',t:'“Busy? Then I’ll wait. I’ve got all afternoon.”',r:"“Suit yourself.” He leaves the door open. From upstairs: “He's stubborn, Papa.”"},
      {line:'you_must_be_fritz_she',t:'“You must be Fritz. She says you’re the troublemaker.”',chk:['cha',11],r:"Fritz grins, delighted with his reputation. “GRETA! Your fellow's here!”"},
-     {line:'step_past_him_and_call',t:'Step past him and call up the stairs for Greta.',chk:['ner',13],f:-1,r:"Greta appears on the landing, hands on hips — and bursts out laughing. In the parlor, a chair creaks."}]},
+     {line:'step_past_him_and_call',t:'Step past him and call up the stairs for Greta.',chk:['ner',13],fam:'step_past_him_and_call',r:"Greta appears on the landing, hands on hips — and bursts out laughing. In the parlor, a chair creaks."}]},
    ()=>({learn:["heinrich", "Her father Heinrich judges a man by his work and his hands."],txt:"In the parlor, Heinrich Hoffmann doesn't stand. He looks at your hands first, then your face. “What is your work?”",opts:[
-     {t:'“I load freight at the river docks.”',req:()=>S.jobs.dock>0,f:1,r:"“Hard work. Honest.” He nods once."},
-     {t:'“I’m at the forge, up the street.”',req:()=>S.jobs.smithy>0,f:1.5,r:"“A trade! Good.” He almost smiles."},
-     {t:'“I trade on the Board of Trade.”',req:()=>S.jobs.trade>0,f:-1,r:"“Speculation.” He says it the way other men say 'cholera.'"},
+     {t:'“I load freight at the river docks.”',req:()=>S.jobs.dock>0,fam:'i_load_freight_at_the',r:"“Hard work. Honest.” He nods once."},
+     {t:'“I’m at the forge, up the street.”',req:()=>S.jobs.smithy>0,fam:'im_at_the_forge_up',r:"“A trade! Good.” He almost smiles."},
+     {t:'“I trade on the Board of Trade.”',req:()=>S.jobs.trade>0,fam:'i_trade_on_the_board',r:"“Speculation.” He says it the way other men say 'cholera.'"},
      {line:'im_in_shipping',t:'“I’m in shipping.”',req:()=>S.jobs.dock>0,r:"From the doorway, Greta: “Shipping. He carries crates, Papa.” Her eyebrow is very high."},
-     {line:'whatever_pays_honestly_until_i',t:'“Whatever pays honestly, until I find better.”',f:1,r:"“Hm. Better than most.”"},
-     {t:'“I’m working on investments. I’ll be rich inside five years.”',f:-1,r:"Heinrich grunts the way a man grunts at bad weather."},
-     {t:'Ask about the brick oven downstairs — it looks German-built.',chk:['acu',12],f:1.5,r:"For the first time, he leans forward. Twenty minutes on ovens follow. Greta looks astonished."}]}),
+     {line:'whatever_pays_honestly_until_i',t:'“Whatever pays honestly, until I find better.”',fam:'whatever_pays_honestly_until_i',r:"“Hm. Better than most.”"},
+     {t:'“I’m working on investments. I’ll be rich inside five years.”',fam:'im_working_on_investments_ill',r:"Heinrich grunts the way a man grunts at bad weather."},
+     {t:'Ask about the brick oven downstairs — it looks German-built.',chk:['acu',12],fam:'ask_about_the_brick_oven',r:"For the first time, he leans forward. Twenty minutes on ovens follow. Greta looks astonished."}]}),
    {learn:["teases", "Teases to test you. Likes it when you tease back."],txt:"Greta comes in wiping flour from her sleeve. “You walked all the way here? I thought by now you'd at least own a horse.”",opts:[
      {line:'i_did_he_couldnt_stand',t:'“I did. He couldn’t stand the smell of burnt bread.”',r:"“Burnt!” She throws the dish towel at you. She's smiling."},
      {line:'sorry_i_know_im_not',t:'“Sorry. I know I’m not much to look at yet.”',r:"“I didn't ask for an apology.” A small frown."},
@@ -112,13 +112,13 @@ function gretaCall(){
      {line:'say_nothing_but_remember_it',t:'Say nothing, but remember it.',note:['opera','There\'s an old Lohengrin opera ticket stub tucked in her mirror.'],r:"You let it be. She doesn't notice you noticed."},
      {line:'i_didnt_take_you_for',t:'“I didn’t take you for an opera lover.”',note:['opera','Says opera is "rich people pretending to cry." But she keeps a Lohengrin ticket stub.'],r:"“I'm not. Opera is rich people pretending to cry.”"}]},
    {txt:"“So,” she says. “What do you want out of life? And don't say ‘whatever makes you happy.’”",opts:[
-     {line:'something_of_my_own_a',t:'“Something of my own. A business. A home that’s mine.”',f:1,r:"She nods slowly, like you've passed something."},
+     {line:'something_of_my_own_a',t:'“Something of my own. A business. A home that’s mine.”',fam:'something_of_my_own_a',r:"She nods slowly, like you've passed something."},
      {line:'whatever_makes_you_happy',t:'“Whatever makes you happy.”',r:"“I said don't.” She's laughing, but it counts against you."},
-     {line:'to_be_rich',t:'“To be rich.”',f:-1,r:"“Everyone wants that. What else?”"},
+     {line:'to_be_rich',t:'“To be rich.”',fam:'to_be_rich',r:"“Everyone wants that. What else?”"},
      {line:'you_first',t:'“You first.”',note:['bakery','Wants a bakery of her own. The family one goes to her brother.'],r:"“Fine. A bakery. Mine, not Fritz's.” She says it like a dare."}]},
    {txt:"Heinrich walks you down to the street. At the door he stops.",opts:[
-     {line:'thank_him_and_ask_if',t:'Thank him, and ask if you may call again.',f:1,r:"“Ja. Sunday.” A handshake like a vise."},
-     {line:'ask_if_you_may_take',t:'Ask if you may take Greta to the Turner Hall dance.',chk:['cha',12],f:1,r:"“Home by ten.” Behind him, Greta mouths: <i>finally</i>."},
+     {line:'thank_him_and_ask_if',t:'Thank him, and ask if you may call again.',fam:'thank_him_and_ask_if',r:"“Ja. Sunday.” A handshake like a vise."},
+     {line:'ask_if_you_may_take',t:'Ask if you may take Greta to the Turner Hall dance.',chk:['cha',12],fam:'ask_if_you_may_take',r:"“Home by ten.” Behind him, Greta mouths: <i>finally</i>."},
      {line:'shake_his_hand_and_go',t:'Shake his hand and go.',r:"He watches you all the way to the corner."}]}
   ];
 }

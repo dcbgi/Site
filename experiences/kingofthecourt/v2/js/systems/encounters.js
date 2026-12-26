@@ -13,7 +13,7 @@ function encPool(trig,at){
   const done=S.encDone||{};
   return ENCOUNTERS.filter(e=>e.trig===trig&&!done[e.id]
     &&(trig==='street'||trig==='date'||e.at==='any'||e.at===at)
-    &&(!e.on||!whyNot(e.on,S.day,S.blk))&&(!e.when||e.when()));
+    &&(!e.on||!whyNot(e.on,S.day,S.blk))&&(!e.when||e.when())&&can(e.needs));
 }
 
 /* Maybe run an encounter, then call next(). */
@@ -24,8 +24,8 @@ function maybeEncounter(trig,at,next){
 }
 
 function encCheck(e){
-  if(e.sk==='odd')return luck(ENC.oddsDc[e.diff]);
-  return check(e.sk,ENC.dc[e.diff],{nerve:true,dice:e.sk==='ref'?DICE.physical:e.sk==='hum'?DICE.joke:[]});
+  if(e.sk==='odd')return named('odd',luck(ENC.oddsDc[e.diff]));
+  return skillCheck(e.sk,ENC.dc[e.diff],{nerve:true,dice:e.sk==='ref'?DICE.physical:e.sk==='hum'?DICE.joke:[]});
 }
 
 function showEncounter(e,next){
@@ -33,9 +33,9 @@ function showEncounter(e,next){
   openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="say">${e.txt}</p><div class="opts"><button id="eg">${e.go}</button><button id="ea">${e.alt}</button></div>`);
   const result=(txt)=>{openOv(`<p class="say">${txt}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=next};
   $('#eg').onclick=()=>{
-    const ok=encCheck(e);
-    if(ok){if(e.rep)repAdd(e.rep);if(e.okFx)e.okFx()}else if(e.fail)e.fail();
-    reveal($('#eg'),ok,null,()=>result(ok?e.ok:e.bad));
+    const c=encCheck(e);
+    follow(c,{pass:()=>{if(e.rep)repAdd(e.rep);if(e.okFx)e.okFx()},fail:e.fail});
+    reveal($('#eg'),c.pass,null,()=>result(c.pass?e.ok:e.bad));
   };
   $('#ea').onclick=()=>{if(e.altFx)e.altFx();next()};
 }

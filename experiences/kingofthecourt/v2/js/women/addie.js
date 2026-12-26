@@ -48,15 +48,15 @@ function addieDate(d){
   const w=S.women.addie;
   if(d.kind==='call')return [
    {learn:["mothermonroe","Her mother feeds every visitor until they can't stand."],txt:"Mrs. Monroe opens the door and immediately hands you a plate.",opts:[
-     {line:'eat_everything',t:'Eat everything.',f:1,r:"Mrs. Monroe refills the plate before it's empty."},
-     {t:'Compliment the food, specifically.',chk:['cha',11],f:1.5,r:"Mrs. Monroe beams and tells you the secret is the butter."},
-     {line:'refuse_politely',t:'Refuse politely.',f:-1,r:"A terrible silence."},
-     {line:'ask_for_the_recipe',t:'Ask for the recipe.',f:1,r:"“Absolutely not,” says Mrs. Monroe, delighted."}]},
+     {line:'eat_everything',t:'Eat everything.',fam:'eat_everything',r:"Mrs. Monroe refills the plate before it's empty."},
+     {t:'Compliment the food, specifically.',chk:['cha',11],fam:'compliment_the_food_specifically',r:"Mrs. Monroe beams and tells you the secret is the butter."},
+     {line:'refuse_politely',t:'Refuse politely.',fam:'refuse_politely',r:"A terrible silence."},
+     {line:'ask_for_the_recipe',t:'Ask for the recipe.',fam:'ask_for_the_recipe',r:"“Absolutely not,” says Mrs. Monroe, delighted."}]},
    {learn:["fathertalk","Her father worries what courting me will cost her. He isn't wrong to."],txt:"Mr. Monroe, dignified in a crisp waistcoat, studies you a long while. “I'll be plain. People will make things hard for her if she's seen with you. And for you. Have you thought about that?”",opts:[
-     {t:'“I have, sir. I’m not going anywhere.”',chk:['ner',12],f:1.5,r:"He holds your gaze, then nods once."},
-     {t:'“People should mind their business.”',f:0,r:"“They won't.”"},
-     {line:'honestly_i_hadnt',t:'“Honestly? I hadn’t.”',f:1,r:"“Honest. Think on it.”"},
-     {t:'“It doesn’t matter to me.”',f:-1,r:"“It matters to her.”"}]},
+     {t:'“I have, sir. I’m not going anywhere.”',chk:['ner',12],fam:'i_have_sir_im_not',r:"He holds your gaze, then nods once."},
+     {t:'“People should mind their business.”',fam:'people_should_mind_their_business',r:"“They won't.”"},
+     {line:'honestly_i_hadnt',t:'“Honestly? I hadn’t.”',fam:'honestly_i_hadnt',r:"“Honest. Think on it.”"},
+     {t:'“It doesn’t matter to me.”',fam:'it_doesnt_matter_to_me',r:"“It matters to her.”"}]},
    {learn:["porch","Likes a debrief on the porch after anything difficult."],txt:"Addie walks you out to the porch. “So. Was that dreadful?”",opts:[
      {line:'ive_been_interrogated_by_worse',t:'“I’ve been interrogated by worse. Never fed so well during it.”',chk:['hum',12],r:"She laughs, a real one, head back."},
      {line:'your_fathers_terrifying',t:'“Your father’s terrifying.”',r:"“He's a lamb. Wait till you meet my aunt.”"},

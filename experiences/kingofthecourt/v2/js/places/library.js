@@ -13,13 +13,13 @@ const hasRead=i=>!!(S.read&&S.read[i]!=null||S.loan&&S.loan.i===i&&S.loan.done>=
 const bookLen=i=>{S.bookLen=S.bookLen||{};return S.bookLen[i]=S.bookLen[i]||LIB.sessionsMin+Math.floor(rnd()*(LIB.sessionsMax-LIB.sessionsMin+1))};
 
 onPlace('library',add=>{
-  const shut=closed('library');if(shut){add('The library is closed','',false,shut,null);return}
+  const shut=closed('library');if(shut)return add.notice('The library is closed',shut);
   if(S.loan){
     const late=Math.max(0,S.day-S.loan.due),fee=late*LIB.lateFeePerDay;
-    add(`Return ${CATALOG[S.loan.i].title}`,`${S.loan.done}/${S.loan.need} read${late?` · ${late} day${late>1?'s':''} late, ${Math.round(fee*100)}¢`:''} · no time taken`,S.money>=fee,`You need ${Math.round(fee*100)}¢ for the late fee.`,()=>{
-      S.money-=fee;const unfinished=S.loan.done<S.loan.need;S.loan=null;toast(unfinished?'Returned. Your place in it is lost.':'Returned.');openLoc('library')});
+    add(`Return ${CATALOG[S.loan.i].title}`,`${S.loan.done}/${S.loan.need} read${late?` · ${late} day${late>1?'s':''} late, ${Math.round(fee*100)}¢`:''} · no time taken`,{money:fee},()=>{
+      const unfinished=S.loan.done<S.loan.need;S.loan=null;toast(unfinished?'Returned. Your place in it is lost.':'Returned.');openLoc('library')});
   }
-  add('Browse the shelves','Free to borrow · one week',!S.loan,'You already have a book out. One at a time.',()=>libraryShelves());
+  add('Browse the shelves','Free to borrow · one week',{no_book_out:true},()=>libraryShelves());
 });
 
 /* One tab per kind of book: university books by subject, then the rest. */
@@ -43,6 +43,6 @@ function readSession(){
   }else toast(`${B.title}: ${L.done}/${L.need}.`);
   closeOv();
 }
-const readAction=add=>{if(S.loan&&S.loan.done<S.loan.need)add(`Read ${CATALOG[S.loan.i].title}`,`${S.loan.done}/${S.loan.need} · takes this part of the day`,true,'',readSession)};
+const readAction=add=>{if(S.loan&&S.loan.done<S.loan.need)add(`Read ${CATALOG[S.loan.i].title}`,`${S.loan.done}/${S.loan.need} · takes this part of the day`,{},()=>readSession())};
 onPlace('home',readAction);
 onPlace('park',readAction);

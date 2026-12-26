@@ -11,7 +11,7 @@ const hungry=()=>!S.board&&S.food<=0;
 const hpPen=()=>S.health<25?2:S.health<50?1:0;
 const dirtPen=()=>S.clean<25?2:S.clean<50?1:0;
 const rentAmt=()=>S.board?3.25:2;
-const eat=(d,cost,what)=>{S.money-=cost;S.food=Math.min(42,S.food+d);toast(`${what}. Food for ${S.food} day${S.food>1?'s':''}.`)};
+const eat=(d,what)=>{S.food=Math.min(42,S.food+d);toast(`${what}. Food for ${S.food} day${S.food>1?'s':''}.`)};
 function rnd(){let a=(S.seed+S.day*7919+(S.rc++)*104729)|0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
 const d20=()=>1+Math.floor(rnd()*20);
 function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify(S))}catch(e){}}

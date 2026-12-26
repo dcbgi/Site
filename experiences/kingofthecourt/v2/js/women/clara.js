@@ -51,9 +51,9 @@ function claraDate(d){
   const w=S.women.clara;
   if(d.kind==='call')return [
    {learn:["abernathy","Her landlady Mrs. Abernathy watches every caller. The parlor door stays open."],txt:"Mrs. Abernathy opens the door and looks you up and down like a suspicious hen. “Miss Whitfield receives callers in the front parlor. The door stays open.”",opts:[
-     {t:'“Of course, ma’am.”',f:1,r:"She sniffs, which seems to be approval."},
-     {line:'compliment_her_parlor_sincerely_and',t:'Compliment her parlor, sincerely and specifically.',chk:['cha',11],f:1,r:"Mrs. Abernathy thaws by several degrees. Behind her, Clara is trying not to laugh."},
-     {line:'is_that_really_necessary',t:'“Is that really necessary?”',f:-1,r:"“In my house, it is.”"},
+     {t:'“Of course, ma’am.”',fam:'of_course_maam',r:"She sniffs, which seems to be approval."},
+     {line:'compliment_her_parlor_sincerely_and',t:'Compliment her parlor, sincerely and specifically.',chk:['cha',11],fam:'compliment_her_parlor_sincerely_and',r:"Mrs. Abernathy thaws by several degrees. Behind her, Clara is trying not to laugh."},
+     {line:'is_that_really_necessary',t:'“Is that really necessary?”',fam:'is_that_really_necessary',r:"“In my house, it is.”"},
      {line:'tip_your_hat_and_say',t:'Tip your hat and say nothing.',r:"She lets you in. Barely."}]},
    {learn:["chess","Plays chess. Ruthlessly."],txt:"Clara has a chessboard set up by the window. “Do you play?”",opts:[
      {line:'play_to_win',t:'Play to win.',chk:['acu',12],r:"It takes her forty minutes to beat you. She looks delighted that it took that long."},

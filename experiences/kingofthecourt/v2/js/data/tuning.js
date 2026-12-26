@@ -27,8 +27,7 @@ const TUNING={
     theaterHumor:.05, theaterComicHumor:.1
   },
   rolls:{
-    die:{min:1,max:10},                // (spec) skill dice d1–d10
-    nerveLandingScale:10               // (spec) good × (1 + dN/10), bad × (1 − dN/10)
+    die:{min:1,max:10}                 // (spec) skill dice d1–d10
   },
   health:{                             // (draft) per night
     rest:6, hungry:-12, dirty:-2, cold:-12, overwork:-10, heavy:-4,
@@ -78,7 +77,7 @@ const TUNING={
   howItWent:{delighted:1, warmly:.5, pleasant:.1, cooled:-.5},     // (draft) all she felt in one conversation, added up
   heart:{looksWeight:.5},                                          // (draft) your looks count this much when she says what she likes about you
   reputation:{start:5, poor:3, good:6,  // (designer) 0–10; below poor = poor, good and up = good
-    fired:-2, seenKissing:-1, seenWithActress:-1, bribe:-.5},
+    fired:-2, seenWithActress:-1, bribe:-.5},
   favor:{start:5, cold:3, warm:6},      // (designer) her family's favor, 0–10; + first impression on the first call
   parents:{lowMoneyLove:4},             // (designer) a family that cares little about money: love for money ≤ this
   elope:{repLoss:-2}                   // (draft)

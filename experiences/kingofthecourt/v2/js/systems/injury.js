@@ -44,12 +44,11 @@ const injuredBlock=()=>S.inj>0&&!S.injMode?`You're hurt (${S.injName}). Heals in
 function injuryScreen(I,then){
   const d=`${I.days} day${I.days>1?'s':''}`;
   openOv(`<h2>Hurt on the job</h2><p class="say">You sustained a ${SEVERITY[I.sev].toLowerCase()} injury while on the job: a ${I.name}. It will fully heal in ${d}.</p>
-   <div class="opts"><button data-m="rest">Rest</button><button data-m="laud">Take pain medication</button><button data-m="suffer">Suffer through</button></div>`);
+   <div class="opts"><button data-m="rest">Rest</button><button data-m="laud" ${can(ITEMS.laudanum)?'':'disabled'}>Take pain medication (${priceOf('laudanum')})</button><button data-m="suffer">Suffer through</button></div>`);
   $('#ovc').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
     const m=b.dataset.m;
     if(m==='laud'){
-      const c=INJ.laudanumCost;if(S.money>=c){S.money-=c;S.injMode='laud';S.laudN++;if(rnd()<INJ.addictionPerDose*S.laudN&&!S.hook.laud)S.hook.laud=true;toast(`Laudanum from the apothecary. ${Math.round(c*100)}¢. The pain dulls.`)}
-      else{toast(`You can't afford laudanum (${Math.round(c*100)}¢).`);return}
+      if(!attempt(ITEMS.laudanum,{pass:()=>{S.injMode='laud';S.laudN++;if(rnd()<INJ.addictionPerDose*S.laudN&&!S.hook.laud)S.hook.laud=true;toast(`Laudanum from the apothecary. ${priceOf('laudanum')}. The pain dulls.`);return true}}))return;
     }
     if(m==='suffer')S.injMode='suffer';
     if(m==='rest')S.injMode=null;

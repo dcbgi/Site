@@ -2,6 +2,7 @@
    say, and what each costs or earns. The code only names what happened, with
    outcome(id,name); every amount is here. (All the designer's unless marked draft.)
    court / charm / funny: her view of you · rep: your reputation
+   family: her family's favor
    next: what the game does after a failed circumstance check */
 const OUTCOMES={
  date_showed_up:{court:.25},
@@ -15,6 +16,7 @@ const OUTCOMES={
  date_missed:{court:-1.5},                         // (draft)
  seen_with_another:{court:-1,rep:-1},              // (draft)
  rumor_of_another:{court:-.5},                     // (draft)
+ seen_kissing:{family:-3,rep:-1},   // (draft)
  /* Circumstance checks: the situation you turned up in, not something you said. */
  date_circumstance_check_fail_insufficientfunds:{court:-5,charm:-1,next:'ask_her_to_pay'},
  date_circumstance_check_fail_ungroomed:{court:-3,next:'date_off'}

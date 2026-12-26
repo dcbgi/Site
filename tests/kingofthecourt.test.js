@@ -63,13 +63,16 @@ test("every choice with an effect is tagged lasting or passing", () => {
     for (const m of src.matchAll(/(?<![\w.])fx:/g))
       if (!/tags:\[[^\]]*'(lasting|passing)'\],$/.test(src.slice(0, m.index))) missing.push(`${path.basename(f)}: ${src.slice(m.index, m.index + 50)}`);
   }
+  // Paying for a choice is lasting too.
+  for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting"))))
+    for (const m of code(f).matchAll(/needs:\{(?:money|savings):[^}]*\}(?!\)),?(.{0,170})/g)) if (!m[1].includes("'lasting'")) missing.push(`${path.basename(f)}: ${m[0]}`);
   expect(missing).toEqual([]);
 });
 
 test("the old scoring is gone: no points, kinds or categories written on a choice, gift or woman", () => {
   const found = [];
   for (const f of files(JS).filter((x) => !x.endsWith("words.js"))) {
-    for (const m of code(f).match(/[,{]e:|tags:\[[^\]]*'(?!lasting'|passing')\w+'|\bPREF\b|\boldS\w+|[,{]gift:\{/g) || []) found.push(`${path.basename(f)}: ${m}`);
+    for (const m of code(f).match(/[,{]e:|[,{ ]f:-?\d|\bland\(|tags:\[[^\]]*'(?!lasting'|passing')\w+'|\bPREF\b|\boldS\w+|[,{]gift:\{/g) || []) found.push(`${path.basename(f)}: ${m}`);
   }
   expect(found).toEqual([]); // what a line is worth goes in FEELINGS, everything else in OUTCOMES
 });
@@ -78,7 +81,7 @@ test("every line she reacts to has an id", () => {
   // Without one she feels nothing: only for asking, leaving, and answers meant for her family.
   const missing = [];
   for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting"))))
-    for (const m of code(f).match(/\{(?:t|line):[^{}]*?\bchk:\[[^{}]*/g) || []) if (!/[,{ ]f:|\bline:/.test(m)) missing.push(`${path.basename(f)}: ${m.slice(0, 60)}`);
+    for (const m of code(f).match(/\{(?:t|line):[^{}]*?\bchk:\[[^{}]*/g) || []) if (!/\bfam:|\bline:/.test(m)) missing.push(`${path.basename(f)}: ${m.slice(0, 60)}`);
   expect(missing).toEqual([]);
 });
 
@@ -156,6 +159,34 @@ test("no two women feel the same about a line they share", () => {
     }
   }));
   expect(same).toEqual([]);
+});
+
+describe("her family", () => {
+  const D = new Function(`${read("data", "families.js")}; return {FAMILIES, FAMILY_SIZES};`)();
+  const said = (id) => [read("women", `${id}.js`), block(read("women", "registry.js").split("Object.assign(PROP")[1], id), block(read("courting", "proposals.js"), id)]
+    .flatMap((s) => [...s.matchAll(/\bfam:'(\w+)'/g)].map((m) => m[1]));
+  test.each(Object.keys(DATA.FEELINGS))("%s's family has an opinion of every line said to them, in the allowed sizes, with a reason", (id) => {
+    expect([...new Set(said(id))].sort()).toEqual(Object.keys(D.FAMILIES[id]).sort());
+    expect(Object.entries(D.FAMILIES[id]).filter(([, [n, why]]) => !D.FAMILY_SIZES.includes(Math.abs(n)) || !why)).toEqual([]);
+  });
+});
+
+test("whether you can afford or do something is a circumstance check, never written by hand", () => {
+  const found = [];
+  for (const f of files(JS).filter((x) => !/words\.js$|systems.(money|circumstances)\.js$/.test(x)))
+    for (const m of code(f).match(/(?:S\.(?:money|bank)|worth\(\))\s*(?:[<>]=?(?! ?0\?)|-=)|S\.money\s*=(?!=)|S\.inv(?:\.\w+|\[\w+\])\s*(?:>|--)|You need (?:at least )?(?:\$\{|\$?\d)/g) || []) found.push(`${path.basename(f)}: ${m}`);
+  expect(found).toEqual([]); // list what it needs (NEEDS in systems/circumstances.js)
+});
+
+test("every need and item is one the game knows", () => {
+  const src = read("systems", "circumstances.js"), kinds = [...src.match(/const NEEDS=\{[\s\S]*?\n\};/)[0].matchAll(/^ (\w+):\s*\{fail/gm)].map((m) => m[1]);
+  const rows = [...read("data", "items.js").matchAll(/^ (\w+):\s*\{(.*)\}/gm)];
+  const all = files(JS).filter((f) => !f.endsWith("words.js")).map(code).join("\n");
+  const used = [...rows.map((r) => r[2]), ...[...all.matchAll(/\b(?:needs|shows|receive):\{([^{}]*)\}/g)].map((m) => m[1])]
+    .flatMap((r) => [...r.matchAll(/(?:^|,)(\w+):/g)].map((m) => m[1]));
+  expect(used.filter((k) => !kinds.includes(k))).toEqual([]);
+  const items = [...all.matchAll(/\bITEMS\.(\w+)|priceOf\('(\w+)'\)/g)].map((m) => m[1] || m[2]);
+  expect([...new Set(items)].sort()).toEqual(rows.map((r) => r[1]).sort());
 });
 
 test("outcomes are named, never given amounts where they happen", () => {

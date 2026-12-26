@@ -4,18 +4,15 @@
 function saloonVisit(){gain('hum',TUNING.growth.saloonVisitHumor)}
 
 onPlace('saloon',add=>{
-  const ev=!closed('saloon');
-  const why=!ev?'The pool tables are busy in the evening only.':S.money<TUNING.pool.price?`You need ${Math.round(TUNING.pool.price*100)}¢.`:'';
-  add('Play pool',`${Math.round(TUNING.pool.price*100)}¢ a rack · takes the evening`,!why,why,()=>{
-    S.money-=TUNING.pool.price;saloonVisit();gain('ref',GAIN);advance(1);toast('A few racks at the back table.');closeOv()});
+  add('Play pool',`${priceOf('pool_table')} a rack · takes the evening`,ITEMS.pool_table,()=>{
+    saloonVisit();gain('ref',GAIN);advance(1);toast('A few racks at the back table.');closeOv()});
 
-  const fw=closed('fights')||injuredBlock();
-  add('Fight in the back room','Saturday evening · bare knuckles · a purse for the winner',!fw,fw,()=>work(1,brawl));
+  add('Fight in the back room','Saturday evening · bare knuckles · a purse for the winner',{open:'fights',unhurt:true},()=>work(1,brawl));
 });
 
 function brawl(){
   saloonVisit();
-  const B=TUNING.brawl,won=check('mig',B.dc,{nerve:true,dice:[...DICE.physical,...DICE.risky]});
+  const B=TUNING.brawl,{pass:won}=skillCheck('mig',B.dc,{nerve:true,dice:[...DICE.physical,...DICE.risky]});
   const purse=won?Math.round((B.winMin+rnd()*(B.winMax-B.winMin))*100)/100:B.lose;
   S.money+=purse;S.jobs.brawl=(S.jobs.brawl||0)+1;S.lastBrawl=S.day;
   gain(won?'mig':'ref',.05);gain('sta',TUNING.growth.physicalShiftStamina);gain('ner',TUNING.growth.dangerousShiftNerve);markWorked();advance(1);

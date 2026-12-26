@@ -33,7 +33,7 @@ To change when something happens, edit its row in `WHEN`, `SHIFTS`, `WHEREABOUTS
 
 | Tag | Meaning | Needed on |
 |---|---|---|
-| `lasting` / `passing` | does its effect outlive the moment? | every choice with an effect (`fx`) |
+| `lasting` / `passing` | does its effect outlive the moment? | every choice with an effect (`fx`) or a price (`needs`) |
 
 When a choice fails, the game says the line she'd care least about, and never a `lasting` one.
 
@@ -42,12 +42,23 @@ When a choice fails, the game says the line she'd care least about, and never a 
 - *Something you say:* the choice has an id (`line:'...'`). Each woman has her own numbers for it, with a
   reason, in `v2/js/data/feelings/<her id>.js`. A line can be shared, but no two women feel the same about it.
 - *Anything else* (showing up, outings, gifts, not being able to pay): a named row in `v2/js/data/outcomes.js`.
-- *Checks on the situation* (money, being dirty) are in `courting/circumstances.js`. Each failure is a named
-  outcome, and its row says what the game does next.
+- *What her family thinks:* the same as her lines, with `fam:'...'` on the choice and a table for each family in
+  `v2/js/data/families.js`.
 - *Her own words* for the moments every woman has are in her file in `v2/js/women/`; the moments are listed
   in `courting/own-moments.js`.
 
 To add a woman or a line, fill in the same tables. The tests say what's missing.
+
+**Checks.** There are two kinds. Both give back a named result, `{pass, outcome}`, and `follow(check,{pass,fail})`
+runs what comes next.
+- *Circumstance checks* (`v2/js/systems/circumstances.js`): can you do this, as things stand? Money, opening hours,
+  shifts, being hurt, clothes. No dice. Whatever needs something lists it, like `{open:'bakery',money:.2}`, and
+  `circumstanceCheck` answers `circumstance_check_pass` or `circumstance_check_fail_insufficientfunds`. Passing pays
+  the price. Things to buy are rows in `v2/js/data/items.js`. A new kind of need is a row in `NEEDS`.
+- *Skill checks* (`skillCheck` in `v2/js/systems/rolls.js`): dice. They answer `nerve_check_pass`, `might_check_fail`.
+
+At a place, a failed circumstance check greys the action out and shows why. On a date, the failure is a row in
+`OUTCOMES`, and its `next` says what the game does. Never compare money, or take it, by hand.
 
 **Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
 (`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
@@ -71,6 +82,8 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every line has a feeling and a reason for every woman, in the allowed sizes, never the same for two | `tests/kingofthecourt.test.js` |
 | Every gift is loved, liked or hated, and can be learned | `tests/kingofthecourt.test.js` |
 | No amounts or old scoring outside the tables | `tests/kingofthecourt.test.js` |
+| Money and other needs are circumstance checks, never compared by hand; every need and item exists | `tests/kingofthecourt.test.js` |
+| Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
 | The page never scrolls | `tests/kingofthecourt.test.js` |
@@ -90,6 +103,5 @@ so. Update `CHANGELOG.md` with every change. Undecided questions go in `docs/OPE
 decided but unbuilt work goes in `docs/PROPOSALS.md`.
 
 ## 7. Still to bring up to standard
-- What her family thinks (`f:` on a choice) is still an amount written on the choice, and Nerve still changes its size.
 - Older colors written by hand, including a few whites.
 - Code comments point to `docs/SPEC.txt`, which isn't in the repo.

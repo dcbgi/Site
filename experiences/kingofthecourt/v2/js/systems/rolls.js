@@ -15,21 +15,13 @@ const DICE={risky:['odd'],steady:['acu'],physical:['ref'],joke:['hum']};
 /* Nerve is a big factor in interaction checks and risky activities
    (docs/SPEC.txt → N nerve): pass nerve:true and Nerve is added to the roll
    on top of the check's own skill (not twice when the check is Nerve). */
-function check(k,dc,{dice=[],adv=false,nerve=false}={}){
+function skillCheck(k,dc,{dice=[],adv=false,nerve=false}={}){
   const r1=d20(),r=adv?Math.max(r1,d20()):r1;
   const tot=r+sk(k)+clo(k)+(nerve&&k!=='ner'?sk('ner'):0)+dice.reduce((t,d)=>t+die(sk(d)),0);
-  return r===20||(r!==1&&tot>=dc);
+  return named(k,r===20||(r!==1&&tot>=dc));
 }
-
-/* How an answer lands, with a die sized by Nerve (dN):
-   good answer: gain × (1 + dN/10)   bad answer: loss × (1 − dN/10)
-   (a −1 answer becomes −1 + dN/10). */
-function land(v){
-  if(!v)return 0;
-  const n=die(sk('ner'));
-  const sc=TUNING.rolls.nerveLandingScale;
-  return v>0?v*(1+n/sc):v*(1-n/sc);
-}
+/* The result by name, the same shape as a circumstance check: 'nerve_check_pass', 'nerve_check_fail'. */
+const named=(k,pass)=>({pass,outcome:`${SK[k].toLowerCase()}_check_${pass?'pass':'fail'}`});
 
 /* Risky activities (trading, gambling): Nerve and an Odds die on a hidden d20.
    Used to soften a bad turn; the thresholds are drafts (docs/OPEN_DECISIONS.txt). */

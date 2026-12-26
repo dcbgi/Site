@@ -55,5 +55,5 @@ function resumeAnswer(){if(S.flags.vows)vows(S.flags.vows);else aloneNow()}
 /* Propose at any time: wherever she is and you've met her. */
 onPlace('*',(add,id)=>{
   for(const who of womanAt(id)){const w=S.women[who];if(!w.met||w.gone)continue;
-    add(`Propose to ${WOMEN[who].first}`,'Asks for her hand, here and now',true,'',()=>proposal(who))}
+    add(`Propose to ${WOMEN[who].first}`,'Asks for her hand, here and now',{},()=>proposal(who))}
 });
