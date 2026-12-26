@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: reports are sent from inside the game (merged without a pull request)
 
 - Reports: type what you didn't like and tap Send; the site creates the GitHub issue itself (`/api/bug-report.js` at the repo root), with the latest events going back up to 50,000 characters and the compressed save. The old filled-in GitHub link is gone. Download still works as a backup.
 - The log keeps about 60,000 characters and no longer cuts long screens at 400.
