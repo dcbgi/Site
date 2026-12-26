@@ -50,13 +50,6 @@ const projects = [
     demo: "experiences/bookmarks/index.html",
   },
   {
-    title: "Advent Calendar",
-    icon: "🎄",
-    desc: "Open one door a day from December 1 to 24 — pick draw, journal, write, kindness, or cozy and get that day's prompt.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    demo: "experiences/advent/index.html",
-  },
-  {
     title: "King of the Court",
     icon: "🎩",
     desc: "A courting life sim set in 1885 Chicago — work, save, and court your way through the seasons on an engraved city map.",
@@ -75,6 +68,13 @@ const projects = [
 // `moreProjects` — everything else, shown on the secondary page (more.html),
 // reached by clicking the "Personal Profile Site" tile on the main hub.
 const moreProjects = [
+  {
+    title: "2026 Advent Calendar",
+    icon: "🎄",
+    desc: "Archived: December 2026's advent calendar — 24 doors of draw, journal, write, kindness, and cozy prompts, with the My December recap.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    demo: "experiences/advent/index.html",
+  },
   {
     title: "3D Robot Arm",
     icon: "🦾",

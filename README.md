@@ -14,7 +14,7 @@ A personal portfolio website that showcases projects I've built. The entire site
    - [Book Challenge](#book-challenge-experiencesbookchallengeindexhtml--stylecss--scriptjs--firebase-configjs)
    - [Code Cracker](#code-cracker-experiencescodecrackerindexhtml--stylecss--scriptjs)
    - [How's Your Day?](#hows-your-day-experienceshowsyourdayindexhtml--stylecss--scriptjs)
-   - [Advent Calendar](#advent-calendar-experiencesadventindexhtml--stylecss--scriptjs)
+   - [2026 Advent Calendar](#2026-advent-calendar-experiencesadventindexhtml--stylecss--scriptjs)
 3. [Adding a New Project](#adding-a-new-project)
 4. [Running Locally](#running-locally)
 5. [Testing](#testing)
@@ -36,7 +36,7 @@ A personal portfolio website that showcases projects I've built. The entire site
 | `experiences/bookchallenge/` | Shared reading challenge (Firebase) — `index.html`, `style.css`, `script.js`, `firebase-config.js` |
 | `experiences/howsyourday/` | Mood-check mini-app — `index.html`, `style.css`, `script.js` |
 | `experiences/codecracker/` | Break-the-code game — `index.html`, `style.css`, `script.js` |
-| `experiences/advent/` | December advent calendar — `index.html`, `style.css`, `script.js` |
+| `experiences/advent/` | 2026 Advent Calendar (archived; linked from `more.html`) — `index.html`, `style.css`, `script.js` |
 | `experiences/kingofthecourt/` | King of the Court, an 1885 Chicago courting life sim — the game is in `v2/`; `index.html` only forwards old links there |
 | `api/bug-report.js` | Vercel function: turns a King of the Court report into a GitHub issue. Needs `GITHUB_ISSUES_TOKEN` set in Vercel |
 | `tests/projects.test.js` | Jest tests for project data schema and rendering logic |
@@ -241,7 +241,10 @@ Browser loads experiences/howsyourday/index.html
 
 ---
 
-### Advent Calendar (`experiences/advent/index.html` + `style.css` + `script.js`)
+### 2026 Advent Calendar (`experiences/advent/index.html` + `style.css` + `script.js`)
+
+Archived: listed on the More Projects page (`moreProjects` in `script.js`), not
+the main hub, and pinned to December 2026 (`ADVENT_YEAR` in its `script.js`).
 
 A one-screen advent calendar drawn as a little shop. 24 doors (Dec 1–24),
 shuffled across a 4×8 facade of mixed-size windows. No backend.
