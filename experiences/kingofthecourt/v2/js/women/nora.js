@@ -197,32 +197,26 @@ const NORA_THERE={
 };
 /* Something closer to the heart. What she's looking for, and what she's come to like about
    you, come up by themselves as you get to know her. */
-const LIKES_ME={
+HEARTS.nora={
+ looking:{learn:['lookingfor','Looking for a man who’s going somewhere, and who’d take her along instead of leaving her to wait at home.'],txt:"“The girls ask me what I'm holding out for,” Nora says. “They think it's a duke.” She turns her cuff over, where it's been mended. “It's not. I want somebody who's going somewhere. And I don't want to be waving him off. I want to be on the train.”",opts:[
+     {line:'on_the_train',t:'“I’d want you on the train.”',r:"She doesn't answer right away. “You say things,” she says at last, “and I go home and think about them.”"},
+     {line:'where_going',t:'“Where’s it going, this train?”',r:"“Up,” she says. Then, more quietly: “Somewhere Mam could put her feet on a cushion.”"},
+     {line:'drive_it',t:'“You’d be driving it by the second stop.”',chk:['hum',11],r:"“First stop,” says Nora. “I'd have had words with the engineer.”"},
+     {line:'and_love',t:'“And if you loved a man who wasn’t going anywhere?”',r:"“Then I'd have to push,” she says. She isn't entirely joking."},
+     {line:'stay_put',t:'“What’s wrong with staying put?”',r:"“You've never shared a bed with three sisters,” says Nora."}]},
  h:{note:'She likes the look of me.',txt:"“I'll tell you what it is,” Nora says out of nowhere, looking straight ahead. “I like walking in somewhere with you. People look, and then they look at me to see how I managed it.”"},
  c:{note:'She likes the way I talk to her.',txt:"“I'll tell you what it is,” Nora says out of nowhere. “You talk to me as if I were already somebody. Do you know how few people do that?”"},
- f:{note:'She likes that I make her laugh.',txt:"“I'll tell you what it is,” Nora says out of nowhere. “I was laughing at something you said on Tuesday, with a customer standing right there. I had to pretend it was a cough.”"}
+ f:{note:'She likes that I make her laugh.',txt:"“I'll tell you what it is,” Nora says out of nowhere. “I was laughing at something you said on Tuesday, with a customer standing right there. I had to pretend it was a cough.”"},
+ answers:{more:"“That's all you're getting,” she says. “I've my pride.”",back:"You tell her. It takes until the next corner. She doesn't interrupt once, which is not like her.",head:"“Now?” says Nora.",shrug:"“It isn't nothing. I just said it out loud.”"}
 };
-/* Which of the three is winning her over most. */
-const wonOverBy=id=>{const W=TRAITS[id].w,w=S.women[id],v={h:W.h*handsome(id)*.5,c:W.c*w.charm,f:W.f*w.funny};return Object.keys(v).sort((a,b)=>v[b]-v[a])[0]};
 function noraHeart(v){
-  const w=S.women.nora,by=wonOverBy('nora'),me=LIKES_ME[by];
+  const w=S.women.nora;
   if(!hasNote(w,'family'))return {txt:"“Mam's taking in laundry again,” she says, then catches herself. “Never mind. That's nothing.”",opts:[
      {line:'your_family',t:'“Tell me about your family.”',note:['family','Irish family in Bridgeport, eight in three rooms. She sends half her wages home and is ashamed of it.'],r:"Slowly, it comes out: Bridgeport, eight in three rooms, half her wages sent home. She watches your face the whole time."},
      {line:'not_spoil',t:v.eve?'“Let’s not spoil the evening.”':'“Let’s not spoil the day.”',r:"“No. Let's not.” She's quieter after."},
      {line:'never_guess',t:'“You’d never guess it to look at you.”',r:"She hears the pity in it. Her chin comes up. “Wouldn't you.”"},
      {line:'grew_up_less',t:'“I grew up with less.”',r:"She studies you. “Truly?” Something in her shoulders lets go."}]};
-  if(w.dates>1&&likes(w,'level6')&&!hasNote(w,'likesme_'+by))return {learn:['likesme_'+by,me.note],txt:me.txt,opts:[
-     {line:'tell_more_me',t:'“Go on. I’m listening.”',r:"“That's all you're getting,” she says. “I've my pride.”"},
-     {line:'like_you_back',t:'“Do you want to know what I like about you?”',chk:['cha',10],r:"You tell her. It takes until the next corner. She doesn't interrupt once, which is not like her."},
-     {line:'big_head',t:'“I’ll be impossible to live with now.”',chk:['hum',11],r:"“Now?” says Nora."},
-     {line:'shrug_off',t:'“It’s nothing.”',r:"“It isn't nothing. I just said it out loud.”"}]};
-  if(!hasNote(w,'lookingfor'))return {learn:['lookingfor','Looking for a man who’s going somewhere, and who’d take her along instead of leaving her to wait at home.'],txt:"“The girls ask me what I'm holding out for,” Nora says. “They think it's a duke.” She turns her cuff over, where it's been mended. “It's not. I want somebody who's going somewhere. And I don't want to be waving him off. I want to be on the train.”",opts:[
-     {line:'on_the_train',t:'“I’d want you on the train.”',r:"She doesn't answer right away. “You say things,” she says at last, “and I go home and think about them.”"},
-     {line:'where_going',t:'“Where’s it going, this train?”',r:"“Up,” she says. Then, more quietly: “Somewhere Mam could put her feet on a cushion.”"},
-     {line:'drive_it',t:'“You’d be driving it by the second stop.”',chk:['hum',11],r:"“First stop,” says Nora. “I'd have had words with the engineer.”"},
-     {line:'and_love',t:'“And if you loved a man who wasn’t going anywhere?”',r:"“Then I'd have to push,” she says. She isn't entirely joking."},
-     {line:'stay_put',t:'“What’s wrong with staying put?”',r:"“You've never shared a bed with three sisters,” says Nora."}]};
-  return pickTopic('nora',[{learn:["ballroom","Dreams of a house with a ballroom someday."],txt:"“One day,” she says dreamily, “I'll live in a house with a ballroom.”",opts:[
+  return heartScene('nora')||pickTopic('nora',[{learn:["ballroom","Dreams of a house with a ballroom someday."],txt:"“One day,” she says dreamily, “I'll live in a house with a ballroom.”",opts:[
      {line:'you_will',t:'“You will.”',r:"“You sound so sure.”"},
      {line:'drafty',t:'“Ballrooms are drafty.”',r:"“You have no romance in you at all.”"},
      {line:'build_you_one',t:'“I’ll build you one. Small — but with a chandelier.”',chk:['hum',11],r:"She laughs, but her eyes are shining."},
@@ -253,14 +247,9 @@ function noraOut(venue){
    partStage('nora')
   ];
 }
-/* She calls it off at the door because of the state of you. */
-function noraSentAway(how){
-  const filthy=how==='filthy';
-  return [{txt:filthy
-    ?"Nora opens the door in her good dress, and the smile goes. She looks at your boots, your collar, your hands. Behind her a small voice says, “Is that him?” “No,” says Nora."
-    :"Nora opens the door in her good dress. She looks at your collar, then your cuffs. She'd been ready an hour, you can tell. “You didn't wash,” she says.",opts:[
-     {line:'dirty_sorry',t:'“You’re right. I’m sorry. You deserved better.”',r:"“I did,” she says. The door closes, but not hard."},
-     {line:'dirty_work',t:'“I came straight from work.”',r:"“So did I,” says Nora, and shuts the door."},
-     {line:'dirty_only',t:'“It’s only a bit of dirt.”',r:"“I've spent my whole life getting away from a bit of dirt,” she says. The bolt goes across."},
-     {line:'dirty_go',t:'Take off your hat and go.',r:'She watches you to the corner. Across the street, a curtain twitches.'}]}];
-}
+SENT_AWAY.nora={txt:how=>how==='filthy'
+  ?"Nora opens the door in her good dress, and the smile goes. She looks at your boots, your collar, your hands. Behind her a small voice says, “Is that him?” “No,” says Nora."
+  :"Nora opens the door in her good dress. She looks at your collar, then your cuffs. She'd been ready an hour, you can tell. “You didn't wash,” she says.",
+ sorry:"“I did,” she says. The door closes, but not hard.",work:"“So did I,” says Nora, and shuts the door.",
+ more:[{line:'dirty_only',t:'“It’s only a bit of dirt.”',r:"“I've spent my whole life getting away from a bit of dirt,” she says. The bolt goes across."}],
+ go:'She watches you to the corner. Across the street, a curtain twitches.'};

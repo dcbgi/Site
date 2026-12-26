@@ -3,22 +3,18 @@ const ALLW=['greta','nora','clara','eleanor','vivienne','hannah','maggie','lilli
 const WOMEN={
  greta:{name:'Greta Hoffmann',first:'Greta',hair:'#d8b25e',dress:'#46613c',bg:'#efe2bf',
    slots:w=>w.called?outSlots()
-                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Hoffmann home'}],
-   gift:{useful:2,fun:2,book:1,fashion:-1,showy:-2,romance:-1}},
+                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Hoffmann home'}]},
  nora:{name:'Nora Quinn',first:'Nora',hair:'#b4472a',dress:'#6b2b4b',bg:'#f0d8cd',
    slots:()=>outSlots()},
  clara:{name:'Clara Whitfield',first:'Clara',hair:'#6b4a32',dress:'#4a4f5c',bg:'#e5e1d6',specs:1,
    slots:w=>w.called?outSlots()
-                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at Mrs. Abernathy’s boarding house'}],
-   gift:{book:2,science:4,useful:1,fashion:-2,showy:-3,romance:-1,travel:1,poetry:1}},
+                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at Mrs. Abernathy’s boarding house'}]},
  eleanor:{name:'Eleanor Price',first:'Eleanor',hair:'#7a4425',dress:'#2f5d6b',bg:'#e2ebe6',hat:1,card:1,receive:()=>S.clothes>=1&&S.clean>=50&&S.rep>2,
    slots:w=>w.called?outSlots()
-                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Price home'}],
-   gift:{travel:4,fun:2,fashion:1,romance:1,book:1,science:1}},
+                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Price home'}]},
  vivienne:{name:'Vivienne Ashford',first:'Vivienne',hair:'#2b1d18',dress:'#4b1f3a',bg:'#e8dde4',card:1,receive:()=>S.clothes>=2&&worth()>=50&&S.rep>3,
    slots:w=>w.called?outSlots()
-                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Ashford mansion on Prairie Avenue'}],
-   gift:{poetry:5,book:2,romance:1,showy:-3,fashion:-1,useful:-1}}
+                    :[{days:[6],blks:[1],kind:'call',label:'Sunday afternoon — call at the Ashford mansion on Prairie Avenue'}]}
 };
 /* What sets one woman apart in shared code. Shared code reads these rows and never
    checks for a woman by name: to give someone a quirk, add it here (see AGENTS.md).
@@ -26,13 +22,10 @@ const WOMEN={
    suit      what she makes of your clothes, by suit level: a note
    seenOut   what being seen with her does to your reputation, and the note
    noFamily  nobody to ask for her hand
-   special   a gift or outing that means something once she likes you enough
    opera, house  what you see at the opera, or outside her house, before you know her
    curls     portrait */
 const WAYS={
- greta:{special:{opera:{when:w=>hasNote(w,'opera')&&likes(w,'level8'),gift:6,giftElse:-2,out:4,
-   yes:"She goes completely still. Then, very quietly: 'Lohengrin. You remembered.' She doesn't let go of your hand for a long while.",no:"'Opera? What do you take me for, a Prairie Avenue lady?' She hands them back."}},
-  suit:{2:['suit2','Teased me about my fancy tailored suit. “Who are you trying to impress?”']}},
+ greta:{suit:{2:['suit2','Teased me about my fancy tailored suit. “Who are you trying to impress?”']}},
  nora:{curls:1,approach:['Browse the glove counter','Visit Nora at the glove counter'],
   suit:{1:['suit1','Noticed my Sunday suit. Approved.'],2:['suit2','Couldn’t stop admiring my tailored suit.']}},
  clara:{noFamily:1,approach:['Wander down to the water','Talk with Clara']},
@@ -44,7 +37,6 @@ const WAYS={
  addie:{approach:['Linger a while','Talk with Addie']},
  jo:{noFamily:1,seenOut:{rep:'seenWithActress',note:['repjo','People talk when I’m seen with an actress. My reputation takes the hit.']}}
 };
-const special=(id,what)=>((WAYS[id]||{}).special||{})[what];
 const noFamily=id=>!!(WAYS[id]||{}).noFamily;
 /* The women in the first version of the game, for saves from before lives had a roster. */
 const FIRST_WOMEN=['greta','nora','clara','eleanor','vivienne'];

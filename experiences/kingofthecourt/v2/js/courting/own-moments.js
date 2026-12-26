@@ -1,0 +1,30 @@
+/* Moments every woman has in her own words. Her file in js/women/ fills in her rows.
+   HEARTS     looking: what she's looking for, told once after a first date.
+              h, c, f: what she likes about you (your looks, how you talk to her, that you
+              make her laugh), told when that's what is winning her over.
+              answers: how she takes the four things you can say to that.
+   SENT_AWAY  how she calls off a date because you turned up dirty. txt may be a
+              function of 'filthy' or 'grubby'. more: extra things you can say.
+   VIEWS      how she takes an outing she has no scenes of her own for, by venue. */
+const HEARTS={},SENT_AWAY={},VIEWS={};
+/* Which of the three is winning her over most. */
+const wonOverBy=id=>{const W=TRAITS[id].w,w=S.women[id],v={h:W.h*handsome(id)*TUNING.heart.looksWeight,c:W.c*w.charm,f:W.f*w.funny};return Object.keys(v).sort((a,b)=>v[b]-v[a])[0]};
+/* What's on her mind tonight, or nothing. */
+function heartScene(id){
+  const w=S.women[id],H=HEARTS[id],by=wonOverBy(id),A=H.answers;
+  if(w.dates>1&&likes(w,'level6')&&!hasNote(w,'likesme_'+by))return {learn:['likesme_'+by,H[by].note],txt:H[by].txt,opts:[
+    {line:'tell_more_me',t:'“Go on. I’m listening.”',r:A.more},
+    {line:'like_you_back',t:'“Do you want to know what I like about you?”',chk:['cha',10],r:A.back},
+    {line:'big_head',t:'“I’ll be impossible to live with now.”',chk:['hum',11],r:A.head},
+    {line:'shrug_off',t:'“It’s nothing.”',r:A.shrug}]};
+  if(w.dates>=1&&!hasNote(w,'lookingfor'))return H.looking;
+  return null;
+}
+function sentAwayScene(id,how){
+  const A=SENT_AWAY[id];
+  return [{txt:typeof A.txt==='function'?A.txt(how):A.txt,opts:[
+    {line:'dirty_sorry',t:'“You’re right. I’m sorry. You deserved better.”',r:A.sorry},
+    {line:'dirty_work',t:'“I came straight from work.”',r:A.work},
+    ...(A.more||[]),
+    {line:'dirty_go',t:'Take off your hat and go.',r:A.go}]}];
+}

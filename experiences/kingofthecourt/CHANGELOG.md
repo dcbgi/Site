@@ -4,15 +4,22 @@ Newest first.
 
 ## Not merged yet
 
+- New scoring for all eleven women: every line has its own courtship, charm and funny numbers for each woman, only .10, .15, .25 or .5. Perfect, good, neutral and bad are gone, and so is every other old way of scoring an answer, gift or outing.
+- Showing up is +.25. An outing she loves is +.5 and one she hates is −.5 (draft).
+- Gifts: 21 of them, in tabs at the store. Every woman loves one (+2), likes some (+.5) and hates the rest (−1), and thanks you for each in her own way. A second one of the same is worth nothing.
+- Every conversation hints at one gift she'd love, like or hate. Acumen decides whether it reaches your notebook. She stops hinting about a gift once you've given it to her.
+- Circumstance checks at the start of a date: being short of money (you ask her to cover it) and being dirty (she calls it off, in her own way).
+- Every woman tells you what she's looking for and what she likes about you, and has her own reaction to every outing.
+- A failed skill check says the line she'd care least about, never a lasting one.
+- Nerve no longer changes the size of what a woman feels. It still helps with skill checks and with her family.
 - `AGENTS.md`: how to work and how to code here, starting with "confirm the request" and "define a standard, never patch a case". Every rule names its check.
 - Shared code no longer names any one woman: her quirks are rows in `WAYS`, her scenes are in `SCENES`.
-- Whether an answer is charming, funny or a question is now a tag on the choice, not guessed from its wording. Scores are unchanged.
 - Tests also run on changes to `release`.
 - One calendar: `systems/calendar.js` is the only thing that decides when something can happen. It starts with the day (year, season, day, weekday or weekend, working day or holiday), then filters. Places, job shifts, the week view, opening hours, women's whereabouts, encounters and dates all read it. Opening hours on screen are written from the same table.
 - Holidays are never working days: no shifts at the telegraph or the bar either. The telegraph office is closed on holidays.
 - Possible dates are listed from the calendar: each day of the coming week, keeping what fits. No races in winter, no dance when Turner Hall is closed, no outings while Nora or Jo is working.
 - Every date says where it starts: when you choose it, when it's set, in the notebook, and at the place it's going on to.
-- Not having the money for a date: she pays, you're told, and it costs you much more with her (`couldntPay` −3 → −5), unless she likes you enough to elope.
+- Not having the money for a date: she pays, you're told, and it costs you much more with her (−3 → −5 courtship, and −1 charming). It's the same for every woman.
 - Choice tags: every choice with an effect is tagged `lasting` or `passing`, and a failed choice never defaults to a lasting one.
 - You can't leave a conversation while an answer is being settled.
 - A woman who turns you down, or whose family does, is out of the game: no card, no dates, no meetings. Family refusals now sound final, and "How it went" no longer follows a proposal. Greta and Vivienne only appear in lives they're part of.

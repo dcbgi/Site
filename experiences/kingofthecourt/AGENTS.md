@@ -34,10 +34,20 @@ To change when something happens, edit its row in `WHEN`, `SHIFTS`, `WHEREABOUTS
 | Tag | Meaning | Needed on |
 |---|---|---|
 | `lasting` / `passing` | does its effect outlive the moment? | every choice with an effect (`fx`) |
-| `charming` / `funny` / `ask` | what kind of answer it is | every choice worth points (`e`) |
-| `remembers` | uses something learned about her | choices that do |
 
-When a choice fails, the game never picks a `lasting` one instead. It checks the tag.
+When a choice fails, the game says the line she'd care least about, and never a `lasting` one.
+
+**What she feels.** The code only names what happened. Tables hold every amount, and only
+`courting/her-view.js` changes what she thinks of you.
+- *Something you say:* the choice has an id (`line:'...'`). Each woman has her own numbers for it, with a
+  reason, in `v2/js/data/feelings/<her id>.js`. A line can be shared, but no two women feel the same about it.
+- *Anything else* (showing up, outings, gifts, not being able to pay): a named row in `v2/js/data/outcomes.js`.
+- *Checks on the situation* (money, being dirty) are in `courting/circumstances.js`. Each failure is a named
+  outcome, and its row says what the game does next.
+- *Her own words* for the moments every woman has are in her file in `v2/js/women/`; the moments are listed
+  in `courting/own-moments.js`.
+
+To add a woman or a line, fill in the same tables. The tests say what's missing.
 
 **Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
 (`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
@@ -58,6 +68,9 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 |---|---|
 | One calendar; holidays aren't working days | `tests/kingofthecourt.test.js` |
 | Choice tags are present; wording and code are never read | `tests/kingofthecourt.test.js` |
+| Every line has a feeling and a reason for every woman, in the allowed sizes, never the same for two | `tests/kingofthecourt.test.js` |
+| Every gift is loved, liked or hated, and can be learned | `tests/kingofthecourt.test.js` |
+| No amounts or old scoring outside the tables | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
 | The page never scrolls | `tests/kingofthecourt.test.js` |
@@ -77,6 +90,6 @@ so. Update `CHANGELOG.md` with every change. Undecided questions go in `docs/OPE
 decided but unbuilt work goes in `docs/PROPOSALS.md`.
 
 ## 7. Still to bring up to standard
-- Outings and gifts score outside the normal answer values (`genericOut` in `courting/outings.js`).
+- What her family thinks (`f:` on a choice) is still an amount written on the choice, and Nerve still changes its size.
 - Older colors written by hand, including a few whites.
 - Code comments point to `docs/SPEC.txt`, which isn't in the repo.

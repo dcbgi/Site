@@ -15,15 +15,13 @@ const AFTER_FAIL={
   const id=d.who,w=S.women[id],c=datePrice(d),have=S.money;S.money=0;
   addNote(w,'broke'+S.day,`I couldn't pay for ${VENUES[d.venue].l}. I had to ask her to cover it. Mortifying.`);
   runScene(id,[{txt:`You call for ${WOMEN[id].first} ${CALL_FOR[id]}. The two of you need ${fmt(c)}, and you have ${have>0?fmt(have):'nothing'}. You'll have to ask her to cover ${have>0?'the difference':'it'}.`,opts:[
-    {t:'“I don’t have enough. Sorry.”',line:'short_sorry',e:0,r:'“No worries,” she says.'},
-    {t:'“Would you mind paying?”',line:'short_ask',e:0,r:'“No worries,” she says.'}]}],t=>go(start+t),{quiet:true});
+    {t:'“I don’t have enough. Sorry.”',line:'short_sorry',r:'“No worries,” she says.'},
+    {t:'“Would you mind paying?”',line:'short_ask',r:'“No worries,” she says.'}]}],t=>go(start+t),{quiet:true});
  },
- /* She won't go out with you like that: her own scene if she has one. */
- date_off(d,start){
-  const id=d.who,w=S.women[id],how=S.clean<25?'filthy':'grubby';
-  addNote(w,'dirty'+S.day,`Turned up ${how}. She called off our date.`);
-  const own=SCENES[id].sentAway;
-  if(own)return runScene(id,own(how),closeOv,{quiet:true});
-  choose(WOMEN[id].first,'She takes one look at you and shakes her head. “Not like that. Not today.”',[{t:'Continue',f:closeOv}]);
+ /* She won't go out with you like that. */
+ date_off(d){
+  const id=d.who,how=S.clean<25?'filthy':'grubby';
+  addNote(S.women[id],'dirty'+S.day,`Turned up ${how}. She called off our date.`);
+  runScene(id,sentAwayScene(id,how),closeOv,{quiet:true});
  }
 };

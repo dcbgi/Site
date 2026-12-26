@@ -16,8 +16,7 @@ function goOnDate(d,start){
   const stages=d.kind==='out'&&!native(id,d.venue)?genericOut(id,d.venue):SCENES[id].date(d);
   start+=feelingSum(outcome(id,'date_showed_up'));
   if(d.kind==='out'){
-    if(feels(id))start+=feelingSum(outcome(id,'date_outing_'+howSheFinds(id,'outings',d.venue)));
-    else{const O=TUNING.oldScoring,p=(PREF[id]||{})[d.venue]||0;feel(id,{court:Math.max(-O.outingMax,Math.min(O.outingMax,p*O.outingScale))})}
+    start+=feelingSum(outcome(id,'date_outing_'+howSheFinds(id,'outings',d.venue)));
     if(d.venue==='park')exercise();
   }
   if(d.kind==='call'&&!w.called){firstImpression(w);w.fam=Math.min(10,w.fam+sk('cha')/TUNING.firstImpression.charismaDivisor)}
@@ -37,7 +36,7 @@ function proposal(id){
   st.push(()=>{
     const out=decide(id);S.flags.accepted=out==='yes'||out==='elope';S.flags.outcome=out;settleAnswer(id,out);
     const txt=out==='yes'?RES[id][0]:out==='veto'?RES[id][1]:out==='no'?`${WOMEN[id].first} looks at you a long moment, then shakes her head. “No. I'm sorry.”`:`Her family says no. ${WOMEN[id].first} takes your hand anyway. “Then we'll go without their blessing.”`;
-    return {txt,opts:[{t:S.flags.accepted?'Take her hand.':'Leave with your hat in your hands.',e:0}]};
+    return {txt,opts:[{t:S.flags.accepted?'Take her hand.':'Leave with your hat in your hands.'}]};
   });
   runScene(id,st,(d,left)=>{
     if(left)return closeOv();   // left before asking: no answer given

@@ -32,14 +32,5 @@ function feel(id,f){const w=S.women[id];firstImpression(w);
   w.court=clamp10(w.court+(f.court||0));w.charm=clamp10(w.charm+(f.charm||0));w.funny=clamp10(w.funny+(f.funny||0));return f}
 /* Something happened: look it up and apply it. Returns its row. */
 function outcome(id,name){const o=OUTCOMES[name];logEvent('Outcome',`${WOMEN[id].name}: ${name}`);feel(id,o);if(o.rep)repAdd(o.rep);return o}
-/* OLD SCORING, for women without an entry in FEELINGS yet: answers tagged charming,
-   funny or ask, worth 1.5, 1, 0 or −1, landed by Nerve. Goes away with the last of them. */
-const KINDS=['charming','funny','ask'];
-function oldScore(id,o){
-  const k=KINDS.find(x=>hasTag(o,x)),v=o.e&&k!=='ask'?land(o.e):0;
-  if(v)feel(id,k==='funny'?{funny:v}:{charm:v});
-  if(hasTag(o,'remembers'))feel(id,{court:TUNING.oldScoring.remembered});
-  return o.e||0;
-}
 /* What you said, and how she takes it: her own row for that line. Returns the total. */
-const answered=(id,o)=>feels(id)?feelingSum(feel(id,feelingAbout(id,o))):oldScore(id,o);
+const answered=(id,o)=>feelingSum(feel(id,feelingAbout(id,o)));

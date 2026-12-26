@@ -4,12 +4,10 @@
 function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()<(a>=N.midFrom?N.mid:N.low)}
 /* CHOICE TAGS. Rules about choices look at their tags, never at what's inside them.
      lasting: changes the story, your money, or where things stand between you, beyond
-              good / neutral / bad. The game never picks one for you.
+              what she feels about the line. The game never picks one for you.
      passing: does something small that doesn't outlive the moment.
-     charming / funny / ask: what the answer is, so which of her opinions of you it moves.
-     remembers: uses something you learned about her.
-   Every choice with an effect (fx) carries lasting or passing. Every
-   choice worth points (e) carries charming, funny or ask. */
+   Every choice with an effect (fx) carries lasting or passing. What she thinks of a
+   choice isn't here: line is its id, looked up in her own table (FEELINGS). */
 const hasTag=(o,t)=>(o.tags||[]).includes(t);
 /* start: what she already felt before a word was said (you couldn't pay, say).
    quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
@@ -43,8 +41,8 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
       else{
         /* Never pick a choice tagged lasting. */
         const pool=opts.filter((x,n)=>n!==j&&!x.chk&&!hasTag(x,'lasting'));
-        const c=feels(id)?littleFeeling(id,pool):oldFallback(pool);
-        use=c||{line:'froze',tags:['charming'],e:-1,r:'You freeze, and the moment passes awkwardly.'};
+        const c=littleFeeling(id,pool);
+        use=c||{line:'froze',r:'You freeze, and the moment passes awkwardly.'};
         if(c)picked=$('#ovc').querySelector(`[data-j="${opts.indexOf(c)}"]`);
       }
     }
@@ -66,7 +64,7 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
   };
   const finish=left=>{w.named=true;
     if(quiet)return onEnd&&onEnd(total,left===true);
-    const H=feels(id)?TUNING.howItWent:TUNING.oldHowItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d>-.05?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
+    const H=TUNING.howItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d>-.05?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
     const nn=w.notes.slice(notesBefore).filter(n=>!n.hide);
     openOv(`<h2>How it went</h2><p class="say">${mood}</p>${nn.length?`<p class="muted">Added to your notebook:</p><ul class="notes">${nn.map(n=>`<li>${n.t}</li>`).join('')}</ul>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>onEnd&&onEnd(d,left===true);
@@ -78,10 +76,4 @@ function littleFeeling(id,pool){
   if(!pool.length)return null;
   const size=x=>feelingSize(feelingAbout(id,x)),least=Math.min(...pool.map(size)),l=pool.filter(x=>size(x)===least);
   return l[Math.floor(rnd()*l.length)];
-}
-function oldFallback(pool){
-  const cat=x=>{const v=(x.e||0)+(x.f||0);return v<0?'neg':v>0?'pos':'neu'};
-  const want=(q=>q<.5?'neg':q<.8?'neu':'pos')(rnd()),order={neg:['neg','neu','pos'],neu:['neu','neg','pos'],pos:['pos','neu','neg']}[want];
-  for(const g of order){const l=pool.filter(x=>cat(x)===g);if(l.length)return l[Math.floor(rnd()*l.length)]}
-  return null;
 }

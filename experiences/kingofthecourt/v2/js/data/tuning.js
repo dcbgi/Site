@@ -71,13 +71,12 @@ const TUNING={
   },
   notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like
   /* What happens between you and a woman: see data/outcomes.js and data/feelings.js. */
-  oldScoring:{outingScale:.5, outingMax:1.5, giftScale:.5, giftMax:2, remembered:.5},   // women without an entry in FEELINGS, until their turn
   firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10
   herAnswer:{standingWeight:2, elopePerStanding:.15},   // (designer) her life = (wealth + 2×standing)/3; elope bar = needed + standing×0.15
   liking:{attraction:.6, courtship:.4},   // (designer) her overall view of you, 0–10
   unlock:{refuse:1, call:2, level5:3, level6:3.5, level8:5, level10:6},   // (designer) liking needed; refuse = below this she won't see you again
   howItWent:{delighted:1, warmly:.5, pleasant:.1, cooled:-.5},     // (draft) all she felt in one conversation, added up
-  oldHowItWent:{delighted:3, warmly:2, pleasant:.5, cooled:-1},     // with oldScoring
+  heart:{looksWeight:.5},                                          // (draft) your looks count this much when she says what she likes about you
   reputation:{start:5, poor:3, good:6,  // (designer) 0–10; below poor = poor, good and up = good
     fired:-2, seenKissing:-1, seenWithActress:-1, bribe:-.5},
   favor:{start:5, cold:3, warm:6},      // (designer) her family's favor, 0–10; + first impression on the first call

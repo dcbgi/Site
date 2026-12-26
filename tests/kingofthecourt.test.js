@@ -66,15 +66,19 @@ test("every choice with an effect is tagged lasting or passing", () => {
   expect(missing).toEqual([]);
 });
 
-test("every choice worth points is tagged charming, funny or ask", () => {
-  const missing = [];
-  for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting")))) {
-    for (const o of code(f).split(/(?=\{t:)/).slice(1)) {
-      const head = o.replace(/r:[\s\S]*/, "");
-      if (!/[,}]e:(?!0[,}])/.test(head) && !/,right:1/.test(head)) continue;
-      if (((head.match(/tags:\[([^\]]*)\]/) || [])[1] || "").match(/'(charming|funny|ask)'/g)?.length !== 1) missing.push(`${path.basename(f)}: ${o.slice(0, 60)}`);
-    }
+test("the old scoring is gone: no points, kinds or categories written on a choice, gift or woman", () => {
+  const found = [];
+  for (const f of files(JS).filter((x) => !x.endsWith("words.js"))) {
+    for (const m of code(f).match(/[,{]e:|tags:\[[^\]]*'(?!lasting'|passing')\w+'|\bPREF\b|\boldS\w+|[,{]gift:\{/g) || []) found.push(`${path.basename(f)}: ${m}`);
   }
+  expect(found).toEqual([]); // what a line is worth goes in FEELINGS, everything else in OUTCOMES
+});
+
+test("every line she reacts to has an id", () => {
+  // Without one she feels nothing: only for asking, leaving, and answers meant for her family.
+  const missing = [];
+  for (const f of files(path.join(JS, "women")).concat(files(path.join(JS, "courting"))))
+    for (const m of code(f).match(/\{(?:t|line):[^{}]*?\bchk:\[[^{}]*/g) || []) if (!/[,{ ]f:|\bline:/.test(m)) missing.push(`${path.basename(f)}: ${m.slice(0, 60)}`);
   expect(missing).toEqual([]);
 });
 
@@ -103,9 +107,18 @@ const DATA = new Function(`${read("data", "outcomes.js")}${read("data", "gifts.j
   ${women.map((f) => read("data", "feelings", f)).join("\n")}; return {OUTCOMES, GIFTS, FEELINGS, FEELING_SIZES};`)();
 const linesIn = (src) => [...src.matchAll(/\bline:'(\w+)'/g)].map((m) => m[1]);
 const block = (src, id) => (src.match(new RegExp(`\\n ${id}:[\\s\\S]*?(?=\\n \\w+:|\\n\\};)`)) || [""])[0];
-const linesFor = (id) => [read("women", `${id}.js`), read("courting", "shared-stages.js"), read("courting", "circumstances.js"),
+// Outings she has her own scenes for; the rest use the shared one in outings.js.
+const natives = (id) => ((read("courting", "outings.js").match(/const NATIVE=\{.*/) + read("women", "registry.js").match(/Object\.assign\(NATIVE,.*/)).match(new RegExp(`\\b${id}:(\\[[^\\]]*\\]|Object\\.keys\\(VENUES\\))`)) || [])[1] || "";
+const allVenues = [...read("courting", "outings.js").match(/const VENUES=\{[\s\S]*?\};/)[0].matchAll(/^(?:const VENUES=\{| )(\w+):\{place/gm)].map((m) => m[1]);
+const ownVenues = (id) => natives(id).startsWith("Object") ? allVenues : [...natives(id).matchAll(/'(\w+)'/g)].map((m) => m[1]);
+const linesFor = (id) => [...(ownVenues(id).length < allVenues.length ? [read("courting", "outings.js")] : []), read("courting", "own-moments.js"), block(read("women", "registry.js").split("Object.assign(PROP")[1], id), read("women", `${id}.js`), read("courting", "shared-stages.js"), read("courting", "circumstances.js"),
   read("courting", "scene-engine.js"), block(read("women", "jokes.js"), id), block(read("women", "memory.js"), id),
   block(read("courting", "proposals.js"), id)].flatMap(linesIn);
+
+test("every woman has a table of feelings", () => {
+  const all = [...read("data", "women.js").match(/ALLW=\[([^\]]*)/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]);
+  expect(Object.keys(DATA.FEELINGS).sort()).toEqual(all.sort());
+});
 
 describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
   const F = DATA.FEELINGS[id], gifts = Object.keys(DATA.GIFTS).filter((g) => !DATA.GIFTS[g].nogift);
@@ -126,8 +139,11 @@ describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
     expect(gifts.filter((g) => (F.hints[g] || []).length < 3 || !F.thanks[g])).toEqual([]);
     expect(F.thanks.again).toBeTruthy();
   });
-  test("her scenes carry no numbers", () => {
-    expect(code(path.join(JS, "women", `${id}.js`)).match(/[,{]e:-?[\d.]/g) || []).toEqual([]);
+  test("she has her own words for every moment: heart, turned away, and outings without her own scenes", () => {
+    const src = read("women", `${id}.js`), views = (src.match(new RegExp(`VIEWS\\.${id}=\\{[\\s\\S]*?\\n\\};`)) || [""])[0];
+    expect(src).toMatch(`HEARTS.${id}={`);
+    expect(src).toMatch(`SENT_AWAY.${id}={`);
+    expect([...views.matchAll(/^ (\w+):"/gm)].map((m) => m[1]).sort()).toEqual(allVenues.filter((v) => !ownVenues(id).includes(v)).sort());
   });
 });
 

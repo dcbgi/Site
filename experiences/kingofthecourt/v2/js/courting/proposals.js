@@ -4,13 +4,13 @@ const PROP={
    {txt:"Heinrich sets down his pipe. “So. You want my daughter. What do you bring?”",opts:[
      {t:'“What I earn, I earn honestly.”',f:S.jobs.trade>2||S.gamN>2?-1:1,r:"He weighs that."},
      {t:`Show him your savings: ${fmt(worth())}.`,f:worth()>=30?1.5:-1,r:worth()>=30?"His eyebrows rise. “Hm. Careful with money. Good.”":"He looks at the coins, then at you. Unimpressed."},
-     {t:'“One day, she’ll have a bakery with her own name over the door.”',tags:['charming','remembers'],req:()=>hasNote(w,'bakery'),e:1,f:1,r:"From the kitchen doorway, a sharp breath. Greta."},
-     {t:'“Love. And a strong back.”',tags:['funny'],e:1,r:"“Love.” He snorts. But he doesn't say no."}]},
+     {line:'one_day_shell_have_a',t:'“One day, she’ll have a bakery with her own name over the door.”',req:()=>hasNote(w,'bakery'),f:1,r:"From the kitchen doorway, a sharp breath. Greta."},
+     {line:'love_and_a_strong_back',t:'“Love. And a strong back.”',r:"“Love.” He snorts. But he doesn't say no."}]},
    {txt:"He waits. The clock on the mantel is very loud.",opts:[
-     {t:'Ask him plainly for her hand.',chk:['ner',12],e:1,tags:['charming','passing'],fx:()=>{S.flags.pCheck=true},r:"You say it straight, without a tremor. He respects that."},
-     {t:'Make a speech about devotion.',chk:['cha',13],e:1,tags:['charming','passing'],fx:()=>{S.flags.pCheck=true},r:"Somehow, the words come out right."},
-     {t:'Mumble something about the weather.',tags:['charming'],e:-1,f:-1,r:"Heinrich stares at you. Greta, in the doorway, covers her face."},
-     {t:'Look to Greta to speak for you.',tags:['charming'],e:-1,r:"“He's asking for me, Papa,” she says. “He can manage the rest himself.”"}]}],
+     {line:'ask_him_plainly_for_her',t:'Ask him plainly for her hand.',chk:['ner',12],tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"You say it straight, without a tremor. He respects that."},
+     {line:'make_a_speech_about_devotion',t:'Make a speech about devotion.',chk:['cha',13],tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Somehow, the words come out right."},
+     {line:'mumble_something_about_the_weather',t:'Mumble something about the weather.',f:-1,r:"Heinrich stares at you. Greta, in the doorway, covers her face."},
+     {line:'look_to_greta_to_speak',t:'Look to Greta to speak for you.',r:"“He's asking for me, Papa,” she says. “He can manage the rest himself.”"}]}],
  nora:w=>[
    {txt:"The Quinns' kitchen in Bridgeport: eight chairs, three rooms, everyone watching you. Mrs. Quinn folds her hands. “And what are your prospects?”",opts:[
      {t:`Show her your savings: ${fmt(worth())}.`,f:worth()>=40?1.5:-1,r:worth()>=40?"Mrs. Quinn sits back, satisfied.":"Her lips thin. “I see.”"},
@@ -27,34 +27,34 @@ const PROP={
      {line:'ask_father',t:'Ask her father instead of her.',r:"Nora's chin comes up. “I'm standing right here.”"}]}],
  clara:w=>[
   {txt:"Clara takes off her spectacles and polishes them. A stall. “If I marry, I lose my school. You know that.”",opts:[
-    {t:'“Then write. Full time. Under your own name.”',tags:['charming','remembers'],req:()=>hasNote(w,'secret'),e:1.5,r:"She puts the spectacles back on very slowly."},
-    {t:'“You won’t need to work. I’ll provide.”',tags:['charming'],e:-1,r:"“That,” she says, “is exactly the problem.”"},
-    {t:'“We’ll find a way, together.”',tags:['charming'],e:1,r:"“Together is a vague word.”"},
-    {t:'Lay out a plan: money, a study for her, a lawyer for her writing contracts.',chk:['acu',13],e:1.5,tags:['charming','passing'],fx:()=>{S.flags.pCheck=true},r:"She listens like a scientist to a hypothesis. It holds."}]},
+    {line:'then_write_full_time_under',t:'“Then write. Full time. Under your own name.”',req:()=>hasNote(w,'secret'),r:"She puts the spectacles back on very slowly."},
+    {line:'you_wont_need_to_work',t:'“You won’t need to work. I’ll provide.”',r:"“That,” she says, “is exactly the problem.”"},
+    {line:'well_find_a_way_together',t:'“We’ll find a way, together.”',r:"“Together is a vague word.”"},
+    {line:'lay_out_a_plan_money',t:'Lay out a plan: money, a study for her, a lawyer for her writing contracts.',chk:['acu',13],tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"She listens like a scientist to a hypothesis. It holds."}]},
   {txt:"In the parlor doorway, Mrs. Abernathy pretends to dust. Clara doesn't notice. She is looking only at you.",opts:[
-    {t:'Ask her plainly.',chk:['ner',12],e:1,tags:['charming','passing'],fx:()=>{S.flags.pCheck=true},r:"You ask. Your voice doesn't shake."},
-    {t:'Argue it like a debate. She’ll appreciate that.',chk:['acu',13],e:1,tags:['funny','passing'],fx:()=>{S.flags.pCheck=true},r:"She tries to rebut you, and can't, and laughs."},
-    {t:'Get flustered.',tags:['charming'],e:-1,r:"“Breathe,” she says, almost kindly."}]}],
+    {line:'ask_her_plainly',t:'Ask her plainly.',chk:['ner',12],tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"You ask. Your voice doesn't shake."},
+    {line:'argue_it_like_a_debate',t:'Argue it like a debate. She’ll appreciate that.',chk:['acu',13],tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"She tries to rebut you, and can't, and laughs."},
+    {line:'get_flustered',t:'Get flustered.',r:"“Breathe,” she says, almost kindly."}]}],
  eleanor:w=>[
   {txt:"Walter Price sets down his newspaper. “My daughter has expensive tastes and no sense. What can you offer her?”",opts:[
     {t:`Your savings: ${fmt(worth())}.`,f:worth()>=60?1.5:-1,r:worth()>=60?"“Hm. Better than I expected.”":"“That wouldn't keep her in bicycles.”"},
-    {t:'“The world, sir. She wants to see it. I’ll take her.”',tags:['charming','remembers'],req:()=>hasNote(w,'runaway'),e:1.5,f:-1,r:"From the hall, Eleanor makes a sound like a kettle."},
+    {line:'the_world_sir_she_wants',t:'“The world, sir. She wants to see it. I’ll take her.”',req:()=>hasNote(w,'runaway'),f:-1,r:"From the hall, Eleanor makes a sound like a kettle."},
     {t:'Talk about your plans for business.',chk:['acu',13],f:1,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"He listens. Grudgingly, he nods."},
-    {t:'“My love, sir.”',tags:['charming'],e:1,f:-1,r:"“Love doesn't pay a milliner.”"}]},
+    {line:'my_love_sir',t:'“My love, sir.”',f:-1,r:"“Love doesn't pay a milliner.”"}]},
   {txt:"Eleanor bursts in without knocking. “Well? Did he say yes?”",opts:[
-    {t:'Go down on one knee right there in the study.',chk:['ner',12],e:1.5,tags:['charming','passing'],fx:()=>{S.flags.pCheck=true},r:"Her father throws up his hands. Eleanor shrieks."},
-    {t:'“Your father’s still thinking.”',e:0,r:"“Papa!”"},
-    {t:'Let her father answer.',tags:['charming'],e:-1,r:"She glares at both of you."}]}],
+    {line:'go_down_on_one_knee',t:'Go down on one knee right there in the study.',chk:['ner',12],tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Her father throws up his hands. Eleanor shrieks."},
+    {line:'your_fathers_still_thinking',t:'“Your father’s still thinking.”',r:"“Papa!”"},
+    {line:'let_her_father_answer',t:'Let her father answer.',r:"She glares at both of you."}]}],
  vivienne:w=>[
   {txt:"Mrs. Ashford does not offer you a seat. “You understand what this family requires.”",opts:[
     {t:`Your fortune: ${fmt(worth())}.`,f:worth()>=150?1.5:-1,r:worth()>=150?"For the first time, she looks at you with something like respect.":"“That is not a fortune. That is a tip.”"},
-    {t:'“I know about the railroad stock. I’ll marry her anyway, and I’ll help.”',req:()=>hasNote(w,'failing'),chk:['ner',13],e:1.5,f:1.5,tags:['charming','remembers','passing'],fx:()=>{S.flags.pCheck=true},r:"Mrs. Ashford goes very pale. Then, slowly, she sits down."},
+    {line:'i_know_about_the_railroad',t:'“I know about the railroad stock. I’ll marry her anyway, and I’ll help.”',req:()=>hasNote(w,'failing'),chk:['ner',13],f:1.5,tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"Mrs. Ashford goes very pale. Then, slowly, she sits down."},
     {t:'Flatter her.',f:-1,r:"“Please. I've been flattered by dukes.”"},
-    {t:'“I love your daughter.”',tags:['charming'],e:1,f:-1,r:"Mrs. Ashford looks at you as if you'd tracked mud in."}]},
+    {line:'i_love_your_daughter',t:'“I love your daughter.”',f:-1,r:"Mrs. Ashford looks at you as if you'd tracked mud in."}]},
   {txt:"Vivienne stands by the window. She has taken off her gloves.",opts:[
-    {t:'Ask her, not her mother.',chk:['cha',13],e:1.5,tags:['charming','passing'],fx:()=>{S.flags.pCheck=true},r:"“Thank you,” she says, before her mother can open her mouth. “No one else has.”"},
-    {t:'Promise her the lakefront at dawn, every morning.',tags:['charming','remembers'],req:()=>hasNote(w,'dawn'),e:1.5,r:"Her composure breaks completely, for just a moment."},
-    {t:'Wait for her mother’s verdict.',tags:['charming'],e:-1,r:"Vivienne's face closes."}]}]
+    {line:'ask_her_not_her_mother',t:'Ask her, not her mother.',chk:['cha',13],tags:['passing'],fx:()=>{S.flags.pCheck=true},r:"“Thank you,” she says, before her mother can open her mouth. “No one else has.”"},
+    {line:'promise_her_the_lakefront_at',t:'Promise her the lakefront at dawn, every morning.',req:()=>hasNote(w,'dawn'),r:"Her composure breaks completely, for just a moment."},
+    {line:'wait_for_her_mothers_verdict',t:'Wait for her mother’s verdict.',r:"Vivienne's face closes."}]}]
 };
 const RES={
  greta:["Heinrich looks at his daughter for a long moment. Then he stands, and holds out his hand. “Ja. Take her. God help you.”","Heinrich shakes his head. “No. That is my answer.” Greta's jaw is tight."],
