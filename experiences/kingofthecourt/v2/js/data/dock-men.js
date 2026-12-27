@@ -6,10 +6,10 @@ const DOCK_MEN={
  /* The day's work. takes: what it needs of the crew taken together, and how they did at it. enough: how good
     the crew has to be on average, out of 5, so one man can make up for another. */
  jobs:{
-  lumber:{title:'Carrying lumber',say:'There’s a schooner of lumber to unload today. It takes strength and balance.',enough:3,takes:{
+  lumber:{title:'Carrying lumber',say:'There’s a schooner of lumber to unload today. It takes strength and balance.',enough:2.8,takes:{
    strength:{good:'The crew made light work of the heavy boards.',bad:'The heavy boards were too much for them.'},
    balance:{good:'They kept their feet on the plank.',bad:'Too many boards went in the river.'}}},
-  freight:{title:'Wheeling freight',say:'There’s freight to wheel down the dock today. It takes quick reflexes.',enough:3.2,takes:{
+  freight:{title:'Wheeling freight',say:'There’s freight to wheel down the dock today. It takes quick reflexes.',enough:3,takes:{
    reflexes:{good:'The barrows got through without a spill.',bad:'Too many barrows tipped over.'}}}},
  /* how good a man is at any one thing: picked from these, so there are more weak men than strong */
  spread:[1,1,1,2,3,4,5],
