@@ -4,9 +4,9 @@
 
 /* How the crew did, 0 to 1 (designer: meet or beat what the work takes for full marks, and the further you miss it
    the less you get). Each thing it takes is the crew's average, an empty place counting as nothing: full marks at
-   J.enough, falling by CREW_DROP for each point below. */
-const CREW_DROP=1.4;
-const crewAt=(J,need,crew,t)=>Math.max(0,1-CREW_DROP*Math.max(0,J.enough-crew.reduce((n,m)=>n+m[t],0)/need));
+   J.enough. A near miss costs little and it gets worse faster further off: CREW_DROP times the gap squared. */
+const CREW_DROP=2;
+const crewAt=(J,need,crew,t)=>Math.max(0,1-CREW_DROP*Math.max(0,J.enough-crew.reduce((n,m)=>n+m[t],0)/need)**2);
 const crewScore=(J,need,crew)=>{const T=Object.keys(J.takes);return T.reduce((n,t)=>n+crewAt(J,need,crew,t),0)/T.length};
 
 /* A face made up at random. Stronger men are broader. */
@@ -32,7 +32,7 @@ function mgHiring(){
   const names=mix(M.names),men=Array(4*need).fill().map((_,i)=>({name:names[i],...Object.fromEntries(ALL.map(t=>[t,any(M.spread)]))}));
   mgShell('Hiring at the gate',`${J.say} You need <b>${Count(need).toLowerCase()} men</b>. Swipe right to hire a man, left to send him home. He won’t wait long, and he won’t come by twice.`,()=>{
     const crew=[];let i=0,over=false,left=0,all=1,last=performance.now();
-    openOv(`<h2>${J.title}</h2><p id="ct"></p><div class="timer"><b id="tm"></b></div><div class="mg gate" id="gt"></div><p class="ends"><span>← Send home</span><span>Hire →</span></p>`);
+    openOv(`<h2>${J.title}</h2><svg class="work" viewBox="0 0 200 60" aria-hidden="true">${J.pic}</svg><p id="ct"></p><div class="timer"><b id="tm"></b></div><div class="mg gate" id="gt"></div><p class="ends"><span>← Send home</span><span>Hire →</span></p>`);
     const page=$('#gt');let gone=()=>{};
     const finish=()=>{over=true;
       const short=need-crew.length,q=crewScore(J,need,crew);

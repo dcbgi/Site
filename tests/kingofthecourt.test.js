@@ -74,8 +74,11 @@ test("a gang boss's crew is judged as a whole: the men even each other out, and 
       const falling = [n, n - 1, n - 2, 0].map((k) => score(J, n, men(k, J.enough)));
       expect(falling).toEqual([...falling].sort((a, b) => b - a));
       expect(falling[1]).toBeLessThan(1);
+      const pts = (short) => score(J, n, [...men(n - 1, J.enough), Object.fromEntries(Object.keys(M.stats).map((t) => [t, J.enough - short]))]);
+      expect(pts(1)).toBeGreaterThan(0.75);
+      expect(pts(1) - pts(2)).toBeGreaterThan(1 - pts(1));
     }
-    Object.entries(J.takes).forEach(([t, how]) => expect([!!M.stats[t], !!how.good, !!how.bad]).toEqual([true, true, true]));
+    Object.entries(J.takes).forEach(([t, how]) => expect([!!M.stats[t], !!how.good, !!how.bad, !!J.pic]).toEqual([true, true, true, true]));
   }
   expect(M.names.length).toBeGreaterThanOrEqual(4 * most);
 });

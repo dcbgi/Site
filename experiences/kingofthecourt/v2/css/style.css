@@ -124,6 +124,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .yard,.dockrun{position:relative;height:min(38vh,250px);background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden}
 .yard svg{width:100%;height:100%;display:block}.yard .plank{fill:var(--line)}.yard .man{fill:var(--mut)}
 #bd{fill:var(--brass)}#bd.gone{fill:var(--acc)}
+.work{display:block;height:min(9vh,58px);margin:4px auto 6px;fill:var(--brass)}.work .end{fill:var(--mut)}.work .hub{fill:var(--bg)}
 .gate{position:relative;height:min(30vh,190px);overflow:hidden;border-radius:12px;background:var(--bg);border:2px solid var(--line)}
 .man-card{position:absolute;inset:8px 14px;padding:10px 14px 0;display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;background:var(--pa);border:2px solid var(--brass);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
 .man-card>svg{width:100%;height:100%;align-self:end;min-height:0}.man-card h3{font-size:20px;margin-bottom:6px}
