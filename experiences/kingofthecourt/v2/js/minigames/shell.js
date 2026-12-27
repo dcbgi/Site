@@ -19,7 +19,10 @@ function slider(move,rest){
   to(0);
 }
 /* Shared minigame frame. How a job's game plays comes from your step on the ladder: step(job).game */
-const COUNT=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],Count=n=>COUNT[n][0].toUpperCase()+COUNT[n].slice(1);
+const COUNT=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen'],Count=n=>COUNT[n][0].toUpperCase()+COUNT[n].slice(1);
+/* Pay for games where you can spoil things: none is a perfect score, one costs little, it gets worse faster, and
+   `lost` of them is the lowest pay. */
+const missScore=(missed,lost)=>Math.max(0,1-(missed/lost)**2);
 /* How the day went: rows of [went well, what happened], then on to being paid. */
 function dayTally(rows,next){
   openOv(`<h2>The day’s work</h2><ul class="tally">${rows.map(([ok,t])=>`<li class="${ok?'ok':'bad'}">${ok?'✓':'✕'} ${t}</li>`).join('')}</ul><div class="row"><button class="pri" id="cont2">Continue</button></div>`);

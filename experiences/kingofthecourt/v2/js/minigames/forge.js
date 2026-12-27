@@ -1,3 +1,8 @@
+/* The work at each step. The master smith has the old folding game, a stand-in until he has one of his own. */
+const FORGE_WORK=[
+  {label:'Work the forge',sub:'quick tapping game',go:()=>mgIrons()},
+  {label:'Work the forge',sub:'precision game',go:()=>mgForge()}];
+
 /* Forge: precision game */
 function mgForge(){
   const G=step('smithy').game,N=G.strikes;

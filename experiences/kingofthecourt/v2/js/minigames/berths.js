@@ -5,7 +5,6 @@
      cross  seconds a ship takes to drift past             unload  seconds in the slip, small to large
      fumble seconds the slips ignore you after a tap on one too small  lost   this many ships gone and it's the lowest pay
      react  how quick you have to be, in seconds, for a perfect day */
-const berthScore=(G,gone)=>Math.max(0,1-(gone/G.lost)**2);   // losing one costs little, and it gets worse faster
 const shipGap=(G,k,N)=>G.gap[0]+(G.gap[1]-G.gap[0])*k/(N-1);   // seconds from ship k to the next
 /* Can this line-up be cleared by plain good play? That is: each ship, G.react seconds after you could act on it,
    goes in the smallest slip that's empty and fits, or the first to empty. No seeing ahead. */
@@ -40,7 +39,7 @@ function mgBerths(){
       if(s.size>i)return wrong(sl);if(sl.left>0)return;   // tapping early costs nothing
       river.shift();sl.left=sl.all=G.unload[s.size];sl.ship=s;s.el.className='ship in s'+s.size;s.el.style.left='';sl.el.append(s.el);sl.el.classList.add('full');front()};
     quickKeys(Object.fromEntries(slips.map((_,i)=>['#slip'+i,()=>bring(i)])));
-    const finish=()=>{const q=berthScore(G,gone);dayTally([[!gone,gone?`${Count(gone)} ${gone===1?'ship':'ships'} found no berth, and went on to another dock.`:'Every ship found a berth.']],()=>payout('dock',q))};
+    const finish=()=>{const q=missScore(gone,G.lost);dayTally([[!gone,gone?`${Count(gone)} ${gone===1?'ship':'ships'} found no berth, and went on to another dock.`:'Every ship found a berth.']],()=>payout('dock',q))};
     const loop=t=>{
       if($('#rv')!==page)return;
       const dt=Math.min(.05,(t-last)/1000);last=t;fumble-=dt;wait-=dt;

@@ -16,7 +16,7 @@ const NEEDS={
  whole_day:   {fail:'toolate',           met:()=>S.blk===0,                say:()=>'It takes the whole day. Start in the morning.'},
  gym_free:    {fail:'gymbusy',           met:ev=>!ev,                       say:ev=>`The gym is in use tonight (${ev.n.toLowerCase()}).`},
  hiring:      {fail:'nothiring',         met:k=>S.open[k]>=S.day,           say:()=>'No help wanted right now.'},
- muscle:      {fail:'tooweak',           met:n=>sk('mig')>=n,               say:()=>'The smith wants a striker with more muscle on him.'},
+ muscle:      {fail:'tooweak',           met:n=>sk('mig')>=n,               say:()=>'The smith wants a man with more muscle on him.'},
  unhurt:      {fail:'injured',           met:()=>!injuredBlock(),           say:()=>injuredBlock()},
  clean:       {fail:'ungroomed',         met:n=>S.clean>=n,                 say:()=>'You’re too dirty.'},
  dirty:       {fail:'alreadyclean',      met:()=>S.clean<100,               say:()=>'You’re already clean.'},

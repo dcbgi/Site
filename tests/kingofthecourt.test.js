@@ -48,10 +48,10 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
 const ladder = () => new Function(`${fs.readFileSync(path.join(JS, "data", "ladder.js"), "utf8")}; return LADDER;`)();
 
 test("every promotion pays more, asks more of you, and gives you a new game or a shorter one", () => {
-  const KINDS = ["boards", "crew", "ships", "strikes", "count", "customers", "waves"], kind = (g) => KINDS.find((k) => g[k]);
+  const KINDS = ["boards", "crew", "ships", "irons", "strikes", "count", "customers", "waves"], kind = (g) => KINDS.find((k) => g[k]);
   const rounds = (g) => g[kind(g)].length || g[kind(g)];
   for (const [k, steps] of Object.entries(ladder())) {
-    expect([k, steps.length]).toEqual([k, 3]);
+    expect([k, steps.length]).toEqual([k, k === "smithy" ? 2 : 3]);
     steps.slice(1).forEach((s, i) => {
       const was = steps[i];
       expect([s.title, s.pay[1] > was.pay[1], kind(s.game) !== kind(was.game) || rounds(s.game) < rounds(was.game), s.after > (was.after || 0), s.skill.length]).toEqual([s.title, true, true, true, 2]);
@@ -85,8 +85,9 @@ test("a gang boss's crew is judged as a whole: the men even each other out, and 
 
 test("the superintendent's ships can always be brought in, and losing one costs little", () => {
   const src = fs.readFileSync(path.join(JS, "minigames", "berths.js"), "utf8"), G = ladder().dock[2].game;
-  const { berthScore, shipLine, clearable } = new Function("rnd", `${src.slice(src.indexOf("const berthScore"), src.indexOf("/* One hull"))} return { berthScore, shipLine, clearable };`)(Math.random);
-  const pay = [0, 1, 2, 3, G.lost, 12].map((n) => berthScore(G, n));
+  const { shipLine, clearable } = new Function("rnd", `${src.slice(src.indexOf("const shipGap"), src.indexOf("/* One hull"))} return { shipLine, clearable };`)(Math.random);
+  const missScore = new Function(`${fs.readFileSync(path.join(JS, "minigames", "shell.js"), "utf8").match(/const missScore=.*/)[0]} return missScore;`)();
+  const pay = [0, 1, 2, 3, G.lost, 12].map((n) => missScore(n, G.lost));
   expect([pay[0], pay[4], pay[5]]).toEqual([1, 0, 0]);
   expect(pay[1]).toBeGreaterThan(0.85);
   expect(pay[1] - pay[2]).toBeGreaterThan(pay[0] - pay[1]);
@@ -96,6 +97,27 @@ test("the superintendent's ships can always be brought in, and losing one costs 
     expect(G.ships.map((_, size) => line.filter((s) => s === size).length)).toEqual(G.ships);
     expect(clearable(line, G)).toBe(true);
   }
+});
+
+test("every iron in the fire can be pulled out white hot, one at a time", () => {
+  const src = fs.readFileSync(path.join(JS, "minigames", "irons.js"), "utf8"), G = ladder().smithy[0].game;
+  const fireLine = new Function("rnd", `${src.slice(src.indexOf("const FIRE_SPOTS"), src.indexOf("function mgIrons"))} return fireLine;`)(Math.random);
+  for (let k = 0; k < 200; k++) {
+    const line = fireLine(G), ends = {};
+    expect(line.length).toBe(G.irons);
+    line.forEach((m, i) => {
+      expect(m.start >= 0 && m.white - m.start >= G.heat[0] - 1e-9 && m.start >= (ends[m.spot] || 0) - 1e-9).toBe(true);
+      expect(i === 0 || m.white - line[i - 1].white >= G.gap[1] - 1e-9).toBe(true);
+      expect(m.burn - m.white).toBeGreaterThan(0.7);
+      ends[m.spot] = m.burn;
+    });
+  }
+});
+
+test("there is a word for every number a job's game can report", () => {
+  const words = new Function(`${fs.readFileSync(path.join(JS, "minigames", "shell.js"), "utf8").match(/const COUNT=.*/)[0]} return COUNT;`)();
+  const most = Object.values(ladder()).flat().map((s) => [s.game.ships?.reduce((a, b) => a + b), s.game.irons, ...(s.game.crew || [])]).flat().filter(Boolean);
+  expect(words.length).toBeGreaterThan(Math.max(...most));
 });
 
 test("the boss offers a step up for good work, the skill and no missed shift, and leaving starts you over", () => {
@@ -192,7 +214,7 @@ test("nothing stays in Current events for ever", () => {
 });
 
 test("each promotion forgives one more missed shift a season", () => {
-  for (const [k, steps] of Object.entries(ladder())) expect([k, steps.map((s) => s.misses || 1)]).toEqual([k, [1, 2, 3]]);
+  for (const [k, steps] of Object.entries(ladder())) expect([k, steps.map((s) => s.misses || 1)]).toEqual([k, [1, 2, 3].slice(0, steps.length)]);
   expect(fs.readFileSync(path.join(JS, "systems", "time.js"), "utf8")).toMatch("S.miss[k]>missesAllowed(k)?'fired'");
 });
 
@@ -200,7 +222,7 @@ test("a dangerous job gets safer with every promotion", () => {
   const tags = new Function(`${fs.readFileSync(path.join(JS, "systems", "activity-tags.js"), "utf8")}; return isDangerous;`)();
   for (const [k, steps] of Object.entries(ladder()).filter(([k]) => tags(k))) {
     const d = steps.map((s) => s.danger ?? 1);
-    expect([k, d[0] > d[1] && d[1] > d[2]]).toEqual([k, true]);
+    expect([k, d.slice(1).every((x, i) => x < d[i])]).toEqual([k, true]);
   }
 });
 

@@ -8,7 +8,7 @@ const CAREERS={
   professor:{n:'Professor',r:6,lo:4,hi:5},
   druggist: {n:'Druggist',r:5,lo:4,hi:7},
   telegraph:{n:'Telegraph operator',r:5,lo:3,hi:5},
-  smithy:   {n:'Blacksmith / striker',r:4,lo:3,hi:6},
+  smithy:   {n:'Blacksmith',r:4,lo:3,hi:6},
   clerk:    {n:'Shop clerk',r:4,lo:2,hi:5},
   dock:     {n:'Dock laborer',r:2,lo:2,hi:4},
   bartend:  {n:'Bartender',r:2,lo:2,hi:4},

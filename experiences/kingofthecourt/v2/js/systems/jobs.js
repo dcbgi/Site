@@ -4,7 +4,7 @@ const hireChance=k=>HIRE[k][season()]*(S.flags.badRec>S.day?.5:1);
 const WEEKLY=['smithy','telegraph','clerk'];
 const lc=s=>s[0].toLowerCase()+s.slice(1);
 /* Where you stand at a job (data/ladder.js): 0 when hired, then one for each promotion. */
-const rung=k=>(S.rung||{})[k]||0;
+const rung=k=>Math.min((S.rung||{})[k]||0,LADDER[k].length-1);
 const step=k=>LADDER[k][rung(k)];
 const jobTitle=k=>step(k).title;
 const missesAllowed=k=>step(k).misses||1;
