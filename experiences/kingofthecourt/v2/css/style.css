@@ -138,6 +138,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
 .cards button{padding:6px 0;font-family:"Playfair Display",serif;font-size:18px}
+.cards .red{color:var(--acc)}.cards .pick .red{color:inherit}   /* a picked card is red already */
 .cards .pick{background:var(--acc);color:#fff}
 .big2{font-family:"Playfair Display",serif;font-size:22px}
 .timer{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}

@@ -4,6 +4,10 @@ Newest first.
 
 ## Not merged yet
 
+- Draw poker: hearts and diamonds are red.
+
+## King of the Court: Mindless shift, holiday bar shifts (merged through `release`)
+
 - Mindless shift: after three perfect shifts at a job (a full score, so full pay), its place offers a button that works the shift without playing it. It pays three quarters of the way up the job's pay range.
 - On a holiday nobody expects you at work. If the place is open anyway (the saloon), you can pick up the shift for time and a half.
 
