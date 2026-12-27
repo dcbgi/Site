@@ -371,7 +371,7 @@ test("every step up in homes needs one more set of furniture, and more coal", ()
 
 test("every home has an ad that says what it comes with", () => {
   const { HOMES: H } = homes({});
-  for (const h in H) expect([h, H[h].ad.length >= 5, H[h].ad.every((x) => x.length > 5)]).toEqual([h, true, true]);
+  for (const h in H) expect([h, H[h].ad.length >= 5, H[h].ad.every((x) => x.length <= 30)]).toEqual([h, true, true]);
 });
 
 test("Turner Hall has exactly one amateur night every week", () => {

@@ -90,9 +90,8 @@ function waysToTake(h){
     plan(h,false,newLoan(b));toast(`Signed. The keys are yours ${wait}.`)}]);
 }
 function homeAd(h,back){
-  const H=HOMES[h],[line,...has]=H.ad,ways=waysToTake(h).map(w=>({w,check:circumstanceCheck(w[2])}));
-  openOv(`<h2>${firstUp(H.n)}</h2><p class="muted">${h===myHome()?'You live here.':`${askingPrice(h)}.`}</p><p>${line}</p><ul class="notes">${has.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <p class="muted">${H.furniture?'Comes unfurnished.':'Comes furnished.'} A week of coal in winter: ${price(todays(COAL_WEEK*H.coal))}.</p>
+  const H=HOMES[h],has=[...H.ad,H.furniture?'Unfurnished':null,`Winter coal ${price(todays(COAL_WEEK*H.coal))} a week`].filter(Boolean),ways=waysToTake(h).map(w=>({w,check:circumstanceCheck(w[2])}));
+  openOv(`<h2>${firstUp(H.n)}</h2><p class="muted">${h===myHome()?'You live here.':`${askingPrice(h)}.`}</p><ul class="notes">${has.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="acts">${ways.map(({w,check},i)=>`<button class="act" data-i="${i}" ${check.pass?'':'disabled'}>${w[0]}<small>${check.pass?w[1]:check.why}</small></button>`).join('')}<button class="act" id="cl">Back</button></div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const {w}=ways[+b.dataset.i];attempt(w[2],{pass:()=>{w[3]();closeOv()}})});
   $('#cl').onclick=()=>openLoc(back);
