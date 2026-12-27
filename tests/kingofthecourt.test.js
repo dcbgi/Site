@@ -316,8 +316,9 @@ test("homes cost what the designer set", () => {
   const { HOMES: H } = homes({});
   expect([H.boarding.week, H.boarding.board, H.cottage.week, H.apartment.week]).toEqual([2, 5, 2.3, 8.65]);
   expect(H.house.buy.map((b) => [b.price, b.down, b.week])).toEqual([[1230, 308, 2.12], [1275, 100, 2.3]]);
+  expect(H.brick.buy.map((b) => [b.price, b.down, b.week])).toEqual([[6150, 1537.5, 10.64]]);
   expect(H.mansion.buy.map((b) => [b.price, b.down, b.week])).toEqual([[20000, 5000, 34.6]]);
-  expect(Object.keys(H)).toEqual(["boarding", "cottage", "apartment", "house", "mansion"]);
+  expect(Object.keys(H)).toEqual(["boarding", "cottage", "apartment", "house", "brick", "mansion"]);
 });
 
 test("you move only once Sunday's rent is paid", () => {
@@ -357,7 +358,7 @@ test("every step up in homes needs one more set of furniture, and more coal", ()
     expect(G.nextSet()).toBe(G.HOMES[h]);
     G.buyFurniture((label, sub, needs, run) => run());
   }
-  expect([S.furniture, G.nextSet()]).toEqual([4, undefined]);
+  expect([S.furniture, G.nextSet()]).toEqual([5, undefined]);
   const burns = names.map((h) => G.HOMES[h].coal);
   expect(burns).toEqual([...new Set(burns)].sort((a, b) => a - b));
   S.home = "house"; G.buyCoal(7);

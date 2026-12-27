@@ -6,9 +6,10 @@ Last tidied 2026-12-25.
 
 HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
 - Homes: boarding house (room only or room and board, built), cottage flat,
-  apartment flat, own house, mansion.
+  apartment flat, worker's house, brick house (added by
+  the designer, 2026-12-27), mansion.
 - Each is bought in its own neighborhood: cottage flat and worker's house in
-  Bridgeport, mansion on Prairie Avenue.
+  Bridgeport, brick house on the Near North Side, mansion on Prairie Avenue.
 - The apartment flat is above the bakery (designer, 2026-12-27);
   once you live there, tapping that building is also "go home."
 - Where you live counts toward your means (what people can see), and toward
@@ -24,6 +25,7 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
   Apartment, rented           -         -        $37.50      $8.65
   House, building and loan    $1,230    $308     $9.20       $2.12
   House, from a builder       $1,275    $100     $10         $2.30
+  Brick house                 $6,150    $1,537.50 $46.13     $10.64
   Mansion                     $20,000   $5,000   $150        $34.60
 
   Building and loan: 25% down, $10 a month per $1,000 borrowed at 6%. Builder:
@@ -32,6 +34,9 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
   Sources: Citizens' Association tenement report (1884); Dexter, Co-operative
   Savings and Loan Associations (1889); 1886 flat ads. The boarding house is
   from undated ads, and the mansion's terms are worked out from the house's.
+  Brick house: Design 36, $5,000 to build (National Building Plan Association,
+  Detroit, 1888), plus a lot in the same proportion as the worker's house (23%).
+  No Near North lot price found.
 - The bigger the home, the more coal it burns, and every step up needs one more
   set of furniture, bought once (designer, 2026-12-27; built).
 
@@ -42,6 +47,7 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
   Apartment   2.5 times       oak parlor set $35, dining table $8,
                               6 chairs $3: $46
   House       3 times         oak bedroom set $23, sideboard $9, mirror $12: $44
+  Brick house 4.5 times       walnut parlor set, 2 walnut bedroom sets: $81
   Mansion     24 times        the top of the same list: $1,396
 
   Furniture is from the Mutual Furniture Co. price list (New York, 1887), at

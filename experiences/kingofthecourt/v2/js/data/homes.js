@@ -35,6 +35,13 @@ const HOMES={
    {how:'from the builder',price:1275,down:100,week:2.3}],
    waits:'The payment on your house is still owing. They won’t wait past Sunday.',
    out:'Two Sundays without a payment, and they took the house back.'},
+ brick:{n:'brick house on the North Side',
+   ad:['4BR','Private bath','Hot water','Parlor and sitting room','Fireplaces','Furnace heat, gas light','Pantry and cellar','Servants’ rooms in the attic'],
+   at:'nearnorth',coal:4.5,here:'Your own house is here.',
+   furniture:{n:'a walnut parlor set and two walnut bedroom sets',price:81},buy:[
+   {how:'through a building and loan',price:6150,down:1537.5,week:10.64,rate:.06}],
+   waits:'The payment on your house is still owing. They won’t wait past Sunday.',
+   out:'Two Sundays without a payment, and they took the house back.'},
  mansion:{n:'mansion on Prairie Avenue',
    ad:['Library','Drawing room','Multiple baths','Hot water','Furnace heat','Gas and electric light','8 servants’ rooms','Carriage house and stable'],
    at:'prairie',coal:24,here:'Your own mansion is here.',
