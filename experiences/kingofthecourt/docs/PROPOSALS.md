@@ -13,6 +13,7 @@ HOMES (agreed 2026-12-24)
   once you live there, tapping that building is also "go home."
 - Where you live counts toward your means (what people can see), and toward
   her parents' "lowest home they accept."
+- The mansion can't be bought on wages: it needs a business (designer, 2026-12-27).
 - Open: prices and fit to a 28-day year.
 
 MEANS FROM HOME AND BUSINESS (agreed)
