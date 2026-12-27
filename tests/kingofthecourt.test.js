@@ -151,16 +151,18 @@ test("nothing stays in Current events for ever", () => {
 });
 
 test("a promotion can change the hours and days you work, never to fewer", () => {
-  const week = (k, n) => {
-    const C = calendar(7, 0, { rung: { [k]: n } });
-    return [0, 1, 2, 3, 4, 5, 6].filter((i) => C.expected(k, 7 + i)).length * C.shiftOf(k).long;
+  const parts = (k, n, from) => {
+    const C = calendar(from, 0, { rung: { [k]: n } });
+    return [0, 1, 2, 3, 4, 5, 6].filter((i) => C.expected(k, from + i)).reduce((t, i) => t + C.shiftOf(k, from + i).long, 0);
   };
-  for (const k of Object.keys(ladder())) {
-    const hours = [0, 1, 2].map((n) => week(k, n));
-    expect([k, hours]).toEqual([k, [...hours].sort((a, b) => a - b)]);
-  }
-  expect([0, 1, 2].map((n) => week("bartend", n))).toEqual([2, 3, 10]); // Wednesday is Independence Day
-  expect([0, 1, 2].map((n) => week("telegraph", n))).toEqual([5, 10, 10]);
+  const three = (k, from) => [0, 1, 2].map((n) => parts(k, n, from));
+  // summer, with Independence Day off on Wednesday; winter, with Christmas off on Wednesday
+  for (const k of Object.keys(ladder())) for (const from of [7, 21]) expect([k, three(k, from)]).toEqual([k, three(k, from).sort((a, b) => a - b)]);
+  expect(three("dock", 21)).toEqual([0, 10, 10]);
+  expect(three("smithy", 7)).toEqual([10, 10, 10]);
+  expect(three("telegraph", 7)).toEqual([5, 10, 10]);
+  expect(three("clerk", 7)).toEqual([5, 10, 11]);
+  expect(three("bartend", 7)).toEqual([2, 3, 12]);
 });
 
 test("shifts fall on the right days", () => {

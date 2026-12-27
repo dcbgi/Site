@@ -11,7 +11,7 @@ function actions(id){
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk===S.blk)add(dateButton(d),d.label,{},()=>startDate(d));
   if(LOC[id].hood){const live=ALLW.filter(k=>HOME[k]===id),now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk>=S.blk).map(d=>d.who);for(const who of live)if(courting(who)&&!now.includes(who))notice(`Call on ${WOMEN[who].first}`,'You’re not expected today.');if(id!=='prairie'&&id!==homeAt()&&!live.some(courting))notice('Walk the streets','Nothing for you here right now.')}
   /* arrive: what turning up does, whether you play the shift or not. */
-  const partsOfDay=k=>{const J=shiftOf(k);return J.once?'This part of the day':Array.from({length:J.long},(_,i)=>i?BL[J.starts[0]+i].toLowerCase():BL[J.starts[0]]).join(' and ')};
+  const partsOfDay=k=>{const J=shiftOf(k);return J.once?'This part of the day':Array.from({length:J.long},(_,i)=>i?BL[J.starts[0]+i].toLowerCase():BL[J.starts[0]]).join(', ').replace(/, (?=[^,]*$)/,' and ')};
   const job=(k,label,sub,mg,arrive=()=>{})=>{
     if(S.checks[k])add('Collect your pay',checkList(k),{open:id},()=>{collectPay(k);closeOv()});
     if(!S.hired[k]){

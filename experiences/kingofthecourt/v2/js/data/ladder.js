@@ -26,5 +26,5 @@ const LADDER={
  bartend:[
   {title:'Bartender',pay:[.5,1.2],tips:.05,game:{waves:[3,4,5],look:1}},
   {title:'Head bartender',pay:[1.2,2.75],tips:.05,after:4,skill:['cha',4],game:{waves:[5,6],look:.75}},
-  {title:'Saloon manager',pay:[1.7,3.82],tips:.05,after:16,skill:['cha',6],game:{waves:[8],look:.6}}]
+  {title:'Saloon manager',pay:[1.45,3.22],tips:.05,after:16,skill:['cha',6],game:{waves:[8],look:.6}}]
 };

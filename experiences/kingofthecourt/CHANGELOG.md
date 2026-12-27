@@ -4,7 +4,7 @@ Newest first.
 
 ## Not merged yet
 
-- Promotions: two steps up at the docks, forge, telegraph office, store and saloon. The boss offers one when you turn up, once you've done enough good work, have the skill and haven't missed a shift that season. The work gets shorter and harder, pays more and can mean longer hours: promoted operators and store staff work full days, a head bartender works Wednesday to Saturday, and a saloon manager works afternoons and evenings, Monday to Saturday. Leave the job and you start at the bottom again.
+- Promotions: two steps up at the docks, forge, telegraph office, store and saloon. The boss offers one when you turn up, once you've done enough good work, have the skill and haven't missed a shift that season. The work gets shorter and harder, pays more and can mean longer hours: dock bosses work through the winter, a first-class operator works days and a chief operator the late shift, a floorwalker works full days and a store manager Saturday evenings too, a head bartender works Wednesday to Saturday, and a saloon manager afternoons and evenings every day. Leave the job and you start at the bottom again.
 - Board of Trade: no more $10 limit. You choose your stake, from $10 up to all your cash.
 - Groceries and coal: no more "buy a month". One button, then you pick how many weeks (#41).
 - The beer garden serves beer, with a program on Saturday evenings and dancing on Sunday afternoons (#40).
