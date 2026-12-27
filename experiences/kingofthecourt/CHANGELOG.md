@@ -4,6 +4,7 @@ Newest first.
 
 ## Not merged yet
 
+- The top bar says Fed, Hungry or Starving. How many days of food you have left is in the notebook, under My life.
 - What a woman thinks of a gift only comes up when you ask. Every woman has conversation points (books, clothes, food, home, evenings out, the parks): you choose the question and she answers it. Nothing is added to the end of her other answers.
 
 ## King of the Court: fights, paychecks, and new scoring for every woman (merged through `release`)

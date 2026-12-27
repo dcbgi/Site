@@ -30,6 +30,7 @@ const TUNING={
     die:{min:1,max:10}                 // (spec) skill dice d1–d10
   },
   health:{                             // (draft) per night
+    starvingAfter:2,                   // (draft) nights without food before Hungry reads Starving; the harm each night is the same
     rest:6, hungry:-12, dirty:-2, cold:-12, overwork:-10, heavy:-4,
     noDayOff:-3, noDayOffAfter:7, laudanum:-3,
     overworkShifts:3,
