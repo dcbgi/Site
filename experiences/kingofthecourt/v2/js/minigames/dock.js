@@ -1,7 +1,8 @@
-/* What a laborer does today: lumber and barrows take turns, shift by shift. The bosses still have the hoist
+/* A laborer gets lumber or a barrow, at random, each time he starts a shift. The bosses still have the hoist
    (a stand-in until each has a game of his own). */
+const LABOR=[()=>mgLumber(),()=>mgBarrow()];
 const dockWork=()=>rung('dock')?{label:'Load freight',sub:'timing game',go:mgDock}
-  :(S.jobs.dock||0)%2?{label:'Wheel freight',sub:'steering game',go:mgBarrow}:{label:'Carry lumber',sub:'balancing game',go:mgLumber};
+  :{label:'Work the docks',sub:'lumber or freight',go:()=>LABOR[Math.floor(rnd()*LABOR.length)]()};
 
 /* Docks: timing game */
 function mgDock(){

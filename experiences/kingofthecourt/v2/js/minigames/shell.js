@@ -5,6 +5,19 @@ function quickKeys(keys){
     k.onpointerdown=e=>{e.preventDefault();k.classList.add('down');setTimeout(()=>k.classList.remove('down'),110);keys[id]()};
     k.onclick=e=>{if(e.detail===0)keys[id]()};k.oncontextmenu=e=>e.preventDefault()}
 }
+/* One bar you slide a thumb along. slideBar() is the markup; slider(move) wires it up and calls move(x) with
+   x from -1 (left end) to 1 (right end). rest:true springs back to the middle when you let go. */
+const slideBar=label=>`<div class="slide" id="sl" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><b></b></div>`;
+function slider(move,rest){
+  const el=$('#sl'),knob=el.querySelector('b');let x=0;
+  const to=v=>{x=Math.max(-1,Math.min(1,v));knob.style.left=50+x*40+'%';el.setAttribute('aria-valuenow',x.toFixed(2));move(x)};
+  const at=e=>{const r=el.getBoundingClientRect();to(((e.clientX-r.left)/r.width-.5)/.4)};
+  el.onpointerdown=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('down');at(e)};
+  el.onpointermove=e=>{if(el.classList.contains('down'))at(e)};
+  el.onpointerup=el.onpointercancel=()=>{el.classList.remove('down');if(rest)to(0)};
+  el.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();to(x+d/3)}};
+  to(0);
+}
 /* Shared minigame frame. How a job's game plays comes from your step on the ladder: step(job).game */
 const COUNT=['no','one','two','three','four','five','six','seven','eight'],Count=n=>COUNT[n][0].toUpperCase()+COUNT[n].slice(1);
 function mgShell(title,intro,go){openOv(`<h2>${title}</h2><p>${intro}</p><div class="row"><button class="pri" id="go">Begin</button></div>`);$('#go').onclick=go}

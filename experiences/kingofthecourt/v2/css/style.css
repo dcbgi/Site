@@ -123,10 +123,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 /* the docks: a board across a man's back, and a barrow among the freight */
 .yard,.dockrun{position:relative;height:min(38vh,250px);background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden}
 .yard svg{width:100%;height:100%;display:block}.yard .plank{fill:var(--line)}.yard .man{fill:var(--mut)}
-#bd{fill:var(--brass);transform-box:view-box;transform-origin:150px 96px}
+#bd{fill:var(--brass)}#bd.gone{fill:var(--acc)}
+.slide{position:relative;height:72px;margin-top:12px;border:1.5px solid var(--ink);border-radius:36px;background:linear-gradient(var(--line),var(--line)) center/80% 4px no-repeat var(--pa);touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.slide b{position:absolute;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--brass)}.slide.down{border-color:var(--brass)}
 .dockrun{background:linear-gradient(90deg,transparent 33%,var(--line) 33% 33.6%,transparent 33.6% 66.4%,var(--line) 66.4% 67%,transparent 67%),var(--bg)}
 .dockrun div{position:absolute;width:33.33%;height:17%}.dockrun svg{display:block;width:100%;height:100%}
-.dockrun .barrow{top:71%;height:27%;transition:left 70ms linear}.barrow svg{fill:var(--brass)}.barrow .wh,.barrow .guy{fill:var(--mut)}.barrow .arm{fill:none;stroke:var(--mut);stroke-width:2.5}.barrow.hit svg path{fill:var(--acc)}
+.dockrun .barrow{top:71%;height:27%;}.barrow svg{fill:var(--brass)}.barrow .wh,.barrow .guy{fill:var(--mut)}.barrow .arm{fill:none;stroke:var(--mut);stroke-width:2.5}.barrow.hit svg path{fill:var(--acc)}
 .thing svg{fill:var(--land);stroke:var(--ink);stroke-width:2}.thing.hit svg{stroke:var(--acc)}
 .forge{position:relative;height:200px;background:var(--bg);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .forge div{position:absolute;height:18px;border-radius:3px;background:linear-gradient(#ffcf6b,#d9541e);border:1px solid #6b2a0f}
