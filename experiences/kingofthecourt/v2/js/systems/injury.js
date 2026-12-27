@@ -1,6 +1,6 @@
 /* Injuries (see docs/SPEC.txt → ROLLS → Injury).
    Dangerous jobs only. A dangerous moment happens every shift at a dangerous
-   job. risk = base × 2^((100 − Health)/23.3), capped at 95%. A hidden bare d20
+   job, and on fewer of them after a promotion (danger in data/ladder.js). risk = base × 2^((100 − Health)/23.3), capped at 95%. A hidden bare d20
    decides it: hurt if it shows round(risk × 20) or lower (the spec's table:
    5% → 1, 22% → 1–4, 40% → 1–8, 95% → 1–19). Working injured without medicine ("suffer through") adds 10
    percentage points. */
@@ -33,6 +33,7 @@ function injuryRisk(job){
 
 /* Returns the injury that happened, or null. */
 function dangerousMoment(job){
+  if(LADDER[job]&&rnd()>=(step(job).danger??1))return null;
   if(d20()>Math.round(injuryRisk(job)*20))return null;
   const pool=INJURIES.filter(x=>x[3].includes(job));
   const [name,sev,days]=pool[Math.floor(rnd()*pool.length)];   // which injury: open decision; random for now

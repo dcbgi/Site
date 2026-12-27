@@ -155,6 +155,14 @@ test("the third missed shift gets you fired at the top step of every job, the se
   expect(fs.readFileSync(path.join(JS, "systems", "time.js"), "utf8")).toMatch("S.miss[k]>missesAllowed(k)?'fired'");
 });
 
+test("a dangerous job gets safer with every promotion", () => {
+  const tags = new Function(`${fs.readFileSync(path.join(JS, "systems", "activity-tags.js"), "utf8")}; return isDangerous;`)();
+  for (const [k, steps] of Object.entries(ladder()).filter(([k]) => tags(k))) {
+    const d = steps.map((s) => s.danger ?? 1);
+    expect([k, d[0] > d[1] && d[1] > d[2]]).toEqual([k, true]);
+  }
+});
+
 test("a promotion can change the hours and days you work, never to fewer", () => {
   const parts = (k, n, from) => {
     const C = calendar(from, 0, { rung: { [k]: n } });
