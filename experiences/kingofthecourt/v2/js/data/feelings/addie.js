@@ -3,6 +3,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.addie={
  lines:{
+  asked_her:[.25,.1,0,"You asked before deciding"],
   goodbye_warm:[.25,.1,0,"A good clean ending. No entry required"],
   steal_kiss:[.15,.1,.25,"Impertinent. She may allow it"],
   kiss_missed:[-.15,-.1,0,"You didn't look to see what she wanted"],
@@ -88,28 +89,30 @@ FEELINGS.addie={
  },
  gifts:{loved:'music',liked:['sci','poetry','novel','shawl','dance','gloves','chocolates','violets','opera','cook'],hated:['ribbon','perfume','brooch','hat','pin','comb','compass','western','pickles','peppermint']},
  outings:{loved:['park','lecture'],hated:['races']},
- hints:{
+ /* questions put to her differently (the rest: POINTS in courting/gifts.js) */
+ asks:{cook:'“Do you ever cook from a book?”'},
+ answers:{
   novel:["“I only read novels to see where the heroine goes wrong,” she says. “It's generally chapter two.”","“I had a bet with Mother about how it ended,” she says, about some novel. “She'd already read it. I've a very dishonest mother.”","“If she'd kept a ledger,” she says of a heroine, “there'd be no story.”"],
   cook:["“Father won't write anything down,” she says. “When he goes, the duck goes with him. I've begun making notes.”","“I like to cost other people's recipes,” she says. “This country is haunted by waste.”","“There's a rival firm that's published a cookbook,” she says. “I'd very much like to know what they've got wrong.”"],
   sci:["“I like a book that shows its working,” she says.","“They let me sit in the back at a lecture on rock strata,” she says. “I corrected his arithmetic. By letter. Unsigned.”","“People will tell you a thing's so,” she says. “I like a book that tells you how they know.”"],
   western:["“My brother's cowboy books had forty-one people shot in them,” she says. “Not one doctor. I kept count.”","“They never say that a third of the cowboys were colored,” she says of dime novels. “I wrote to the publisher.”","“Page one, somebody's shot,” she says. “Page two, everyone's forgotten him.”"],
-  poetry:["“My brother and I used to recite at each other over the dishes,” she says. “Whoever dropped a line, dried.”","“Mrs. Harper came to read her poems at the church,” she says. “I didn't blink for an hour.”","She quotes something, exactly, and gives you the page. “I had to give it back to the library,” she says. “Under protest.”"],
+  poetry:["“My brother and I used to recite at each other over the dishes,” she says. “Whoever dropped a line, dried.”","“Mrs. Harper came to read her poems at the church,” she says. “I didn't blink for an hour.”"],
   ribbon:["“A teller told me that I ought to wear a ribbon,” she says. “I asked him if it'd help him add.”","“I gave up hair ribbon at fourteen,” she says, “when I took over the books. It didn't inspire confidence.”","“People pat girls with ribbons,” she says. “I've noticed it.”"],
-  gloves:["There's ink to the second knuckle. She sees you looking. “Accounts,” she says. “It's an honorable stain. I'd still like to cover it for church.”","“I've mended this finger four times,” she says, showing you the glove. “It's now chiefly thread.”","“At the bank they look at your gloves before they look at your figures,” she says."],
+  gloves:["“I've mended this finger four times,” she says, showing you the glove. “It's now chiefly thread.”","“At the bank they look at your gloves before they look at your figures,” she says."],
   perfume:["“You can't wear scent in a kitchen,” she says. “Father would put you in the yard.”","“A man told me I smelled like a garden,” she says. “I smelled like onions. Page thirty.”","“If you've something wrong with you, the smell's the first sign,” she says. “My brother taught me that. So I'd rather people didn't cover it up.”"],
-  brooch:["“I've done the insurance for these ladies,” she says of a jeweled one passing. “Paste. Paste. Paste.”","“I don't wear anything I'd have to account for,” she says.","“A gentleman offered me a cameo,” she says. “With a white lady on it. I asked him whom I should say she was.”"],
-  hat:["“I've got a hat,” she says. “It's gray. It has never once been the subject of a conversation, and I'm proud of it.”","A feathered hat goes by. “Eleven dollars,” says Addie. “Give or take a heron.”","“The more there is on the hat,” she says, “the less they've paid the caterer.”"],
+  brooch:["“I've done the insurance for ladies with brooches,” she says. “Paste. Paste. Paste.”","“I don't wear anything I'd have to account for,” she says.","“A gentleman offered me a cameo,” she says. “With a white lady on it. I asked him whom I should say she was.”"],
+  hat:["“I've got a hat,” she says. “It's gray. It has never once been the subject of a conversation, and I'm proud of it.”","“The more there is on the hat,” she says, “the less they've paid the caterer.”"],
   peppermint:["“They hand me a peppermint for being clever,” she says. “Like a horse. I'm twenty-two.”","“Children get sweets, and ladies get chocolates,” she says. “I've noticed what I get.”","“We buy in peppermint by the barrel,” she says. “For weddings. I smell it in my sleep.”"],
   pickles:["“Mother's put up two hundred jars of pickle,” she says. “If you like pickles, for the love of heaven, come round.”","“I've a cellar full of brine,” she says. “I inventory it. It never goes down.”","“Father's relish took second prize,” she says. “We don't say ‘pickle’ in the house.”"],
   chocolates:["“I live in a house of food,” she says, “and every single thing in it is for somebody else's wedding.”","“I steal the broken petits fours,” she says. “I enter them as ‘breakage.’”","“Father does everything but chocolates,” she says. “He says that they're a separate religion. I'd convert.”"],
-  violets:["“I do four hundred table flowers a month,” she says. “I've not had one on my own desk.”","“African Methodist Sunday school prize, 1874,” she says. “A bunch of violets. I'd beaten the minister's son.”","She moves a drooping flower in somebody's window box so it can lean on its neighbor. She doesn't stop talking."],
-  music:["“Our choir's been sharing four copies between twenty-two altos,” she says. “It's less like singing and more like a siege.”","She has gone back over the same eight bars three times under her breath, and she isn't satisfied. “I need to SEE it,” she says.","“I had a whole book of music,” she says. “Mother lit the oven with it. She thought it was receipts.”"],
+  violets:["“I do four hundred table flowers a month,” she says. “I've not had one on my own desk.”","“African Methodist Sunday school prize, 1874,” she says. “A bunch of violets. I'd beaten the minister's son.”"],
+  music:["“Our choir's been sharing four copies between twenty-two altos,” she says. “It's less like singing and more like a siege.”","“I had a whole book of music,” she says. “Mother lit the oven with it. She thought it was receipts.”"],
   dance:["“I'm told I lead,” she says. “I'm told that as if it were a criticism.”","“The church social allows a reel,” she says. “One. With gaps.”","“I should like to go to a dance where I'm not serving the supper,” she says."],
   opera:["“I've been in the opera house,” she says. “In the kitchens. You could hear it through the dumbwaiter. I burned a sauce.”","“They'll let us up in the gallery,” she says. “I've asked. I like to know in advance which door.”","“We sing the chorus from ‘Nabucco’ in the pantry,” she says. “Father does all the slaves.”"],
   comb:["“The delivery horse is called Deacon,” she says. “He and I communicate in writing.”","“I've no conversation for a horse,” she says. “He's got no figures.”","“Feed, shoeing, stabling, and he bites,” she says of the horse. “If he were a waiter, I'd let him go.”"],
   pin:["“If it's for a kitchen, give it to Father,” she says. “I do the books. I've a whole speech about it.”","“They see the name Monroe, and they hand me an apron,” she says.","“I rolled out pastry from the age of six,” she says. “I was let off for good behavior.”"],
-  shawl:["“I read on the back stairs,” she says. “After they're all asleep. You could hang meat there.”","“Mother says I'll catch my death,” she says, “and I say that at least I'll know which one it is.”","She's got her hands up her own sleeves. “I'm perfectly warm,” says Addie, with her teeth together."],
-  compass:["“I've never been lost in my life,” she says. “I've been sent the wrong way. It's different.”","“I walk eleven blocks to a door that'll have us,” she says. “I could draw you the map. You don't need an instrument for it.”","“Explorers,” she says. “They do so like discovering places where people already live.”"]
+  shawl:["“I read on the back stairs,” she says. “After they're all asleep. You could hang meat there.”","“Mother says I'll catch my death,” she says, “and I say that at least I'll know which one it is.”"],
+  compass:["“I've never been lost in my life,” she says. “I've been sent the wrong way. It's different.”","“I walk eleven blocks to a door that'll have us,” she says. “I could draw you the map. You don't need an instrument for it.”"]
  },
  thanks:{
   again:"“This is a duplicate entry,” says Addie. She turns it over. “I ought to strike it out.” She keeps it, and pencils a very small ‘2’ on the back.",

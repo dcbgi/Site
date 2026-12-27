@@ -4,6 +4,10 @@ Newest first.
 
 ## Not merged yet
 
+- What a woman thinks of a gift only comes up when you ask. Every woman has conversation points (books, clothes, food, home, evenings out, the parks): you choose the question and she answers it. Nothing is added to the end of her other answers.
+
+## King of the Court: fights, paychecks, and new scoring for every woman (merged through `release`)
+
 - Fights are played: three rounds of green and red ripples that fade in under a second. Winning two or more adds 1d4 to the hidden roll and makes it an easier one: about 60% against 25% at average skills. Encounters come between rounds and change the odds.
 - Work encounters come before you're told how the shift went, date encounters before the evening starts. Working another man's shift pays, and takes the next part of the day.
 - Encounters only happen where and when they fit; nothing happens at a closed place. The landlady's rent rise is gone. The horse tip decides Saturday's first race, if it's real.

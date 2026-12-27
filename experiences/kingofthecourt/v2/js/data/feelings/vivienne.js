@@ -3,6 +3,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.vivienne={
  lines:{
+  asked_her:[.25,0,0,"Nobody asks her what she likes"],
   goodbye_warm:[.1,.25,0,"No performance in it"],
   steal_kiss:[.15,.5,0,"No one has ever dared"],
   kiss_missed:[-.1,-.25,0,"You took it for granted"],
@@ -82,27 +83,29 @@ FEELINGS.vivienne={
  },
  gifts:{loved:'poetry',liked:['novel','sci','shawl','music','violets','peppermint','compass'],hated:['ribbon','gloves','perfume','brooch','hat','chocolates','opera','dance','cook','pin','comb','western','pickles']},
  outings:{loved:['dawn'],hated:['dance','show']},
- hints:{
+ /* questions put to her differently (the rest: POINTS in courting/gifts.js) */
+ asks:{compass:'“Where would you go, if you could go anywhere?”'},
+ answers:{
   novel:["“I read the last chapter first,” she says, of novels. “I like to know someone gets out.”","“Our librarian sends up sermons,” she says. “The housemaid lends me hers. They have ghosts in.”","“There was a governess in it with opinions,” she says, about some book. “I read it by the window until I couldn't see.”"],
   cook:["“I've never seen our kitchen,” she says. “I was told it was hot.”","“Mother's friends have taken up receipts,” she says. “They read them out. Nobody means to make anything.”","“I couldn't boil water,” she says. “I say it as a fact. Everyone always laughs.”"],
-  sci:["“My governess taught me the kings of France,” she says. “When I asked why the lake was never the same color twice, she said ladies didn't ask.”","“I should like to know one true thing about something very large,” she says.","She's watching the light change on a windowpane as if it were explaining itself."],
+  sci:["“My governess taught me the kings of France,” she says. “When I asked why the lake was never the same color twice, she said ladies didn't ask.”","“I should like to know one true thing about something very large,” she says."],
   western:["“My cousin shoots,” she says. “In Wyoming. He brings back heads.”","“He talks about the frontier,” she says of some admirer. “He's been to Omaha.”","“There's a good deal of noise in cowboy stories, I understand,” she says. “I have noise.”"],
-  poetry:["“There are four lines I say to myself at dinners,” she says. “Behind my face.” She doesn't tell you what they are.","“I had a book,” she says. “Mother decided it was making me pale.” She doesn't mention it again, but she doesn't talk about anything else for a while, either.","Her lips move, very slightly. It isn't conversation. It scans."],
-  ribbon:["“I'm trimmed like a cutlet by eight every morning,” she says.","“Eleven yards of ribbon on one dress,” she says. “The dressmaker counted aloud. I think she wanted me to know.”","She unpicks a small bow from her cuff while she talks, and drops it."],
-  gloves:["She has taken off her gloves. She's looking at her own hands as if they'd been away.","“I have forty pairs of gloves,” she says. “I've never touched anything.”","“They button to the elbow,” she says. “One can't so much as hold a pencil.”"],
-  perfume:["“I was given scent by four men at Christmas,” she says. “The same scent.”","“Mother chooses my perfume,” she says. “I arrive in rooms before I'm ready to.”","Someone passes in a cloud of attar. Vivienne waits for the air to clear, with her chin up, like a swimmer."],
+  poetry:["“There are four lines I say to myself at dinners,” she says. “Behind my face.” She doesn't tell you what they are.","“I had a book,” she says. “Mother decided it was making me pale.” She doesn't mention it again, but she doesn't talk about anything else for a while, either."],
+  ribbon:["“I'm trimmed like a cutlet by eight every morning,” she says.","“Eleven yards of ribbon on one dress,” she says. “The dressmaker counted aloud. I think she wanted me to know.”"],
+  gloves:["“I have forty pairs of gloves,” she says. “I've never touched anything.”","“They button to the elbow,” she says. “One can't so much as hold a pencil.”"],
+  perfume:["“I was given scent by four men at Christmas,” she says. “The same scent.”","“Mother chooses my perfume,” she says. “I arrive in rooms before I'm ready to.”"],
   brooch:["“I'm wearing a year of someone's wages,” she says, touching the thing at her throat. “I'm told not to let it show that I know.”","“The jewels go out to be cleaned,” she says. “They come back lighter.” She says nothing more about it.","“When a man gives you a stone,” she says, “he always tells you the weight.”"],
-  hat:["“I've a room for hats,” she says. “I used to hide in it.”","“One wears it, and one is wheeled about under it,” she says of a hat going by, “like a cake.”","“Mother says I haven't the face for a small hat,” she says. “I asked what I had the face for. She said, ‘a portrait.’”"],
-  peppermint:["“I have never in my life bought a sweet in the street,” she says. She says it lightly. She's watching a child do exactly that.","“The stable boy gave me a peppermint when I was nine,” she says. “I can still tell you what it tasted like.”","“There are four kinds of fork at our table,” she says, “and nothing I want to eat.”"],
-  pickles:["“There was a pickle at the Palmers' once,” she says. “It had been carved into a swan.”","“Vinegar is for windows,” she says, as if quoting someone. She probably is.","She watches a man eat a pickle in the street with an expression you'd need years to read. It isn't envy."],
+  hat:["“I've a room for hats,” she says. “I used to hide in it.”","“One wears it, and one is wheeled about under it,” she says, “like a cake.”","“Mother says I haven't the face for a small hat,” she says. “I asked what I had the face for. She said, ‘a portrait.’”"],
+  peppermint:["“I have never in my life bought a sweet in the street,” she says. She says it lightly.","“The stable boy gave me a peppermint when I was nine,” she says. “I can still tell you what it tasted like.”","“There are four kinds of fork at our table,” she says, “and nothing I want to eat.”"],
+  pickles:["“There was a pickle at the Palmers' once,” she says. “It had been carved into a swan.”","“Vinegar is for windows,” she says, as if quoting someone. She probably is."],
   chocolates:["“They come on Mondays,” she says of admirers' chocolates. “The kitchen is very fond of my admirers.”","“I've been sent the same box so often,” she says, “that I know which ones are violet cream. I don't care for violet cream.”","“A man brought me bonbons in a gilt cage,” she says. “I believe it was meant to be clever.”"],
-  violets:["“The hothouse sends lilies,” she says. “They look as though someone has died. I'd rather have a weed.”","She has slowed, almost to nothing, for something small and purple growing through a crack. She doesn't say a word about it.","“When I was seven I picked violets, and was told to wash,” she says."],
-  music:["“I know eleven pieces,” she says. “Mother chose them. I could play them asleep. I do.”","“There's something in three flats I heard through a window once,” she says. “I've been trying to find it ever since.”","Her fingers are moving on the back of her other hand. It isn't one of the eleven."],
+  violets:["“The hothouse sends lilies,” she says. “They look as though someone has died. I'd rather have a weed.”","“When I was seven I picked violets, and was told to wash,” she says."],
+  music:["“I know eleven pieces,” she says. “Mother chose them. I could play them asleep. I do.”","“There's something in three flats I heard through a window once,” she says. “I've been trying to find it ever since.”"],
   dance:["“I'm to be danced with on Thursday,” she says. “I have a list. They've already filled it in.”","“A hand on my back, steering,” she says. “All night. It's like being a wheelbarrow.”","“I should think I'd rather like dancing,” she says, “if no one were there, and there were no dancing.”"],
   opera:["“I have spent four hundred evenings at the opera,” she says. “I counted, during one of them.”","“People bring me opera tickets,” she says. “I live there.”","“One isn't there to hear it,” she says of the opera. “One's there to be seen hearing it.”"],
   comb:["“I'm allowed to be driven,” she says. “I'm not introduced to the horses.”","“I put out my hand to a carriage horse once,” she says, “and three people screamed.”","“The grays have been sold,” she says. “They were tired of them, Mother says.” She doesn't look at the place where they'd stand."],
-  pin:["“A man once told me I'd look charming with flour on my nose,” she says. “I asked him if he'd ever met anyone.”","“They photograph countesses pretending to bake,” she says. “With a clean pin.”","“I wouldn't know which end to hold,” she says, watching a delivery of kitchen goods go by."],
-  shawl:["“We don't light the upper fires any longer,” she says. Then: “Mother prefers it cool.”","Her hands are like ice. She draws them back. “They're always like that,” she says. “It's a cold house.”","“Everything I own is thin,” she says. “It's for being looked at in.”"],
+  pin:["“A man once told me I'd look charming with flour on my nose,” she says. “I asked him if he'd ever met anyone.”","“They photograph countesses pretending to bake,” she says. “With a clean pin.”","“I wouldn't know which end to hold,” she says."],
+  shawl:["“We don't light the upper fires any longer,” she says. Then: “Mother prefers it cool.”","“Everything I own is thin,” she says. “It's for being looked at in.”"],
   compass:["“I've been to Paris, Rome and Vienna,” she says. “I was told when to look.”","“I should like, once, to choose a direction,” she says.","“People ask where I've been,” she says. “No one asks where I'd go.”"]
  },
  thanks:{

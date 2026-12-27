@@ -3,6 +3,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.eleanor={
  lines:{
+  asked_her:[0,.1,0,"Better than being told things"],
   goodbye_warm:[.1,.15,0,"Nice. She'd rather it weren't goodbye"],
   steal_kiss:[.5,.25,.15,"At LAST"],
   kiss_missed:[0,-.15,-.15,"She'd have gone along if you'd meant it"],
@@ -87,28 +88,28 @@ FEELINGS.eleanor={
  },
  gifts:{loved:'compass',liked:['western','novel','sci','gloves','hat','dance','violets','chocolates','peppermint','shawl'],hated:['cook','pin','poetry','pickles','perfume','brooch','opera','music','ribbon','comb']},
  outings:{loved:['races','dance','dawn'],hated:['opera']},
- hints:{
+ answers:{
   novel:["“My cousin and I read the wicked bits of novels to each other over the banister,” she says. “She's married now. It's all gone very quiet.”","“In a novel,” she says, “something would have happened by now.”","“She climbs down the ivy to him,” she says, about some heroine. “We've no ivy. I've checked.”"],
   cook:["“I'm to have cooking lessons,” she says. “So I can tell a cook what she's doing wrong. I think I'll just take Cook's word for it.”","“I made toast once,” she says. “They had to repaint.”","“My aunt sent me a household book for my birthday,” she says, “with a chapter on linens. A CHAPTER.”"],
   sci:["“There's a whole country at the bottom of the sea, you know,” she says. “Mountains! I read about it in the dentist's.”","“I should like to stand on a volcano,” she says. “A quiet one. Fairly quiet.”","“I asked Papa how old the earth was,” she says. “He said it was no concern of mine.”"],
   western:["“I've got one of those cowboy novels inside my hymnal,” she says. “I've never been so attentive in church.”","“Do you suppose they let women drive stagecoaches?” she says. “In the books they only ever ride in them and scream.”","“Papa threw my westerns on the fire,” she says. “I'd got to the ambush!”"],
   poetry:["“A banker's son recited at me on Thursday,” she says. “With his hand on his waistcoat. There were daffodils.”","“I like a poem if there's a shipwreck in it,” she says. “There never is. It's all urns.”","“I can't sit still long enough for verse,” she says. “I always want to know what they DID about it.”"],
-  ribbon:["“I had to be cut out of my own hair ribbon,” she says. “It went in the chain.”","“Mother still puts bows on me,” she says. “I'm twenty-three. I look like a prize pig.”","She pulls a ribbon out of her hair, looks at it with loathing and stuffs it in her pocket."],
+  ribbon:["“I had to be cut out of my own hair ribbon,” she says. “It went in the chain.”","“Mother still puts bows on me,” she says. “I'm twenty-three. I look like a prize pig.”"],
   gloves:["She holds out her palms: handlebar blisters, both hands. “I've gone clean through my gloves again,” she says cheerfully.","“Mother inspects my gloves,” she says. “I've started leaving a clean pair in the hedge.”","“If only one could get a decent pair that didn't split when you brake,” she says."],
   perfume:["“Mother sprays the callers' chairs,” she says. “By four o'clock you can't breathe for lilac.”","“You can't wear scent on a bicycle,” she says. “The bees come along.”","“They sent me home from my cousin's smelling like a funeral,” she says. “It cost nine dollars an ounce.”"],
   brooch:["“Grandmama pinned a cameo on me at Christmas,” she says. “It's like wearing a small disapproving aunt.”","“Anything that pins, I lose,” she says. “Anything that's worth something, I lose faster.”","“Mother's getting out the good jewelry,” she says darkly. “It means somebody's bringing a son.”"],
   hat:["“That's the third hat I've lost this month,” she says, with a hand on her bare hair. “There's one in the pond.”","“The wind took my hat right off,” she says. “It looked so happy. I hadn't the heart to chase it.”","“Mother thinks I'm careless with hats,” she says. “I think hats are careless with me.”"],
-  peppermint:["“I've had nothing since breakfast but a peppermint,” she says, “and I gave half to a horse.”","“Do you know they sell five peppermints for a penny on Clark Street?” she says. “I was nineteen before anyone told me!”","She rummages in a pocket, finds lint, a bolt and no sweets. “Bother,” she says."],
-  pickles:["“We had pickled tongue at Mother's last dinner,” she says. “I've not trusted a jar since.”","“I was sick on a pickle on the Fourth of July,” she says. “I still can't look one in the eye.”","Someone goes by with a jar of pickles. Eleanor holds her breath till they've passed."],
+  peppermint:["“I've had nothing since breakfast but a peppermint,” she says, “and I gave half to a horse.”","“Do you know they sell five peppermints for a penny on Clark Street?” she says. “I was nineteen before anyone told me!”"],
+  pickles:["“We had pickled tongue at Mother's last dinner,” she says. “I've not trusted a jar since.”","“I was sick on a pickle on the Fourth of July,” she says. “I still can't look one in the eye.”"],
   chocolates:["“Mother's locked up the chocolates till after the dinner,” she says. “She has the key in her bodice. I've thought about it from every angle.”","“One should always carry chocolate,” she says, “in case of being lost, or bored.”","“I ate a whole box in the coal cellar once,” she says. “It was the best afternoon of the winter.”"],
-  violets:["She's got a buttonhole of something half dead that she clearly picked at speed. “It was very pretty at the top of the hill,” she says.","“I'm sent roses,” she says. “Dozens. Wired so they can't droop. I'd love something that was allowed to droop.”","She slows down for a patch of wild violets. She doesn't slow down for anything."],
+  violets:["“I'm sent roses,” she says. “Dozens. Wired so they can't droop. I'd love something that was allowed to droop.”"],
   music:["“I'm made to turn pages for my cousin,” she says. “She sings about a dying robin. It takes that robin eleven minutes.”","“We've a piano with a shawl on it, and a rule about it,” she says.","“Every parlor song's about somebody waiting at a window,” she says. “Go OUT, I always think.”"],
-  dance:["“Everybody at our parties dances as though they're carrying soup,” she says. “I hear at Turner Hall they STOMP.”","“Have you been to a real dance?” she says. “With beer? And someone falling over?”","She takes three steps of something that's certainly not a waltz, right there, and carries on talking."],
+  dance:["“Everybody at our parties dances as though they're carrying soup,” she says. “I hear at Turner Hall they STOMP.”","“Have you been to a real dance?” she says. “With beer? And someone falling over?”"],
   opera:["“We've a box on Wednesdays,” she says. “I've slept through all of Verdi.”","“You mayn't stamp at the opera,” she says. “You mayn't even cough. I don't know what one's supposed to do with one's legs.”","“If I'm ever shut in with a soprano again,” she says, “I'll go out over the balcony.”"],
   comb:["“I love to watch them run,” she says of horses. “I'd no more brush one than brush a locomotive.”","“Papa's got a groom, and the groom's got rules,” she says. “I'm not allowed past the door of our own stable.”","“That's what I like about a bicycle,” she says. “It doesn't want its hair done.”"],
-  pin:["“Married women get given kitchen things,” she says. “It's like watching someone be handed the ball and chain in installments.”","“If anyone ever gives me anything for a kitchen,” she says, “I'll ride over it.”","A wagon of pots and pans goes clanking past. Eleanor crosses to the other side of you."],
+  pin:["“Married women get given kitchen things,” she says. “It's like watching someone be handed the ball and chain in installments.”","“If anyone ever gives me anything for a kitchen,” she says, “I'll ride over it.”"],
   shawl:["“It's the wind in your teeth that gets you,” she says, “at full tilt. I've gone numb to the elbow and I don't care.”","“I'll want something warm for the ship,” she says, and then, “I mean, if one ever went on a ship.”","“Mother says a wrap spoils the line of a dress,” she says, shivering magnificently."],
-  compass:["“When I go,” she says, “I shan't ask directions. I'll simply point myself at something and set off.” She frowns. “I suppose one ought to have something to point with.”","“I got lost in Lincoln Park,” she says. “LINCOLN PARK. How am I going to manage the Sahara?”","She has drawn a little arrow and an N in the dust with her toe. “I think,” she says."]
+  compass:["“When I go,” she says, “I shan't ask directions. I'll simply point myself at something and set off.” She frowns. “I suppose one ought to have something to point with.”","“I got lost in Lincoln Park,” she says. “LINCOLN PARK. How am I going to manage the Sahara?”"]
  },
  thanks:{
   again:"“You've already given me this!” cries Eleanor. “Have you a cupboard full of them?” She's laughing. She does put it down, though.",

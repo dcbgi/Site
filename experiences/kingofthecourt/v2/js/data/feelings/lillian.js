@@ -3,6 +3,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.lillian={
  lines:{
+  asked_her:[.15,.15,0,"You asked as if there were no wrong answer"],
   goodbye_warm:[.25,.25,0,"You sounded as though you meant it"],
   steal_kiss:[.25,.5,.1,"Oh! Oh, goodness"],
   kiss_missed:[-.1,-.25,-.1,"She thinks she did it wrong"],
@@ -85,28 +86,30 @@ FEELINGS.lillian={
  },
  gifts:{loved:'novel',liked:['sci','hat','gloves','perfume','brooch','ribbon','chocolates','violets','dance','opera','music','western'],hated:['cook','pin','poetry','shawl','comb','compass','pickles','peppermint']},
  outings:{loved:['ice','opera'],hated:['dig']},
- hints:{
-  novel:["She's got Schopenhauer under her arm. There's a second book inside Schopenhauer. It has a pirate on it. She sees you see the pirate.","“Mother counts the books on my table,” she says. “She doesn't know about the ones in the hatbox.”","“I was up until three,” she says. “With — philosophy. He'd locked her in a tower. The philosopher had.”"],
+ /* questions put to her differently (the rest: POINTS in courting/gifts.js) */
+ asks:{compass:'“Would you like to travel?”'},
+ answers:{
+  novel:["“Mother counts the books on my table,” she says. “She doesn't know about the ones in the hatbox.”","“I was up until three,” she says. “With — philosophy. He'd locked her in a tower. The philosopher had.”"],
   cook:["“Mother's hired a French cook,” she says. “He cries. I'm not allowed near him.”","“They gave us a lesson in white sauce at finishing class,” she says. “Mine had to be cut.”","“I don't mind knowing what goes in a sausage,” she says. “I do know. That's rather why I don't cook.”"],
   sci:["“Do you know what I like about rocks?” she says. “You can weigh them, and then you KNOW.”","“I asked the tutor how one measures a mountain,” she says. “He said it wasn't conversation.”","“If a book has a table of figures at the back,” she says, “I'm afraid I start there.”"],
   western:["“Papa was a drover for a year,” she says. “Before me. He slept on his saddle. He won't talk about it in front of Mother.”","“They always get the price of cattle wrong in the cowboy books,” she says. “Eleven dollars a head! In Kansas! I nearly wrote in.”","“If I'd been a boy I'd have gone up the trail,” she says. “I'd have done the accounts.”"],
   poetry:["“The tutor's making me learn a sonnet,” she says. “I keep adding it up instead. It's fourteen, whichever way you go.”","“Violet Palmer asked me who my favorite poet was,” she says. “I said ‘the main one.’”","“I'm frightened of poems,” she says. “You're supposed to know what they're about, and nobody will SAY.”"],
-  ribbon:["She has wound the end of her sash round one finger so tightly that it's gone white. “I fiddle,” she says. “I'm supposed not to.”","“I used to have blue ribbons,” she says. “From the fair. For hogs. Not ME. For the hogs.”","“Mother says blue's for shopgirls,” she says, looking at a shopgirl in blue."],
+  ribbon:["“I used to have blue ribbons,” she says. “From the fair. For hogs. Not ME. For the hogs.”"],
   gloves:["“I bite my nails,” she whispers. “It's why I'm always in gloves. You mustn't tell.”","“I got ink on another pair,” she says, tucking her hands under. “I said that it was jam.”","“The Ashford girls do up each other's glove buttons,” she says. “I do mine with my teeth.”"],
-  perfume:["“When you grow up behind a packing house,” she says, “you do worry. About whether people can tell.”","She lifts her wrist to her nose when she thinks no one's looking. She does it every few minutes.","“They called me ‘Eau de Porc’ at school,” she says. She laughs. She waits to see if you will."],
-  brooch:["“All the other girls have something of their grandmothers',” she says. “Mine had a very good knife.”","“I wish I'd something old,” she says. “Everything in our house still has the price on it.”","She's looking at a lady's cameo with her head on one side. “She looks so sure of herself,” she says, meaning the one on the shell."],
+  perfume:["“When you grow up behind a packing house,” she says, “you do worry. About whether people can tell.”","“They called me ‘Eau de Porc’ at school,” she says. She laughs. She waits to see if you will."],
+  brooch:["“All the other girls have something of their grandmothers',” she says. “Mine had a very good knife.”","“I wish I'd something old,” she says. “Everything in our house still has the price on it.”"],
   hat:["“Mother chose my hat,” she says. “It was meant to look like Mrs. Ashford's. It looks as though Mrs. Ashford's fell on it.”","“I'd so like one hat that I'd picked,” she says, putting up a hand to the one she's got.","“Papa says I look a treat in anything,” she says. “It isn't the same as looking nice in something.”"],
   peppermint:["“The girls at school used to chew peppermint when I sat down,” she says. “To cover it, they said.”","“Someone offered me a peppermint at the theater,” she says. “I went home. I expect they were only being nice.”","“People do offer you a mint,” she says. “You never know why. You always wonder.”"],
-  pickles:["“We make them,” she says. “Shaw's Pickled Pigs' Feet. My FACE was on the jar.”","“Someone sent me a pickled trotter on Valentine's Day,” she says. “With a card.” She laughs, a beat late.","A man goes by with a jar of something in brine. Lillian looks to see whose name is on the label, and shrinks."],
-  chocolates:["“We've bonbons on the piano,” she says, “but they're for looking at. They've been there since Easter.”","“I had two chocolates before dinner,” she confesses, though you hadn't asked. “Seven.”","“People say it's vulgar to finish the box,” she says. “I don't see how you'd stop.”"],
-  violets:["“No one's ever sent me a small bunch of anything,” she says. “They see the house, and they send a tree.”","“Forty roses came on Saturday,” she says. “For the house, I think. It didn't say my name.”","She's got a paper violet on her collar. “I made it,” she says. “It isn't very good.” It isn't. It's lovely."],
-  music:["“I know all the songs from the show at the Academy,” she says. “I've only ever sung them to a horse.”","“We've a grand piano,” she says. “I'm to play Bach on it. I'd give anything for something with a chorus.”","She has started humming something with a great many tra-las in it. She stops and says, “Bach.” It was not Bach."],
+  pickles:["“We make them,” she says. “Shaw's Pickled Pigs' Feet. My FACE was on the jar.”","“Someone sent me a pickled trotter on Valentine's Day,” she says. “With a card.” She laughs, a beat late."],
+  chocolates:["“We've bonbons on the piano,” she says, “but they're for looking at. They've been there since Easter.”","“I had two before dinner,” she confesses. “Seven.”","“People say it's vulgar to finish the box,” she says. “I don't see how you'd stop.”"],
+  violets:["“No one's ever sent me a small bunch of anything,” she says. “They see the house, and they send a tree.”","“Forty roses came on Saturday,” she says. “For the house, I think. It didn't say my name.”"],
+  music:["“I know all the songs from the show at the Academy,” she says. “I've only ever sung them to a horse.”","“We've a grand piano,” she says. “I'm to play Bach on it. I'd give anything for something with a chorus.”"],
   dance:["“I'm to waltz with the tutor on Tuesday,” she says. “He counts out loud. He's usually wrong.”","“Our cook goes to Turner Hall,” she says, hushed. “She says nobody there minds at all what your feet are doing.”","“I'm a very good dancer,” she says, “on the back stairs.”"],
   opera:["“We can't get a box,” she says. “Papa offered to buy the building.”","“I've read all the stories of the operas,” she says, “so if I'm ever asked I'll be ready.”","“They all go on Wednesdays,” she says. She doesn't say who. “I listen for the carriages.”"],
   comb:["“I loved the cart horses,” she says. “I'm not to speak of it. There was an incident with a dinner guest, and a hoof.”","“Mother found straw in my hair,” she says. “I had to have a bath in milk. I smelled like a pudding.”","“I'm not allowed to be seen with anything out of a stable,” she says. “It ‘gives them ideas.’”"],
   pin:["“Mother says that if I'm caught in the kitchen again I'll be taken for the help,” she says.","“My grandmother had arms like a stevedore from rolling dough,” she says. “Mother's burned the photograph.”","“I'd be laughed out of Prairie Avenue if someone gave me something for a kitchen,” she says. She looks as if it had already happened."],
   shawl:["“I wore a wool shawl to a picnic,” she says. “They asked if I'd come over on the boat.”","“Mother gave away everything that was warm,” she says. “It looked ‘practical.’”","“The dreadful thing about a shawl,” she says, “is that it looks like you mean to do some work.”"],
-  compass:["“I get lost in our house,” she says. “It's got forty rooms. I once had lunch in a linen cupboard.”","“Travel's only being stared at in new places,” she says. “I did Europe. I did it very fast.”","“They all ask me if I've been ‘abroad,’” she says. “I was seasick on both oceans. I'm never going farther than Cicero.”"]
+  compass:["“Travel's only being stared at in new places,” she says. “I did Europe. I did it very fast.”","“They all ask me if I've been ‘abroad,’” she says. “I was seasick on both oceans. I'm never going farther than Cicero.”"]
  },
  thanks:{
   again:"“Oh, I love this one!” says Lillian. “I have this one! It's — you gave me — oh, thank you, I'll have one for upstairs.” She's so anxious you shouldn't mind that you nearly do.",

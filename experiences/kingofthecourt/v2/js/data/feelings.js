@@ -3,7 +3,8 @@
             feel the same about a shared line. The why is for whoever writes more lines.
    gifts    loved (one), liked, hated. Every gift is in exactly one.
    outings  loved, hated. Anything else is neutral.
-   hints    three ways each gift can come up, by something she says or does
+   answers  what she says when you ask about each gift (the questions: POINTS in courting/gifts.js)
+   asks     questions that need putting to her differently
    thanks   what she says when you give it to her; again: when she has one from you */
 const FEELINGS={};
 const feelingAbout=(id,o)=>{const [court=0,charm=0,funny=0]=FEELINGS[id].lines[o.line]||[];return {court,charm,funny}};

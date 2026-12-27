@@ -67,6 +67,9 @@ At a place, a failed circumstance check greys the action out and shows why. On a
 calendar rule for anything the opening hours don't settle. `gives` is what it changes for the shift or fight
 it happens in.
 
+**Conversations.** What she says answers what was just asked or is happening in front of you both. Never add
+a line to the end of another answer. If she has something to tell, give it a topic with its own question.
+
 **Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
 (`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
 for every woman.

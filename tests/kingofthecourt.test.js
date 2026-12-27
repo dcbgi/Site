@@ -115,7 +115,7 @@ const natives = (id) => ((read("courting", "outings.js").match(/const NATIVE=\{.
 const allVenues = [...read("courting", "outings.js").match(/const VENUES=\{[\s\S]*?\};/)[0].matchAll(/^(?:const VENUES=\{| )(\w+):\{place/gm)].map((m) => m[1]);
 const ownVenues = (id) => natives(id).startsWith("Object") ? allVenues : [...natives(id).matchAll(/'(\w+)'/g)].map((m) => m[1]);
 const linesFor = (id) => [...(ownVenues(id).length < allVenues.length ? [read("courting", "outings.js")] : []), read("courting", "own-moments.js"), block(read("women", "registry.js").split("Object.assign(PROP")[1], id), read("women", `${id}.js`), read("courting", "shared-stages.js"), read("courting", "circumstances.js"),
-  read("courting", "scene-engine.js"), block(read("women", "jokes.js"), id), block(read("women", "memory.js"), id),
+  read("courting", "scene-engine.js"), read("courting", "gifts.js"), block(read("women", "jokes.js"), id), block(read("women", "memory.js"), id),
   block(read("courting", "proposals.js"), id)].flatMap(linesIn);
 
 test("every woman has a table of feelings", () => {
@@ -138,8 +138,10 @@ describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
     expect(typeof F.gifts.loved).toBe("string");
     expect([F.gifts.loved, ...F.gifts.liked, ...F.gifts.hated].sort()).toEqual([...gifts].sort());
   });
-  test("every gift can be learned three ways, and has its own thanks", () => {
-    expect(gifts.filter((g) => (F.hints[g] || []).length < 3 || !F.thanks[g])).toEqual([]);
+  test("she has an answer when asked about every gift, and her own thanks for each", () => {
+    const asked = [...read("courting", "gifts.js").split("const POINTS=")[1].split("];")[0].matchAll(/(\w+):'“/g)].map((m) => m[1]);
+    expect(asked.sort()).toEqual([...gifts].sort()); // one question for each, in one subject
+    expect(gifts.filter((g) => !(F.answers[g] || []).length || !F.thanks[g])).toEqual([]);
     expect(F.thanks.again).toBeTruthy();
   });
   test("she has her own words for every moment: heart, turned away, and outings without her own scenes", () => {

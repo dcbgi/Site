@@ -3,6 +3,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.greta={
  lines:{
+  asked_her:[.1,0,0,"A plain question. Good"],
   goodbye_warm:[.15,.1,.1,"No fuss, but you meant it"],
   steal_kiss:[.25,.25,.25,"Cheeky, and she likes cheek"],
   kiss_missed:[0,-.25,-.1,"She'd have laughed if it weren't you"],
@@ -133,27 +134,29 @@ FEELINGS.greta={
  },
  gifts:{loved:'opera',liked:['pin','shawl','dance','cook','peppermint','pickles','music','ribbon','western'],hated:['novel','sci','poetry','gloves','perfume','brooch','hat','chocolates','violets','comb','compass']},
  outings:{loved:['dance','opera','park'],hated:['lecture','dig']},
- hints:{
+ /* questions put to her differently (the rest: POINTS in courting/gifts.js) */
+ asks:{cook:'“Do you ever cook from a book?”'},
+ answers:{
   novel:["“A girl came in reading one of those love books,” she says. “She walked into the counter.”","“In those novels nobody ever has to get up,” she says. “How do they eat?”","“He sighs, she faints,” she says, waving at every romance ever written. “Open a window!”"],
   cook:["“I like to read other people's recipes,” she says, “and find the mistakes.”","“A woman on Halsted Street wrote down her aunt's stollen and got it wrong,” she says. “I've been angry since Tuesday.”","“I only know what my mother knew,” she says. “There must be more than forty things to bake in the world.”"],
   sci:["“A customer explained yeast to me yesterday,” she says. “From a book. To ME.”","“My brother's teacher sends home a book about rocks,” she says. “You can't eat a rock.”","“Some people need a book to tell them it's raining,” she says."],
   western:["“I read the boys their cowboy book at night,” she says. “I do the horses.”","“Karl wants to know what happens to the sheriff,” she says. “I want to know what happens to the sheriff.”","“We've one western, and Fritz has eaten the last page,” she says."],
   poetry:["“A man wrote me a verse once,” she says. “He rhymed ‘flour’ with ‘flower.’ I charged him double.”","“If you mean a thing, say it,” she says. “Why does it have to be in pieces down the page?”","“Verses,” she says, in the tone she uses for weevils."],
-  ribbon:["She ties her hair back with a bit of flour-sack string, and it breaks. “Every day,” she says.","“One thing that isn't white,” she says, brushing flour off. “I'd like one thing on me that isn't white by noon.”","“For Sundays,” she says, looking at a stranger's hair ribbon. “It'd be all right for Sundays.”"],
+  ribbon:["“One thing that isn't white,” she says, brushing flour off. “I'd like one thing on me that isn't white by noon.”"],
   gloves:["She holds up her hands, burned and floury. “Put THESE in kid gloves?” she says. “I'd have to be buried first.”","“A lady picked up a roll without taking off her gloves,” she says. “I wanted to slap it out of her hand.”","“What work do you do in white gloves?” she says. “None. That's what they're for.”"],
-  perfume:["“A woman came in wearing half a bottle of perfume,” she says. “The bread tasted of it. I had to give it to the hens.”","“I smell of bread,” she says. “If a man doesn't like bread, there's the door.”","She sneezes. Somebody nearby is wearing scent. “Ach,” she says. “Why?”"],
-  brooch:["“Pins and jewels,” she says. “They fall in the dough and someone breaks a tooth.”","“That brooch,” she says of a passing lady, “is two months of flour.”","“If I wore a thing like that Fritz would sell it by Friday,” she says."],
-  hat:["A hat goes by with fruit on it. “Is it for eating?” Greta asks. “Then why?”","“I own a hat,” she says. “It keeps the rain off. It's finished. It doesn't need a bird.”","“Four dollars for a hat!” she says. “Does it bake?”"],
-  peppermint:["“The boys would walk to Milwaukee for a peppermint,” she says. “So would I. Don't tell them.”","There's a twist of candy paper in her apron pocket, folded very small. “Christmas,” she says.","“I hide the sweets from Fritz behind the lye,” she says, “and then I eat them.”"],
-  pickles:["“After sugar all day,” she says, “all I want is something sour. A whole jar.”","“Rye wants a pickle,” she says firmly. “This is not opinion. This is chemistry.”","She sniffs. Somebody has dill about them. For a moment she looks truly happy."],
+  perfume:["“A woman came in wearing half a bottle of perfume,” she says. “The bread tasted of it. I had to give it to the hens.”","“I smell of bread,” she says. “If a man doesn't like bread, there's the door.”"],
+  brooch:["“Pins and jewels,” she says. “They fall in the dough and someone breaks a tooth.”","“If I wore a thing like that Fritz would sell it by Friday,” she says."],
+  hat:["“I own a hat,” she says. “It keeps the rain off. It's finished. It doesn't need a bird.”","“Four dollars for a hat!” she says. “Does it bake?”"],
+  peppermint:["“The boys would walk to Milwaukee for a peppermint,” she says. “So would I. Don't tell them.”","“I hide the sweets from Fritz behind the lye,” she says, “and then I eat them.”"],
+  pickles:["“After sugar all day,” she says, “all I want is something sour. A whole jar.”","“Rye wants a pickle,” she says firmly. “This is not opinion. This is chemistry.”"],
   chocolates:["“A boy brought me chocolates once,” she says. “In a bakery. I ask you.”","“Bought sweets,” she says. “In a box, with a bow. I can make better by breakfast.”","“You know what's in those boxed chocolates?” she says. “I do. That's why I don't.”"],
-  violets:["“Flowers die,” she says. “You pay money, and you watch them die.”","“If you must put something in water,” she says, “put in soup bones.”","There's a man selling posies. “Two cents a roll I charge,” she says, “and he gets five for weeds.”"],
-  music:["“We've sung the same nine songs since I was twelve,” she says. “The society hasn't money for new ones.”","“I read music,” she says, as if someone had said she couldn't. “Better than Herr Vogel.”","She's conducting with one finger, very small, against her skirt."],
-  dance:["“Wednesday,” she says. “Turner Hall. If I'm not asleep.” She says it to nobody in particular, twice.","Her heel is tapping. Oom-pah-pah. She puts a hand on her own knee to stop it.","“Papa says dancing wears out shoes,” she says. “That's what shoes are FOR.”"],
-  opera:["She stops mid-sentence. A wagon has gone by plastered with opera bills, and she reads every one of them before she remembers you.","“Rich people in chairs,” she says, about the opera, though no one brought it up. She goes pink and talks about something else.","She's humming, and it isn't one of the old songs. It's slow, and enormous. When she sees you listening she stops. “It's from nothing,” she says."],
+  violets:["“Flowers die,” she says. “You pay money, and you watch them die.”","“If you must put something in water,” she says, “put in soup bones.”"],
+  music:["“We've sung the same nine songs since I was twelve,” she says. “The society hasn't money for new ones.”","“I read music,” she says, as if someone had said she couldn't. “Better than Herr Vogel.”"],
+  dance:["“Wednesdays,” she says. “Turner Hall. If I'm not asleep.”","“Papa says dancing wears out shoes,” she says. “That's what shoes are FOR.”"],
+  opera:["“Rich people in chairs,” she says. Then she goes pink and talks about something else."],
   comb:["“The milk horse bit me on Monday,” she says. “I bit him back. Nearly.”","“I don't like horses,” she says. “They look at you like customers.”","“Papa wants a horse and wagon,” she says. “Who'd brush it? Three guesses.”"],
-  pin:["“My rolling pin has a crack,” she says. “I've been rolling around it for a year.”","She turns an invisible rolling pin between her palms while she thinks. She has no idea she's doing it.","“You can tell everything about a baker from the pin,” she says. “Mine says I'm cheap.”"],
-  shawl:["“Four in the morning is the coldest there is,” she says, rubbing her arms. “The oven takes an hour to notice.”","There's a hole in the elbow of her wrap. She sees you see it. “It's only cold where the hole is,” she says.","“Warm is better than pretty,” she says. “Warm IS pretty.”"],
+  pin:["“My rolling pin has a crack,” she says. “I've been rolling around it for a year.”","“You can tell everything about a baker from the pin,” she says. “Mine says I'm cheap.”"],
+  shawl:["“Four in the morning is the coldest there is,” she says, rubbing her arms. “The oven takes an hour to notice.”","“Warm is better than pretty,” she says. “Warm IS pretty.”"],
   compass:["“I've been to three places,” she says. “Home, church and the dance. I don't get lost.”","“Travelers,” she says. “Always telling you about somewhere the bread was worse.”","“My uncle bought himself a brass thing that points north,” she says. “He still can't find a job.”"]
  },
  thanks:{

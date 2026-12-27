@@ -18,7 +18,7 @@ const hasTag=(o,t)=>(o.tags||[]).includes(t);
    quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
 function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
   logEvent('Talk',`with ${WOMEN[id].name}`);
-  const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start,hinted=quiet;
+  const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start;
   let i=0;
   const step=()=>{
     while(i<stages.length){const st=typeof stages[i]==='function'?stages[i]():stages[i];if(st){show(st);return}i++}
@@ -60,11 +60,8 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
     const r=typeof use.r==='function'?use.r(w):use.r;
     const felt=answered(id,use);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
-    /* Once a conversation she lets slip a gift she'd love, like or hate: after an answer
-       that didn't sour things, or at the last chance. */
-    let hint='';if(!hinted&&(felt>=0||i>=stages.length-2)){hinted=true;hint=giftHint(id)}
     if(quiet&&!r&&!html){i++;return step()}
-    openOv(`<div class="scene">${portrait(id)}<div>${html}${r?`<p class="react">${r}</p>`:''}${hint?`<p>${hint}</p>`:''}</div></div><div class="row"><button class="pri" id="cont">Continue</button></div>`);
+    openOv(`<div class="scene">${portrait(id)}<div>${html}${r?`<p class="react">${r}</p>`:''}</div></div><div class="row"><button class="pri" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{i++;step()};
   };
   const finish=left=>{w.named=true;

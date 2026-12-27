@@ -5,6 +5,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.nora={
  lines:{
+  asked_her:[.15,.1,0,"You want to know what she likes, not just how she looks"],
   /* asking her to cover the date, and turning up dirty */
   short_sorry:[0,.25,0,"Good manners in a bad spot (designer)"],
   short_ask:[0,-.25,0,"He might have led with sorry (designer)"],
@@ -196,28 +197,28 @@ FEELINGS.nora={
   hated:['cook','pin','shawl','sci','compass','poetry','western','comb','pickles','peppermint','music']},
  outings:{loved:['show','opera','dance'],hated:['lecture','dig']},
  /* Each works anywhere, after anything: at the counter or out together. */
- hints:{
-  hat:["“My hat's brown,” she says, when you hadn't asked. “Plain brown. It was my aunt's.” She says it the way you'd mention a sore tooth.","A woman goes by in a hat with a whole wing on it. Nora loses her place in the conversation completely.","“You could walk in anywhere in the right hat,” she says. “Anywhere. They'd be afraid to ask.”"],
-  gloves:["Her own gloves are poking out of her pocket. She sees you see the darning, and pushes them back in.","“I sell forty pair a day,” she says, “and look what I go home in.” She holds up one mended thumb.","Her eyes follow a lady's hands all the way past. “French kid,” she says. “Like butter.”"],
-  perfume:["Somebody expensive has just walked past. Nora shuts her eyes and breathes in. “That's from Paris,” she says.","“The perfume counter girls let me have the stopper sometimes,” she says, and offers you her wrist. There's hardly anything there.","“You know a rich woman's coming before you see her,” she says. “I'd like to be known before I'm seen.”"],
-  brooch:["Her fingers go to her collar, where another woman would have a pin.","“Mam had a cameo from her mother,” she says. “It went for rent.” She says it lightly.","She has stopped to look at a stranger's brooch. “See how it makes the whole dress look dearer?”"],
-  ribbon:["She re-ties the ribbon in her hair. It's been ironed so often it's gone shiny.","“New ribbon's the cheapest way there is to feel new,” she says.","She's saved the string off somebody's parcel, because it was a pretty blue. She winds it round her finger as she talks."],
-  chocolates:["“There's a girl at the store whose fellow sends chocolates,” she says. “She leaves the box out so we'll all see it.” A pause. “I would too.”","She folds up a square of gold foil she's kept from somewhere, very small and neat, and puts it back in her pocket.","“One chocolate,” she says, “slowly, with the door shut. That's what I'd do if I'd an hour.”"],
-  novel:["There's a paper book in her pocket, read so many times it's lost its cover.","“I've one chapter left and I'm rationing it,” she says. “And then I've nothing.”","“Bridget lends me hers when she's done,” she says, “only she tells me the ending first.”"],
-  violets:["There's a flower girl just outside with a full basket. Nora keeps looking over your shoulder at it.","“Nobody's ever sent flowers to the counter for me,” she says. “They come for Bridget every week. I sign for them.”","She's got one tired violet pinned inside her lapel, where the floorwalker can't see. “Found it,” she says."],
-  dance:["Her foot has been tapping the whole time you've been talking. She doesn't know it.","“Wednesday they dance at Turner Hall,” she tells you, as if it's just come into her head.","Somewhere a barrel organ starts up, and Nora's shoulders start with it."],
-  opera:["“They say you can see every diamond in Chicago from the gallery,” she says. “On opera night. If you'd a ticket.”","She hums something, gets it wrong, and stops. “It's from an opera,” she says. “I've only heard the milkman do it.”","“I've sold gloves to half the boxes at the opera house,” she says. “I've never seen the inside.”"],
+ answers:{
+  hat:["“Mine's brown,” she says. “Plain brown. It was my aunt's.” She says it the way you'd mention a sore tooth.","“You could walk in anywhere in the right hat,” she says. “Anywhere. They'd be afraid to ask.”"],
+  gloves:["“I sell forty pair a day,” she says, “and look what I go home in.” She holds up one mended thumb.","“French kid,” she says, with her eyes shut. “Like butter.”"],
+  perfume:["“The perfume counter girls let me have the stopper sometimes,” she says, and offers you her wrist. There's hardly anything there.","“You know a rich woman's coming before you see her,” she says. “I'd like to be known before I'm seen.”"],
+  brooch:["“Mam had a cameo from her mother,” she says. “It went for rent.” She says it lightly."],
+  ribbon:["“New ribbon's the cheapest way there is to feel new,” she says."],
+  chocolates:["“There's a girl at the store whose fellow sends chocolates,” she says. “She leaves the box out so we'll all see it.” A pause. “I would too.”","“One chocolate,” she says, “slowly, with the door shut. That's what I'd do if I'd an hour.”"],
+  novel:["“I've one chapter left and I'm rationing it,” she says. “And then I've nothing.”","“Bridget lends me hers when she's done,” she says, “only she tells me the ending first.”"],
+  violets:["“Nobody's ever sent flowers to the counter for me,” she says. “They come for Bridget every week. I sign for them.”"],
+  dance:["“Wednesdays they dance at Turner Hall,” she says, much too quickly."],
+  opera:["“They say you can see every diamond in Chicago from the gallery,” she says. “On opera night. If you'd a ticket.”","“I've sold gloves to half the boxes at the opera house,” she says. “I've never seen the inside.”"],
   cook:["“Mam wants me to learn to cook,” she says. “I told her I mean to have somebody for that.”","“Bridget got a cookery book for her birthday,” she says. “From her fellow.” She lets that sit there. “Poor Bridget.”","“If a man ever gives me a recipe,” she says, “I'll know what he's shopping for.”"],
   pin:["“I got Mam a rolling pin once,” she says. “She cried, and not the good way.”","“One of the ladies was buying her maid a mixing bowl for Christmas,” she says. “As a present!” She shakes her head over it.","“I'll not be given anything I've to work with,” she says. “I've enough of that ten hours a day.”"],
-  shawl:["“All the women on our street have the same gray shawl,” she says. “I think they issue them.”","She's cold, and she'd plainly rather be cold than say so. “I'm not wearing Mam's shawl,” she says. “I look like Mam.”","“Warm,” she says, about somebody's good wool wrap, in just the voice you'd use for “dead.”"],
-  sci:["“A fellow gave Bridget a book about rocks,” she says. “Rocks! And not the kind you wear.”","There's a man reading a very thick book nearby. “He looks as if he's being punished,” Nora whispers.","“I left school at twelve,” she says, “and I've not once been sorry about the geology.”"],
-  compass:["“Da was given a compass when he left Cork,” she says. “He says it's pointed at the poorhouse ever since.”","“I always know where I am,” she says. “It's where I'd rather be that takes working out.”","A man checks the brass thing on his watch chain. “North,” says Nora. “Well, that's that settled.” She's not impressed."],
+  shawl:["“All the women on our street have the same gray shawl,” she says. “I think they issue them.”","“I'm not wearing Mam's shawl, if that's what you're asking,” she says. “I look like Mam.”"],
+  sci:["“A fellow gave Bridget a book about rocks,” she says. “Rocks! And not the kind you wear.”","“I left school at twelve,” she says, “and I've not once been sorry about the geology.”"],
+  compass:["“Da was given a compass when he left Cork,” she says. “He says it's pointed at the poorhouse ever since.”","“I always know where I am,” she says. “It's where I'd rather be that takes working out.”"],
   poetry:["“A gentleman read me a poem over the counter once,” she says. “Eleven verses. I'd a queue.”","“Poems never say what anything costs,” she says. “I can't get on with them.”","“Give me a story,” she says. “With a poem you get to the end and nobody's married or dead.”"],
-  western:["“My brothers read those cowboy books,” she says. “Everybody's dusty and nobody has a house.”","A boy goes by with his nose in a dime novel, a gunfight on the cover. “All that shooting,” Nora says, “and not one decent dress.”","“I'd be no good out West,” she says. “Who'd see me?”"],
+  western:["“My brothers read those cowboy books,” she says. “Everybody's dusty and nobody has a house.”","“I'd be no good out West,” she says. “Who'd see me?”"],
   comb:["“A cab horse breathed on me this morning,” she says, and shudders. “All down my good sleeve.”","“I like horses at the front of a carriage,” she says, “with me at the back of it.”","“You'd never get the smell of horse out of kid leather,” she says, with feeling."],
-  pickles:["She wrinkles her nose. Somebody nearby has been at the pickle barrel. “We'd that for supper four nights running once,” she says. “Never again.”","“Bridget eats pickles at the counter,” she says. “The gloves smell of it. I've had to do a lot of talking.”","“You can tell what a street earns by the smell,” she says. “Ours is vinegar.”"],
-  peppermint:["“The floorwalker sucks peppermints,” she says. “I hear one click and I stand up straight. I can't abide them.”","Someone offers her a peppermint. She says “No, thank you” before the bag's even open.","“Penny sweets are for children and for saying sorry cheaply,” she says."],
-  music:["“You need a piano for sheet music,” she says. “That's how they get you.”","Somebody, somewhere, is picking out a parlor song. “Lovely,” says Nora. “I wonder what it's like to have the parlor.”","“Somebody left a song on the counter once, just the paper,” she says. “I couldn't read a note. I felt like a fool all day.”"]
+  pickles:["“Bridget eats pickles at the counter,” she says. “The gloves smell of it. I've had to do a lot of talking.”","“You can tell what a street earns by the smell,” she says. “Ours is vinegar.”"],
+  peppermint:["“The floorwalker sucks peppermints,” she says. “I hear one click and I stand up straight. I can't abide them.”","“Penny sweets are for children and for saying sorry cheaply,” she says."],
+  music:["“You need a piano for sheet music,” she says. “That's how they get you.”","“Somebody left a song on the counter once, just the paper,” she says. “I couldn't read a note. I felt like a fool all day.”"]
  },
  thanks:{
   again:"“Another one!” Nora looks at it, then at you, and pats your arm. “I've one already, from a very nice fellow.”",

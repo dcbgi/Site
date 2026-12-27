@@ -3,6 +3,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.maggie={
  lines:{
+  asked_her:[.1,.15,0,"You asked about her, not about being a widow"],
   goodbye_warm:[.25,.15,0,"You'll be back, then. She's never sure"],
   steal_kiss:[.15,.25,.5,"Oh, she'd forgotten"],
   kiss_missed:[0,-.15,-.1,"She'd turned to check on the door"],
@@ -90,27 +91,27 @@ FEELINGS.maggie={
  },
  gifts:{loved:'dance',liked:['novel','ribbon','gloves','chocolates','music','peppermint','western','sci','compass'],hated:['cook','pin','poetry','perfume','brooch','hat','violets','opera','comb','shawl','pickles']},
  outings:{loved:['dance','show'],hated:['dig','races']},
- hints:{
+ answers:{
   novel:["“I get two pages at night before I'm asleep,” she says. “I've been on the same kiss since March.”","“Mam says those novels will rot my mind,” she says. “I said, ‘Mam, with what? I've no time.’”","“In mine,” she says, about some story, “the husband turns out not to be dead.” She thinks. “I'd kill him.”"],
   cook:["“Mrs. Dunne gave me a cookery book out of kindness,” she says. “I burned the soup and then I burned the book.”","“Everybody thinks what I'm short of is instructions,” she says.","“If one more person gives me a receipt for stew,” she says, “I'll make it. For THEM.”"],
   sci:["“Tommy asked me what's INSIDE a rock,” she says. “I said, ‘More rock.’ He looked at me like I'd died.”","“There's eleven rocks in my bed,” she says. “I'm not allowed to move them. They're in order.”","“He asks me their names,” she says, about Tommy's rocks. “I've been calling them Patrick.”"],
   western:["“I read Tommy the cowboy one,” she says. “He wants the bit with the bear. There's no bear. I put a bear in.”","“He's given up being a pirate,” she says. “He's a sheriff since breakfast. I've been arrested.”","“We've read that western so many times,” she says, “that Mam said ‘Reach for the sky’ to the priest.”"],
   poetry:["“My husband wrote me poetry,” she says. “Lovely, it was. It was all he ever did write. I'd have preferred a check.”","“Beware of a man with a verse in his pocket,” she says. “It means there's nothing else in it.”","“I married a rhyme,” she says. “It went off.”"],
-  ribbon:["“I've been two years in black,” she says. “I'd forgotten there was such a thing as red.”","“Tommy pulled the last ribbon off my good dress,” she says. “For a kite. It flew, too.”","She's got a bit of green thread wound round one finger. “It's a color,” she says. “I just like looking at it.”"],
+  ribbon:["“I've been two years in black,” she says. “I'd forgotten there was such a thing as red.”","“Tommy pulled the last ribbon off my good dress,” she says. “For a kite. It flew, too.”"],
   gloves:["She turns her hands over. They're red to the wrist. “Lye soap,” she says. “They used to be my best feature.”","“I'd one pair of nice gloves,” she says. “I was married in them. Then they went on the pawn ticket. Then the ticket went.”","“When I'm dancing I keep my hands moving,” she says, “so no one gets a look at them.”"],
-  perfume:["“The wake was all lilies and cologne,” she says. “I can't smell scent now without wanting to thank people for coming.”","“Shea wears cologne,” she says. “I know he's on the stairs before he knocks.”","She wrinkles her nose at someone's perfume. “It's always covering up for something,” she says."],
-  brooch:["“A brooch for a gift?” she says of some cousin. “It'll prick the friendship to death. Everyone knows that.”","“You never give a woman anything with a pin in it,” she says. “It's asking for tears by Tuesday.”","“Opals are the worst,” she says, eyeing a stranger's collar and touching wood, “but I wouldn't say cameos were safe.”"],
-  hat:["“There's a hat on that chair,” she says, not blinking. “It's not on a table. It's all right. It's all right.”","“My cousin was given a new hat on a Friday,” she says. “I won't tell you.” She tells you.","“I've had one good hat in my life,” she says, “and I wore it behind a hearse.”"],
+  perfume:["“The wake was all lilies and cologne,” she says. “I can't smell scent now without wanting to thank people for coming.”","“Shea wears cologne,” she says. “I know he's on the stairs before he knocks.”"],
+  brooch:["“A brooch, for a gift?” she says. “It'll prick the friendship to death. Everyone knows that.”","“You never give a woman anything with a pin in it,” she says. “It's asking for tears by Tuesday.”","“Opals are the worst,” she says, touching wood, “but I wouldn't say cameos were safe.”"],
+  hat:["“My cousin was given a new hat on a Friday,” she says. “I won't tell you.” She tells you.","“I've had one good hat in my life,” she says, “and I wore it behind a hearse.”"],
   peppermint:["“Tommy did a whole day without biting,” she says. “I'd promised him a peppermint. I'd none. He bit me.”","“You could buy that boy's soul for a peppermint stick,” she says. “I've checked. He told me the price.”","“If I'd a sweet in my pocket now,” she says, “I'd be let home like a queen.”"],
-  pickles:["“When I was carrying Tommy I ate nothing but pickles for two months,” she says. “I can't be in a room with one now.”","“Mam's put up cabbage,” she says. “In MY boots. She'd run out of crocks.”","Someone's jar has a pickle in it. Maggie turns her chair around."],
+  pickles:["“When I was carrying Tommy I ate nothing but pickles for two months,” she says. “I can't be in a room with one now.”","“Mam's put up cabbage,” she says. “In MY boots. She'd run out of crocks.”"],
   chocolates:["“If I bring a sweet in the house I've to divide it by three,” she says. “With Mam watching the knife.”","“Do you know what I'd like?” she says. “A whole box. And a lock.”","“I'd a chocolate at a wedding in '83,” she says. “I can still see it.”"],
-  violets:["“Never bring cut flowers in the house,” she says. “Not white, not purple, and God help you, not an even number.”","“Every flower I ever got had a black-edged card in it,” she says.","A girl goes by with a tray of posies. Maggie crosses herself, out of habit, and then looks embarrassed."],
-  music:["“Mam knows two songs, and they've both a coffin in,” she says.","“Tommy's asked for a new lullaby,” she says. “He says the old one's been used.”","She's singing under her breath, and she's plainly making up the second verse. It has a policeman in it."],
-  dance:["“Wednesday's what I've got,” she says. “Six days I'm Mam. Wednesday I'm Maggie.”","“I walked past the hall on my way home,” she says. “It was locked. I did a bit on the step.”","Two bars of a jig come out of an open door, and Maggie's gone. She's back in a second. “Sorry,” she says. “My feet left.”"],
+  violets:["“Never bring cut flowers in the house,” she says. “Not white, not purple, and God help you, not an even number.”","“Every flower I ever got had a black-edged card in it,” she says."],
+  music:["“Mam knows two songs, and they've both a coffin in,” she says.","“Tommy's asked for a new lullaby,” she says. “He says the old one's been used.”"],
+  dance:["“Wednesday's what I've got,” she says. “Six days I'm Mam. Wednesday I'm Maggie.”","“I walked past the hall on my way home,” she says. “It was locked. I did a bit on the step.”"],
   opera:["“They tell me that at the opera nobody's allowed to join in,” she says. “What's the use of that?”","“A rich widow, singing for three hours about being a widow,” she says. “I do it in ten minutes, and there's jokes.”","“I couldn't sit through it,” she says of operas. “I'd get up and dance in the sad part. I know I would.”"],
   comb:["“My husband knew a lot about horses,” she says. “It's how we lost the furniture.”","“I hear a hoof, and I reach for my purse,” she says.","“Tommy wants a horse,” she says. “I told him what the last ones cost us. Not in those words.”"],
   pin:["“I've a rolling pin,” she says. “We keep it by the door. For Shea.”","“I tried pastry once,” she says. “Tommy added it to the rocks.”","“They gave me a kitchen for a wedding present,” she says, “all in bits, in boxes. I cried, and everyone thought it was joy.”"],
-  shawl:["“They all give a widow a shawl,” she says. “I've four. You could bury me in them. I think that's the idea.”","“When I'm sixty I'll sit in a shawl by the fire,” she says. “Not one minute before. I'll be dragged.”","She's hot from walking, pink, with her collar open. “I'm sick to death of being wrapped up,” she says."],
+  shawl:["“They all give a widow a shawl,” she says. “I've four. You could bury me in them. I think that's the idea.”","“When I'm sixty I'll sit in a shawl by the fire,” she says. “Not one minute before. I'll be dragged.”"],
   compass:["“I lost Tommy at the market for four minutes,” she says. “I aged ten years. He said I was the one who was lost.”","“Tommy's off to find treasure,” she says. “He's a map. It's got one X on it, and it's our stove.”","“He wants to know which way Ireland is,” she says. “I've been pointing at Indiana.”"]
  },
  thanks:{

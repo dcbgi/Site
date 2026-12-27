@@ -3,6 +3,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.hannah={
  lines:{
+  asked_her:[.1,.1,0,"One question, asked out loud"],
   goodbye_warm:[.15,.1,.15,"Good. Now home. It's late"],
   steal_kiss:[.25,.15,.5,"Like in the books"],
   kiss_missed:[0,-.1,-.25,"In the books he does not miss"],
@@ -91,27 +92,27 @@ FEELINGS.hannah={
  },
  gifts:{loved:'western',liked:['pin','shawl','comb','compass','cook','pickles','peppermint','dance'],hated:['novel','sci','poetry','ribbon','gloves','perfume','brooch','hat','chocolates','violets','music','opera']},
  outings:{loved:['races','dawn'],hated:['opera']},
- hints:{
+ answers:{
   novel:["“A woman gave me an American love story,” she says. “They looked at each other for sixty pages. Nobody fed the animals.”","“He could just ask her,” she says, about every romance. “It is one question.”","“There was fainting,” she says. “I took it back.”"],
   cook:["“I must learn what Americans eat,” she says. “So I know what to refuse.”","“My mother cooked without writing,” she says. “Then I came here, and it was all in Sweden.”","“How do you make this ‘pie’?” she asks. “Uncle Lars has begun to talk about pie.”"],
-  sci:["“Lars has a book on rocks,” she says. “He read it so he could be angry at the garden.”","“We had stones at home,” she says. “We did not need to read about them. We needed them to go away.”","“That is a very thick book,” she says of a gentleman's. “Is the end of it happy?”"],
-  western:["“Volume eleven ends with a rope around his neck,” she says. “Around his NECK. And I must wait for the post.”","“What is a ‘posse’?” she asks. “In the book they get one up. I would like to get one up.”","She stands with her thumbs in her belt, looking down the street with narrowed eyes. Then she remembers she's in Chicago."],
+  sci:["“Lars has a book on rocks,” she says. “He read it so he could be angry at the garden.”","“We had stones at home,” she says. “We did not need to read about them. We needed them to go away.”"],
+  western:["“Volume eleven ends with a rope around his neck,” she says. “Around his NECK. And I must wait for the post.”","“What is a ‘posse’?” she asks. “In the book they get one up. I would like to get one up.”"],
   poetry:["“Poems in English are like soup with a fork,” she says.","“A man read a verse to me,” she says. “I said, ‘Is it finished?’ It was not finished.”","“If the words don't go to the edge of the page,” she says, “I want some of my money back.”"],
-  ribbon:["“Ribbon!” she says. “It is string that thinks well of itself.”","“They told me an American girl wears a bow,” she says. “I looked like a parcel.”","Her braid is tied with a bootlace. It has been tied with the same bootlace since you met her."],
-  gloves:["She puts her hand flat against yours. It's as big. “They do not make them,” she says, about ladies' gloves. “I have stopped asking.”","“These,” she says, holding up a pair of leather work mitts with real love, “are gloves.”","“That lady cannot pick up a coin,” she says, watching one try, in kid. “I have timed her.”"],
-  perfume:["“A bear could find that woman from Norway,” she says, as somebody scented goes by.","“Soap is a perfume,” she says. “It's called ‘clean.’”","“In the shop they sprayed me,” she says. “I had my fists up before I knew what I was doing.”"],
-  brooch:["“What does it do?” she asks, of a cameo. You tell her. “No, but what does it DO?”","“My grandmother's brooch held her coat shut,” she says. “Now that was a brooch. It could have held a gate.”","“A little lady's head, on a lady,” she says. “How many heads does she want?”"],
-  hat:["“I hit my own hat on every door,” she says. “I gave it to the goat.”","A tall hat goes by, all wings. Hannah steps out of the way. “I thought it was coming for me,” she says.","“I am six feet tall in my boots, nearly,” she says. “I do not need a bird on top.”"],
-  peppermint:["“Polkagris,” she says. “Red and white, in a stick. Every fair. I would walk nine miles.”","“There was one sweet I had as a child,” she says. “Mint. I made it last from Sunday to Thursday.”","“I am a grown woman,” she says, watching a boy with a peppermint stick. “It is not dignified. I could take him, though.”"],
-  pickles:["“I could live on pickles and bread,” she says. “Not this bread.”","“My aunt put down forty jars every autumn,” she says. “Now that was a cellar.”","Someone goes past with a barrel of cucumbers in brine. Hannah breathes in, slowly, all the way to the boots."],
+  ribbon:["“Ribbon!” she says. “It is string that thinks well of itself.”","“They told me an American girl wears a bow,” she says. “I looked like a parcel.”"],
+  gloves:["She puts her hand flat against yours. It's as big. “They do not make them,” she says, about ladies' gloves. “I have stopped asking.”","“These,” she says, holding up a pair of leather work mitts with real love, “are gloves.”"],
+  perfume:["“Soap is a perfume,” she says. “It's called ‘clean.’”","“In the shop they sprayed me,” she says. “I had my fists up before I knew what I was doing.”"],
+  brooch:["“A brooch. What does it do?” she asks. You tell her. “No, but what does it DO?”","“My grandmother's brooch held her coat shut,” she says. “Now that was a brooch. It could have held a gate.”","“A little lady's head, on a lady,” she says. “How many heads does she want?”"],
+  hat:["“I hit my own hat on every door,” she says. “I gave it to the goat.”","“I am six feet tall in my boots, nearly,” she says. “I do not need a bird on top.”"],
+  peppermint:["“Polkagris,” she says. “Red and white, in a stick. Every fair. I would walk nine miles.”","“There was one sweet I had as a child,” she says. “Mint. I made it last from Sunday to Thursday.”"],
+  pickles:["“I could live on pickles and bread,” she says. “Not this bread.”","“My aunt put down forty jars every autumn,” she says. “Now that was a cellar.”"],
   chocolates:["“So many small papers,” she says about boxed chocolates. “It is like eating a letter.”","“They were all soft inside,” she says of the only box she's had. “I kept waiting for one with some fight.”","“One box, eighty cents,” she says. “For that I can have a ham.”"],
   violets:["“In Sweden you don't buy flowers,” she says. “You go outside.”","“He gave her a flower, and she put it in a book, and shut it,” she says. “Poor flower.”","“Cows like violets,” she says, thoughtfully."],
   music:["“Uncle Lars plays the fiddle,” she says. “We are all very sorry about it.”","“I cannot read the little dots,” she says. “They look like birds that have been in an accident.”","“Parlor music,” she says. “Everybody sits. Nobody dances. What is it FOR?”"],
   dance:["“At midsummer we danced until the sun came up,” she says. “It did not go down first. It was quite confusing.”","“They say there is a hall where you dance for twenty-five cents,” she says. “I have strong feet.”","“I can lift a man in the hambo,” she says. “It is supposed to be the other way. I got bored.”"],
   opera:["“A lady sang at the church bazaar like at the opera,” she says. “I thought she had shut her hand in something.”","“Four hours sitting!” she says of the opera. “Even in church they let you stand.”","“Lars went to an opera, in Stockholm,” she says. “He says that a fat man died for one hour.”"],
-  comb:["“The coal horse has a coat like a doormat,” she says. “Nobody brushes him. I use my fingers.”","“At home I had the care of two horses,” she says. “Stor-Lasse and the other one. The other one was not worth a name.”","A cart horse leans its whole head on her. She lets it. “Ja, ja,” she tells it. “I know.”"],
+  comb:["“The coal horse has a coat like a doormat,” she says. “Nobody brushes him. I use my fingers.”","“At home I had the care of two horses,” she says. “Stor-Lasse and the other one. The other one was not worth a name.”"],
   pin:["“Uncle Lars rolls the flatbread with a bottle,” she says. “A bottle. Like an animal.”","“You cannot make thin bread without a good heavy pin,” she says. “I have tried with a table leg. It was not so bad.”","“A thing should be made from hard wood, and do one job,” she says. She has said this about people, too."],
-  shawl:["“I gave my good shawl to a woman on the boat,” she says. “She had a baby. I had shoulders.”","“Cold is only weather,” she says. Her lips are blue. “It is quite a lot of weather.”","“In Sweden we know wool,” she says, rubbing a stranger's cotton wrap between two fingers. “This is not wool. This is a sad story about wool.”"],
+  shawl:["“I gave my good shawl to a woman on the boat,” she says. “She had a baby. I had shoulders.”","“Cold is only weather,” she says. Her lips are blue. “It is quite a lot of weather.”"],
   compass:["“A cowboy finds north by the stars,” she says. “In Chicago there is only smoke.”","“The streets here are so straight that I get lost,” she says. “At home I had a hill.”","“I like a tool that is always right,” she says. “I have met so few.”"]
  },
  thanks:{

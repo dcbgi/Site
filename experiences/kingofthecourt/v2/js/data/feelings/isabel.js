@@ -3,6 +3,7 @@
    Sizes and order: see feelings.js. */
 FEELINGS.isabel={
  lines:{
+  asked_her:[.15,.25,0,"You asked, and then you listened"],
   goodbye_warm:[.25,0,0,"Short. Good"],
   steal_kiss:[.25,.1,0,"She thought about it for a week"],
   kiss_missed:[-.1,-.1,0,"Too quick. You spooked her"],
@@ -88,28 +89,30 @@ FEELINGS.isabel={
  },
  gifts:{loved:'comb',liked:['compass','western','peppermint','shawl','gloves','novel','sci','violets'],hated:['ribbon','perfume','brooch','hat','chocolates','opera','dance','pin','cook','poetry','music','pickles']},
  outings:{loved:['park','races'],hated:['dance','opera']},
- hints:{
+ /* questions put to her differently (the rest: POINTS in courting/gifts.js) */
+ asks:{comb:'“How’s your horse?”'},
+ answers:{
   novel:["“I read at balls,” she says. “Behind the ferns. I had to leave a girl in a dungeon on Thursday.”","“You can sit with a book for four hours,” she says, “and it never asks if you're enjoying yourself.”","“I like when it's long,” she says of novels. “I'm sorry when they go.”"],
   cook:["“I can make a bran mash,” she says. You wait. That's it. That's what she can make.","“I eat what's there,” she says. “I don't read about it.”","“Mother collects menus,” she says. “She reads them to Father. He turns his page.”"],
   sci:["“There was a horse the size of a dog,” she says. “A million years ago. With toes.” You've never seen her so moved. “I'd like to read more about that.”","“Limestone,” she says. “It's in the grass. It's why their bones are good.” She doesn't tell you whose bones, or where.","“I like facts,” she says. “They just stand there.”"],
   western:["“Grandmother left me her cowboy books,” she says. “Father thinks they're hymnals.”","“In those books,” she says, “nobody speaks for three days.” She sounds wistful.","“They always get the horse right,” she says of dime novels. “I skip the people.”"],
   poetry:["“One of them wrote me an ode,” she says. “He compared me to a gazelle. I'm five foot eight.”","“If it's true, it doesn't have to rhyme,” she says.","“He read for an hour,” she says, of some caller. “About a nightingale. There was a real one outside. We couldn't hear it.”"],
-  ribbon:["“Mother has them plait ribbon into my hair,” she says, “for parties. As if I were being sold.” It's just what they do with horses.","She has pulled the ribbon off her hat and tied a gate shut with it.","“They flap,” she says of ribbons. “It frightens him.”"],
-  gloves:["She holds up her right hand. The rein's gone through the palm of the glove. “Eleventh pair,” she says.","“Good leather,” she says, looking at a cabman's hands. She looks for so long that he puts them in his pockets.","“Mother buys me white ones,” she says. “I've told her. They last a morning.”"],
-  perfume:["“He wouldn't let me near him,” she says. “I'd been to a dinner. I smelled of dinner.” It had plainly been the worst part of the evening.","“Horses know you by your smell,” she says. “So I don't wear one.”","Somebody's scent comes past. Isabel turns her whole head away, and shuts her eyes till it's gone."],
+  ribbon:["“Mother has them plait ribbon into my hair,” she says, “for parties. As if I were being sold.” It's just what they do with horses.","“They flap,” she says of ribbons. “It frightens him.”"],
+  gloves:["She holds up her right hand. The rein's gone through the palm of the glove. “Eleventh pair,” she says.","“Mother buys me white ones,” she says. “I've told her. They last a morning.”"],
+  perfume:["“He wouldn't let me near him,” she says. “I'd been to a dinner. I smelled of dinner.” It had plainly been the worst part of the evening.","“Horses know you by your smell,” she says. “So I don't wear one.”"],
   brooch:["“Father gives me a jewel every birthday,” she says. “They're in a drawer.” Then: “I keep hoof picks in that drawer.”","“It's sharp, and it's no use,” she says of a brooch. “I don't see it.”","“Three men,” she says. “Three brooches.” She seems to feel that covers it."],
   hat:["“I like a hat that stays on,” she says. “That's all I like about hats.”","“At the last ball a woman had a whole pheasant,” she says. “I talked to it for a while.”","“Feathers,” she says. “At a canter.” She closes her eyes, briefly, at a memory."],
-  peppermint:["She pats her pocket. “He's had the last one,” she says. A second later: “I don't mean Father.”","“Ezekiel can hear a peppermint being unwrapped,” she says, “from across the park.”","“I say they're for him,” she says, about peppermints. “Half.”"],
-  pickles:["“He got into a barrel of pickles,” she says. “It was colic. Two nights.” She can't look at a cucumber, she tells you, in slightly fewer words.","“Vinegar's for bruises,” she says. “On legs.”","There's a smell of brine. She has moved, without remark, to the other side of the horse. Or of you, if there isn't a horse."],
+  peppermint:["“Ezekiel can hear a peppermint being unwrapped,” she says, “from across the park.”","“I say they're for him,” she says, about peppermints. “Half.”"],
+  pickles:["“He got into a barrel of pickles,” she says. “It was colic. Two nights.” She can't look at a cucumber, she tells you, in slightly fewer words.","“Vinegar's for bruises,” she says. “On legs.”"],
   chocolates:["“You can't give them to a horse,” she says about chocolates. “I looked it up.” So that was that, as far as she's concerned.","“They come with a man,” she says, of boxed sweets, “who watches you eat one.”","“I left a box on the stable wall,” she says. “The rats were ill. I felt dreadful.”"],
-  violets:["“There's a patch by the bridle path,” she says. “Under the oak. I go round it.” She's watching to see if you'd have gone round it.","“Hothouse flowers scream,” she says. She thinks. “Violets don't.”","She has one violet, squashed flat, in her cuff. “It was already picked,” she says."],
-  music:["“They make me stand by the piano,” she says. “I'm not to sing. I'm to stand.”","“I like rain on a roof,” she says. “I like chewing.” It seems that you've asked about music. “Horses chewing,” she adds.","“People bring songs,” she says, “and then somebody has to sing them, and then you've to say something.”"],
+  violets:["“There's a patch by the bridle path,” she says. “Under the oak. I go round it.” She's watching to see if you'd have gone round it.","“Hothouse flowers scream,” she says. She thinks. “Violets don't.”"],
+  music:["“They make me stand by the piano,” she says. “I'm not to sing. I'm to stand.”","“I like rain on a roof,” she says. “I like chewing.” You wait. “Horses chewing,” she adds.","“People bring songs,” she says, “and then somebody has to sing them, and then you've to say something.”"],
   dance:["“A man puts his hand on you,” she says, “and counts.” That's all she's got to say about dancing.","“I've trodden on a senator,” she says.","“There were four hundred people at that ball,” she says. She's a bit white. “I counted the windows.”"],
-  opera:["“Four hours,” she says. “In stays. With people breathing.” She doesn't even say the word opera.","“I bit through a fan,” she says, about the last time she was taken to hear someone sing.","“We've a box,” she says. “They shut the door behind you.” She means it literally. You can see that she still thinks about the door."],
-  comb:["She's picking burrs out of her sleeve and looking at each one. “His tail,” she says. “All winter coat. My comb broke.” It's the longest speech you've had from her this week.","“The groom does him with a brush,” she says. “He hates the brush.” She does something with her hand in the air, slow and firm, along a neck that isn't there.","There's gray horsehair all down her front. She's been using her fingers. She doesn't apologize for it."],
+  opera:["“Four hours,” she says. “In stays. With people breathing.”","“I bit through a fan,” she says, about the last time she was taken to hear someone sing.","“We've a box,” she says. “They shut the door behind you.” She means it literally. You can see that she still thinks about the door."],
+  comb:["She's picking burrs out of her sleeve and looking at each one. “His tail,” she says. “All winter coat. My comb broke.” It's the longest speech you've had from her this week.","“The groom does him with a brush,” she says. “He hates the brush.” She does something with her hand in the air, slow and firm, along a neck that isn't there."],
   pin:["“I've only been in our kitchen to get a carrot,” she says.","“They say I should learn a house,” she says. “I know a stable. It's got fewer rooms, and they're cleaner.”","“Mother gave me an apron,” she says. “It's very good for oats.”"],
-  shawl:["“Five in the morning,” she says. “The stable's cold. The horse isn't.” She shows you with her arms how one stands.","She's come out without a coat. She does it often. “I'd have had to go past the breakfast room,” she says.","“It has to be old, or plain,” she says of a wrap. “He sneezes at silk.”"],
-  compass:["“I ride until I don't know where I am,” she says. “Then I ride back.” A pause. “That part takes longer.”","She turns her head a little, like something wild. “South,” she says. “I think.” You can tell it's south that she always wants.","“There aren't any street signs,” she says. “Where I'm going.” She doesn't say where that is."]
+  shawl:["“Five in the morning,” she says. “The stable's cold. The horse isn't.” She shows you with her arms how one stands.","“It has to be old, or plain,” she says of a wrap. “He sneezes at silk.”"],
+  compass:["“I ride until I don't know where I am,” she says. “Then I ride back.” A pause. “That part takes longer.”","“There aren't any street signs,” she says. “Where I'm going.” She doesn't say where that is."]
  },
  thanks:{
   again:"“We have this,” says Isabel. By ‘we’ she means the horse too. She looks at you kindly. “You forget things,” she says. “So does he.”",
