@@ -48,7 +48,7 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
 const ladder = () => new Function(`${fs.readFileSync(path.join(JS, "data", "ladder.js"), "utf8")}; return LADDER;`)();
 
 test("every promotion pays more, asks more of you, and gives you a new game or a shorter one", () => {
-  const KINDS = ["boards", "crew", "crates", "strikes", "count", "customers", "waves"], kind = (g) => KINDS.find((k) => g[k]);
+  const KINDS = ["boards", "crew", "ships", "strikes", "count", "customers", "waves"], kind = (g) => KINDS.find((k) => g[k]);
   const rounds = (g) => g[kind(g)].length || g[kind(g)];
   for (const [k, steps] of Object.entries(ladder())) {
     expect([k, steps.length]).toEqual([k, 3]);
@@ -81,6 +81,20 @@ test("a gang boss's crew is judged as a whole: the men even each other out, and 
     Object.entries(J.takes).forEach(([t, how]) => expect([!!M.stats[t], !!how.good, !!how.bad, !!J.pic]).toEqual([true, true, true, true]));
   }
   expect(M.names.length).toBeGreaterThanOrEqual(4 * most);
+});
+
+test("the superintendent's ships can always be brought in, and losing one costs little", () => {
+  const src = fs.readFileSync(path.join(JS, "minigames", "berths.js"), "utf8"), G = ladder().dock[2].game;
+  const { berthScore, shipLine } = new Function("rnd", `${src.slice(src.indexOf("const berthScore"), src.indexOf("/* One hull"))} return { berthScore, shipLine };`)(Math.random);
+  const pay = [0, 1, 2, 3, G.lost, 12].map((n) => berthScore(G, n));
+  expect([pay[0], pay[4], pay[5]]).toEqual([1, 0, 0]);
+  expect(pay[1]).toBeGreaterThan(0.85);
+  expect(pay[1] - pay[2]).toBeGreaterThan(pay[0] - pay[1]);
+  for (let k = 0; k < 200; k++) {
+    const line = shipLine(G.ships);
+    expect(G.ships.map((_, size) => line.filter((s) => s === size).length)).toEqual(G.ships);
+    expect(line.some((s, i) => s === 2 && line[i + 1] === 2)).toBe(false);
+  }
 });
 
 test("the boss offers a step up for good work, the skill and no missed shift, and leaving starts you over", () => {

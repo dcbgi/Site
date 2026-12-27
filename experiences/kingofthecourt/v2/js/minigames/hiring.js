@@ -36,9 +36,9 @@ function mgHiring(){
     const page=$('#gt');let gone=()=>{};
     const finish=()=>{over=true;
       const short=need-crew.length,q=crewScore(J,need,crew);
-      const row=(ok,t)=>`<li class="${ok?'ok':'bad'}">${ok?'✓':'✕'} ${t}</li>`;
-      openOv(`<h2>The day’s work</h2><ul class="tally">${Object.entries(J.takes).map(([t,how])=>{const ok=crewAt(J,need,crew,t)>=1;return row(ok,ok?how.good:how.bad)}).join('')}${short?row(q>=1,`You were ${Count(short).toLowerCase()} ${short===1?'man':'men'} short${q>=1?', but they managed':', and it showed'}.`):''}</ul><div class="row"><button class="pri" id="cont2">Continue</button></div>`);
-      $('#cont2').onclick=()=>payout('dock',q)};
+      const rows=Object.entries(J.takes).map(([t,how])=>{const ok=crewAt(J,need,crew,t)>=1;return [ok,ok?how.good:how.bad]});
+      if(short)rows.push([q>=1,`You were ${Count(short).toLowerCase()} ${short===1?'man':'men'} short${q>=1?', but they managed':', and it showed'}.`]);
+      dayTally(rows,()=>payout('dock',q))};
     const show=()=>{
       $('#ct').textContent=`${crew.length} of ${need} men`;
       if(crew.length>=need||i>=men.length)return finish();

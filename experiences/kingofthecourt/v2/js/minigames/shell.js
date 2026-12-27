@@ -19,5 +19,9 @@ function slider(move,rest){
   to(0);
 }
 /* Shared minigame frame. How a job's game plays comes from your step on the ladder: step(job).game */
-const COUNT=['no','one','two','three','four','five','six','seven','eight'],Count=n=>COUNT[n][0].toUpperCase()+COUNT[n].slice(1);
+const COUNT=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],Count=n=>COUNT[n][0].toUpperCase()+COUNT[n].slice(1);
+/* How the day went: rows of [went well, what happened], then on to being paid. */
+function dayTally(rows,next){
+  openOv(`<h2>The day’s work</h2><ul class="tally">${rows.map(([ok,t])=>`<li class="${ok?'ok':'bad'}">${ok?'✓':'✕'} ${t}</li>`).join('')}</ul><div class="row"><button class="pri" id="cont2">Continue</button></div>`);
+  $('#cont2').onclick=next}
 function mgShell(title,intro,go){openOv(`<h2>${title}</h2><p>${intro}</p><div class="row"><button class="pri" id="go">Begin</button></div>`);$('#go').onclick=go}
