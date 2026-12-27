@@ -6,8 +6,8 @@ function actions(id){
   const notice=add.notice=(label,why)=>A.push({label,sub:'',check:{pass:false,why}});
   /* Every date starts where you call for her. Anywhere else it would take you, you're told where that is. */
   for(const d of S.dates)if(d.day===S.day&&d.blk>=S.blk&&HOME[d.who]!==id&&dateGoesTo(d)===id)notice(`Your date with ${WOMEN[d.who].first}`,`${BL[d.blk]} · starts at ${startPlace(d)}. Go there to call for her.`);
-  for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk>S.blk)notice(d.kind==='call'?`Call on ${WOMEN[d.who].first}`:`Call for ${WOMEN[d.who].first}`,`You're expected here today, in the ${BL[d.blk].toLowerCase()}.`);
-  for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk===S.blk)add(d.kind==='call'?`Call on ${WOMEN[d.who].first}`:`Call for ${WOMEN[d.who].first}`,d.label,{},()=>startDate(d));
+  for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk>S.blk)notice(dateButton(d),`You're expected here today, in the ${BL[d.blk].toLowerCase()}.`);
+  for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk===S.blk)add(dateButton(d),d.label,{},()=>startDate(d));
   if(LOC[id].hood){const live=ALLW.filter(k=>HOME[k]===id),now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk>=S.blk).map(d=>d.who);for(const who of live)if(courting(who)&&!now.includes(who))notice(`Call on ${WOMEN[who].first}`,'You’re not expected today.');if(id!=='prairie'&&!live.some(courting))notice('Walk the streets','Nothing for you here right now.')}
   /* arrive: what turning up does, whether you play the shift or not. */
   const job=(k,label,sub,mg,arrive=()=>{})=>{
@@ -26,6 +26,7 @@ function actions(id){
     add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
     add('Wash up at the basin','Free · takes this part of the day',ITEMS.wash_at_basin,()=>{S.clean=Math.min(100,S.clean+30);advance(1);toast('You scrub up at the basin.');closeOv()});
     add('Bath and laundry',`${priceOf('bath_and_laundry')} · no time taken`,ITEMS.bath_and_laundry,()=>{S.clean=100;toast('Bathed, shaved, and your clothes are fresh.');closeOv()});
+    if(S.hook.laud)add('Sweat out the laudanum','A couple of days in bed without it · no work, no visits',ITEMS.sweat_it_out,sweatItOut);
     {const now=boardNext(),wait=now!==S.board?`${now?'Meals start':'Meals stop'} once Sunday’s rent is paid`:'from next week, once Sunday’s rent is paid';
      add(now?'Ask for room only':'Ask for room and board',`${fmt(rentFor(!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{},()=>{S.boardNext=!now;toast(S.boardNext===S.board?'Things stay as they are.':`“From next week, then. Once I’ve had Sunday’s rent.”`);closeOv()})}
     if(b<3)add('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()})}

@@ -43,6 +43,7 @@ const TUNING={
     sufferExtra:.10,                   // (spec, revisit)
     healthPerSeverity:10,              // (spec)
     laudanumCost:.4,                   // (existing)
+    sweatDays:2,                       // (designer: “a couple days”) days in bed to break the laudanum habit
     addictionPerDose:.2                // (existing) chance = this × doses taken
   },
   turner:{                             // (draft) admission
@@ -79,7 +80,9 @@ const TUNING={
   notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8, likesGap:7},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like. likesGap: days before the talk gets round to what she likes again
   /* What happens between you and a woman: see data/outcomes.js and data/feelings.js. */
   firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10
-  herAnswer:{standingWeight:2, elopePerStanding:.15},   // (designer) her life = (wealth + 2×standing)/3; elope bar = needed + standing×0.15
+  herAnswer:{standingWeight:2, elopePerStanding:.15,   // (designer) her life = (wealth + 2×standing)/3; elope bar = needed + standing×0.15
+    close:2},                                              // (draft) this near to a yes, she hints at what's in the way
+  news:{daysKept:7},                                       // (draft) then it drops out of Current events
   liking:{attraction:.6, courtship:.4},   // (designer) her overall view of you, 0–10
   unlock:{refuse:1, call:2, level5:3, level6:3.5, level8:5, level10:6},   // (designer) liking needed; refuse = below this she won't see you again
   howItWent:{delighted:1, warmly:.5, pleasant:.1, cooled:-.5},     // (draft) all she felt in one conversation, added up

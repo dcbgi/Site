@@ -51,7 +51,8 @@ function injuryScreen(I,then){
   $('#ovc').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
     const m=b.dataset.m;
     if(m==='laud'){
-      if(!attempt(ITEMS.laudanum,{pass:()=>{S.injMode='laud';S.laudN++;if(rnd()<INJ.addictionPerDose*S.laudN&&!S.hook.laud)S.hook.laud=true;toast(`Laudanum from the apothecary. ${priceOf('laudanum')}. The pain dulls.`);return true}}))return;
+      attempt(ITEMS.laudanum,{pass:()=>{S.injMode='laud';toast(`Laudanum from the apothecary. ${priceOf('laudanum')}. The pain dulls.`);takeDose(then||closeOv)}});
+      return;
     }
     if(m==='suffer')S.injMode='suffer';
     if(m==='rest')S.injMode=null;

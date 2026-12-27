@@ -17,10 +17,12 @@ function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()
 const shown=o=>{while(o.shows)o={...o,shows:null,...(can(o.shows)?o.enough:o.short)};return o};
 const hasTag=(o,t)=>(o.tags||[]).includes(t);
 /* start: what she already felt before a word was said (you couldn't pay, say).
-   quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
+   quiet: no "How it went" at the end (a proposal's answer speaks for itself), or a
+   function that says so as things stand. */
 function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
   logEvent('Talk',`with ${WOMEN[id].name}`);
   const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start,asked=false;
+  const isQuiet=()=>typeof quiet==='function'?quiet():quiet;
   let i=0;
   const step=()=>{
     while(i<stages.length){const st=typeof stages[i]==='function'?stages[i]():stages[i];if(st){show(st);return}i++}
@@ -62,12 +64,12 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
     const r=typeof use.r==='function'?use.r(w):use.r;
     const felt=answered(id,use);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
-    if(quiet&&!r&&!html){i++;return step()}
+    if(isQuiet()&&!r&&!html){i++;return step()}
     openOv(`<div class="scene">${portrait(id)}<div>${html}${r?`<p class="react">${r}</p>`:''}</div></div><div class="row"><button class="pri" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{i++;step()};
   };
   const finish=left=>{w.named=true;
-    if(quiet)return onEnd&&onEnd(total,left===true);
+    if(isQuiet())return onEnd&&onEnd(total,left===true);
     const H=TUNING.howItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d>-.05?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
     const nn=w.notes.slice(notesBefore).filter(n=>!n.hide);
     openOv(`<h2>How it went</h2><p class="say">${mood}</p>${nn.length?`<p class="muted">Added to your notebook:</p><ul class="notes">${nn.map(n=>`<li>${n.t}</li>`).join('')}</ul>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);

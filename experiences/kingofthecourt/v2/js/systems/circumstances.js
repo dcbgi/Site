@@ -13,6 +13,7 @@ const NEEDS={
  open:        {fail:'closed',            met:x=>!closed(x),                 say:x=>closed(x)},
  shift:       {fail:'noshift',           met:k=>!noShift(k,S.day,S.blk),    say:k=>noShift(k,S.day,S.blk)},
  before:      {fail:'toolate',           met:b=>S.blk<b,                    say:()=>'Too late, the water’s cold.'},
+ whole_day:   {fail:'toolate',           met:()=>S.blk===0,                say:()=>'It takes the whole day. Start in the morning.'},
  gym_free:    {fail:'gymbusy',           met:ev=>!ev,                       say:ev=>`The gym is in use tonight (${ev.n.toLowerCase()}).`},
  hiring:      {fail:'nothiring',         met:k=>S.open[k]>=S.day,           say:()=>'No help wanted right now.'},
  muscle:      {fail:'tooweak',           met:n=>sk('mig')>=n,               say:()=>'The smith wants a striker with more muscle on him.'},

@@ -67,6 +67,45 @@ test("the gambling habit is kept in one place, and three walks past in a row bre
   expect(evening(true)).toEqual(["You’ve broken the habit", false]);
 });
 
+test("the laudanum habit is kept in one place, and days in bed in a row break it", () => {
+  const elsewhere = files(JS).filter((f) => !f.endsWith("laudanum.js") && /S\.laudN\+\+|S\.hook\.laud\s*=[^=]/.test(code(f)));
+  expect(elsewhere).toEqual([]);
+  const S = { hook: { laud: true }, laudN: 4, day: 0 };
+  const night = new Function("S", "TUNING", "attempt", "ITEMS", `${fs.readFileSync(path.join(JS, "systems", "laudanum.js"), "utf8")}; return laudanumNight;`)(
+    S, { injury: { sweatDays: 2 } }, () => {}, {});
+  const day = (inBed) => { if (inBed) S.sweatDay = S.day; night(); S.day++; return S.hook.laud; };
+  expect([true, false, true, true].map(day)).toEqual([true, true, true, false]);
+});
+
+test("she's only ever asked at a dinner with her family, set for a later day", () => {
+  const asks = files(JS).filter((f) => /(?<!function )\b(?:decide|settleAnswer)\(/.test(code(f))).map((f) => path.basename(f));
+  expect(asks).toEqual(["family-dinner.js"]);
+  expect(fs.readFileSync(path.join(JS, "systems", "calendar.js"), "utf8")).toMatch("if(o.later&&day===S.day)continue;");
+});
+
+test("every woman has her own words for being asked, for dinner, and for each reason to say no", () => {
+  const js = (...f) => fs.readFileSync(path.join(JS, ...f), "utf8");
+  const { TRAITS, DINNERS, WAYS } = new Function(`const fmt=()=>'',outSlots=()=>[];${js("data", "women-traits.js")}${js("data", "women.js").match(/const WAYS=\{[\s\S]*?\n\};/)[0]}${js("courting", "family-dinner.js")}; return {TRAITS,DINNERS,WAYS};`)();
+  expect(Object.keys(DINNERS).sort()).toEqual(Object.keys(TRAITS).sort());
+  for (const id in TRAITS) {
+    const T = TRAITS[id], D = DINNERS[id], P = T.P;
+    const givesUp = !T.wantsOut && (T.dream ?? P.wealth + 2 * T.standing) > 0;
+    const own = [...String(T.mind || "").matchAll(/\?([\d.]+)/g)].some((m) => +m[1] > T.yes);
+    const reasons = ["heart", ...(givesUp ? ["life"] : []), ...(own ? ["own"] : []), "trust"].sort();
+    expect([id, Object.keys(D.wait).sort()]).toEqual([id, reasons]);
+    expect([id, Object.keys(D.no).sort()]).toEqual([id, reasons]);
+    const family = (WAYS[id] || {}).noFamily ? [] : ["work", ...(P.home === "boarding" ? [] : ["home"]), "name", "cold"].sort();
+    expect([id, Object.keys(D.family || {}).sort()]).toEqual([id, family]);
+    for (const k of ["glad", "far", "sit", "again", "quiet"]) expect(D[k]).toBeTruthy();
+  }
+});
+
+test("nothing stays in Current events for ever", () => {
+  const src = fs.readFileSync(path.join(JS, "ui", "notebook.js"), "utf8");
+  expect(src).toMatch("filter(h=>stillNews(h.day))");
+  expect(src).toMatch("Number.isInteger(S.paper)&&stillNews(S.paper)");
+});
+
 test("shifts fall on the right days", () => {
   const C = calendar(0);
   const days = (k, from = 0) => [0, 1, 2, 3, 4, 5, 6].filter((i) => C.expected(k, from + i));

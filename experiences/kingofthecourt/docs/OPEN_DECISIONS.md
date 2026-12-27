@@ -9,8 +9,8 @@ COURTING
   hard should she be, and what could get past her mother?
 - Special moments tied to how much she likes you (e.g. Greta and the opera,
   now at liking 5): the designer is unsure how these should work.
-- Proposing away from her home plays the family scene written for her home.
-  Accepted for now; revisit.
+- Five families expect a better home than a boarding house, and nothing in the
+  game lets you move, so only a family that doesn't care about money can say yes.
 
 PACE
 - With the smaller numbers, winning someone takes longer: about 11 to 23 dates

@@ -11,9 +11,7 @@ function endDay(){
   S.clean=Math.max(0,S.clean-8);
   let cold=false;if(season()===3){if(S.coal>0){S.coal--;if(!S.coal)quietly('Your coal has run out. Buy more at the coal yard.')}else{cold=true;quietly('A freezing night with no coal in the stove.')}}
   nightlyHealth(wasHungry,cold);
-  if(S.hook.laud)attempt(ITEMS.laudanum_habit,{
-    pass:()=>quietly(`You bought your laudanum. ${priceOf('laudanum_habit')}.`),
-    fail:()=>{if(!S.inj){S.inj=1;S.injMode=null;S.injName='the shakes'}quietly('No laudanum tonight. Your hands shake.')}});
+  laudanumNight();
   /* Missed shifts are only noted here; you hear about it at work (bossWord in jobs.js). */
   for(const k in S.hired)if(expected(k)&&S.worked[k]!==S.day&&S.hiredOn[k]!==S.day&&S.word[k]!=='fired'){
     S.miss[k]=(S.miss[k]||0)+1;S.word[k]=S.miss[k]>=2?'fired':'warned';quietly(`Missed a shift as ${lc(TITLE[k])}.`)}

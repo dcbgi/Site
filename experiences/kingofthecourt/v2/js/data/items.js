@@ -27,6 +27,7 @@ const ITEMS={
  turner_dance:    {money:TUNING.turner.priceDance},
  turner_lecture:  {money:TUNING.turner.priceLecture},
  laudanum:        {money:TUNING.injury.laudanumCost},
+ sweat_it_out:    {whole_day:true},
  laudanum_habit:  {money:.4}
 };
 /* A plain number is the starting price: it rises with the years (systems/economy.js). */

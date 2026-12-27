@@ -97,6 +97,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Money and other needs are circumstance checks, never compared by hand; every need and item exists | `tests/kingofthecourt.test.js` |
 | Prices go through `todays`; encounters happen at places and jobs that exist | `tests/kingofthecourt.test.js` |
 | Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
+| Her hand is only asked for at a dinner with her family, on a later day; whoever says no has a reason in her own words | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
 | The page never scrolls | `tests/kingofthecourt.test.js` |

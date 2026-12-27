@@ -101,10 +101,11 @@ function possibleDates(id){
   for(let day=S.day;day<S.day+8;day++)for(let blk=0;blk<3;blk++){
     if(day===S.day&&blk<=S.blk)continue;
     if(S.dates.some(x=>x.day===day&&x.blk===blk))continue;
-    for(const o of WOMEN[id].slots(S.women[id])){
-      const key=o.kind+(o.venue||'');
+    for(const o of [...dinnerSlots(id),...WOMEN[id].slots(S.women[id])]){
+      if(o.later&&day===S.day)continue;
+      const key=o.kind+(o.venue||o.meal||'');
       if(seen.has(key)||whyNot(o,day,blk)||(o.open&&whyNot(WHEN[o.open],day,blk)))continue;
-      if(o.kind==='out'&&W.works&&usuallyAt(id,day,blk)&&o.open!==W.at)continue;
+      if(o.kind!=='call'&&W.works&&usuallyAt(id,day,blk)&&o.open!==W.at)continue;
       seen.add(key);out.push({...o,day,blk});
     }
   }

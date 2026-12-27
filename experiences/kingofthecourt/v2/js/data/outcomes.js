@@ -14,6 +14,7 @@ const OUTCOMES={
  gift_hated:{court:-1},
  gift_repeat:{},                                   // she already has one from you
  date_missed:{court:-1.5},                         // (draft)
+ dinner_missed:{court:-1.5,family:-2},              // (draft)
  seen_with_another:{court:-1,rep:-1},              // (draft)
  rumor_of_another:{court:-.5},                     // (draft)
  seen_kissing:{family:-3,rep:-1},   // (draft)
@@ -21,7 +22,8 @@ const OUTCOMES={
  told_her_father:{family:.5},                      // (draft) and said you know his daughter
  /* Circumstance checks: the situation you turned up in, not something you said. */
  date_circumstance_check_fail_insufficientfunds:{court:-5,charm:-1,next:'ask_her_to_pay'},
- date_circumstance_check_fail_ungroomed:{court:-3,next:'date_off'}
+ date_circumstance_check_fail_ungroomed:{court:-3,next:'date_off'},
+ dinner_circumstance_check_fail_ungroomed:{court:-3,family:-2,next:'date_off'}   // (family draft)
 };
 /* The only sizes an answer may be worth, up or down (designer). */
 const FEELING_SIZES=[.10,.15,.25,.5];

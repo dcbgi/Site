@@ -1,5 +1,7 @@
 /* ---------- notebook ---------- */
 /* News you pick up while playing; shown at the top of Current events. */
+/* News goes stale: nothing stays in Current events longer than this. */
+const stillNews=day=>S.day-day<TUNING.news.daysKept;
 function hear(t){S.heard=[{day:S.day,t},...(S.heard||[]).filter(h=>h.t!==t)].slice(0,8)}
 /* City directory sections. Every place in LOC belongs to exactly one. */
 const DIRECTORY=[['Shops',['store','bakery','tailor','coal']],['Work and business',['docks','smithy','telegraph','bank','trade']],['Entertainment',['opera','theater','turner','saloon','ice']],['Parks and outdoors',['park','beer','races']],['Learning',['library','lecture']],['Homes',['home','bridgeport','nearnorth','prairie']]];
@@ -23,10 +25,10 @@ function notebook(tab='life',who){
     +fold(sec('Carrying',Object.entries(S.inv).filter(([,n])=>n>0).map(([g,n])=>GIFTS[g].n+(n>1?' ×'+n:''))))
     +fold(sec('Work so far',[...Object.entries(S.jobs).filter(([,n])=>n>0).map(([j,n])=>`Worked ${DID[j]||j} ${n} time${n>1?'s':''}.`),...(S.flags.fired||[])]))],
    now:['Current events',()=>{
-    const has=Number.isInteger(S.paper),today=has&&S.paper===S.day,P=has&&paperOn(S.paper);
+    const has=Number.isInteger(S.paper)&&stillNews(S.paper),today=has&&S.paper===S.day,P=has&&paperOn(S.paper);
     return (today?sec('Help wanted',Object.keys(S.open).filter(k=>!S.hired[k]&&S.open[k]>=S.day).map(k=>`<b>${TITLE[k]}</b> wanted at ${JNAME[k]}.`),'Nothing today.'):sec('Help wanted',[],'Buy today’s paper for the ads, at the bakery or the State Street store.'))
      +(S.turnerRead===Math.floor(S.day/7)?sec('This week at Turner Hall',turnerRows()):'')
-     +sec('Heard around town',(S.heard||[]).map(h=>`${h.t} <small class="muted">${h.day===S.day?'Today':`${dayOf(h.day).name}, ${dayOf(h.day).seasonName} ${dayOf(h.day).year}`}</small>`),'Nothing yet.')
+     +sec('Heard around town',(S.heard||[]).filter(h=>stillNews(h.day)).map(h=>`${h.t} <small class="muted">${h.day===S.day?'Today':`${dayOf(h.day).name}, ${dayOf(h.day).seasonName} ${dayOf(h.day).year}`}</small>`),'Nothing new.')
      +(has?`<p class="mast">${today?'In today’s paper':'In your last paper'}<small>${dayOf(S.paper).name} · ${SEAS[P.s]} ${P.y}</small></p>`+sec('News',P.head)+sec('Talk of the town',P.talk):'')}],
    cards:['Cards',()=>{const k=who,w=S.women[k];
     if(w)return `<button id="allc">← All cards</button><div class="wc1">${portrait(k)}<div><h3>${WOMEN[k].name}</h3><p class="muted">${status(w)}</p></div></div><ul class="notes">${w.notes.filter(n=>!n.hide).map(n=>`<li>${n.t}</li>`).join('')}</ul>`+(sk('acu')>=TUNING.notes.giftsFrom?sec("Gifts she'd like",giveable().filter(g=>wouldLike(k,g)).map(g=>GIFTS[g].n),'None that I know of.'):'');

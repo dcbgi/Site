@@ -24,18 +24,19 @@ const elopeBar=id=>Math.min(10,likingNeeded(id)+TRAITS[id].standing*TUNING.herAn
    A woman with no family to speak of has no veto. */
 const HOMES=['boarding','cottage','apartment','house','mansion'];
 const myHome=()=>S.home||'boarding';
-function parentsSay(id){
+/* '' if they'd have you, or what they hold against you: 'work' | 'home' | 'name' | 'cold'. */
+function parentsMind(id){
   const P=TRAITS[id].P,w=S.women[id],R=TUNING.reputation,F=TUNING.favor;
-  if(!P.job)return true;
+  if(noFamily(id))return '';
   const best=Math.max(-1,...careersSeen().map(k=>P.rank.indexOf(k)));
-  const meets=best>=P.rank.indexOf(P.job)&&HOMES.indexOf(myHome())>=HOMES.indexOf(P.home);
-  if(meets)return S.rep>=R.poor&&w.fam>=F.cold;
-  return P.love<=TUNING.parents.lowMoneyLove&&w.fam>=F.warm&&S.rep>=R.good;
+  const short=best<P.rank.indexOf(P.job)?'work':HOMES.indexOf(myHome())<HOMES.indexOf(P.home)?'home':'';
+  if(short)return P.love<=TUNING.parents.lowMoneyLove&&w.fam>=F.warm&&S.rep>=R.good?'':short;
+  return S.rep<R.poor?'name':w.fam<F.cold?'cold':'';
 }
 /* 'yes' | 'no' | 'veto' | 'elope' */
 function decide(id){
   if(!herYes(id))return 'no';
-  if(parentsSay(id))return 'yes';
+  if(!parentsMind(id))return 'yes';
   return liking(id)>=elopeBar(id)?'elope':'veto';
 }
 /* Her answer takes effect and is saved the moment she gives it, so a refresh
@@ -51,9 +52,3 @@ function settleAnswer(id,out){
 function aloneNow(){if(S.roster.every(k=>S.women[k].gone)){S.over=true;setTimeout(()=>ending('alone'),300)}}
 /* After loading: pick up an answer that was given but not played out. */
 function resumeAnswer(){if(S.flags.vows)vows(S.flags.vows);else aloneNow()}
-
-/* Propose at any time: wherever she is and you've met her. */
-onPlace('*',(add,id)=>{
-  for(const who of womanAt(id)){const w=S.women[who];if(!w.met||w.gone)continue;
-    add(`Propose to ${WOMEN[who].first}`,'Asks for her hand, here and now',{},()=>proposal(who))}
-});

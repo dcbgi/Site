@@ -17,7 +17,8 @@ const AFTER_FAIL={
  /* She won't go out with you like that. */
  date_off(d){
   const id=d.who,how=S.clean<25?'filthy':'grubby';
-  addNote(S.women[id],'dirty'+S.day,`Turned up ${how}. She called off our date.`);
+  if(d.kind==='dinner')S.women[id].invited=false;
+  addNote(S.women[id],'dirty'+S.day,`Turned up ${how}. She called off our ${d.meal||'date'}.`);
   runScene(id,sentAwayScene(id,how),closeOv,{quiet:true});
  }
 };

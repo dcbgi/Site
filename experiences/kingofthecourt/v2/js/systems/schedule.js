@@ -13,17 +13,19 @@ function schedule(id,after){
   const slots=possibleDates(id);
   openOv(`<h2>See ${P.first} again?</h2><p class="muted">A date is set for the next time that day comes around.</p><div class="acts">${slots.map((s,i)=>`<button class="act" data-i="${i}">${s.label}<small>${s.day===S.day?'Today':'In '+(s.day-S.day)+' day'+(s.day-S.day>1?'s':'')} · ${dayOf(s.day).seasonName} · starts at ${startPlace({who:id})}</small></button>`).join('')}<button class="act" data-i="-1">Not now</button></div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const k=+el.dataset.i,done=()=>{after?after():closeOv()};if(k<0)return done();
-    const s=slots[k],d={who:id,day:s.day,blk:s.blk,kind:s.kind,venue:s.venue||'',label:s.label};S.dates.push(d);save();
-    choose(`A date with ${P.first}`,`${s.label}.</p><p><b>It starts at ${startPlace(d)}.</b> Go there on ${dayOf(d.day).name} ${BL[d.blk].toLowerCase()} and tap “${d.kind==='call'?'Call on':'Call for'} ${P.first}”.${d.kind==='out'?' You’ll go on together from there.':''} It’s in your notebook, under Dates.`,[{t:'Continue',f:done}])});
+    const s=slots[k],d={who:id,day:s.day,blk:s.blk,kind:s.kind,venue:s.venue||'',label:s.label};if(s.meal)d.meal=s.meal;S.dates.push(d);save();
+    choose(`A date with ${P.first}`,`${s.label}.</p><p><b>It starts at ${startPlace(d)}.</b> Go there on ${dayOf(d.day).name} ${BL[d.blk].toLowerCase()} and tap “${dateButton(d)}”.${d.kind==='out'?' You’ll go on together from there.':''} It’s in your notebook, under Dates.`,[{t:'Continue',f:done}])});
 }
 /* She's gone for good: any date you'd set with her is off. */
 const dropDates=id=>{S.dates=S.dates.filter(x=>x.who!==id)};
+/* What the button there says. */
+const dateButton=d=>{const n=WOMEN[d.who].first;return d.kind==='call'?`Call on ${n}`:d.kind==='dinner'?`${d.meal==='tea'?'Tea':'Dinner'} with ${n}`:`Call for ${n}`};
 /* Where a date starts (the place you tap), and the place it goes on to. */
 const startPlace=d=>LOC[HOME[d.who]].n;
 const dateGoesTo=d=>d.kind==='out'&&VENUES[d.venue]?VENUES[d.venue].place:null;
 const slotIdx=(d,b)=>d*3+b;
 function checkMissed(asleep){
   S.dates=S.dates.filter(x=>{
-    if(slotIdx(x.day,x.blk)<slotIdx(S.day,S.blk)){const w=S.women[x.who];outcome(x.who,'date_missed');addNote(w,'stood'+x.day,`I missed our date (${dayOf(x.day).name}). She waited.`);(asleep?quietly:toast)(`You missed your date with ${WOMEN[x.who].first}.`);return false}
+    if(slotIdx(x.day,x.blk)<slotIdx(S.day,S.blk)){const w=S.women[x.who];const dined=x.kind==='dinner';outcome(x.who,dined?'dinner_missed':'date_missed');if(dined)w.invited=false;addNote(w,'stood'+x.day,dined&&!noFamily(x.who)?`I missed ${x.meal} with her family (${dayOf(x.day).name}). They'd laid a place for me.`:`I missed our date (${dayOf(x.day).name}). She waited.`);(asleep?quietly:toast)(`You missed your date with ${WOMEN[x.who].first}.`);return false}
     return true});
 }
