@@ -150,8 +150,8 @@ test("nothing stays in Current events for ever", () => {
   expect(src).toMatch("Number.isInteger(S.paper)&&stillNews(S.paper)");
 });
 
-test("the third missed shift gets you fired at the top step of every job, the second at the others", () => {
-  for (const [k, steps] of Object.entries(ladder())) expect([k, steps.map((s) => s.misses || 1)]).toEqual([k, [1, 1, 2]]);
+test("each promotion forgives one more missed shift a season", () => {
+  for (const [k, steps] of Object.entries(ladder())) expect([k, steps.map((s) => s.misses || 1)]).toEqual([k, [1, 2, 3]]);
   expect(fs.readFileSync(path.join(JS, "systems", "time.js"), "utf8")).toMatch("S.miss[k]>missesAllowed(k)?'fired'");
 });
 
