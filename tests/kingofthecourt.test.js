@@ -59,21 +59,25 @@ test("every promotion pays more, asks more of you, and gives you a new game or a
   }
 });
 
-test("a gang boss gets full pay only for a full crew of the right men", () => {
+test("a gang boss's crew is judged as a whole: the men even each other out, and the further you miss the less you get", () => {
   const src = fs.readFileSync(path.join(JS, "minigames", "hiring.js"), "utf8");
-  const score = new Function(`${src.match(/const CREW_COST=.*/)[0]}\n${src.match(/const crewScore=.*/)[0]} return crewScore;`)();
+  const score = new Function(`${src.slice(src.indexOf("const CREW_DROP"), src.indexOf("/* A face made up"))} return crewScore;`)();
   const M = new Function(`${fs.readFileSync(path.join(JS, "data", "dock-men.js"), "utf8")}; return DOCK_MEN;`)();
-  const [least, most] = ladder().dock[1].game.crew;
-  for (let n = least; n <= most; n++) {
-    expect([score(n, n, 0), score(n, 0, 0)]).toEqual([1, 0]);
-    expect(score(n, n - 1, 0)).toBeLessThan(1);
-    expect(score(n, n, 1)).toBeLessThan(score(n, n - 1, 0));
-  }
-  expect(M.names.length).toBeGreaterThanOrEqual(2 * most + 4);
+  const [least, most] = ladder().dock[1].game.crew, { lumber } = M.jobs;
+  const strong = { strength: 5, balance: 1 }, steady = { strength: 1, balance: 5 };
+  expect(score(lumber, 4, [strong, steady, strong, steady])).toBe(1);
+  expect(score(lumber, 4, [strong, strong, strong, strong])).toBeLessThan(1);
   for (const J of Object.values(M.jobs)) {
-    expect(Object.keys(J.botched)).toEqual(J.takes);
-    J.takes.forEach((t) => expect(M.stats[t]).toBeTruthy());
+    const men = (n, v) => Array(n).fill(Object.fromEntries(Object.keys(M.stats).map((t) => [t, v])));
+    for (let n = least; n <= most; n++) {
+      expect([score(J, n, men(n, 5)), score(J, n, [])]).toEqual([1, 0]);
+      const falling = [n, n - 1, n - 2, 0].map((k) => score(J, n, men(k, J.enough)));
+      expect(falling).toEqual([...falling].sort((a, b) => b - a));
+      expect(falling[1]).toBeLessThan(1);
+    }
+    Object.entries(J.takes).forEach(([t, how]) => expect([!!M.stats[t], !!how.good, !!how.bad]).toEqual([true, true, true]));
   }
+  expect(M.names.length).toBeGreaterThanOrEqual(4 * most);
 });
 
 test("the boss offers a step up for good work, the skill and no missed shift, and leaving starts you over", () => {

@@ -1,10 +1,13 @@
-/* Gang boss: pick the day's crew at the gate. You're told the work and how many men; who suits it is for you to
-   see. Each man is a face and three bars, and comes by once: swipe right to hire him, left to send him home.
-   Wait too long and he walks off. Hire the wrong man and he botches the work; be too picky and you're short. */
+/* Gang boss: pick the day's crew at the gate. You're told the work, what it takes and how many men. Each man is
+   a face and three bars, and comes by once: swipe right to hire him, left to send him home. Wait too long and he
+   walks off. The crew is judged as a whole, so a strong man and a steady one even each other out. */
 
-/* What each mistake costs, as a share of a full score: each is out of the number of men you needed. */
-const CREW_COST={wrong:1.5,short:1};
-const crewScore=(need,hired,wrong)=>Math.max(0,1-(wrong*CREW_COST.wrong+(need-hired)*CREW_COST.short)/need);
+/* How the crew did, 0 to 1 (designer: meet or beat what the work takes for full marks, and the further you miss it
+   the less you get). Each thing it takes is the crew's average, an empty place counting as nothing: full marks at
+   J.enough, falling by CREW_DROP for each point below. */
+const CREW_DROP=1.4;
+const crewAt=(J,need,crew,t)=>Math.max(0,1-CREW_DROP*Math.max(0,J.enough-crew.reduce((n,m)=>n+m[t],0)/need));
+const crewScore=(J,need,crew)=>{const T=Object.keys(J.takes);return T.reduce((n,t)=>n+crewAt(J,need,crew,t),0)/T.length};
 
 /* A face made up at random. Stronger men are broader. */
 function dockFace(strength){
@@ -26,17 +29,15 @@ function dockFace(strength){
 function mgHiring(){
   const G=step('dock').game,M=DOCK_MEN,ALL=Object.keys(M.stats),roll=(lo,hi)=>lo+Math.floor(rnd()*(hi-lo+1)),any=a=>a[Math.floor(rnd()*a.length)],mix=a=>a.map(x=>[rnd(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
   const J=M.jobs[any(Object.keys(M.jobs))],need=roll(...G.crew);
-  /* good at what the work takes, or plainly bad at one part of it and often good at the rest: never in between */
-  const man=suits=>{const lacks=suits?null:any(J.takes),m={lacks};ALL.forEach(t=>m[t]=t===lacks?roll(1,2):J.takes.includes(t)?roll(4,5):suits?roll(1,5):roll(3,5));return m};
-  const names=mix(M.names),men=mix([...Array(need+1).fill(true),...Array(need+3).fill(false)]).map((ok,i)=>({...man(ok),name:names[i]}));
-  mgShell('Hiring at the gate',`${J.say} You need <b>${Count(need).toLowerCase()} men</b>. Swipe right to hire a man, left to send him home. Each comes by once, and he won’t wait long.`,()=>{
+  const names=mix(M.names),men=Array(4*need).fill().map((_,i)=>({name:names[i],...Object.fromEntries(ALL.map(t=>[t,any(M.spread)]))}));
+  mgShell('Hiring at the gate',`${J.say} You need <b>${Count(need).toLowerCase()} men</b>. Swipe right to hire a man, left to send him home. He won’t wait long, and he won’t come by twice.`,()=>{
     const crew=[];let i=0,over=false,left=0,all=1,last=performance.now();
     openOv(`<h2>${J.title}</h2><p id="ct"></p><div class="timer"><b id="tm"></b></div><div class="mg gate" id="gt"></div><p class="ends"><span>← Send home</span><span>Hire →</span></p>`);
     const page=$('#gt');let gone=()=>{};
     const finish=()=>{over=true;
-      const wrong=crew.filter(m=>m.lacks).length,short=need-crew.length,q=crewScore(need,crew.length,wrong);
+      const short=need-crew.length,q=crewScore(J,need,crew);
       const row=(ok,t)=>`<li class="${ok?'ok':'bad'}">${ok?'✓':'✕'} ${t}</li>`;
-      openOv(`<h2>The day’s work</h2><ul class="tally">${crew.map(m=>row(!m.lacks,`<b>${m.name}</b> ${m.lacks?J.botched[m.lacks]:J.did}`)).join('')}${short?row(false,`You were ${Count(short).toLowerCase()} ${short===1?'man':'men'} short, and the work ran late.`):''}</ul><div class="row"><button class="pri" id="cont2">Continue</button></div>`);
+      openOv(`<h2>The day’s work</h2><ul class="tally">${Object.entries(J.takes).map(([t,how])=>{const ok=crewAt(J,need,crew,t)>=1;return row(ok,ok?how.good:how.bad)}).join('')}${short?row(q>=1,`You were ${Count(short).toLowerCase()} ${short===1?'man':'men'} short${q>=1?', but they managed':', and it showed'}.`):''}</ul><div class="row"><button class="pri" id="cont2">Continue</button></div>`);
       $('#cont2').onclick=()=>payout('dock',q)};
     const show=()=>{
       $('#ct').textContent=`${crew.length} of ${need} men`;
