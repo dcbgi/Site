@@ -14,10 +14,10 @@ const files = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((f) 
   f.isDirectory() ? files(path.join(dir, f.name)) : f.name.endsWith(".js") ? [path.join(dir, f.name)] : []);
 const code = (f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
-function calendar(day, blk = 0) {
+function calendar(day, blk = 0, more = {}) {
   const src = fs.readFileSync(path.join(JS, "systems", "calendar.js"), "utf8");
-  const S = { day, blk, startYear: 1886 };
-  return new Function("S", "WD", "SEAS", `${src}; return {dayOf, WHEN, whyNot, closed, noShift, expected, onShift, placeHours, SHIFTS};`)(
+  const S = { day, blk, startYear: 1886, ...more };
+  return new Function("S", "WD", "SEAS", `${src}; return {dayOf, WHEN, whyNot, closed, noShift, expected, onShift, placeHours, SHIFTS, shiftOf};`)(
     S, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], ["Spring", "Summer", "Autumn", "Winter"]);
 }
 const HOLIDAYS = [4, 9, 17, 23];
@@ -148,6 +148,19 @@ test("nothing stays in Current events for ever", () => {
   const src = fs.readFileSync(path.join(JS, "ui", "notebook.js"), "utf8");
   expect(src).toMatch("filter(h=>stillNews(h.day))");
   expect(src).toMatch("Number.isInteger(S.paper)&&stillNews(S.paper)");
+});
+
+test("a promotion can change the hours and days you work, never to fewer", () => {
+  const week = (k, n) => {
+    const C = calendar(7, 0, { rung: { [k]: n } });
+    return [0, 1, 2, 3, 4, 5, 6].filter((i) => C.expected(k, 7 + i)).length * C.shiftOf(k).long;
+  };
+  for (const k of Object.keys(ladder())) {
+    const hours = [0, 1, 2].map((n) => week(k, n));
+    expect([k, hours]).toEqual([k, [...hours].sort((a, b) => a - b)]);
+  }
+  expect([0, 1, 2].map((n) => week("bartend", n))).toEqual([2, 3, 10]); // Wednesday is Independence Day
+  expect([0, 1, 2].map((n) => week("telegraph", n))).toEqual([5, 10, 10]);
 });
 
 test("shifts fall on the right days", () => {

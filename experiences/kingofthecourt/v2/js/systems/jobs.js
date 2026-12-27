@@ -9,8 +9,7 @@ const step=k=>LADDER[k][rung(k)];
 const jobTitle=k=>step(k).title;
 /* A new step is new work: good shifts and perfect ones are counted afresh. */
 function setRung(k,n){(S.rung=S.rung||{})[k]=n;delete (S.good||{})[k];delete (S.perfect||{})[k]}
-const EXPECT={dock:'Monday to Saturday, morning and afternoon (not in winter)',smithy:'Monday to Saturday, morning and afternoon',telegraph:'one shift a day, Monday to Saturday: morning, afternoon or evening',clerk:'Monday to Saturday afternoons',bartend:'Friday and Saturday evenings'};
-function hire(k){delete S.left[k];delete S.word[k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${jobTitle(k)}. Expected: ${EXPECT[k]}.`)}
+function hire(k){delete S.left[k];delete S.word[k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${jobTitle(k)}. Expected: ${shiftOf(k).text}.`)}
 /* You only know a place is hiring if you read it in the paper's ads or asked there. Knowing holds
    for as long as that opening does (S.heardHiring: the job, and the opening's last day). */
 const learnHiring=k=>{if(S.open[k]>=S.day)(S.heardHiring=S.heardHiring||{})[k]=S.open[k]};
@@ -28,8 +27,10 @@ const LEFT_SAY={quit:'“You walked out on us. No.”',fired:'“You had your ch
 const lastPay=k=>S.owed[k]>0||S.checks[k]?' “Your last check will be here Friday.”':'';
 /* A missed shift is only a mark in the boss's book. You hear about it when you next turn up
    while he's there: a warning, or that you no longer have the job. */
+/* Is he there? While the place is open, or when your own shift can start. */
+const bossIn=k=>!closed(SHIFTS[k].at)||!noShift(k,S.day,S.blk);
 function bossWord(id){
-  const k=Object.keys(S.word).find(k=>S.hired[k]&&SHIFTS[k].at===id);if(!k||closed(id))return false;
+  const k=Object.keys(S.word).find(k=>S.hired[k]&&SHIFTS[k].at===id);if(!k||!bossIn(k))return false;
   const word=S.word[k],was=jobTitle(k);delete S.word[k];
   if(word==='fired'){const pay=lastPay(k);leaveJob(k,'fired');repAdd(TUNING.reputation.fired);S.flags.badRec=S.day+14;
     choose(was,`“Twice you were meant to be here, and twice you weren’t. You’re done.”${pay}`,[{t:'Continue',f:()=>openLoc(id)}])}
@@ -40,10 +41,10 @@ function bossWord(id){
    for the next one, and no shift missed this season. Say no and he asks again after as much work. */
 const readyFor=k=>{const n=LADDER[k][rung(k)+1];return !!n&&((S.good||{})[k]||0)>=n.after&&sk(n.skill[0])>=n.skill[1]&&!S.miss[k]&&!S.word[k]};
 function bossOffer(id){
-  const k=Object.keys(S.hired).find(k=>SHIFTS[k].at===id&&readyFor(k));if(!k||closed(id))return false;
-  const up=rung(k)+1,n=LADDER[k][up];
-  choose(n.title,`“You do good work. I need a ${lc(n.title)}, and I’d like it to be you. It’s quicker work, and harder. It pays ${payRange(n)} a shift.”`,[
-    {t:'Take it',f:()=>{setRung(k,up);toast(`Promoted: ${n.title}.`);openLoc(id)}},
+  const k=Object.keys(S.hired).find(k=>SHIFTS[k].at===id&&readyFor(k));if(!k||!bossIn(k))return false;
+  const up=rung(k)+1,n=LADDER[k][up],now=shiftOf(k).text,then=((SHIFTS[k].promoted||[])[up-1]||SHIFTS[k]).text;
+  choose(n.title,`“You do good work. I need a ${lc(n.title)}, and I’d like it to be you. It’s quicker work, and harder. It pays ${payRange(n)} a shift.${then===now?'':` I’d want you here ${then}.`}”`,[
+    {t:'Take it',f:()=>{setRung(k,up);S.hiredOn[k]=S.day;toast(`Promoted: ${n.title}.`);openLoc(id)}},
     {t:'Stay where you are',f:()=>{S.good[k]=0;openLoc(id)}}]);
   return true;
 }
@@ -68,6 +69,7 @@ function payout(job,q){
 const canMindless=job=>((S.perfect||{})[job]||0)>=TUNING.jobs.mindlessAfter;
 /* extra: the share of another man's shift you worked as well. It takes the next part of the day. */
 function shiftOver(job,q,pay,gains,extra){
+  const long=shiftOf(job).long;
   const more=shiftPay(extra*wage(job,.5));pay=cents(pay+more);
   S.worked[job]=S.day;
   S.shifts=(S.shiftsDay===S.day?S.shifts:0)+(extra?2:1);S.shiftsDay=S.day;if(job==='dock'||job==='smithy'){S.heavyDay=S.day;S.clean=Math.max(0,S.clean-30)}else S.clean=Math.max(0,S.clean-8);
@@ -79,7 +81,7 @@ function shiftOver(job,q,pay,gains,extra){
   if(isDangerous(job))gain('ner',TUNING.growth.dangerousShiftNerve);
   const injured=isDangerous(job)?dangerousMoment(job):null;
   const friday=wd()<PAYDAY?'Friday':'next Friday';
-  advance(SHIFTS[job].long+(extra?1:0));
+  advance(long+(extra?1:0));
   openOv(`<h2>${grade}</h2><p class="big2">${weekly?`Earned ${fmt(pay)}`:`Paid ${fmt(pay)}`}</p>${extra?`<p class="muted">${fmt(more)} of that is for the extra shift.</p>`:''}${weekly?`<p class="muted">It goes on your next check, ${fmt(S.owed[job])} so far. Collect it here from ${friday}.</p>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);
   $('#cont').onclick=()=>{injured?injuryScreen(injured):closeOv()};
 }

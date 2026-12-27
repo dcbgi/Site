@@ -11,14 +11,15 @@ function actions(id){
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk===S.blk)add(dateButton(d),d.label,{},()=>startDate(d));
   if(LOC[id].hood){const live=ALLW.filter(k=>HOME[k]===id),now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk>=S.blk).map(d=>d.who);for(const who of live)if(courting(who)&&!now.includes(who))notice(`Call on ${WOMEN[who].first}`,'You’re not expected today.');if(id!=='prairie'&&id!==homeAt()&&!live.some(courting))notice('Walk the streets','Nothing for you here right now.')}
   /* arrive: what turning up does, whether you play the shift or not. */
+  const partsOfDay=k=>{const J=shiftOf(k);return J.once?'This part of the day':Array.from({length:J.long},(_,i)=>i?BL[J.starts[0]+i].toLowerCase():BL[J.starts[0]]).join(' and ')};
   const job=(k,label,sub,mg,arrive=()=>{})=>{
     if(S.checks[k])add('Collect your pay',checkList(k),{open:id},()=>{collectPay(k);closeOv()});
     if(!S.hired[k]){
       if(S.ban[k]>S.day)return notice(`${jobTitle(k)} — not hiring you`,LEFT_SAY[S.left[k]]||LEFT_SAY.quit);
       if(!can({hiring:k}))return add(`${jobTitle(k)} — not hiring`,'',{hiring:k});
-      return add(`Take the job: ${jobTitle(k)}`,`Help wanted · expected ${EXPECT[k]} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()},knowsHiring(k))}
+      return add(`Take the job: ${jobTitle(k)}`,`Help wanted · expected ${shiftOf(k).text} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()},knowsHiring(k))}
     const needs={...(isDangerous(k)?{unhurt:true}:{}),shift:k,...JOB_NEEDS[k]};
-    add(label,`${sub} · ${paysText(k)}`,needs,()=>{arrive();mg()});
+    add(label,`${partsOfDay(k)} · ${sub} · ${paysText(k)}`,needs,()=>{arrive();mg()});
     if(canMindless(k)){const q=TUNING.jobs.mindlessScore;add('Mindless shift',`You could do this in your sleep · pays ${fmt(shiftPay(wage(k,q)))}`,needs,()=>{arrive();payout(k,q)})}
     add(`Quit: ${jobTitle(k)}`,'Think it over. A boss remembers.',{open:id},()=>choose(`Quit as ${lc(jobTitle(k))}?`,`“Walk out and don’t expect to walk back in.”${lastPay(k)}`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
   };
@@ -34,12 +35,12 @@ function actions(id){
     readAction(add)}
   if(b===3){if(id!==homeAt())notice('Closed for the night','It\'s late. Everything is shut. Go home and sleep.');return A}
   homeOffers(id,add);
-  if(id==='docks'){job('dock','Load freight','Morning & afternoon · timing game',mgDock)}
-  if(id==='smithy'){job('smithy','Work the forge','Morning & afternoon · precision game',mgForge)}
-  if(id==='telegraph'){job('telegraph','Telegraph shift','This part of the day · Morse rhythm game',mgMorse)}
+  if(id==='docks'){job('dock','Load freight','timing game',mgDock)}
+  if(id==='smithy'){job('smithy','Work the forge','precision game',mgForge)}
+  if(id==='telegraph'){job('telegraph','Telegraph shift','Morse rhythm game',mgMorse)}
   const paper=()=>add('Buy a paper from the newsboy',`${priceOf('newspaper')} · today’s news and help-wanted ads, kept in your notebook · no time taken`,{open:id,...ITEMS.newspaper},()=>{S.paper=S.day;Object.keys(S.open).forEach(learnHiring);gain('hum',TUNING.growth.paperHumor);toast('Bought today’s paper.');closeOv()});
   if(id==='store'){
-    job('clerk','Clerk shift','Afternoon · make change against the clock',mgClerk);
+    job('clerk','Clerk shift','make change against the clock',mgClerk);
     addWeeks(add,'Buy groceries','7 days of food',ITEMS.groceries_week,n=>eat(7*n,`Bought ${weeks(n)} of groceries`));
     add('Shop for gifts','No time taken',{open:'store'},()=>shop());
     buyFurniture(add);
@@ -53,7 +54,7 @@ function actions(id){
   if(id==='trade'){add('Trade on the floor','Morning · read the news, buy or sell · you choose the stake',ITEMS.trading_floor,mgTrade)}
   if(id==='bank'){add('Deposit or withdraw',`Cash ${fmt(S.money)} · in the bank ${fmt(S.bank)} · no time taken`,{open:'bank'},()=>bankUI());
     for(const h in S.loans||{})add('Pay extra on your mortgage',`${fmt(S.loans[h].owed)} left to pay on the ${HOMES[h].n} · no time taken`,{open:'bank'},()=>mortgageUI(h),false)}
-  if(id==='saloon'){job('bartend','Tend bar','Evening · memory game · tips on top',mgBar,saloonVisit)}
+  if(id==='saloon'){job('bartend','Tend bar','memory game · tips on top',mgBar,saloonVisit)}
   if(id==='saloon'){add('Gamble','Evening · faro, chuck-a-luck or draw poker',ITEMS.saloon_tables,()=>{saloonVisit();gambleMenu()})}
   if(id==='opera'){add('Buy two opera tickets',`${priceOf('opera_tickets')} · a gift`,ITEMS.opera_tickets,()=>{S.inv.opera=(S.inv.opera||0)+1;toast('Bought two opera tickets.');closeOv()})}
   /* Women you can simply walk up to here. */

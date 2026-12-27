@@ -62,18 +62,24 @@ const nextOpen=what=>{for(let d=S.day+1;d<=S.day+7;d++)if(!whyNot(WHEN[what],d))
    a working day, so nobody expects you; if the place is open anyway, you can pick up the shift
    for holiday pay (TUNING.jobs.holidayPay).
    starts: parts of the day a shift can start · long: parts it takes
-   expect: days you're expected, if not every day it's open · once: any one shift a day */
+   expect: days you're expected, if not every day it's open · once: any one shift a day
+   text: how the boss puts it · promoted: what changes at each step up (data/ladder.js) */
+const FULL_DAY={starts:[0],long:2,once:0,say:'You’re expected first thing in the morning.',text:'Monday to Saturday, morning and afternoon'};
 const SHIFTS={
- dock:{at:'docks',starts:[0],long:2,say:'The foreman only hires at dawn.'},
- smithy:{at:'smithy',starts:[0],long:2,say:'The forge is lit at dawn. Come in the morning.'},
- telegraph:{at:'telegraph',starts:[0,1,2],long:1,once:1},
- clerk:{at:'store',starts:[1],long:1,say:'Clerks are hired for the afternoon rush.'},
- bartend:{at:'saloon',starts:[2],long:1,expect:[4,5],say:'Bar shifts are in the evening.'}
+ dock:{at:'docks',starts:[0],long:2,say:'The foreman only hires at dawn.',text:'Monday to Saturday, morning and afternoon (not in winter)'},
+ smithy:{at:'smithy',starts:[0],long:2,say:'The forge is lit at dawn. Come in the morning.',text:'Monday to Saturday, morning and afternoon'},
+ telegraph:{at:'telegraph',starts:[0,1,2],long:1,once:1,text:'one shift a day, Monday to Saturday: morning, afternoon or evening',promoted:[FULL_DAY,FULL_DAY]},
+ clerk:{at:'store',starts:[1],long:1,say:'Clerks are hired for the afternoon rush.',text:'Monday to Saturday afternoons',promoted:[FULL_DAY,FULL_DAY]},
+ bartend:{at:'saloon',starts:[2],long:1,expect:[4,5],say:'Bar shifts are in the evening.',text:'Friday and Saturday evenings',promoted:[
+  {expect:[2,3,4,5],text:'Wednesday to Saturday evenings'},
+  {starts:[1],long:2,expect:MON_SAT,say:'You open up in the afternoon.',text:'Monday to Saturday, afternoon and evening'}]}
 };
-const noShift=(k,d=S.day,blk)=>{const J=SHIFTS[k];return whyNot({...WHEN[J.at],blks:J.starts,say:{...WHEN[J.at].say,blk:J.say}},d,blk)};
-const expected=(k,d=S.day)=>dayOf(d).working&&!noShift(k,d)&&(!SHIFTS[k].expect||SHIFTS[k].expect.includes(dayOf(d).day));
+/* The hours you keep at a job: a promotion can change them. */
+const shiftOf=k=>({...SHIFTS[k],...((SHIFTS[k].promoted||[])[((S.rung||{})[k]||0)-1]||{})});
+const noShift=(k,d=S.day,blk)=>{const J=shiftOf(k);return whyNot({...WHEN[J.at],blks:J.starts,say:{...WHEN[J.at].say,blk:J.say}},d,blk)};
+const expected=(k,d=S.day)=>{const J=shiftOf(k);return dayOf(d).working&&!noShift(k,d)&&(!J.expect||J.expect.includes(dayOf(d).day))};
 /* Is this part of that day inside a shift you're expected for? */
-const onShift=(k,d,blk)=>expected(k,d)&&!SHIFTS[k].once&&SHIFTS[k].starts.some(s=>blk>=s&&blk<s+SHIFTS[k].long);
+const onShift=(k,d,blk)=>{const J=shiftOf(k);return expected(k,d)&&!J.once&&J.starts.some(s=>blk>=s&&blk<s+J.long)};
 
 /* Where each woman usually is. works: she's on the job, so she can't go out then. */
 const WHEREABOUTS={
