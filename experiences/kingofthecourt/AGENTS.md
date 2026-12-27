@@ -62,7 +62,9 @@ At a place, a failed circumstance check greys the action out and shows why. On a
 `OUTCOMES`, and its `next` says what the game does. Never compare money, or take it, by hand.
 
 **Prices and wages.** Tables hold the starting (1880s) amount. Whoever shows or charges one goes through
-`todays(n)` in `v2/js/systems/economy.js`, which adds the years. Rent and paychecks are in the same file.
+`todays(n)` in `v2/js/systems/economy.js`, which adds the years. Paychecks are in the same file. Homes and their prices
+are rows in `v2/js/data/homes.js`; rent, moving and house payments are in `v2/js/systems/homes.js`. Code that
+means "where you live" asks `homeAt()`, never the boarding house by name.
 
 **Encounters.** A row in `v2/js/data/encounters.js`. One at a place never plays when the place is closed; `on` is a
 calendar rule for anything the opening hours don't settle. `gives` is what it changes for the shift or fight

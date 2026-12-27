@@ -22,14 +22,12 @@ const elopeBar=id=>Math.min(10,likingNeeded(id)+TRAITS[id].standing*TUNING.herAn
      short:  yes only if they care little about money, like you, and your
              reputation is good
    A woman with no family to speak of has no veto. */
-const HOMES=['boarding','cottage','apartment','house','mansion'];
-const myHome=()=>S.home||'boarding';
 /* '' if they'd have you, or what they hold against you: 'work' | 'home' | 'name' | 'cold'. */
 function parentsMind(id){
   const P=TRAITS[id].P,w=S.women[id],R=TUNING.reputation,F=TUNING.favor;
   if(noFamily(id))return '';
   const best=Math.max(-1,...careersSeen().map(k=>P.rank.indexOf(k)));
-  const short=best<P.rank.indexOf(P.job)?'work':HOMES.indexOf(myHome())<HOMES.indexOf(P.home)?'home':'';
+  const short=best<P.rank.indexOf(P.job)?'work':homeRank(myHome())<homeRank(P.home)?'home':'';
   if(short)return P.love<=TUNING.parents.lowMoneyLove&&w.fam>=F.warm&&S.rep>=R.good?'':short;
   return S.rep<R.poor?'name':w.fam<F.cold?'cold':'';
 }

@@ -63,7 +63,7 @@ const DINNERS={
   quiet:"Mrs. Price has a headache, and Walter Price has a cigar. Eleanor sees you to the door and says, very fast, that it was the first dinner in that room she hasn't wanted to climb out of.",
   no:{trust:"“You'd have me sitting in a parlor waiting for you,” says Eleanor. “I've done nothing else my whole life. No.”",
    heart:"“No,” says Eleanor, and looks surprised at herself. “I thought I'd say yes to anyone who'd get me out of this house. It turns out I won't.”"},
-  family:{work:"“You don't make in a year what she spends on hats,” says Walter Price. “I've done the sum.”",home:"“And where would she sleep?” says Walter Price. “In a boarding house? My daughter?”",name:"“I made inquiries,” says Walter Price. “I always make inquiries.” He turns a page over so you can't read it.",cold:"“You've eaten at my table,” says Walter Price, “and my wife still calls you ‘that young man.’”"}},
+  family:{work:"“You don't make in a year what she spends on hats,” says Walter Price. “I've done the sum.”",home:["“And where would she sleep?” says Walter Price. “In a boarding house? My daughter?”","“I walked past where you live,” says Walter Price. “It didn't take long.”"],name:"“I made inquiries,” says Walter Price. “I always make inquiries.” He turns a page over so you can't read it.",cold:"“You've eaten at my table,” says Walter Price, “and my wife still calls you ‘that young man.’”"}},
  vivienne:{
   glad:"She's silent for so long that you think she hasn't heard. “Mother dines at seven,” says Vivienne. Her voice isn't quite steady. “You'd better come. I should like to see you in that room.”",
   wait:{life:"“How simple you make it sound,” says Vivienne. She watches a maid cross the hall with one coal scuttle for the whole house. “I envy you that.”",
@@ -76,7 +76,7 @@ const DINNERS={
   no:{life:"“You don't know what it costs to be me,” says Vivienne. “I'm not boasting. I've seen the bills. No.”",
    trust:"“I have been kept waiting by better men,” says Vivienne, “and liked them less, and minded less. No.”",
    heart:"“No,” says Vivienne. “You've asked the person they all ask. I had hoped you'd met the other one.”"},
-  family:{work:"“You have an occupation,” says Mrs. Ashford, as if it were a rash.",home:"“And you live, I understand, in a room,” says Mrs. Ashford.",name:"“One hears things,” says Mrs. Ashford. “One would rather not have heard them about a guest.”",cold:"“You have been in this house several times,” says Mrs. Ashford, “and each time I have been glad when you left it.”"}},
+  family:{work:"“You have an occupation,” says Mrs. Ashford, as if it were a rash.",home:["“And you live, I understand, in a room,” says Mrs. Ashford.","“And one enters your home, I understand, directly from the street,” says Mrs. Ashford."],name:"“One hears things,” says Mrs. Ashford. “One would rather not have heard them about a guest.”",cold:"“You have been in this house several times,” says Mrs. Ashford, “and each time I have been glad when you left it.”"}},
  hannah:{
   glad:"“Good,” says Hannah. Then she goes red all the way up to her hair. “Lars will want to feed you first. He does not trust a man until he has seen him eat fish.”",
   wait:{life:"“Hm,” says Hannah. She turns your hand over and looks at the palm of it, and gives it back. “Winter is long here,” she says. “Longer than people think.”",
@@ -117,7 +117,7 @@ const DINNERS={
   no:{life:"“I did the sums,” says Lillian. “I didn't want to. I did them four times.” She wipes her nose on a lace glove. “No.”",
    trust:"“I told everybody you'd come,” says Lillian, very low. “And they were so kind to me about it. No.”",
    heart:"“No,” says Lillian. No Plato, no French. “I think you like the girl who's trying so hard. I'm tired of her.”"},
-  family:{work:"“What do you turn over in a year?” says Big Ed. You tell him. He waits, as if there might be more of it.",home:"“You're in a boarding house, son,” says Big Ed. “I started in one. I didn't start with a wife in it.”",name:"“I buy a hog, I look at its teeth,” says Big Ed. “I looked at yours. I asked around.”",cold:"“I like a fella or I don't,” says Big Ed. “I keep waiting to, with you.”"}},
+  family:{work:"“What do you turn over in a year?” says Big Ed. You tell him. He waits, as if there might be more of it.",home:["“You're in a boarding house, son,” says Big Ed. “I started in one. I didn't start with a wife in it.”","“It's a start, son, that place of yours,” says Big Ed. “Come back when it's a finish.”"],name:"“I buy a hog, I look at its teeth,” says Big Ed. “I looked at yours. I asked around.”",cold:"“I like a fella or I don't,” says Big Ed. “I keep waiting to, with you.”"}},
  addie:{
   glad:"“Hm,” says Addie. She takes out the little red book, looks at you, and puts it away without writing anything. “Dinner first,” she says. “Father thinks better sitting down. So do I. Come hungry.”",
   wait:{life:"“Hm,” says Addie. She squares the edge of a newspaper with one finger. “Father was twenty years getting that porch,” she says. “He still goes out and looks at it.”",
@@ -203,6 +203,7 @@ function answerText(id,answer){
   const D=DINNERS[id];
   if(answer==='yes')return RES[id][0];
   if(answer==='no')return D.no[inTheWay(id)];
-  const why=D.family[parentsMind(id)];
+  /* home: [while you're at the boarding house, once you've moved somewhere that still won't do] */
+  const said=D.family[parentsMind(id)],why=Array.isArray(said)?said[myHome()==='boarding'?0:1]:said;
   return answer==='veto'?`${why}<br><br>${RES[id][1]}`:`${why}<br><br>That's a no. ${WOMEN[id].first} takes your hand anyway. “Then we'll go without their blessing.”`;
 }

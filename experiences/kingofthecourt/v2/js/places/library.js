@@ -45,5 +45,5 @@ function readSession(){
 }
 const readSoFar=()=>{const n=S.loan.done,w=Math.floor(n);return `${n%1?(w||'')+'½':w}/${S.loan.need}`};
 const readAction=add=>{if(S.loan&&S.loan.done<S.loan.need)add(`Read ${CATALOG[S.loan.i].title}`,`${readSoFar()} · ${S.blk===3?'half a sitting by candlelight, once a night':'takes this part of the day'}`,S.blk===3?ITEMS.night_reading:{},()=>readSession())};
-onPlace('home',readAction);
+/* At home it's on the home menu (systems/places.js). */
 onPlace('park',readAction);

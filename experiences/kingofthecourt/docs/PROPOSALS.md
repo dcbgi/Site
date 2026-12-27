@@ -4,7 +4,7 @@ Open questions about them are in OPEN_DECISIONS.txt.
 Last tidied 2026-12-25.
 ============================================================================
 
-HOMES (agreed 2026-12-24)
+HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
 - Homes: boarding house (room only or room and board, built), cottage flat,
   apartment flat, own house, mansion.
 - Each is bought in its own neighborhood: cottage flat and worker's house in
@@ -32,7 +32,9 @@ HOMES (agreed 2026-12-24)
   Sources: Citizens' Association tenement report (1884); Dexter, Co-operative
   Savings and Loan Associations (1889); 1886 flat ads. The boarding house is
   from undated ads, and the mansion's terms are worked out from the house's.
-- Not built. Open: wages are still for one real week.
+- Where a price is a range, the game uses the middle: $39 and $78 for the
+  boarding house, $1,275 for the builder's house. Paid off means 47 game weeks.
+- Wages haven't changed: they're still for one real week.
 
 MEANS FROM HOME AND BUSINESS (agreed)
 - Means = what people can see or hear: where you work, what business you

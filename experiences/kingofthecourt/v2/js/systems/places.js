@@ -9,7 +9,7 @@ function actions(id){
   for(const d of S.dates)if(d.day===S.day&&d.blk>=S.blk&&HOME[d.who]!==id&&dateGoesTo(d)===id)notice(`Your date with ${WOMEN[d.who].first}`,`${BL[d.blk]} · starts at ${startPlace(d)}. Go there to call for her.`);
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk>S.blk)notice(dateButton(d),`You're expected here today, in the ${BL[d.blk].toLowerCase()}.`);
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk===S.blk)add(dateButton(d),d.label,{},()=>startDate(d));
-  if(LOC[id].hood){const live=ALLW.filter(k=>HOME[k]===id),now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk>=S.blk).map(d=>d.who);for(const who of live)if(courting(who)&&!now.includes(who))notice(`Call on ${WOMEN[who].first}`,'You’re not expected today.');if(id!=='prairie'&&!live.some(courting))notice('Walk the streets','Nothing for you here right now.')}
+  if(LOC[id].hood){const live=ALLW.filter(k=>HOME[k]===id),now=S.dates.filter(d=>HOME[d.who]===id&&d.day===S.day&&d.blk>=S.blk).map(d=>d.who);for(const who of live)if(courting(who)&&!now.includes(who))notice(`Call on ${WOMEN[who].first}`,'You’re not expected today.');if(id!=='prairie'&&id!==homeAt()&&!live.some(courting))notice('Walk the streets','Nothing for you here right now.')}
   /* arrive: what turning up does, whether you play the shift or not. */
   const job=(k,label,sub,mg,arrive=()=>{})=>{
     if(S.checks[k])add('Collect your pay',checkList(k),{open:id},()=>{collectPay(k);closeOv()});
@@ -22,16 +22,18 @@ function actions(id){
     if(canMindless(k)){const q=TUNING.jobs.mindlessScore;add('Mindless shift',`You could do this in your sleep · pays ${fmt(shiftPay(WAGE[k](q)))}`,needs,()=>{arrive();payout(k,q)})}
     add(`Quit: ${TITLE[k]}`,'Think it over. A boss remembers.',{open:id},()=>choose(`Quit as ${lc(TITLE[k])}?`,`“Walk out and don’t expect to walk back in.”${lastPay(k)}`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
   };
-  if(id==='home'){
-    if(S.rentDue>0)add('Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
+  if(id===homeAt()){
+    if(S.rentDue>0)add(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
     add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
     add('Wash up at the basin','Free · takes this part of the day',ITEMS.wash_at_basin,()=>{S.clean=Math.min(100,S.clean+30);advance(1);toast('You scrub up at the basin.');closeOv()});
     add('Bath and laundry',`${priceOf('bath_and_laundry')} · no time taken`,ITEMS.bath_and_laundry,()=>{S.clean=100;toast('Bathed, shaved, and your clothes are fresh.');closeOv()});
     if(S.hook.laud)add('Sweat out the laudanum','A couple of days in bed without it · no work, no visits',ITEMS.sweat_it_out,sweatItOut);
-    {const now=boardNext(),wait=now!==S.board?`${now?'Meals start':'Meals stop'} once Sunday’s rent is paid`:'from next week, once Sunday’s rent is paid';
-     add(now?'Ask for room only':'Ask for room and board',`${fmt(rentFor(!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{},()=>{S.boardNext=!now;toast(S.boardNext===S.board?'Things stay as they are.':`“From next week, then. Once I’ve had Sunday’s rent.”`);closeOv()})}
-    if(b<3)add('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()})}
-  if(b===3&&id!=='home'){notice('Closed for the night','It\'s late. Everything is shut. Go home and sleep.');return A}
+    if(myHome()==='boarding'){const n=nextHome(),here=n.home==='boarding',now=here?n.board:S.board,wait=here&&now!==S.board?`${now?'Meals start':'Meals stop'} once Sunday’s rent is paid`:'from next week, once Sunday’s rent is paid';
+     add(now?'Ask for room only':'Ask for room and board',`${fmt(rentFor('boarding',!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{not_buying:true},()=>{plan('boarding',!now);toast(S.moving?'“From next week, then. Once I’ve had Sunday’s rent.”':'Things stay as they are.');closeOv()})}
+    if(b<3)add('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()});
+    readAction(add)}
+  if(b===3){if(id!==homeAt())notice('Closed for the night','It\'s late. Everything is shut. Go home and sleep.');return A}
+  homeOffers(id,add);
   if(id==='docks'){job('dock','Load freight','Morning & afternoon · timing game',mgDock)}
   if(id==='smithy'){job('smithy','Work the forge','Morning & afternoon · precision game',mgForge)}
   if(id==='telegraph'){job('telegraph','Telegraph shift','This part of the day · Morse rhythm game',mgMorse)}
@@ -86,7 +88,7 @@ function openLoc(id){
   const L=LOC[id],A=actions(id),here=womanAt(id);
   S.visited[id]=1;for(const k in SHIFTS)if(SHIFTS[k].at===id&&!closed(id))learnHiring(k);autosave();
   const who={greta:'A young woman with flour to her elbows is working the counter.',nora:'A red-haired shopgirl is working the glove counter.'};
-  openOv(`<h2>${L.n}</h2><p class="muted">${today().name} ${BL[S.blk].toLowerCase()} · ${today().seasonName} ${year()}${holiday()?' · '+holiday():''}</p><p class="muted"><b>Hours:</b> ${placeHours(id)}</p>${here.filter(w=>S.women[w].met).map(w=>`<p>${WOMEN[w].first} is here.</p>`).join('')}
+  openOv(`<h2>${L.n}</h2><p class="muted">${today().name} ${BL[S.blk].toLowerCase()} · ${today().seasonName} ${year()}${holiday()?' · '+holiday():''}</p><p class="muted"><b>Hours:</b> ${placeHours(id)}</p>${id===homeAt()&&HOMES[myHome()].here?`<p>${HOMES[myHome()].here}</p>`:''}${here.filter(w=>S.women[w].met).map(w=>`<p>${WOMEN[w].first} is here.</p>`).join('')}
   <div class="acts">${A.map((a,i)=>`<button class="act" data-i="${i}" ${a.check.pass?'':'disabled'}>${a.label}<small>${a.check.pass?a.sub:a.check.why}</small></button>`).join('')}<button class="act" id="cl">Back to the map</button></div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const a=A[+el.dataset.i];attempt(a.needs,{pass:a.run})});
   $('#cl').onclick=closeOv;

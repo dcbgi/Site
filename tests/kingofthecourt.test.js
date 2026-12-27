@@ -306,6 +306,33 @@ test("prices and wages rise with the years: nobody reads a starting price direct
   expect(found).toEqual([]); // use todays(n), giftPrice(gift) or priceOf(item): systems/economy.js
 });
 
+function homes(S) {
+  const src = ["data/tuning.js", "data/homes.js", "systems/homes.js"].map((f) => fs.readFileSync(path.join(JS, f), "utf8")).join("\n");
+  return new Function("S", "today", "todays", "cents", "toast", "fmt", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt};`)(
+    S, () => ({ years: 0 }), (n) => n, (n) => Math.round(n * 100) / 100, () => {}, String);
+}
+
+test("homes cost what the designer set", () => {
+  const { HOMES: H } = homes({});
+  expect([H.boarding.week, H.boarding.board, H.cottage.week, H.apartment.week]).toEqual([39, 78, 30, 112.5]);
+  expect(H.house.buy.map((b) => [b.price, b.down, b.week, !!b.weeks])).toEqual([[1230, 308, 28, true], [1275, 100, 30, false]]);
+  expect(H.mansion.buy.map((b) => [b.price, b.down, b.week])).toEqual([[20000, 5000, 450]]);
+  expect(Object.keys(H)).toEqual(["boarding", "cottage", "apartment", "house", "mansion"]);
+});
+
+test("you move only once Sunday's rent is paid, and a loan ends when it's paid off", () => {
+  const S = { board: false, rentDue: 0 }, G = homes(S);
+  G.plan("house", false, { week: 28, left: 2 });
+  expect([G.homeAt(), G.rentAmt()]).toEqual(["home", 39]);
+  G.chargeRent();
+  expect([G.homeAt(), S.rentDue]).toEqual(["home", 39]);
+  G.payRent();
+  expect([G.homeAt(), G.rentAmt()]).toEqual(["bridgeport", 28]);
+  for (let i = 0; i < 2; i++) { G.chargeRent(); expect(S.rentDue).toBe(28); G.payRent(); }
+  G.chargeRent();
+  expect(S.rentDue).toBe(0);
+});
+
 test("every encounter happens somewhere the game knows", () => {
   const C = calendar(0), places = [...Object.keys(C.WHEN), "home", "opera"], jobs = [...Object.keys(C.SHIFTS), "trade", "brawl"];
   const rows = read("data", "encounters.js").split("\n").filter((l) => /^ \{id:/.test(l));

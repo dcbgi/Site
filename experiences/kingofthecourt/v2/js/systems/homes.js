@@ -1,0 +1,59 @@
+/* Where you live, moving, and what you owe for it every Sunday. Prices are in data/homes.js. */
+const myHome=()=>S.home||'boarding';
+const homeAt=()=>HOMES[myHome()].at;
+const owns=h=>!!(S.owned||{})[h];
+const homeRank=h=>Object.keys(HOMES).indexOf(h);
+
+/* A week's rent. The boarding house goes up by a set amount each year, everything else with
+   other prices. A place of your own has none. */
+const rentFor=(h,board)=>owns(h)||HOMES[h].buy?0
+  :h==='boarding'?HOMES.boarding[board?'board':'week']+TUNING.economy.rentRise*today().years
+  :todays(HOMES[h].week);
+const loans=()=>Object.values(S.loans||{});
+const rentAmt=()=>cents(rentFor(myHome(),S.board)+loans().reduce((a,l)=>a+l.week,0));
+
+/* Every change of home or meals waits until Sunday's rent is paid, so you can't switch mid-week.
+   S.moving: {home, board, loan} */
+const settled=()=>({home:myHome(),board:S.board});
+const nextHome=()=>S.moving||settled();
+function plan(home,board=false,loan=null){
+  const now=settled();
+  if(home===now.home&&board===now.board&&!loan)delete S.moving;else S.moving={home,board,loan};
+}
+function moveIn(){
+  const m=S.moving;if(!m)return;
+  const was=settled();delete S.moving;S.home=m.home;S.board=m.board;
+  if(m.loan){(S.owned=S.owned||{})[m.home]=true;(S.loans=S.loans||{})[m.home]=m.loan}
+  toast(m.home!==was.home?`You’ve moved to ${owns(m.home)?'your own':'the'} ${HOMES[m.home].n}.`:S.board?'The landlady will feed you from now on.':'You buy your own food from now on.');
+}
+
+/* Due every Sunday for the week gone by, and paid by you at home. What's unpaid adds up; two
+   Sunday nights in a row still owing and you're out. */
+function chargeRent(){
+  S.rentDue=cents(S.rentDue+rentAmt());
+  for(const l of loans())if(l.left)l.left--;
+  if(S.rentDue>0)toast(`${owns(myHome())?'Your payment':'Rent'} is due today: ${fmt(S.rentDue)}.`);
+  else{S.missedRent=0;moveIn()}
+}
+function payRent(){
+  toast(`Paid. ${fmt(S.rentDue)}.`);S.rentDue=0;S.missedRent=0;
+  for(const h in S.loans||{})if(S.loans[h].left===0){delete S.loans[h];toast(`That was the last payment. The ${HOMES[h].n} is yours, free and clear.`)}
+  moveIn();
+}
+
+/* The homes on offer at a place. known is false: the map doesn't light up for them. */
+function homeOffers(id,add){
+  const next=nextHome(),wait='once Sunday’s rent is paid',free={not_buying:true};
+  const offer=(label,sub,needs,run)=>add(label,sub,needs,()=>{run();closeOv()},false);
+  const stay=h=>offer('Change your mind about moving',`Stay where you are, in the ${HOMES[myHome()].n}`,free,()=>{plan(myHome(),S.board);toast('You’ll stay where you are.')});
+  const rent=(h,board,label)=>offer(label,`${fmt(rentFor(h,board))} a week · you move ${wait}`,free,()=>{plan(h,board);toast(`It’s yours ${wait}.`)});
+  for(const h in HOMES){
+    const H=HOMES[h];if(H.at!==id||h===myHome())continue;
+    if(next.home===h&&!(S.moving||{}).loan){stay(h);continue}
+    if(owns(h)){offer(`Move back to your ${H.n}`,`It’s yours · you move ${wait}`,free,()=>{plan(h);toast(`You’ll move back ${wait}.`)});continue}
+    if(h==='boarding'){rent(h,false,'Take a room at the boarding house');rent(h,true,'Take a room with meals');continue}
+    if(H.week)rent(h,false,`Rent the ${H.n}`);
+    for(const b of H.buy||[])offer(`Buy a ${H.n} ${b.how}`,`${fmt(todays(b.price))} · ${fmt(todays(b.down))} down, then ${fmt(todays(b.week))} a week${b.weeks?' until it’s paid off':', interest only'} · you move ${wait}`,{...free,savings:todays(b.down)},()=>{
+      plan(h,false,{week:todays(b.week),...(b.weeks?{left:b.weeks}:{})});toast(`Signed. The keys are yours ${wait}.`)});
+  }
+}

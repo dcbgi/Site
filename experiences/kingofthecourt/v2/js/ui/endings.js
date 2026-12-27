@@ -4,7 +4,7 @@ function ending(kind,id){
   S.over=true;try{localStorage.removeItem(SAVEKEY)}catch(e){}
   const a0=age(),y0=year(),deathAge=Math.max(a0+3,Math.min(88,Math.round(64+gauss()*9))),dy=y0+(deathAge-a0);
   const sl=[];
-  if(kind==='evicted'){sl.push({y:y0,h:'Turned out',x:'Two Sundays without rent, and the landlady put your trunk on the street. Chicago does not wait for anyone.'})}
+  if(kind==='evicted'){sl.push({y:y0,h:'Turned out',x:`${HOMES[myHome()].out} Chicago does not wait for anyone.`})}
   if(kind==='married'){
     const P=WOMEN[id],kids=1+Math.floor(Math.random()*5);
     /* the year she dies, if it's before you: everything after has to know */

@@ -36,8 +36,8 @@ const POINTS=[
   {line:'food_last_bite',t:'“I’ll fight you for the last bite.”',warm:'Her eyes narrow. She likes her chances.',cool:'“You may have it,” she says.'}]},
  {txt:'You get to talking about home.',asks:{
   cook:'“Do you cook?”',pin:'“Do you ever bake?”',shawl:'“Do you feel the cold?”'},says:[
-  {line:'home_landlady',t:'“Home’s a room and a landlady, just now.”',warm:'She takes that as it was meant. It’s a start.',cool:'She can’t find anything to say about the room.'},
-  {line:'home_place_own',t:'“I’d like a place of my own one day.”',warm:'She asks what it would have in it, and listens to the answer.',cool:'She says that would be nice, in the voice people use for weather.'},
+  {line:'home_landlady',when:()=>myHome()==='boarding',t:'“Home’s a room and a landlady, just now.”',warm:'She takes that as it was meant. It’s a start.',cool:'She can’t find anything to say about the room.'},
+  {line:'home_place_own',when:()=>!owns(myHome()),t:'“I’d like a place of my own one day.”',warm:'She asks what it would have in it, and listens to the answer.',cool:'She says that would be nice, in the voice people use for weather.'},
   {line:'home_not_written',t:'“I haven’t written home in months.”',warm:'She doesn’t scold you. She looks as if she knows how it happens.',cool:'“You should,” she says, and that’s the end of that.'}]},
  {txt:'You get to talking about evenings out.',asks:{
   dance:'“Do you like dancing?”',opera:'“What do you think of the opera?”',music:'“Do you play, or sing?”'},says:[
@@ -65,6 +65,6 @@ const conversationPoints=id=>POINTS.map(p=>({out:1,txt:p.txt,
   when:w=>S.day-(w.likesAt??-99)>=TUNING.notes.likesGap&&canAskAbout(id,p).length>0,
   get opts(){
     const g=canAskAbout(id,p)[0],F=FEELINGS[id],came=w=>{w.likesAt=S.day};   // came up today
-    const says=p.says.map(({line,t,warm,cool})=>({line,t,tags:['passing'],fx:came,r:()=>feelingSum(F.lines[line])>0?warm:cool}));
+    const says=p.says.filter(x=>!x.when||x.when()).map(({line,t,warm,cool})=>({line,t,tags:['passing'],fx:came,r:()=>feelingSum(F.lines[line])>0?warm:cool}));
     return g?[{line:'asked_her',t:(F.asks||{})[g]||p.asks[g],tags:['asks','passing'],fx:came,r:()=>answerAbout(id,g)},...says]:says}}));
 for(const id in TOPICS)TOPICS[id]().push(...conversationPoints(id));
