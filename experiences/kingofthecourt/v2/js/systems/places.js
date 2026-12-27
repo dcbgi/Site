@@ -1,8 +1,9 @@
 /* Places: hours, actions and the place panel */
 function actions(id){
   const A=[],s=season(),b=S.blk;
+  /* known: whether you'd know about it from outside. The map only lights a place for what you know. */
   /* needs: a row in ITEMS, or its own list. notice: something greyed out that only tells you something. */
-  const add=(label,sub,needs,run)=>A.push({label,sub,check:circumstanceCheck(needs),needs,run});
+  const add=(label,sub,needs,run,known=true)=>A.push({label,sub,check:circumstanceCheck(needs),needs,run,known});
   const notice=add.notice=(label,why)=>A.push({label,sub:'',check:{pass:false,why}});
   /* Every date starts where you call for her. Anywhere else it would take you, you're told where that is. */
   for(const d of S.dates)if(d.day===S.day&&d.blk>=S.blk&&HOME[d.who]!==id&&dateGoesTo(d)===id)notice(`Your date with ${WOMEN[d.who].first}`,`${BL[d.blk]} · starts at ${startPlace(d)}. Go there to call for her.`);
@@ -15,7 +16,7 @@ function actions(id){
     if(!S.hired[k]){
       if(S.ban[k]>S.day)return notice(`${TITLE[k]} — not hiring you`,LEFT_SAY[S.left[k]]||LEFT_SAY.quit);
       if(!can({hiring:k}))return add(`${TITLE[k]} — not hiring`,'',{hiring:k});
-      return add(`Take the job: ${TITLE[k]}`,`Help wanted · expected ${EXPECT[k]} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()})}
+      return add(`Take the job: ${TITLE[k]}`,`Help wanted · expected ${EXPECT[k]} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()},knowsHiring(k))}
     const needs={...(isDangerous(k)?{unhurt:true}:{}),shift:k,...JOB_NEEDS[k]};
     add(label,`${sub} · ${paysText(k)}`,needs,()=>{arrive();mg()});
     if(canMindless(k)){const q=TUNING.jobs.mindlessScore;add('Mindless shift',`You could do this in your sleep · pays ${fmt(shiftPay(WAGE[k](q)))}`,needs,()=>{arrive();payout(k,q)})}
@@ -34,7 +35,7 @@ function actions(id){
   if(id==='docks'){job('dock','Load freight','Morning & afternoon · timing game',mgDock)}
   if(id==='smithy'){job('smithy','Work the forge','Morning & afternoon · precision game',mgForge)}
   if(id==='telegraph'){job('telegraph','Telegraph shift','This part of the day · Morse rhythm game',mgMorse)}
-  const paper=()=>add('Buy a paper from the newsboy',`${priceOf('newspaper')} · today’s news and help-wanted ads, kept in your notebook · no time taken`,{open:id,...ITEMS.newspaper},()=>{S.paper=S.day;gain('hum',TUNING.growth.paperHumor);toast('Bought today’s paper.');closeOv()});
+  const paper=()=>add('Buy a paper from the newsboy',`${priceOf('newspaper')} · today’s news and help-wanted ads, kept in your notebook · no time taken`,{open:id,...ITEMS.newspaper},()=>{S.paper=S.day;Object.keys(S.open).forEach(learnHiring);gain('hum',TUNING.growth.paperHumor);toast('Bought today’s paper.');closeOv()});
   if(id==='store'){
     job('clerk','Clerk shift','Afternoon · make change against the clock',mgClerk);
     add('Buy a week of groceries',`${priceOf('groceries_week')} · 7 days of food · no time taken`,ITEMS.groceries_week,()=>{eat(7,'Bought a week of groceries');closeOv()});
@@ -83,7 +84,7 @@ function openLoc(id){
   if(S.over)return;
   if(bossWord(id))return;
   const L=LOC[id],A=actions(id),here=womanAt(id);
-  S.visited[id]=1;autosave();
+  S.visited[id]=1;for(const k in SHIFTS)if(SHIFTS[k].at===id&&!closed(id))learnHiring(k);autosave();
   const who={greta:'A young woman with flour to her elbows is working the counter.',nora:'A red-haired shopgirl is working the glove counter.'};
   openOv(`<h2>${L.n}</h2><p class="muted">${today().name} ${BL[S.blk].toLowerCase()} · ${today().seasonName} ${year()}${holiday()?' · '+holiday():''}</p><p class="muted"><b>Hours:</b> ${placeHours(id)}</p>${here.filter(w=>S.women[w].met).map(w=>`<p>${WOMEN[w].first} is here.</p>`).join('')}
   <div class="acts">${A.map((a,i)=>`<button class="act" data-i="${i}" ${a.check.pass?'':'disabled'}>${a.label}<small>${a.check.pass?a.sub:a.check.why}</small></button>`).join('')}<button class="act" id="cl">Back to the map</button></div>`);

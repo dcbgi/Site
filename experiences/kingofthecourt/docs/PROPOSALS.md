@@ -9,7 +9,7 @@ HOMES (agreed 2026-12-24)
   apartment flat, own house, mansion.
 - Each is bought in its own neighborhood: cottage flat and worker's house in
   Bridgeport, mansion on Prairie Avenue.
-- The apartment flat is on the top floor of the State Street Store building;
+- The apartment flat is above the bakery (designer, 2026-12-27);
   once you live there, tapping that building is also "go home."
 - Where you live counts toward your means (what people can see), and toward
   her parents' "lowest home they accept."

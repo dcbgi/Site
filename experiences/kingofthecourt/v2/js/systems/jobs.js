@@ -6,6 +6,10 @@ const lc=s=>s[0].toLowerCase()+s.slice(1);
 const TITLE={dock:'Dock laborer',smithy:'Blacksmith’s striker',telegraph:'Telegraph operator',clerk:'Shop clerk',bartend:'Bartender'};
 const EXPECT={dock:'Monday to Saturday, morning and afternoon (not in winter)',smithy:'Monday to Saturday, morning and afternoon',telegraph:'one shift a day, Monday to Saturday: morning, afternoon or evening',clerk:'Monday to Saturday afternoons',bartend:'Friday and Saturday evenings'};
 function hire(k){delete S.left[k];delete S.word[k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${TITLE[k]}. Expected: ${EXPECT[k]}.`)}
+/* You only know a place is hiring if you read it in the paper's ads or asked there. Knowing holds
+   for as long as that opening does (S.heardHiring: the job, and the opening's last day). */
+const learnHiring=k=>{if(S.open[k]>=S.day)(S.heardHiring=S.heardHiring||{})[k]=S.open[k]};
+const knowsHiring=k=>S.open[k]>=S.day&&(S.heardHiring||{})[k]===S.open[k];
 /* What a job needs besides an opening and a shift. */
 const JOB_NEEDS={smithy:{muscle:3}};
 /* However it ends, wages earned so far go on Friday's check, and they won't want you back for a while. */

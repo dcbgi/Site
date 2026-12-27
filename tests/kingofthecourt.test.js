@@ -108,6 +108,18 @@ test("a night Starving hurts twice as much as a night Hungry", () => {
   expect(lost).toEqual([12, 12, 24, 24]); // the bar reads Starving after two nights
 });
 
+test("a place never lights up for a job opening you haven't heard of", () => {
+  const src = fs.readFileSync(path.join(JS, "systems", "jobs.js"), "utf8");
+  const S = { day: 3, open: { dock: 5 } };
+  const { learnHiring, knowsHiring } = new Function("S", `${src.match(/const learnHiring=.*\nconst knowsHiring=.*/)[0]} return {learnHiring,knowsHiring};`)(S);
+  expect(knowsHiring("dock")).toBe(false);
+  learnHiring("dock");
+  expect(knowsHiring("dock")).toBe(true);
+  S.day = 9; S.open.dock = 12; // a new opening is news again
+  expect(knowsHiring("dock")).toBe(false);
+  expect(fs.readFileSync(path.join(JS, "ui", "render.js"), "utf8")).toMatch("a.check.pass&&a.known");
+});
+
 test("nothing stays in Current events for ever", () => {
   const src = fs.readFileSync(path.join(JS, "ui", "notebook.js"), "utf8");
   expect(src).toMatch("filter(h=>stillNews(h.day))");
