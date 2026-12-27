@@ -124,6 +124,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .yard,.dockrun{position:relative;height:min(38vh,250px);background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden}
 .yard svg{width:100%;height:100%;display:block}.yard .plank{fill:var(--line)}.yard .man{fill:var(--mut)}
 #bd{fill:var(--brass)}#bd.gone{fill:var(--acc)}
+.gate{position:relative;height:min(30vh,190px);overflow:hidden;border-radius:12px;background:var(--bg);border:2px solid var(--line)}
+.man-card{position:absolute;inset:8px 14px;padding:10px 14px 0;display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;background:var(--pa);border:2px solid var(--brass);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
+.man-card>svg{width:100%;height:100%;align-self:end;min-height:0}.man-card h3{font-size:22px;margin-bottom:8px}
+.stat{color:var(--mut);margin-bottom:8px;line-height:1.2}.stat.key{color:var(--ink)}.stat i{display:flex;gap:4px;margin-top:4px}.stat b{flex:1;height:12px;border-radius:3px;background:var(--line)}.stat .on{background:var(--mut)}.stat.key .on{background:var(--brass)}
+.man-card.off{transition:transform .18s ease-in;pointer-events:none}.man-card.yes{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 28%,var(--pa))}.man-card.no{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 24%,var(--pa))}
+.tally{list-style:none;margin:12px 0;padding:0;max-height:40vh;overflow-y:auto;overscroll-behavior:contain}.tally li{margin:0 0 8px}.tally .ok{color:var(--grn)}.tally .bad{color:var(--acc)}.tally .who{padding-left:22px;color:var(--mut)}.tally .who b{color:var(--ink)}
+.ends{display:flex;justify-content:space-between;margin:8px 0 0;color:var(--mut)}
 .slide{position:relative;height:72px;margin-top:12px;border:1.5px solid var(--ink);border-radius:36px;background:linear-gradient(var(--line),var(--line)) center/80% 4px no-repeat var(--pa);touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .slide b{position:absolute;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--brass)}.slide.down{border-color:var(--brass)}
 .dockrun{background:linear-gradient(90deg,transparent 33%,var(--line) 33% 33.6%,transparent 33.6% 66.4%,var(--line) 66.4% 67%,transparent 67%),var(--bg)}

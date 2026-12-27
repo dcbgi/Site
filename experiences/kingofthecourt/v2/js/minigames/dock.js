@@ -1,8 +1,11 @@
-/* A laborer gets lumber or a barrow, at random, each time he starts a shift. The bosses still have the hoist
-   (a stand-in until each has a game of his own). */
+/* The work at each step: a laborer gets lumber or a barrow, at random, each time he starts a shift; a gang boss
+   hires the crew. The superintendent still has the hoist (a stand-in until he has a game of his own). */
 const LABOR=[()=>mgLumber(),()=>mgBarrow()];
-const dockWork=()=>rung('dock')?{label:'Load freight',sub:'timing game',go:mgDock}
-  :{label:'Work the docks',sub:'lumber or freight',go:()=>LABOR[Math.floor(rnd()*LABOR.length)]()};
+const DOCK_WORK=[
+  {label:'Work the docks',sub:'lumber or freight',go:()=>LABOR[Math.floor(rnd()*LABOR.length)]()},
+  {label:'Hire the day’s crew',sub:'swiping game',go:()=>mgHiring()},
+  {label:'Load freight',sub:'timing game',go:()=>mgDock()}];
+const dockWork=()=>DOCK_WORK[rung('dock')];
 
 /* Docks: timing game */
 function mgDock(){

@@ -47,15 +47,28 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
 
 const ladder = () => new Function(`${fs.readFileSync(path.join(JS, "data", "ladder.js"), "utf8")}; return LADDER;`)();
 
-test("every promotion pays more, asks more of you, and makes the work shorter", () => {
-  const rounds = (g) => g.boards || g.crates || g.strikes || g.count || g.customers || g.waves.length;
+test("every promotion pays more, asks more of you, and gives you a new game or a shorter one", () => {
+  const KINDS = ["boards", "crew", "crates", "strikes", "count", "customers", "waves"], kind = (g) => KINDS.find((k) => g[k]);
+  const rounds = (g) => g[kind(g)].length || g[kind(g)];
   for (const [k, steps] of Object.entries(ladder())) {
     expect([k, steps.length]).toEqual([k, 3]);
     steps.slice(1).forEach((s, i) => {
       const was = steps[i];
-      expect([s.title, s.pay[1] > was.pay[1], rounds(s.game) < rounds(was.game), s.after > (was.after || 0), s.skill.length]).toEqual([s.title, true, true, true, 2]);
+      expect([s.title, s.pay[1] > was.pay[1], kind(s.game) !== kind(was.game) || rounds(s.game) < rounds(was.game), s.after > (was.after || 0), s.skill.length]).toEqual([s.title, true, true, true, 2]);
     });
   }
+});
+
+test("a gang boss gets full pay only for the right number of the right men", () => {
+  const src = fs.readFileSync(path.join(JS, "minigames", "hiring.js"), "utf8");
+  const score = new Function(`${src.match(/const CREW_COST=.*/)[0]}\n${src.match(/const crewScore=.*/)[0]} return crewScore;`)();
+  const M = new Function(`${fs.readFileSync(path.join(JS, "data", "dock-men.js"), "utf8")}; return DOCK_MEN;`)();
+  const [least, most] = ladder().dock[1].game.crew;
+  for (let n = least; n <= most; n++) {
+    expect([score(n, n, 0), score(n, 0, 0)]).toEqual([1, 0]);
+    for (const bad of [score(n, n + 1, 0), score(n, n - 1, 0), score(n, n, 1)]) expect(bad).toBeLessThan(1);
+  }
+  expect(M.names.length).toBeGreaterThanOrEqual(2 * most + 5);
 });
 
 test("the boss offers a step up for good work, the skill and no missed shift, and leaving starts you over", () => {
