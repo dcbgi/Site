@@ -36,6 +36,15 @@ test("a holiday is never a working day, for any job", () => {
   }
 });
 
+test("on a holiday you can only pick up a shift where the place is open", () => {
+  for (const d of HOLIDAYS) {
+    const C = calendar(d);
+    for (const [k, J] of Object.entries(C.SHIFTS)) expect([k, d, !C.noShift(k, d)]).toEqual([k, d, !C.whyNot(C.WHEN[J.at], d)]);
+    expect(C.noShift("bartend", d, 2)).toBeFalsy();
+    expect(C.noShift("clerk", d, 1)).toBeTruthy();
+  }
+});
+
 test("shifts fall on the right days", () => {
   const C = calendar(0);
   const days = (k, from = 0) => [0, 1, 2, 3, 4, 5, 6].filter((i) => C.expected(k, from + i));

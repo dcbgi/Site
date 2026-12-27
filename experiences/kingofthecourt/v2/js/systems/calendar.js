@@ -56,7 +56,9 @@ const closed=what=>whyNot(WHEN[what],S.day,S.blk);
 /* The next day it's open in the coming week, not counting today; null if there's none. */
 const nextOpen=what=>{for(let d=S.day+1;d<=S.day+7;d++)if(!whyNot(WHEN[what],d))return d;return null};
 
-/* Job shifts. A shift needs its workplace open that day, and is never on a holiday.
+/* Job shifts. A shift needs its workplace open that day. A holiday is never
+   a working day, so nobody expects you; if the place is open anyway, you can pick up the shift
+   for holiday pay (TUNING.jobs.holidayPay).
    starts: parts of the day a shift can start · long: parts it takes
    expect: days you're expected, if not every day it's open · once: any one shift a day */
 const SHIFTS={
@@ -66,8 +68,8 @@ const SHIFTS={
  clerk:{at:'store',starts:[1],long:1,say:'Clerks are hired for the afternoon rush.'},
  bartend:{at:'saloon',starts:[2],long:1,expect:[4,5],say:'Bar shifts are in the evening.'}
 };
-const noShift=(k,d=S.day,blk)=>{const J=SHIFTS[k];return whyNot({...WHEN[J.at],holidays:false,blks:J.starts,say:{...WHEN[J.at].say,blk:J.say}},d,blk)};
-const expected=(k,d=S.day)=>!noShift(k,d)&&(!SHIFTS[k].expect||SHIFTS[k].expect.includes(dayOf(d).day));
+const noShift=(k,d=S.day,blk)=>{const J=SHIFTS[k];return whyNot({...WHEN[J.at],blks:J.starts,say:{...WHEN[J.at].say,blk:J.say}},d,blk)};
+const expected=(k,d=S.day)=>dayOf(d).working&&!noShift(k,d)&&(!SHIFTS[k].expect||SHIFTS[k].expect.includes(dayOf(d).day));
 /* Is this part of that day inside a shift you're expected for? */
 const onShift=(k,d,blk)=>expected(k,d)&&!SHIFTS[k].once&&SHIFTS[k].starts.some(s=>blk>=s&&blk<s+SHIFTS[k].long);
 

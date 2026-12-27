@@ -4,6 +4,10 @@ Newest first.
 
 ## Not merged yet
 
+- On a holiday nobody expects you at work. If the place is open anyway (the saloon), you can pick up the shift for time and a half.
+
+## King of the Court: getting to know her, likes and dislikes, Fed/Hungry/Starving (merged through `release`)
+
 - The top bar says Fed, Hungry or Starving. How many days of food you have left is in the notebook, under My life.
 - In every topic a woman brings up, one choice gets to know her and the rest carry the talk along. You can ask at most one of those questions a conversation or date, and only what you ask goes in the notebook from it.
 - About once a week at most, the talk gets round to books, clothes, food, home, evenings out or the parks. The game picks one question about something you haven't learned; the other three choices are things you say, and each woman takes them her own way.

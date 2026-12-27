@@ -28,15 +28,17 @@ function bossWord(id){
 }
 /* What a shift pays, worst to best, before the years are added on. */
 const PAY={dock:[.8,1.6],smithy:[1.1,2.4],telegraph:[.35,.8],clerk:[.45,1],bartend:[.5,1.2]};
-const paysText=k=>`pays ${PAY[k].map(n=>fmt(todays(n))).join('–')}`;
+/* A shift's pay at today's wages, with extra for working a holiday. */
+const shiftPay=n=>todays(n*(holiday()?TUNING.jobs.holidayPay:1));
+const paysText=k=>`pays ${PAY[k].map(n=>fmt(shiftPay(n))).join('–')}${holiday()?', time and a half for the holiday':''}`;
 const JNAME={dock:'the docks',smithy:'the forge',telegraph:'the telegraph office',bartend:'the saloon',clerk:'the State Street store'};
 /* Skill gains for one shift, from TUNING.jobGain. */
 const shiftGains=(job,q)=>Object.entries(TUNING.jobGain[job]).map(([k,[m,b]])=>[k,m*q+b]);
 /* The work is done: something may happen on the job, then the boss gives his verdict. */
-function payout(job,q,pay,gains){maybeEncounter('work',job,g=>shiftOver(job,q,todays(pay),gains,g.extraShift||0))}
+function payout(job,q,pay,gains){maybeEncounter('work',job,g=>shiftOver(job,q,shiftPay(pay),gains,g.extraShift||0))}
 /* extra: the share of another man's shift you worked as well. It takes the next part of the day. */
 function shiftOver(job,q,pay,gains,extra){
-  const more=todays(extra*(PAY[job][0]+PAY[job][1])/2);pay=cents(pay+more);
+  const more=shiftPay(extra*(PAY[job][0]+PAY[job][1])/2);pay=cents(pay+more);
   S.worked[job]=S.day;
   S.shifts=(S.shiftsDay===S.day?S.shifts:0)+(extra?2:1);S.shiftsDay=S.day;if(job==='dock'||job==='smithy'){S.heavyDay=S.day;S.clean=Math.max(0,S.clean-30)}else S.clean=Math.max(0,S.clean-8);
   const weekly=WEEKLY.includes(job);
