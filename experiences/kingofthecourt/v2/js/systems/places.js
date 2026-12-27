@@ -40,8 +40,7 @@ function actions(id){
   const paper=()=>add('Buy a paper from the newsboy',`${priceOf('newspaper')} · today’s news and help-wanted ads, kept in your notebook · no time taken`,{open:id,...ITEMS.newspaper},()=>{S.paper=S.day;Object.keys(S.open).forEach(learnHiring);gain('hum',TUNING.growth.paperHumor);toast('Bought today’s paper.');closeOv()});
   if(id==='store'){
     job('clerk','Clerk shift','Afternoon · make change against the clock',mgClerk);
-    add('Buy a week of groceries',`${priceOf('groceries_week')} · 7 days of food · no time taken`,ITEMS.groceries_week,()=>{eat(7,'Bought a week of groceries');closeOv()});
-    add('Buy a month of provisions',`${priceOf('groceries_month')} · 28 days of food · no time taken`,ITEMS.groceries_month,()=>{eat(28,'Bought a month of provisions');closeOv()});
+    addWeeks(add,'Buy groceries','7 days of food',ITEMS.groceries_week,n=>eat(7*n,`Bought ${weeks(n)} of groceries`));
     add('Shop for gifts','No time taken',{open:'store'},()=>shop());
     buyFurniture(add);
     paper();
@@ -70,8 +69,7 @@ function actions(id){
   if(id==='tailor'){
     for(const [lv,n,pr,sub] of CLOTHES.slice(1)){add(`${n} — ${fmt(todays(pr))}`,sub,{open:'tailor',plainer_than:lv,money:todays(pr)},()=>{S.clothes=lv;toast(`You're now wearing ${n.toLowerCase()}.`);closeOv()})}}
   if(id==='coal'){
-    add('Buy a week of coal',`${priceOf('coal_week')} · 7 nights of heat in winter`,ITEMS.coal_week,()=>{buyCoal(7);toast(`Coal for ${coalNights()} nights.`);closeOv()});
-    add('Buy a month of coal',`${priceOf('coal_month')} · 28 nights of heat in winter`,ITEMS.coal_month,()=>{buyCoal(28);toast(`Coal for ${coalNights()} nights.`);closeOv()});
+    addWeeks(add,'Buy coal','7 nights of heat in winter',ITEMS.coal_week,n=>{buyCoal(7*n);toast(`Coal for ${coalNights()} nights.`)});
   }
   if(id==='lecture'){add('Attend the lecture',`${priceOf('lecture')} · takes the evening`,ITEMS.lecture,()=>{advance(1);gain('acu',.15);toast('A lecture on electricity.');closeOv()})}
   if(id==='ice'){add('A dish of ice cream',`${priceOf('ice_cream')} · takes this part of the day`,ITEMS.ice_cream,()=>{const m=hereToTalk('ice');advance(1);if(m)talkTo(m);else{toast('Strawberry ice. Worth every cent.');closeOv()}})}
@@ -81,6 +79,22 @@ function actions(id){
     notice('Look at the mansions',T[1])}
   for(const f of [...(PLACE_ACTIONS[id]||[]),...(PLACE_ACTIONS['*']||[])])f(add,id);
   return A;
+}
+/* Things sold by the week: one button, then you say how many weeks. */
+const weeks=n=>n===1?'a week':`${n} weeks`;
+function addWeeks(add,label,gives,item,buy){
+  const each=needValue(item.money),{money,...rest}=item;
+  add(label,`${price(each)} a week · ${gives} · no time taken`,{...rest,holds:each},()=>weeksUI(label,gives,item,buy));
+}
+function weeksUI(label,gives,item,buy,n=1){
+  const each=needValue(item.money),needs=k=>({...item,money:cents(each*k)});
+  openOv(`<h2>${label}</h2><p class="muted">${price(each)} a week, for ${gives}. You have ${fmt(S.money)}.</p><p class="big2" style="text-align:center;font-size:34px">${n} week${n>1?'s':''}</p>
+  <div class="row"><button id="less" ${n>1?'':'disabled'}>− 1 week</button><button id="more" ${can(needs(n+1))?'':'disabled'}>+ 1 week</button></div>
+  <div class="row"><button class="pri" id="buy">Buy for ${price(cents(each*n))}</button></div><div class="row"><button id="cl">Never mind</button></div>`);
+  $('#less').onclick=()=>weeksUI(label,gives,item,buy,n-1);
+  $('#more').onclick=()=>weeksUI(label,gives,item,buy,n+1);
+  $('#buy').onclick=()=>attempt(needs(n),{pass:()=>{buy(n);closeOv()}});
+  $('#cl').onclick=closeOv;
 }
 /* Also called from inside other pop-ups (encounters, Back buttons), so it must
    not refuse when one is open. The map and Home button check that themselves. */

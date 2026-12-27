@@ -1,6 +1,7 @@
 /* Turner Hall (see docs/SPEC.txt → TURNER HALL).
    Fixed: Monday gymnastics class, Wednesday dance, Friday freethinkers' lecture.
-   Floating: Tuesday, Thursday and Saturday draw from the pool each week.
+   Floating: Tuesday, Thursday and Saturday draw from the pool each week, and one of
+   them is always amateur night (designer).
    Weekday events are in the evening; Saturday events can be any part of the day.
    Closed Sunday. The gym is open whenever the hall is, except during events
    that use it. Admission prices are drafts. */
@@ -28,7 +29,8 @@ const electionSeason=()=>(season()===2&&year()%2===0)||(season()===0&&year()%2==
 function turnerWeek(){
   const wk=Math.floor(S.day/7);
   if(S.turner&&S.turner.wk===wk)return S.turner.ev;
-  const pool=Object.keys(TURNER_POOL).filter(k=>!TURNER_POOL[k].elec||electionSeason()).sort(()=>rnd()-.5);
+  const pool=Object.keys(TURNER_POOL).filter(k=>k!=='amateur'&&(!TURNER_POOL[k].elec||electionSeason())).sort(()=>rnd()-.5);
+  pool.splice(Math.floor(rnd()*3),0,'amateur');   // lands in one of the first three places
   const ev={};[1,3,5].forEach((d,i)=>{ev[d]={k:pool[i],blk:d===5?Math.floor(rnd()*3):2}});
   S.turner={wk,ev};return ev;
 }

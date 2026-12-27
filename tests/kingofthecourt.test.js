@@ -369,6 +369,19 @@ test("every step up in homes needs one more set of furniture, and more coal", ()
   expect(G.coalNights()).toBe(0);
 });
 
+test("Turner Hall has exactly one amateur night every week", () => {
+  const src = fs.readFileSync(path.join(JS, "places", "turner-hall.js"), "utf8"), S = { day: 0 };
+  const week = new Function("S", "TUNING", "rnd", "season", "year", "onPlace", `${src}; return turnerWeek;`)(
+    S, { turner: {} }, Math.random, () => 0, () => 1887, () => {});
+  const days = new Set();
+  for (S.day = 0; S.day < 7 * 200; S.day += 7) {
+    const on = Object.entries(week()).filter(([, e]) => e.k === "amateur");
+    expect(on.length).toBe(1);
+    days.add(on[0][0]);
+  }
+  expect(days.size).toBe(3);
+});
+
 test("every encounter happens somewhere the game knows", () => {
   const C = calendar(0), places = [...Object.keys(C.WHEN), "home", "opera"], jobs = [...Object.keys(C.SHIFTS), "trade", "brawl"];
   const rows = read("data", "encounters.js").split("\n").filter((l) => /^ \{id:/.test(l));

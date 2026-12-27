@@ -8,7 +8,6 @@ const ITEMS={
  bath_and_laundry:{dirty:true,money:.15},
  newspaper:       {no_paper_yet:true,money:()=>PAPER_PRICES.find(([y])=>year()<y)[1]},
  groceries_week:  {open:'store',money:1.5},
- groceries_month: {open:'store',money:5},
  /* half a session by candlelight, once a night */
  night_reading:   {candle:true},
  bread:           {open:'bakery',money:.2},
@@ -19,7 +18,9 @@ const ITEMS={
  opera_tickets:   {open:'boxoffice',money:3},
  opera_seat:      {open:'operashow',money:.75},
  coal_week:       {open:'coal',money:()=>todays(.7*coalUse())},
- coal_month:      {open:'coal',money:()=>todays(2.5*coalUse())},
+ beer:            {open:'beer',money:.05},
+ beer_concert:    {open:'beerconcert',money:.05},
+ beer_dance:      {open:'beerdance',money:.05},
  lecture:         {open:'lecture',money:.1},
  ice_cream:       {open:'ice',money:.1},
  races:           {open:'races',holds:.25},

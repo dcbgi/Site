@@ -40,7 +40,9 @@ const WHEN={
  fights:{days:[5],blks:[2],say:{day:'Fights are Saturday nights, in the back room.',blk:'Fights are Saturday nights, in the back room.'}},
  ice:{blks:[1,2],say:{blk:'Opens at noon.'}},
  park:{blks:[0,1,2]},
- beer:{seasons:NOT_WINTER,blks:[0,1,2],say:{season:'Closed for the winter.'}}
+ beer:{seasons:NOT_WINTER,blks:[0,1,2],say:{season:'Closed for the winter.'}},
+ beerconcert:{days:[5],blks:[2],seasons:NOT_WINTER,say:{season:'Closed for the winter.',day:'Saturday evenings.',blk:'Saturday evenings.'}},
+ beerdance:{days:[6],blks:[1],seasons:NOT_WINTER,say:{season:'Closed for the winter.',day:'Sunday afternoons.',blk:'Sunday afternoons.'}}
 };
 /* Why it can't happen then, or '' if it can. Leave out blk to ask about the day as a whole. */
 function whyNot(rule,d=S.day,blk){
@@ -120,7 +122,7 @@ function hoursText(what){
     `${CLOCK[r.blks[0]]}–${CLOCK[r.blks[r.blks.length-1]+1]}`,
     r.seasons&&!r.seasons.includes(3)?'closed winter':''].filter(Boolean).join(' · ');
 }
-const HOURS_NOTE={saloon:' · fights Sat',turner:' · see the weekly bill'};
+const HOURS_NOTE={saloon:' · fights Sat',turner:' · see the weekly bill',beer:' · music Sat & Sun'};
 const placeHours=id=>id==='home'?'Always open':!WHEN[id]&&id!=='opera'?'Homes'
   :id==='opera'?`Box office ${hoursText('boxoffice')} · shows ${hoursText('operashow')}`
   :(id==='lecture'?'Lectures ':'')+hoursText(id)+(HOURS_NOTE[id]||'');

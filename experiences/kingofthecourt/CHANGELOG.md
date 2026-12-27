@@ -4,6 +4,9 @@ Newest first.
 
 ## Not merged yet
 
+- Groceries and coal: no more "buy a month". One button, then you pick how many weeks (#41).
+- The beer garden serves beer, with a program on Saturday evenings and dancing on Sunday afternoons (#40).
+- Turner Hall has an amateur night every week.
 - Homes: rent a cottage flat in Bridgeport or the apartment above the bakery, or buy a house or a mansion, with a down payment and a weekly payment. You move once Sunday's rent is paid. Real 1880s Chicago prices: a day costs what a day cost then. A mortgage shows what's left to pay, and you can pay extra at the bank. Every step up needs one more set of furniture, bought once at the State Street store, and a bigger home burns more coal. Families judge you by where you live.
 - Asking for her hand: saying you mean to ask gets her honest answer. If she's glad, you set tea or dinner with her family for a later day, and ask there or just enjoy the evening. If she isn't, nothing is lost. Whoever says no says why. The Propose button is gone.
 - A missed dinner, or turning up filthy, costs you with her and her family, and she has to invite you again.
