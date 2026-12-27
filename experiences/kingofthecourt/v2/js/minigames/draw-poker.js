@@ -1,8 +1,7 @@
 /* Draw poker at the saloon: 25¢ ante, five cards, one draw, one bet.
    Three other players; best hand takes the pot. A game of judgment, so no luck roll. */
 const PK_R='23456789TJQKA',PK_S='♠♥♦♣';
-/* Hearts and diamonds in red. \uFE0E keeps phones from drawing the suit as an emoji. */
-const suitMark=s=>`<span class="${'♥♦'.includes(s)?'red':'black'}">${s}\uFE0E</span>`;
+const isRed=c=>'♥♦'.includes(c[1]);
 function pkDeck(){const d=[];for(const r of PK_R)for(const s of PK_S)d.push(r+s);return d.sort(()=>Math.random()-.5)}
 /* Hand strength as a sortable array: [category, ranks...]. */
 function pkScore(h){
@@ -23,7 +22,7 @@ function mgPoker(){
     if(!can(ITEMS.poker_hand)||hands>=5)return gambled(net);
     const deck=pkDeck(),me=[...Array(5)].map(()=>deck.pop()),npc=[0,1,2].map(()=>[...Array(5)].map(()=>deck.pop()));
     const keep=new Set([0,1,2,3,4]);spend(.25);net-=.25;let pot=1;
-    const card=(c,i,sel)=>`<button data-c="${i}" class="${sel?'pick':''}" style="font-size:18px">${c[0].replace('T','10')}${suitMark(c[1])}</button>`;
+    const card=(c,i,sel)=>`<button data-c="${i}" class="${isRed(c)?'red':''}${sel?' pick':''}" style="font-size:18px">${c[0].replace('T','10')}<span>${c[1]}\uFE0E</span></button>`   /* \uFE0E: a plain suit, not an emoji */;
     const pickScreen=()=>{openOv(`<h2>Draw poker · hand ${hands+1} of 5</h2><p class="muted">Ante paid. Tap the cards you want to throw away, then draw.</p><div class="cards" style="grid-template-columns:repeat(5,1fr)">${me.map((c,i)=>card(c,i,!keep.has(i))).join('')}</div><div class="row"><button class="pri" id="dr">Draw</button></div>`);
       $('#ovc').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;keep.has(i)?keep.delete(i):keep.add(i);pickScreen()});
       $('#dr').onclick=()=>{for(let i=0;i<5;i++)if(!keep.has(i))me[i]=deck.pop();npc.forEach((h,j)=>npc[j]=pkDrawNpc(h,deck));betScreen()}};

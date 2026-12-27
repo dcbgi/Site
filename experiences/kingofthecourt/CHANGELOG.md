@@ -4,7 +4,7 @@ Newest first.
 
 ## Not merged yet
 
-- Draw poker: hearts and diamonds are red.
+- Draw poker: hearts and diamonds are red cards in dark mode, and have red suits in light mode.
 
 ## King of the Court: Mindless shift, holiday bar shifts (merged through `release`)
 
