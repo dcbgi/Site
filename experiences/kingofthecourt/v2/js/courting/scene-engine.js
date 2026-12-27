@@ -6,6 +6,8 @@ function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()
      lasting: changes the story, your money, or where things stand between you, beyond
               what she feels about the line. The game never picks one for you.
      passing: does something small that doesn't outlive the moment.
+     asks: gets to know her. What she tells you is its note. Only one a conversation or
+              date: after it, you're only offered the choices that carry things along.
    Every choice with an effect (fx) or a price (needs) carries lasting or passing. What she thinks of a
    choice isn't here: line is its id, looked up in her own table (FEELINGS);
    fam is the same for her family (FAMILIES).
@@ -18,7 +20,7 @@ const hasTag=(o,t)=>(o.tags||[]).includes(t);
    quiet: no "How it went" at the end (a proposal's answer speaks for itself). */
 function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
   logEvent('Talk',`with ${WOMEN[id].name}`);
-  const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start;
+  const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start,asked=false;
   let i=0;
   const step=()=>{
     while(i<stages.length){const st=typeof stages[i]==='function'?stages[i]():stages[i];if(st){show(st);return}i++}
@@ -26,7 +28,7 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
   };
   let cur=null;
   const show=st=>{cur=st;
-    const opts=(st.opts||[]).filter(o=>(!o.req||o.req())&&can(o.needs));
+    const opts=(st.opts||[]).filter(o=>(!o.req||o.req())&&can(o.needs)&&!(asked&&hasTag(o,'asks')));
     const pen=Math.max(0,age()-25);
     openOv(`<div class="scene">${portrait(id)}<div><p class="muted">${w.named?WOMEN[id].name:"A stranger"}</p><p class="say">${st.txt}</p></div></div>
       <div class="opts">${opts.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join('')}</div>${i<stages.length-1?'<div class="row"><button id="leave" class="quiet">Say goodbye and go</button></div>':''}`);
@@ -56,7 +58,7 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
     reveal(el,ok,picked,()=>respond(use,ok||!picked?'':`<p class="muted">${/^“/.test(plain(use))?'Before you can think, you find yourself saying:':'Before you can think, you do this instead:'}</p><p><b>${(use.t||'…').replace(/<[^>]+>/g,'')}</b></p>`));
   };
   const respond=(use,html)=>{
-    use=shown(use);
+    use=shown(use);if(hasTag(use,'asks'))asked=true;
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
     const r=typeof use.r==='function'?use.r(w):use.r;
     const felt=answered(id,use);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)

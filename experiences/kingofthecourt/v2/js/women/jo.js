@@ -1,27 +1,29 @@
 /* ---------- Jo ---------- */
 const J_TOPICS=[
- {learn:["manager","The theater manager wants to replace her with a younger singer."],txt:"Backstage, the manager is fussing over a seventeen-year-old soprano in a loud, flattering voice. Jo watches, chewing a pickle very slowly.",opts:[
+ {txt:"Backstage, the manager is fussing over a seventeen-year-old soprano in a loud, flattering voice. Jo watches, chewing a pickle very slowly.",opts:[
    {line:'hes_a_fool',t:'“He’s a fool.”',r:"“He's a fool with a payroll.”"},
    {line:'she_is_very_pretty',t:'“She is very pretty.”',r:"Jo takes another pickle and turns her back on you."},
    {line:'a_cutting_remark_about_the',t:'A cutting remark about the manager’s waistcoat.',chk:['hum',12],r:"Jo chokes on her pickle laughing."},
-   {line:'are_you_worried',t:'“Are you worried?”',r:"“I'm thirty. I'm always worried.”"}]},
- {learn:["shakespeare","Reads Shakespeare to the stagehands between acts. They adore her."],txt:"The stagehands are gathered around Jo, who is reading Macbeth aloud and doing all the voices.",opts:[
+   {line:'are_you_worried',tags:['asks'],note:['manager','The theater manager wants to replace her with a younger singer.'],t:'“Are you worried?”',r:"“I'm thirty. I'm always worried.”"}]},
+ {txt:"The stagehands are gathered around Jo, who is reading Macbeth aloud and doing all the voices.",opts:[
    {line:'listen_quietly',t:'Listen quietly.',r:"She does Lady Macbeth straight at you. You'll have dreams."},
    {line:'take_a_part',t:'Take a part.',chk:['acu',12],r:"You're a terrible Banquo. The stagehands cheer anyway."},
    {line:'heckle_playfully',t:'Heckle, playfully.',r:"She throws the book at you. Literally. It's a good throw."},
-   {line:'shakespeares_dull',t:'“Shakespeare’s dull.”',r:"Every stagehand in the room turns to look at you."}]},
- {out:"She's slipping most of a week's pay into an envelope addressed in careful handwriting.",when:w=>likes(w,'level6')&&!hasNote(w,'liesl'),learn:["envelope","Sends nearly every dollar she earns somewhere. Won't say where."],txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
-   {line:'ask_who_its_for',t:'Ask who it’s for.',chk:['cha',13],note:['liesl','Pays for her little sister Liesl’s convent school in Milwaukee. Nobody knows.'],r:"A long pause. “My sister. Liesl. Convent school. She's going to be a lady.” She says it fiercely."},
+   {line:'shakespeares_dull',t:'“Shakespeare’s dull.”',r:"Every stagehand in the room turns to look at you."},
+   {line:'where_shakespeare',tags:['asks'],note:['shakespeare','Reads Shakespeare to the stagehands. Learned it from a book left in a trunk in Toledo.'],t:'“Where did you learn it?”',r:"“Out of a trunk somebody left in a boarding house in Toledo,” says Jo. “One boot and the whole of Shakespeare.”"}]},
+ {out:"She's slipping most of a week's pay into an envelope addressed in careful handwriting.",when:w=>likes(w,'level6')&&!hasNote(w,'liesl'),txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
+   {line:'ask_who_its_for',tags:['asks'],note:['liesl','Pays for her little sister Liesl’s convent school in Milwaukee. Nobody knows.'],t:'Ask who it’s for.',chk:['cha',13],r:"A long pause. “My sister. Liesl. Convent school. She's going to be a lady.” She says it fiercely."},
    {line:'say_nothing',t:'Say nothing.',r:"She notices you not asking. She likes it."},
    {line:'saving_for_a_rainy_day',t:'“Saving for a rainy day?”',r:"“Something like that.”"},
    {line:'thats_a_lot_to_send',t:'“That’s a lot to send away.”',r:"“Mind your business.”"}]},
- {learn:["johnnies","Despises stage-door Johnnies: rich men who treat actresses like prizes."],txt:"A rich man with a gold-topped cane is waiting at the stage door with orchids. Jo groans.",opts:[
+ {txt:"A rich man with a gold-topped cane is waiting at the stage door with orchids. Jo groans.",opts:[
    {line:'tell_him_shes_already_gone',t:'Tell him she’s already gone home.',chk:['ner',12],r:"He leaves. Jo, hiding behind a flat, blows you a kiss."},
    {line:'show_her_the_back_way',t:'Show her the back way out.',r:"“A man who knows the back way. Dangerous.”"},
    {line:'lucky_girl',t:'“Lucky girl.”',r:"She looks at you like you're one of them."},
-   {line:'stand_back_and_see_what',t:'Stand back and see what she does.',r:"She sends him off with three words. You don't hear them. He does."}]},
- {out:"She's in a strange quiet mood today, humming a German lullaby to herself.",learn:["milwaukee","From Milwaukee. German family. Hasn't been home in six years."],txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
-   {line:'ask_about_home',t:'Ask about home.',r:"“Milwaukee. Beer, Lutherans, and my mother's disappointment.”"},
+   {line:'stand_back_and_see_what',t:'Stand back and see what she does.',r:"She sends him off with three words. You don't hear them. He does."},
+   {line:'johnnies_want',tags:['asks'],note:['johnnies','Despises stage-door Johnnies. Not one of them could name a song.'],t:'“What do they want?”',r:"“To be seen waiting,” says Jo. “Not one of them could name a song.”"}]},
+ {out:"She's in a strange quiet mood today, humming a German lullaby to herself.",txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
+   {line:'ask_about_home',tags:['asks'],note:['milwaukee','From Milwaukee. German family. Hasn’t been home in six years.'],t:'Ask about home.',r:"“Milwaukee. Beer, Lutherans, and my mother's disappointment.”"},
    {line:'hum_along',t:'Hum along.',chk:['acu',11],r:"She stops, startled, then sings the second verse softly, just for you."},
    {line:'homesick',t:'“Homesick?”',r:"“Always. Never.”"},
    {line:'leave_her_be',t:'Leave her be.',r:"She squeezes your hand."}]}

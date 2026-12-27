@@ -34,6 +34,7 @@ To change when something happens, edit its row in `WHEN`, `SHIFTS`, `WHEREABOUTS
 | Tag | Meaning | Needed on |
 |---|---|---|
 | `lasting` / `passing` | does its effect outlive the moment? | every choice with an effect (`fx`) or a price (`needs`) |
+| `asks` | does it get to know her? | exactly one choice in every topic she brings up. What she tells you is its `note`. Only one can be asked in a conversation or date |
 
 When a choice fails, the game says the line she'd care least about, and never a `lasting` one.
 

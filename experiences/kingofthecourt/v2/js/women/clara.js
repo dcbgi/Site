@@ -1,29 +1,31 @@
 /* ---------- Clara ---------- */
 const C_TOPICS=[
- {learn:["notebook","Writes everything down in a little notebook. Her handwriting is tiny."],txt:"She's on her knees by the water again, arguing with herself over a shell fragment, notebook open on a rock.",opts:[
-   {line:'what_do_you_think_it',t:'“What do you think it is?”',r:"Ten minutes later you know more about Devonian seas than you ever expected to."},
+ {txt:"She's on her knees by the water again, arguing with herself over a shell fragment, notebook open on a rock.",opts:[
+   {line:'what_do_you_think_it',tags:['asks'],note:['notebook','Writes everything down in a little notebook. Her handwriting is tiny.'],t:'“What do you think it is?”',r:"Ten minutes later you know more about Devonian seas than you ever expected to."},
    {line:'hold_her_notebook_out_of',t:'Hold her notebook out of the spray.',r:"“Thank you.” She doesn't look up, but she means it."},
    {line:'identify_it_before_she_does',t:'Identify it before she does.',chk:['acu',12],r:"She stares at you. “That's... correct. Annoyingly.”"},
    {line:'isnt_this_all_a_bit',t:'“Isn’t this all a bit dull?”',r:"She turns back to her rock. The conversation is over."}]},
- {out:"“There was a professor in the paper this morning,” Clara says, frowning. “He says women's brains are too small for mathematics.”",learn:["debate","Loves a good argument. Cannot stand being told what women can do."],txt:"She's reading a newspaper, frowning. “Listen to this. A professor says women's brains are too small for mathematics.”",opts:[
+ {out:"“There was a professor in the paper this morning,” Clara says, frowning. “He says women's brains are too small for mathematics.”",txt:"She's reading a newspaper, frowning. “Listen to this. A professor says women's brains are too small for mathematics.”",opts:[
    {line:'hes_an_idiot',t:'“He’s an idiot.”',r:"“A tenured idiot. The worst kind.”"},
    {line:'so_prove_him_wrong',t:'“So prove him wrong.”',r:"“I intend to.” Her chin goes up."},
-   {line:'argue_the_professors_side_just',t:'Argue the professor’s side, just to see what she does.',chk:['acu',12],note:['devil','Loves it when I argue the other side just for sport. She wins, but she loves it.'],r:"She demolishes you in four sentences, and she's grinning the whole time."},
-   {line:'well_he_is_a_professor',t:'“Well — he is a professor.”',r:"“And you are a fool.”"}]},
- {out:1,when:w=>!hasNote(w,'secret'),learn:["hale","Talked very knowledgeably about a newspaper article by someone called C. W. Hale."],txt:"She mentions an article in the morning paper on the new electric lights, by a C. W. Hale. She knows it nearly word for word.",opts:[
-   {line:'you_wrote_that_didnt_you',t:'“You wrote that, didn’t you.”',chk:['acu',13],note:['secret','She writes newspaper articles under the pen name C. W. Hale. I must keep it secret.'],r:"She goes white, then pink. “If you tell a soul, I will drown you in the lake.” She is almost smiling."},
+   {line:'argue_the_professors_side_just',t:'Argue the professor’s side, just to see what she does.',chk:['acu',12],r:"She demolishes you in four sentences, and she's grinning the whole time."},
+   {line:'well_he_is_a_professor',t:'“Well — he is a professor.”',r:"“And you are a fool.”"},
+   {line:'tell_him_here',tags:['asks'],note:['debate','Loves a good argument. Cannot stand being told what women can do.'],t:'“What would you tell him, if he were here?”',r:"“That I'd be delighted to compare brains,” says Clara. “His on the table. Mine in use.”"}]},
+ {out:1,when:w=>!hasNote(w,'secret'),txt:"She mentions an article in the morning paper on the new electric lights, by a C. W. Hale. She knows it nearly word for word.",opts:[
+   {line:'you_wrote_that_didnt_you',tags:['asks'],note:['secret','She writes newspaper articles under the pen name C. W. Hale. I must keep it secret.'],t:'“You wrote that, didn’t you.”',chk:['acu',13],r:"She goes white, then pink. “If you tell a soul, I will drown you in the lake.” She is almost smiling."},
    {line:'sounds_like_a_clever_man',t:'“Sounds like a clever man.”',r:"Her mouth twitches strangely. “Yes. Very clever.”"},
    {line:'i_skip_the_science_pages',t:'“I skip the science pages.”',r:"“Of course you do.”"},
    {line:'you_should_write_for_the',t:'“You should write for the papers yourself.”',r:"She looks at you sharply. “...Perhaps I should.”"}]},
- {learn:["practical","Practical to the bone. Would rather wade in after her own hat than be rescued."],txt:"A gust takes her hat clean off and drops it in the shallows.",opts:[
+ {txt:"A gust takes her hat clean off and drops it in the shallows.",opts:[
    {line:'wade_in_after_it',t:'Wade in after it.',chk:['mig',10],r:"You come back soaked to the knee. She laughs, then thanks you properly."},
    {line:'laugh',t:'Laugh.',r:"“Thank you. Very helpful.” She's already wading in."},
    {line:'hold_her_notebook_while_she',t:'Hold her notebook while she fetches it.',r:"She hands it to you without hesitation. That seems to mean something."},
-   {line:'let_me_get_that_for',t:'“Let me get that for you, miss.”',r:"She's already in the water. “I am perfectly capable.”"}]},
- {out:1,learn:["dismiss","Married women can't teach. Even courting puts her position at risk."],txt:"She's quiet today. “Mrs. Abernathy says a teacher who keeps company with a man is courting dismissal.”",opts:[
+   {line:'let_me_get_that_for',t:'“Let me get that for you, miss.”',r:"She's already in the water. “I am perfectly capable.”"},
+   {line:'hat_often',tags:['asks'],note:['practical','Practical to the bone. Has lost four hats to the lake and won’t buy a good one.'],t:'“Does this happen often?”',r:"“I've lost four hats to this lake and one to a goat,” says Clara. “I've stopped buying good ones.”"}]},
+ {out:1,txt:"She's quiet today. “Mrs. Abernathy says a teacher who keeps company with a man is courting dismissal.”",opts:[
    {line:'then_ill_be_discreet',t:'“Then I’ll be discreet.”',r:"“Discreet.” She considers you. “Yes. All right.”"},
    {line:'would_losing_it_be_so',t:'“Would losing it be so bad?”',r:"“It's everything I have.” Ice."},
-   {line:'what_would_you_do_if',t:'“What would you do, if you couldn’t teach?”',r:"A long pause. “Write,” she says at last, as if confessing."},
+   {line:'what_would_you_do_if',tags:['asks'],note:['dismiss','Married women can’t teach. If she couldn’t teach, she’d write.'],t:'“What would you do, if you couldn’t teach?”',r:"A long pause. “Write,” she says at last, as if confessing."},
    {line:'promise_shed_never_have_to',t:'Promise she’d never have to give up her work for you.',chk:['cha',12],r:"She looks away for a long time. “People promise that.” But she doesn't say she disbelieves you."}]}
 ];
 function claraMeet(){

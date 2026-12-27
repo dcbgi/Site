@@ -1,30 +1,31 @@
 /* ---------- Maggie ---------- */
 const M_TOPICS=[
- {out:1,no:["park", "dawn", "dig", "races"],learn:["superstition","Wildly superstitious. Salt over the shoulder, never a hat on a table, the lot."],txt:"Someone sets a hat on a table. Maggie snatches it off like it's on fire. “Bad luck! Do you want us all dead by Friday?”",opts:[
+ {out:1,no:["park", "dawn", "dig", "races"],txt:"Someone sets a hat on a table. Maggie snatches it off like it's on fire. “Bad luck! Do you want us all dead by Friday?”",opts:[
    {line:'knock_on_wood_for_her',t:'Knock on wood for her.',r:"“Thank you. Finally, a man with sense.”"},
    {line:'mock_the_superstition',t:'Mock the superstition.',r:"“Laugh all you like. I'll be at your funeral, smug.”"},
    {line:'name_three_more_superstitions_she',t:'Name three more superstitions she hasn’t heard of.',chk:['acu',11],r:"She's appalled and fascinated. “Birds in the house? Oh, God help us.”"},
-   {line:'im_sure_its_fine',t:'“I’m sure it’s fine.”',r:"“That's what they all say, right before.”"}]},
- {out:1,learn:["tommy","Has a four-year-old son, Tommy. Her mother minds him on dance nights."],txt:"“Mam's minding Tommy,” she says. “He's four, he bites, and he's the best man I know.”",opts:[
-   {line:'tell_me_about_him',t:'“Tell me about him.”',r:"She does, for twenty minutes, and her whole face changes."},
+   {line:'im_sure_its_fine',t:'“I’m sure it’s fine.”',r:"“That's what they all say, right before.”"},
+   {line:'learn_them_all',tags:['asks'],note:['superstition','Wildly superstitious. She got the lot from her gran, who lived to ninety.'],t:'“Where did you learn them all?”',r:"“My gran. She'd a cure for everything, and she died at ninety of nothing at all.”"}]},
+ {out:1,txt:"“Mam's minding Tommy,” she says. “He's four, he bites, and he's the best man I know.”",opts:[
+   {line:'tell_me_about_him',tags:['asks'],note:['tommy','Has a four-year-old son, Tommy. Her mother minds him on dance nights.'],t:'“Tell me about him.”',r:"She does, for twenty minutes, and her whole face changes."},
    {line:'ah_a_child',t:'“Ah. A child.”',r:"Her smile stays where it is, but her eyes don't. “Yes. A child.”"},
    {line:'does_he_dance',t:'“Does he dance?”',chk:['cha',11],r:"“Like a drunk bear. It's glorious.”"},
    {line:'biting_is_a_fine_quality',t:'“Biting is a fine quality in a man.”',r:"She laughs out loud. “You'd get along.”"}]},
- {when:w=>likes(w,'level6')&&!S.flags.shea,learn:["debts","Her late husband left gambling debts. A collector named Shea still comes around."],txt:"A heavy man in a bowler hat stops at the edge of the floor and tips it at Maggie. Her whole body goes rigid.",opts:[
-   {line:'whos_that',t:'“Who’s that?”',r:"“Shea. My husband left me his friendship. And his debts.”"},
+ {when:w=>likes(w,'level6')&&!S.flags.shea,txt:"A heavy man in a bowler hat stops at the edge of the floor and tips it at Maggie. Her whole body goes rigid.",opts:[
+   {line:'whos_that',tags:['asks'],note:['debts','Her late husband left gambling debts. A collector named Shea still comes around.'],t:'“Who’s that?”',r:"“Shea. My husband left me his friendship. And his debts.”"},
    {line:'walk_over_and_stare_him',t:'Walk over and stare him down.',chk:['ner',13],tags:['lasting'],fx:()=>{S.flags.shea=1},r:"Shea leaves. Maggie watches you come back with an expression you can't read."},
    {line:'pretend_you_didnt_see',t:'Pretend you didn’t see.',r:"She notices you pretending."},
    {line:'want_to_leave',t:'“Want to leave?”',r:"“Yes. No. Dance with me so I don't have to look at him.”"}]},
- {out:1,learn:["cooking","Cannot cook to save her life, and finds this hilarious."],txt:"“I burned water last night,” she announces. “Actual water. The pot's ruined. Tommy applauded.”",opts:[
+ {out:1,txt:"“I burned water last night,” she announces. “Actual water. The pot's ruined. Tommy applauded.”",opts:[
    {line:'laugh',t:'Laugh.',r:"“It's a gift. Not a useful one.”"},
-   {line:'how_do_you_burn_water',t:'“How do you burn water?”',r:"“Talent. Pure talent.”"},
+   {line:'how_do_you_burn_water',tags:['asks'],note:['cooking','Cannot cook to save her life, and finds this hilarious.'],t:'“How do you burn water?”',r:"“Talent. Pure talent.”"},
    {line:'i_could_teach_you',t:'“I could teach you.”',r:"“You'd be the fourth to try.”"},
    {line:'a_woman_ought_to_know',t:'“A woman ought to know how to cook.”',r:"“And a man ought to know when to stop talking.”"}]},
- {out:1,learn:["grief","Jokes about being a widow so nobody gets to pity her first."],txt:"“Two years a widow,” she says, “and I've still got all my teeth. Men find that very confusing.”",opts:[
+ {out:1,txt:"“Two years a widow,” she says, “and I've still got all my teeth. Men find that very confusing.”",opts:[
    {line:'laugh_2',t:'Laugh.',r:"She grins. “Good. You can stay.”"},
    {line:'im_so_sorry_for_your',t:'“I’m so sorry for your loss.”',r:"“Oh, don't. Please, don't.”"},
    {line:'match_her_with_a_dark',t:'Match her with a dark joke of your own.',chk:['hum',12],r:"She stares, then cackles. “Oh, you're terrible. Again.”"},
-   {line:'what_was_he_like',t:'“What was he like?”',r:"She thinks. “Charming. Useless. I miss him every day and I'm furious with him every day.”"}]}
+   {line:'what_was_he_like',tags:['asks'],note:['grief','Jokes about being a widow. Misses him every day and is furious with him every day.'],t:'“What was he like?”',r:"She thinks. “Charming. Useless. I miss him every day and I'm furious with him every day.”"}]}
 ];
 function maggieMeet(){
   const w=S.women.maggie;w.met=true;addNote(w,'where','Dances at Turner Hall on Wednesday nights.');

@@ -76,7 +76,7 @@ const TUNING={
     respectWeight:.5, earningsWeight:.5,   // (draft) Prestige = r×Respect + e×middle earnings
     outOfFavor:-1                          // (draft)
   },
-  notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like
+  notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8, likesGap:7},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like. likesGap: days before the talk gets round to what she likes again
   /* What happens between you and a woman: see data/outcomes.js and data/feelings.js. */
   firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10
   herAnswer:{standingWeight:2, elopePerStanding:.15},   // (designer) her life = (wealth + 2×standing)/3; elope bar = needed + standing×0.15

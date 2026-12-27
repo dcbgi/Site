@@ -1,30 +1,34 @@
 /* ---------- Eleanor ---------- */
 const E_TOPICS=[
- {out:"A dog-eared travel book is sticking out of Eleanor's bag. She sees you looking. “I was up half the night with it.”",learn:["travel","Reads travel books constantly. Wants to see the whole world."],txt:"She's on a bench with a dog-eared travel book.",opts:[
-   {line:'where_would_you_go_first',t:'“Where would you go first?”',r:"“Cairo. Then Constantinople. Then everywhere.”"},
+ {out:"A dog-eared travel book is sticking out of Eleanor's bag. She sees you looking. “I was up half the night with it.”",txt:"She's on a bench with a dog-eared travel book.",opts:[
+   {line:'where_would_you_go_first',tags:['asks'],note:['travel','Reads travel books constantly. Cairo first, then Constantinople, then everywhere.'],t:'“Where would you go first?”',r:"“Cairo. Then Constantinople. Then everywhere.”"},
    {line:'talk_about_the_pyramids_as',t:'Talk about the pyramids as if you’d read everything.',chk:['acu',12],r:"She forgets the book entirely. “Go on.”"},
    {line:'travels_dangerous_for_a_woman',t:'“Travel’s dangerous for a woman.”',r:"“So is boredom.” She turns away."},
    {line:'ive_never_left_illinois',t:'“I’ve never left Illinois.”',r:"“Then we're both prisoners.”"}]},
- {when:w=>season()!==3,learn:["handy","Not afraid of grease. Fixes her own bicycle."],txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
+ {when:w=>season()!==3,txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
    {line:'help_her_get_it_back',t:'Help her get it back on.',chk:['mig',10],r:"It goes on with a clank. She high-fives you with a greasy hand."},
    {line:'take_it_from_her_and',t:'Take it from her and fix it yourself.',r:"“I was doing that.” She takes it back."},
    {line:'hand_her_your_handkerchief',t:'Hand her your handkerchief.',r:"She ruins it cheerfully."},
-   {line:'youre_getting_grease_everywhere',t:'“You’re getting grease everywhere.”',r:"“That's what it's for.”"}]},
- {out:1,learn:["mother","Her mother wants her married to old money and plans dinners to make it happen."],txt:"“Mother's planning another dinner,” she groans. “Six courses and a banker's son.”",opts:[
+   {line:'youre_getting_grease_everywhere',t:'“You’re getting grease everywhere.”',r:"“That's what it's for.”"},
+   {line:'who_taught_chain',tags:['asks'],note:['handy','Not afraid of grease. Taught herself to fix the bicycle by taking it apart.'],t:'“Who taught you to do that?”',r:"“Nobody. I took it apart to see how it went, and then I had to get home.”"}]},
+ {out:1,txt:"“Mother's planning another dinner,” she groans. “Six courses and a banker's son.”",opts:[
    {line:'sounds_dreadful',t:'“Sounds dreadful.”',r:"“You have no idea.”"},
    {line:'a_bankers_son_sounds_like',t:'“A banker’s son sounds like a good catch.”',r:"“Then you marry him.”"},
    {line:'ill_send_a_telegram_bankers',t:'“I’ll send a telegram: banker’s son fallen in a hedge.”',chk:['hum',11],r:"She laughs so hard she has to sit down."},
-   {line:'could_i_come',t:'“Could I come?”',r:"“Mother would have you shot.”"}]},
- {out:1,no:["races"],when:w=>!hasNote(w,'bold'),learn:["races","Loves the horse races at Washington Park."],txt:"“Have you ever been to the races at Washington Park?” Her eyes are very bright.",opts:[
+   {line:'could_i_come',t:'“Could I come?”',r:"“Mother would have you shot.”"},
+   {line:'how_many_dinners',tags:['asks'],note:['mother','Her mother wants her married to old money. Eleven dinners so far. She’s keeping the place cards to burn.'],t:'“How many of these have there been?”',r:"“Eleven. I've kept the place cards.” She brightens. “I'm going to burn them.”"}]},
+ {out:1,no:["races"],when:w=>!hasNote(w,'bold'),txt:"“Have you ever been to the races at Washington Park?” Her eyes are very bright.",opts:[
    {line:'never_take_me',t:'“Never. Take me.”',r:"“I might.”"},
    {line:'ive_a_tip_on_a',t:'“I’ve a tip on a horse for Saturday.”',chk:['ner',11],r:"“Tell me EVERYTHING.”"},
    {line:'gamblings_a_fools_game',t:'“Gambling’s a fool’s game.”',r:"“Then I'm a fool. A happy one.”"},
-   {line:'ive_played_the_faro_tables',t:'“I’ve played the faro tables.”',req:()=>S.gamN>0,r:"“Scandalous.” She sounds thrilled."}]},
- {learn:["vivienne","Knows Vivienne Ashford of Prairie Avenue. Could introduce me at the opera."],txt:"“You'd hate my friend Vivienne Ashford,” she says. “Or she'd hate you. She hates everyone. Prairie Avenue royalty. Sits in the family box at the opera every Wednesday and Saturday like a marble statue.”",opts:[
+   {line:'ive_played_the_faro_tables',t:'“I’ve played the faro tables.”',req:()=>S.gamN>0,r:"“Scandalous.” She sounds thrilled."},
+   {line:'what_like_races',tags:['asks'],note:['races','Loves the races at Washington Park, because nobody knows how they’ll end.'],t:'“What do you like about them?”',r:"“That nobody KNOWS,” says Eleanor. “Everything else in my life is decided by lunch.”"}]},
+ {txt:"“You'd hate my friend Vivienne Ashford,” she says. “Or she'd hate you. She hates everyone. Prairie Avenue royalty. Sits in the family box at the opera every Wednesday and Saturday like a marble statue.”",opts:[
    {line:'introduce_me_sometime',t:'“Introduce me sometime.”',tags:['lasting'],fx:()=>{S.flags.vivIntro=1},r:"“If you're brave. I'll tell her you're harmless.”"},
    {line:'she_sounds_lonely',t:'“She sounds lonely.”',tags:['lasting'],fx:()=>{S.flags.vivIntro=1},r:"Eleanor looks at you, surprised. “...She is, rather. I'll introduce you. Mention my name at the opera.”"},
    {line:'im_only_interested_in_you',t:'“I’m only interested in you.”',chk:['cha',12],r:"She goes pink and looks away."},
-   {line:'never_heard_of_her',t:'“Never heard of her.”',r:"“You will.”"}]}
+   {line:'never_heard_of_her',t:'“Never heard of her.”',r:"“You will.”"},
+   {line:'how_friends',tags:['asks'],note:['vivienne','Knows Vivienne Ashford of Prairie Avenue. They were sent out of the same dancing class.'],t:'“How did you two get to be friends?”',r:"“We were both sent out of the same dancing class. I was laughing. She wasn't.”"}]}
 ];
 function eleanorMeet(){
   const w=S.women.eleanor;w.met=true;addNote(w,'where',(season()===3?'Skates':'Rides her bicycle')+' in Lincoln Park on Monday, Wednesday and Friday mornings.');

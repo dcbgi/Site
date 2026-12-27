@@ -1,29 +1,31 @@
 /* ---------- Lillian ---------- */
 const L_TOPICS=[
- {out:1,learn:["quotes","Misquotes philosophers constantly. Means very well."],txt:"“As Plato said,” she announces, “‘the unexamined life is not worth... eating?’”",opts:[
+ {out:1,txt:"“As Plato said,” she announces, “‘the unexamined life is not worth... eating?’”",opts:[
    {line:'correct_her_gently',t:'Correct her, gently.',r:"“Living! Of course. Thank you.” She writes it on her cuff."},
    {line:'correct_her_smugly',t:'Correct her, smugly.',r:"She goes quiet for a long while."},
    {line:'let_it_go',t:'Let it go.',r:"She sails on, mangling Aristotle next."},
-   {line:'plato_was_famously_hungry',t:'“Plato was famously hungry.”',chk:['hum',12],r:"She honks with laughter, then claps both hands over her mouth."}]},
- {out:"She's scribbling figures on a scrap of paper, fast. Freight rates. Hog prices. She sees you looking and crumples it.",when:w=>likes(w,'level6')&&!hasNote(w,'books'),learn:["numbers","Scribbles freight rates and hog prices on napkins when she thinks no one is looking."],txt:"She's scribbling figures on a napkin, fast. Freight rates. Hog prices. She sees you looking and crumples it.",opts:[
-   {line:'those_are_your_fathers_books',t:'“Those are your father’s books, aren’t they.”',chk:['acu',12],note:['books','Secretly does her father’s accounts at Shaw Packing. Brilliant with numbers. Thinks it makes her unmarriageable.'],r:"She goes white. “If Mother finds out I'll be sent to a finishing school in Switzerland.” Then, very quietly: “I'm better at it than he is.”"},
+   {line:'plato_was_famously_hungry',t:'“Plato was famously hungry.”',chk:['hum',12],r:"She honks with laughter, then claps both hands over her mouth."},
+   {line:'like_about_plato',tags:['asks'],note:['quotes','Misquotes philosophers constantly. Likes that nobody laughs at Plato.'],t:'“What do you like about him?”',r:"“That nobody laughs at him,” says Lillian. Then she thinks about it. “Out loud.”"}]},
+ {out:"She's scribbling figures on a scrap of paper, fast. Freight rates. Hog prices. She sees you looking and crumples it.",when:w=>likes(w,'level6')&&!hasNote(w,'books'),txt:"She's scribbling figures on a napkin, fast. Freight rates. Hog prices. She sees you looking and crumples it.",opts:[
+   {line:'those_are_your_fathers_books',tags:['asks'],note:['books','Secretly does her father’s accounts at Shaw Packing. Brilliant with numbers. Thinks it makes her unmarriageable.'],t:'“Those are your father’s books, aren’t they.”',chk:['acu',12],r:"She goes white. “If Mother finds out I'll be sent to a finishing school in Switzerland.” Then, very quietly: “I'm better at it than he is.”"},
    {line:'pretend_you_saw_nothing',t:'Pretend you saw nothing.',r:"She seems relieved, and a little disappointed."},
    {line:'a_shopping_list',t:'“A shopping list?”',r:"“Yes. Exactly. Hats.”"},
    {line:'youre_fast_at_that',t:'“You’re fast at that.”',r:"She looks at you like no one has ever said that to her."}]},
- {out:1,no:["dawn", "dig"],learn:["snubbed","Old-money girls snub her. She pretends not to mind."],txt:"Two Prairie Avenue girls walk past without a word. Lillian waves anyway, a beat too eagerly.",opts:[
+ {out:1,no:["dawn", "dig"],txt:"Two Prairie Avenue girls walk past without a word. Lillian waves anyway, a beat too eagerly.",opts:[
    {line:'their_loss',t:'“Their loss.”',r:"“Do you really think so?”"},
-   {line:'why_do_you_keep_trying',t:'“Why do you keep trying?”',r:"“Because Mother says I must.”"},
+   {line:'why_do_you_keep_trying',tags:['asks'],note:['snubbed','Old-money girls snub her. She keeps trying because her mother says she must.'],t:'“Why do you keep trying?”',r:"“Because Mother says I must.”"},
    {line:'make_a_remark_that_makes',t:'Make a remark that makes her laugh at them.',chk:['cha',12],r:"A goose honk of laughter. The girls turn around. Lillian doesn't care, for once."},
    {line:'say_nothing',t:'Say nothing.',r:"She pretends she didn't wave."}]},
- {out:1,no:["dawn", "dig"],learn:["laugh","Laughs like a goose and is mortified by it."],txt:"Something you say makes her laugh, a loud honk, and she claps both hands over her mouth, scarlet.",opts:[
+ {out:1,no:["dawn", "dig"],txt:"Something you say makes her laugh, a loud honk, and she claps both hands over her mouth, scarlet.",opts:[
    {line:'laugh_at_the_laugh',t:'Laugh at the laugh.',r:"She doesn't laugh again that day."},
    {line:'thats_the_best_laugh_in',t:'“That’s the best laugh in Chicago.”',r:"“It's a dreadful laugh.” She's beaming."},
    {line:'pretend_nothing_happened',t:'Pretend nothing happened.',r:"She's grateful, a little."},
-   {line:'honk_back',t:'Honk back.',chk:['ner',11],r:"Now everyone is staring at both of you. She's delighted."}]},
- {out:1,learn:["stockyards","Loved going to the stockyards with her father as a child. Misses it."],txt:"“Everyone thinks the stockyards are disgusting,” she says quietly. “I loved it. Papa took me every Saturday.”",opts:[
+   {line:'honk_back',t:'Honk back.',chk:['ner',11],r:"Now everyone is staring at both of you. She's delighted."},
+   {line:'why_cover',tags:['asks'],note:['laugh','Laughs like a goose. Her mother calls it a farmyard.'],t:'“Why do you cover it up?”',r:"“Mother says it's a farmyard,” says Lillian through her fingers."}]},
+ {out:1,txt:"“Everyone thinks the stockyards are disgusting,” she says quietly. “I loved it. Papa took me every Saturday.”",opts:[
    {line:'take_me_sometime',t:'“Take me sometime.”',r:"“Truly? You'd go?” She looks about ten years old."},
    {line:'they_are_disgusting',t:'“They are disgusting.”',r:"“Yes. Well.”"},
-   {line:'what_did_you_love_about',t:'“What did you love about it?”',r:"The noise, the trains, the numbers on the chalkboards. Especially the numbers."},
+   {line:'what_did_you_love_about',tags:['asks'],note:['stockyards','Loved going to the stockyards with her father as a child. Misses it.'],t:'“What did you love about it?”',r:"The noise, the trains, the numbers on the chalkboards. Especially the numbers."},
    {line:'talk_about_the_new_refrigerated',t:'Talk about the new refrigerated railcars.',chk:['acu',11],r:"She forgets to be ladylike for a whole ten minutes."}]}
 ];
 function lillianMeet(){

@@ -1,30 +1,31 @@
 /* ---------- Addie ---------- */
 const A_TOPICS=[
- {out:1,no:["dawn"],learn:["foolsbook","Keeps a little red book of foolish things men say to her. Reads from it aloud."],txt:"She's writing in a small red book, smiling grimly. “The Book of Fools,” she says. “Today's entry: a man told me I was ‘very well-spoken.’ He meant it as a compliment.”",opts:[
+ {out:1,no:["dawn"],txt:"She's writing in a small red book, smiling grimly. “The Book of Fools,” she says. “Today's entry: a man told me I was ‘very well-spoken.’ He meant it as a compliment.”",opts:[
    {line:'laugh',t:'Laugh.',r:"“It's the only way to survive them.”"},
    {line:'whats_wrong_with_that',t:'“What’s wrong with that?”',r:"She writes something down. You suspect it's you."},
    {line:'please_tell_me_im_not',t:'“Please tell me I’m not in there.”',chk:['hum',12],r:"“Not yet,” she says sweetly. “The day is young.”"},
-   {line:'ask_to_hear_more_entries',t:'Ask to hear more entries.',r:"She reads you six. You can't breathe for laughing."}]},
- {out:"A child trips and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",no:["dawn"],when:w=>likes(w,'level6')&&!hasNote(w,'medicine'),learn:["calm","Calm and quick when someone's hurt. Knows exactly what to do."],txt:"A child falls on the bank steps and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",opts:[
+   {line:'ask_to_hear_more_entries',tags:['asks'],note:['foolsbook','Keeps a little red book of foolish things men say to her. Reads from it aloud.'],t:'Ask to hear more entries.',r:"She reads you six. You can't breathe for laughing."}]},
+ {out:"A child trips and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",no:["dawn"],when:w=>likes(w,'level6')&&!hasNote(w,'medicine'),txt:"A child falls on the bank steps and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",opts:[
    {line:'help_hold_the_child_still',t:'Help hold the child still.',r:"“Good. Gentle. Just like that.”"},
    {line:'youve_done_that_before',t:'“You’ve done that before.”',r:"“Once or twice.” She doesn't look up."},
-   {line:'ask_where_she_learned_that',t:'Ask where she learned that.',chk:['acu',12],note:['medicine','Wants to be a doctor. Reads her late brother’s anatomy books at night. Her father doesn’t know.'],r:"A pause. “My brother's old anatomy books. I want to be a doctor.” She looks at you like she's daring you to laugh."},
+   {line:'ask_where_she_learned_that',tags:['asks'],note:['medicine','Wants to be a doctor. Reads her late brother’s anatomy books at night. Her father doesn’t know.'],t:'Ask where she learned that.',chk:['acu',12],r:"A pause. “My brother's old anatomy books. I want to be a doctor.” She looks at you like she's daring you to laugh."},
    {line:'stand_back_out_of_the',t:'Stand back out of the way.',r:"She manages perfectly well without you."}]},
- {out:1,when:w=>!hasNote(w,'croquetdate'),learn:["croquet","Plays croquet ferociously. Has broken a mallet."],txt:"“Do you play croquet?” she asks. “Be honest. I've broken a mallet.”",opts:[
+ {out:1,when:w=>!hasNote(w,'croquetdate'),txt:"“Do you play croquet?” she asks. “Be honest. I've broken a mallet.”",opts:[
    {line:'im_unbeatable',t:'“I’m unbeatable.”',chk:['ner',11],r:"“We'll see about that.” A dangerous smile."},
    {line:'never_played',t:'“Never played.”',r:"“Good. You'll lose with dignity.”"},
    {line:'croquet_is_for_children',t:'“Croquet is for children.”',r:"“Then you'll have no trouble beating me.”"},
-   {line:'id_let_you_win',t:'“I’d let you win.”',r:w=>hasNote(w,'foolsbook')?"“If you ever do that, you go in the book.”":"“I keep a book of foolish things men say. If you ever do that, you go in it.”"}]},
- {out:"She's humming something intricate under her breath without noticing. Church music, maybe.",learn:["music","Sings in her church choir. Hums constantly without noticing."],txt:"She's humming something intricate under her breath while she waits. Church music, maybe.",opts:[
+   {line:'id_let_you_win',t:'“I’d let you win.”',r:w=>hasNote(w,'foolsbook')?"“If you ever do that, you go in the book.”":"“I keep a book of foolish things men say. If you ever do that, you go in it.”"},
+   {line:'how_break_mallet',tags:['asks'],note:['croquet','Plays croquet ferociously. Broke a mallet over a ball that was out.'],t:'“How do you break a mallet?”',r:"“By being right,” says Addie, “about a ball that was out.”"}]},
+ {out:"She's humming something intricate under her breath without noticing. Church music, maybe.",txt:"She's humming something intricate under her breath while she waits. Church music, maybe.",opts:[
    {line:'hum_along',t:'Hum along.',r:"She glances at you, amused, and harmonizes."},
-   {line:'ask_what_it_is',t:'Ask what it is.',r:"“Bach. We're doing it on Sunday. Our tenors are a disgrace.”"},
+   {line:'ask_what_it_is',tags:['asks'],note:['music','Sings in her church choir. Hums constantly without noticing.'],t:'Ask what it is.',r:"“Bach. We're doing it on Sunday. Our tenors are a disgrace.”"},
    {line:'name_the_piece',t:'Name the piece.',chk:['acu',12],r:"She stops. “Well. Aren't you full of surprises.”"},
    {line:'youre_humming_rather_loudly',t:'“You’re humming rather loudly.”',r:"“Am I?” She stops, and doesn't start again."}]},
- {out:"As the two of you walk, a man on the sidewalk stares and mutters something ugly.",no:["dawn", "dig"],when:w=>likes(w,'level5'),learn:["stares","People stare when we walk together. She watches how I handle it."],txt:"As you walk her to the corner, a man on the sidewalk stares at the two of you and mutters something ugly.",opts:[
+ {out:"As the two of you walk, a man on the sidewalk stares and mutters something ugly.",no:["dawn", "dig"],when:w=>likes(w,'level5'),txt:"As you walk her to the corner, a man on the sidewalk stares at the two of you and mutters something ugly.",opts:[
    {line:'say_something_back_to_him',t:'Say something back to him.',chk:['ner',12],r:"She puts a hand on your arm. “Not worth it. But thank you.”"},
    {line:'keep_walking_keep_talking_to',t:'Keep walking. Keep talking to her.',r:"She lets out a breath. “Good. That's exactly right.”"},
    {line:'let_go_of_her_arm',t:'Let go of her arm.',r:"She notices. She says nothing at all."},
-   {line:'ask_her_if_shes_all',t:'Ask her if she’s all right.',r:"“I've had worse. I'll have worse again. Walk.”"}]}
+   {line:'ask_her_if_shes_all',tags:['asks'],note:['stares','People stare when we walk together. She watches how I handle it.'],t:'Ask her if she’s all right.',r:"“I've had worse. I'll have worse again. Walk.”"}]}
 ];
 function addieMeet(){
   const w=S.women.addie;w.met=true;addNote(w,'where','Does her father’s banking on Monday and Wednesday mornings.');

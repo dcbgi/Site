@@ -1,29 +1,29 @@
 /* ---------- Hannah ---------- */
 const H_TOPICS=[
- {learn:["counting","Counts things under her breath, in Swedish."],txt:"She's in the coal queue again, counting sacks under her breath. “Tjugo... tjugoett... tjugotvå...”",opts:[
+ {txt:"She's in the coal queue again, counting sacks under her breath. “Tjugo... tjugoett... tjugotvå...”",opts:[
    {line:'count_along_with_her_in',t:'Count along with her in English.',r:"She switches to English to keep pace with you, competitive about it."},
-   {line:'ask_her_to_teach_you',t:'Ask her to teach you the numbers.',note:['swedish1','Taught me to count in Swedish: “ett, två, tre.” She was a strict teacher.'],r:"“Ett. Två. Tre.” She corrects your accent four times. She enjoys it."},
+   {line:'ask_her_to_teach_you',tags:['asks'],note:['swedish1','Counts things under her breath, in Swedish. Taught me “ett, två, tre.” She was a strict teacher.'],t:'Ask her to teach you the numbers.',r:"“Ett. Två. Tre.” She corrects your accent four times. She enjoys it."},
    {line:'make_her_lose_count_on',t:'Make her lose count on purpose.',chk:['hum',12],r:"She swats your arm without looking and starts over, muttering what is certainly a curse."},
    {line:'interrupt_with_small_talk',t:'Interrupt with small talk.',r:"“Now I must start again.” She does not hide her annoyance."}]},
- {learn:["western","Learned her English from dime-novel westerns. Says “reckon” and “varmint” in a Swedish accent."],txt:"She squints at the coal man. “That varmint is cheating on the weight, I reckon.”",opts:[
+ {txt:"She squints at the coal man. “That varmint is cheating on the weight, I reckon.”",opts:[
    {line:'laugh',t:'Laugh.',r:"Her face goes red. “Is this not how Americans say it?”"},
    {line:'you_reckon_right',t:'“You reckon right.”',r:"She looks delighted, like a student who got the answer."},
    {line:'call_out_the_coal_mans',t:'Call out the coal man’s crooked scale.',chk:['ner',11],r:"The coal man adds four pounds, sulking. Hannah nods at you like a sheriff to her deputy."},
-   {line:'where_did_you_learn_your',t:'“Where did you learn your English?”',r:"“Deadwood Dick. Volumes one to eleven. Twelve is coming in the post.”"}]},
- {out:"You've each bought a roll. Hannah eats hers with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",learn:["bread","Thinks American bread is “like eating a pillow.” Except the German bakery's, which is “acceptable.”"],txt:"She's eating a roll with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",opts:[
+   {line:'where_did_you_learn_your',tags:['asks'],note:['western','Learned her English from Deadwood Dick, volumes one to eleven. Says “reckon” and “varmint.”'],t:'“Where did you learn your English?”',r:"“Deadwood Dick. Volumes one to eleven. Twelve is coming in the post.”"}]},
+ {out:"You've each bought a roll. Hannah eats hers with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",txt:"She's eating a roll with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",opts:[
    {line:'defend_american_bread',t:'Defend American bread.',r:"She argues for five minutes, in two languages, and wins."},
-   {line:'whats_swedish_bread_like',t:'“What’s Swedish bread like?”',r:"She describes rye crispbread with the longing of an exile."},
+   {line:'whats_swedish_bread_like',tags:['asks'],note:['bread','Thinks American bread is “like eating a pillow.” Misses rye crispbread.'],t:'“What’s Swedish bread like?”',r:"She describes rye crispbread with the longing of an exile."},
    {line:'agree_completely',t:'Agree completely.',r:"“Good. You have sense.”"},
    {line:'offer_her_a_bite_of',t:'Offer her a bite of yours.',chk:['cha',11],r:"She tastes it, considers, and pronounces it “not terrible.” High praise."}]},
- {out:"You turn back to her and find her reading a letter. When she sees you she folds it away very fast.",when:w=>likes(w,'level6')&&!hasNote(w,'minnesota'),learn:["letter","Carries a letter she reads and refolds and never answers."],txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast.",opts:[
+ {out:"You turn back to her and find her reading a letter. When she sees you she folds it away very fast.",when:w=>likes(w,'level6')&&!hasNote(w,'minnesota'),txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast.",opts:[
    {line:'ask_what_it_is',t:'Ask what it is.',r:"“Nothing. From home.”"},
    {line:'say_nothing_sit_beside_her',t:'Say nothing. Sit beside her.',r:"After a while she sighs, and doesn't put the letter away again."},
-   {line:'bad_news',t:'“Bad news?”',chk:['cha',13],note:['minnesota','Her father has promised her, by letter, to a farmer in Minnesota she has never met. She is meant to go in the spring.'],r:"She stares at nothing for a long time. “My father has found me a husband. In Minnesota. By post.” She laughs, not happily."},
+   {line:'bad_news',tags:['asks'],note:['minnesota','Her father has promised her, by letter, to a farmer in Minnesota she has never met. She is meant to go in the spring.'],t:'“Bad news?”',chk:['cha',13],r:"She stares at nothing for a long time. “My father has found me a husband. In Minnesota. By post.” She laughs, not happily."},
    {line:'read_it_to_me',t:'“Read it to me?”',r:"She looks at you as if you'd asked to read her diary."}]},
- {out:1,learn:["roof","Fixed her uncle’s roof herself. Good with tools. Wants to build things."],txt:"Her knuckles are skinned raw. “The roof,” she explains. “Uncle Lars is too old and too proud. So I fixed it.”",opts:[
+ {out:1,txt:"Her knuckles are skinned raw. “The roof,” she explains. “Uncle Lars is too old and too proud. So I fixed it.”",opts:[
    {line:'you_fixed_a_roof',t:'“You fixed a roof?”',r:"“With a hammer. Like a person.”"},
    {line:'show_me_sometime',t:'“Show me sometime.”',r:"“If you hold the ladder and do not talk.”"},
-   {line:'ever_thought_of_building_houses',t:'“Ever thought of building houses?”',note:['build','Wants to build houses. Lit up when I asked.'],r:"She looks at you as if you've read her mind, and is suspicious of it."},
+   {line:'ever_thought_of_building_houses',tags:['asks'],note:['build','Fixed her uncle’s roof herself. Wants to build houses.'],t:'“Ever thought of building houses?”',r:"She looks at you as if you've read her mind, and is suspicious of it."},
    {line:'offer_to_carry_her_coal',here:1,t:'Offer to carry her coal sacks home.',chk:['mig',11],r:"She lets you carry one. She carries three."}]}
 ];
 function hannahMeet(){

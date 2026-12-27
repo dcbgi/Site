@@ -72,7 +72,7 @@ test("every choice with an effect is tagged lasting or passing", () => {
 test("the old scoring is gone: no points, kinds or categories written on a choice, gift or woman", () => {
   const found = [];
   for (const f of files(JS).filter((x) => !x.endsWith("words.js"))) {
-    for (const m of code(f).match(/[,{]e:|[,{ ]f:-?\d|\bland\(|tags:\[[^\]]*'(?!lasting'|passing')\w+'|\bPREF\b|\boldS\w+|[,{]gift:\{/g) || []) found.push(`${path.basename(f)}: ${m}`);
+    for (const m of code(f).match(/[,{]e:|[,{ ]f:-?\d|\bland\(|tags:\[[^\]]*'(?!lasting'|passing'|asks')\w+'|\bPREF\b|\boldS\w+|[,{]gift:\{/g) || []) found.push(`${path.basename(f)}: ${m}`);
   }
   expect(found).toEqual([]); // what a line is worth goes in FEELINGS, everything else in OUTCOMES
 });
@@ -134,14 +134,16 @@ describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
       [c, h, f].some((v) => v && !DATA.FEELING_SIZES.includes(Math.abs(v))) || !why);
     expect(wrong).toEqual([]);
   });
-  test("every gift is loved, liked or hated, with one loved", () => {
+  test("she loves one gift, hates four and likes the rest", () => {
+    expect(F.gifts.hated).toHaveLength(4);
     expect(typeof F.gifts.loved).toBe("string");
     expect([F.gifts.loved, ...F.gifts.liked, ...F.gifts.hated].sort()).toEqual([...gifts].sort());
   });
-  test("she has an answer when asked about every gift, and her own thanks for each", () => {
-    const asked = [...read("courting", "gifts.js").split("const POINTS=")[1].split("];")[0].matchAll(/(\w+):'“/g)].map((m) => m[1]);
+  test("she can say why she loves or hates what she does, and has her own thanks for every gift", () => {
+    const asked = [...read("courting", "gifts.js").split("const POINTS=")[1].split("\n];")[0].matchAll(/asks:\{[^}]*\}/g)].flatMap(([m]) => [...m.matchAll(/(\w+):'“/g)].map((x) => x[1]));
     expect(asked.sort()).toEqual([...gifts].sort()); // one question for each, in one subject
-    expect(gifts.filter((g) => !(F.answers[g] || []).length || !F.thanks[g])).toEqual([]);
+    expect([F.gifts.loved, ...F.gifts.hated].filter((g) => !(F.answers[g] || []).length)).toEqual([]);
+    expect(gifts.filter((g) => !F.thanks[g] || !DATA.GIFTS[g].likes)).toEqual([]);
     expect(F.thanks.again).toBeTruthy();
   });
   test("she has her own words for every moment: heart, turned away, and outings without her own scenes", () => {
@@ -149,6 +151,22 @@ describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
     expect(src).toMatch(`HEARTS.${id}={`);
     expect(src).toMatch(`SENT_AWAY.${id}={`);
     expect([...views.matchAll(/^ (\w+):"/gm)].map((m) => m[1]).sort()).toEqual(allVenues.filter((v) => !ownVenues(id).includes(v)).sort());
+  });
+});
+
+/* One choice in every moment gets to know her; the rest carry the talk along. Moments where she
+   brings up something you already learned (women/memory.js) have nothing new to ask. */
+describe("getting to know her", () => {
+  const moments = (src) => src.split(/(?=\btxt:)/).slice(1).filter((m) => m.includes("opts:[")).map((m) => [m.slice(0, 60), (m.match(/tags:\['asks'\]/g) || []).length, (m.match(/\bnote:\[/g) || []).length]);
+  test.each(Object.keys(DATA.FEELINGS))("every topic %s brings up has exactly one", (id) => {
+    const topics = read("women", `${id}.js`).match(/_TOPICS=\[[\s\S]*?\n\];/)[0];
+    expect(topics).not.toMatch(/learn:\[/);
+    const all = [...moments(topics), ...moments(block(read("women", "jokes.js"), id))];
+    expect(all.length).toBeGreaterThan(5);
+    expect(all.filter(([, asks, notes]) => asks !== 1 || notes !== 1)).toEqual([]);
+  });
+  test("Nora's moments out have one each", () => {
+    expect(moments(read("women", "nora.js").match(/const NORA_THERE=\{[\s\S]*?\n\};/)[0]).filter(([, asks]) => asks !== 1)).toEqual([]);
   });
 });
 

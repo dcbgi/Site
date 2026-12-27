@@ -23,36 +23,40 @@ function gretaMeet(){
   ],()=>afterCasual('greta'));
 }
 const G_TOPICS=[
- {learn:["knead", "Kneads dough like she’s fighting it. No patience for flattery."],txt:"She's kneading dough with both fists. “Back again. Either you love rye or you've got no sense.”",opts:[
+ {txt:"She's kneading dough with both fists. “Back again. Either you love rye or you've got no sense.”",opts:[
    {line:'both',t:'“Both.”',r:"“Honest, at least.”"},
    {line:'its_the_best_bread_in',t:'“It’s the best bread in Chicago.”',r:"“Mm. Flattery doesn't get you a discount.”"},
    {line:'im_surveying_the_citys_bakeries',t:'“I’m surveying the city’s bakeries. You’re winning.”',chk:['hum',11],r:"“Winning! Write that on a sign for me.”"},
-   {line:'i_came_to_see_you',t:'“I came to see you.”',r:"She pauses mid-knead. “...Did you.” Back to the dough."}]},
- {learn:["brothers", "Two little brothers, Fritz and Karl. She’s half sister, half mother to them."],txt:"Fritz is sulking on a flour sack in the corner, little Karl beside him. Greta rolls her eyes. “Papa caught him stealing sugar. Again.”",opts:[
-   {line:'sit_down_next_to_fritz',t:'Sit down next to Fritz and ask him about it.',note:['brothers','Softens when I’m kind to her little brothers.'],r:"Fritz tells you the whole tragic saga. Greta watches you over the counter, arms folded, almost smiling."},
-   {line:'make_fritz_laugh_until_he',t:'Make Fritz laugh until he forgets he’s sulking.',chk:['hum',11],note:['brothers','Softens when I’m kind to her little brothers.'],r:"Fritz is howling. Greta throws a dishrag at both of you."},
+   {line:'i_came_to_see_you',t:'“I came to see you.”',r:"She pauses mid-knead. “...Did you.” Back to the dough."},
+   {line:'who_fighting',tags:['asks'],note:['knead','Kneads dough like she’s fighting it. It’s cheaper than shouting.'],t:'“Who are you fighting?”',r:"“Today? The flour man.” The dough hits the table. “Yesterday, Papa.”"}]},
+ {txt:"Fritz is sulking on a flour sack in the corner, little Karl beside him. Greta rolls her eyes. “Papa caught him stealing sugar. Again.”",opts:[
+   {line:'sit_down_next_to_fritz',tags:['asks'],note:['brothers','Two little brothers, Fritz and Karl. She’s half sister, half mother to them.'],t:'Sit down next to Fritz and ask him about it.',r:"Fritz tells you the whole tragic saga. Greta watches you over the counter, arms folded, almost smiling."},
+   {line:'make_fritz_laugh_until_he',t:'Make Fritz laugh until he forgets he’s sulking.',chk:['hum',11],r:"Fritz is howling. Greta throws a dishrag at both of you."},
    {line:'hell_grow_out_of_it',t:'“He’ll grow out of it.”',r:"“He'd better. Sugar costs money.”"},
    {line:'pay_no_attention_to_the',t:'Pay no attention to the boy.',r:"Fritz sticks his tongue out at your back."}]},
- {learn:["flour", "Haggles hard over flour prices. Watches every cent."],txt:"She's arguing with a flour supplier. “Three cents more a sack? Since when?”",opts:[
+ {txt:"She's arguing with a flour supplier. “Three cents more a sack? Since when?”",opts:[
    {line:'back_her_up_the_lady',t:'Back her up: “The lady asked you a question.”',r:"The supplier grumbles off. “I had him,” she says. “But — thank you.”"},
-   {line:'mention_that_wheat_futures_fell',t:'Mention that wheat futures fell on the Board of Trade this week.',chk:['acu',12],note:['flour','Flour prices worry her. She watches every cent.'],r:"The supplier goes pale. Greta stares at you. “How did you know that?”"},
+   {line:'mention_that_wheat_futures_fell',t:'Mention that wheat futures fell on the Board of Trade this week.',chk:['acu',12],r:"The supplier goes pale. Greta stares at you. “How did you know that?”"},
    {line:'stay_out_of_it',t:'Stay out of it.',r:"She wins anyway. She always does."},
-   {line:'just_pay_him_its_only',t:'“Just pay him, it’s only three cents.”',note:['flour','Flour prices worry her. She watches every cent.'],r:"“Only three cents.” She says it the way you'd repeat a swear word."}]},
- {learn:["waste", "Hates waste, and hates making mistakes even more."],txt:"A whole tray of rolls has come out black. She's glaring at it like it insulted her mother.",opts:[
-   {line:'ill_take_the_burnt_ones',t:'“I’ll take the burnt ones. Waste not.”',note:['waste','Hates waste.'],r:"“...You'd eat those?” She bags them up, oddly touched."},
+   {line:'just_pay_him_its_only',t:'“Just pay him, it’s only three cents.”',r:"“Only three cents.” She says it the way you'd repeat a swear word."},
+   {line:'three_cents_a_year',tags:['asks'],note:['flour','Haggles hard over flour prices. Three cents a sack is her brothers’ boots.'],t:'“What does three cents come to?”',r:"“Boots,” she says, without stopping to think. “Karl's and Fritz's, by Christmas.”"}]},
+ {txt:"A whole tray of rolls has come out black. She's glaring at it like it insulted her mother.",opts:[
+   {line:'ill_take_the_burnt_ones',t:'“I’ll take the burnt ones. Waste not.”',r:"“...You'd eat those?” She bags them up, oddly touched."},
    {line:'it_happens_to_everyone',t:'“It happens to everyone.”',r:"“Not to me.” But her shoulders drop a little."},
    {line:'they_dont_look_so_bad',t:'“They don’t look so bad.”',r:"“They're charcoal. Don't lie to me.”"},
-   {line:'tease_her_so_the_great',t:'Tease her: “So the great Greta Hoffmann is human.”',chk:['ner',11],r:"She points a wooden spoon at you. Then she laughs, really laughs."}]},
- {out:"She's humming under her breath. Some old German song.",learn:["sings", "Hums old German songs while she works."],txt:"She's humming under her breath while she shapes loaves. Some old German song.",opts:[
+   {line:'tease_her_so_the_great',t:'Tease her: “So the great Greta Hoffmann is human.”',chk:['ner',11],r:"She points a wooden spoon at you. Then she laughs, really laughs."},
+   {line:'how_burn_happen',tags:['asks'],note:['waste','Hates waste, and hates making mistakes even more.'],t:'“What happened?”',r:"“I was thinking about something else,” says Greta. “I don't do that.”"}]},
+ {out:"She's humming under her breath. Some old German song.",txt:"She's humming under her breath while she shapes loaves. Some old German song.",opts:[
    {line:'hum_along_badly',t:'Hum along, badly.',r:"She winces, then grins. “Terrible. Keep going.”"},
-   {line:'whats_the_song',t:'“What’s the song?”',note:['sings','Sings with the German singing society on Sundays.'],r:"“Ach, an old one. I sing with the society on Sundays.” She goes a little pink."},
-   {line:'name_the_song',t:'Name the song.',chk:['acu',12],note:['sings','Sings with the German singing society on Sundays.'],r:"She stops short. “You know it?” For a moment she looks at you completely differently."},
+   {line:'whats_the_song',tags:['asks'],note:['sings','Sings with the German singing society on Sundays.'],t:'“What’s the song?”',r:"“Ach, an old one. I sing with the society on Sundays.” She goes a little pink."},
+   {line:'name_the_song',t:'Name the song.',chk:['acu',12],r:"She stops short. “You know it?” For a moment she looks at you completely differently."},
    {line:'you_sing',t:'“You sing?”',r:"“Everyone sings. Not everyone admits it.”"}]},
- {out:"She unwraps a heel of bread from her bag and hands it to you. “Caraway rye. New recipe. Honest opinion.”",learn:["honest", "Wants honest opinions on her baking. Hates flattery."],txt:"She slides a heel of bread across the counter. “Caraway rye. New recipe. Honest opinion.”",opts:[
+ {out:"She unwraps a heel of bread from her bag and hands it to you. “Caraway rye. New recipe. Honest opinion.”",txt:"She slides a heel of bread across the counter. “Caraway rye. New recipe. Honest opinion.”",opts:[
    {line:'delicious',t:'“Delicious.”',r:"“That's not an opinion, that's a word.”"},
-   {line:'good_but_it_could_use',t:'“Good — but it could use more salt.”',note:['honest','Wants honest opinions on her baking. Hates flattery.'],r:"She tastes it. Frowns. “...You're right. Damn.”"},
+   {line:'good_but_it_could_use',t:'“Good — but it could use more salt.”',r:"She tastes it. Frowns. “...You're right. Damn.”"},
    {line:'better_than_your_fathers',t:'“Better than your father’s.”',chk:['ner',12],r:"She glances over her shoulder, then grins like a thief. “Don't you dare say that louder.”"},
-   {t:'“I don’t really like caraway.”',r:"“Then you have no taste. Next.”"}]}
+   {t:'“I don’t really like caraway.”',r:"“Then you have no taste. Next.”"},
+   {line:'why_ask_me',tags:['asks'],note:['honest','Wants honest opinions on her baking. Hates flattery.'],t:'“Why ask me?”',r:"“Papa says it's good. The customers say it's good.” She wipes the knife. “How do I get better on ‘good’?”"}]}
 ];
 /* A topic is set where you usually meet her. It can also come up on an outing
    only if it's marked `out`: 1 if the opening works anywhere, or a string with

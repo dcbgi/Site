@@ -5,7 +5,9 @@ Newest first.
 ## Not merged yet
 
 - The top bar says Fed, Hungry or Starving. How many days of food you have left is in the notebook, under My life.
-- What a woman thinks of a gift only comes up when you ask. Every woman has conversation points (books, clothes, food, home, evenings out, the parks): you choose the question and she answers it. Nothing is added to the end of her other answers.
+- In every topic a woman brings up, one choice gets to know her and the rest carry the talk along. You can ask at most one of those questions a conversation or date, and only what you ask goes in the notebook from it.
+- About once a week at most, the talk gets round to books, clothes, food, home, evenings out or the parks. The game picks one question about something you haven't learned; the other three choices are things you say, and each woman takes them her own way.
+- Every woman loves one gift, hates four and likes the other sixteen. Notes say what she loves, likes or can't stand ("Likes reading romances"), not which gift to buy.
 
 ## King of the Court: fights, paychecks, and new scoring for every woman (merged through `release`)
 

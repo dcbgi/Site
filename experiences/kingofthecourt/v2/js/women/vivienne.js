@@ -1,25 +1,26 @@
 /* ---------- Vivienne ---------- */
 const V_TOPICS=[
- {out:1,no:["park","ice","dawn","lecture","dance","dig","races","show"],learn:["music","Plays piano. Hears every wrong note."],txt:"The soprano cracks a high note. Vivienne's mouth twitches. “I play piano,” she says. “One hears these things.”",opts:[
+ {out:1,no:["park","ice","dawn","lecture","dance","dig","races","show"],txt:"The soprano cracks a high note. Vivienne's mouth twitches. “I play piano,” she says. “One hears these things.”",opts:[
    {line:'painful',t:'“Painful.”',r:"“Mm.”"},
    {line:'shes_been_flat_since_the',t:'“She’s been flat since the second act.”',chk:['acu',12],r:"Vivienne turns her head a fraction. “...Yes. She has.”"},
    {line:'i_thought_it_was_lovely',t:'“I thought it was lovely.”',r:"“Did you.”"},
-   {line:'do_you_sing',t:'“Do you sing?”',r:"“No. And I play badly, I'm told. By my mother.”"}]},
- {learn:["ashfordmother","Her mother is cutting, loud, and obsessed with money."],txt:"In the box behind her, Mrs. Ashford is holding court, loudly, on a rival family's ruin.",opts:[
+   {line:'do_you_sing',tags:['asks'],note:['music','Plays piano. Hears every wrong note, her own first.'],t:'“Do you sing?”',r:"“No. And I play badly, I'm told. By my mother.”"}]},
+ {txt:"In the box behind her, Mrs. Ashford is holding court, loudly, on a rival family's ruin.",opts:[
    {line:'your_mother_is_formidable',t:'“Your mother is... formidable.”',r:"“That's the kind word for it.”"},
    {line:'laugh_along_with_mrs_ashfords',t:'Laugh along with Mrs. Ashford’s story.',r:"Vivienne's face goes perfectly blank."},
    {line:'quietly_change_the_subject_for',t:'Quietly change the subject for her.',chk:['acu',12],r:"She lets out a breath she seems to have been holding all evening."},
-   {line:'ruin_can_happen_to_anyone',t:'“Ruin can happen to anyone.”',r:"Something flickers in her eyes. Gone too fast to read."}]},
- {out:"She's carrying a slim book of poetry, closed, held like a secret.",when:w=>!hasNote(w,'rossetti'),learn:["poetry","Carries a slim book of poetry with her, held like a secret."],txt:"She has a slim book of poetry in her lap, closed, held like a secret.",opts:[
+   {line:'ruin_can_happen_to_anyone',t:'“Ruin can happen to anyone.”',r:"Something flickers in her eyes. Gone too fast to read."},
+   {line:'always_like_this',tags:['asks'],note:['ashfordmother','Her mother is cutting, loud, and obsessed with money. That’s her being charming.'],t:'“Is she always like this?”',r:"“She's being charming,” says Vivienne. “You'll know when she isn't.”"}]},
+ {out:"She's carrying a slim book of poetry, closed, held like a secret.",when:w=>!hasNote(w,'rossetti'),txt:"She has a slim book of poetry in her lap, closed, held like a secret.",opts:[
    {line:'what_are_you_reading',t:'“What are you reading?”',r:"“Nothing.”"},
-   {line:'name_the_poet_from_the',t:'Name the poet from the cover’s tooling.',chk:['acu',13],note:['rossetti','Loves Christina Rossetti. Nobody else knows.'],r:"Her hand closes over the book. “Rossetti. How did you—” She stops. For the first time, she looks at you like a person."},
+   {line:'name_the_poet_from_the',tags:['asks'],note:['rossetti','Loves Christina Rossetti. Nobody else knows.'],t:'Name the poet from the cover’s tooling.',chk:['acu',13],r:"Her hand closes over the book. “Rossetti. How did you—” She stops. For the first time, she looks at you like a person."},
    {line:'poetrys_for_schoolgirls',t:'“Poetry’s for schoolgirls.”',r:"“Then I'm a schoolgirl.” Ice."},
    {line:'say_nothing_let_her_read',t:'Say nothing. Let her read.',r:"After a while she opens it, and tilts it so you can see the page too."}]},
- {learn:["failing","The Ashford money is in railroad stock that's been falling all season. Her family is in trouble."],txt:"Her father is talking railroads in the corridor. The stock he names is one you know: Lake Shore, falling all season.",opts:[
+ {txt:"Her father is talking railroads in the corridor. The stock he names is one you know: Lake Shore, falling all season.",opts:[
    {line:'tell_vivienne_quietly_what_you',t:'Tell Vivienne quietly what you know.',chk:['ner',13],r:"She doesn't look surprised. She looks relieved that someone finally said it out loud."},
    {line:'say_nothing',t:'Say nothing.',r:"You keep it to yourself. For now."},
    {line:'use_it_to_impress_her',t:'Use it to impress her mother.',r:"Mrs. Ashford goes white. Vivienne will not look at you again tonight."},
-   {line:'ask_if_everything_is_all',t:'Ask if everything is all right at home.',r:"“Of course,” she says. Too quickly."}]}
+   {line:'ask_if_everything_is_all',tags:['asks'],note:['failing','The Ashford money is in railroad stock that’s been falling all season. Her family is in trouble.'],t:'Ask if everything is all right at home.',r:"“Of course,” she says. Too quickly."}]}
 ];
 function vivGate(){return S.clothes>=2||S.flags.vivIntro}
 function vivMeet(){
