@@ -14,7 +14,25 @@ HOMES (agreed 2026-12-24)
 - Where you live counts toward your means (what people can see), and toward
   her parents' "lowest home they accept."
 - The mansion can't be bought on wages: it needs a business (designer, 2026-12-27).
-- Open: prices and fit to a 28-day year.
+- Prices (designer, 2026-12-27: "these are the prices. it should work exactly
+  like this"). Real 1880s Chicago prices. A game week is a season, so it costs
+  three months.
+
+  Place                       Price         Down   Per month      Per game week
+  Boarding house, room only   -             -      about $9-17    $26-52
+  Boarding house, with meals  -             -      about $22-30   $65-91
+  Cottage, rented             -             -      $10            $30
+  Apartment, rented           -             -      $37.50         $112.50
+  House, building and loan    $1,230        $308   $9.20          $28
+  House, from a builder       $1,050-1,500  $100   $9-11          $27-33
+  Mansion                     $20,000       $5,000 $150           $450
+
+  Building and loan: 25% down, $10 a month per $1,000 borrowed at 6%, paid off
+  in about 11-12 years. Builder: the payments only cover interest.
+  Sources: Citizens' Association tenement report (1884); Dexter, Co-operative
+  Savings and Loan Associations (1889); 1886 flat ads. The boarding house is
+  from undated ads, and the mansion's terms are worked out from the house's.
+- Not built. Open: wages are still for one real week.
 
 MEANS FROM HOME AND BUSINESS (agreed)
 - Means = what people can see or hear: where you work, what business you
