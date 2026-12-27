@@ -9,7 +9,7 @@ function render(){
   const JLOC={dock:'docks',smithy:'smithy',telegraph:'telegraph',clerk:'store',bartend:'saloon'},obOn=$('#obt').getAttribute('aria-pressed')==='true',due=Object.keys(S.hired).filter(k=>expected(k)&&S.worked[k]!==S.day&&S.hiredOn[k]!==S.day),obLoc=new Set(due.map(k=>JLOC[k]));
   for(const x of S.dates)if(x.day===S.day&&x.blk>=S.blk)obLoc.add(HOME[x.who]);
   for(const id in LOC){const g=$('#m-'+id),A=actions(id),on=A.some(a=>a.check.pass);g.classList.toggle('ob',obOn&&obLoc.has(id));g.classList.toggle('off',!on&&id!=='home');
-    g.querySelector('.who').innerHTML=womanAt(id).filter(w=>S.women[w].met).map((w,i)=>`<circle cx="${14+i*10}" cy="-22" r="6" fill="${WOMEN[w].hair}" stroke="#fff" stroke-width="1.5"/>`).join('')}
+    g.querySelector('.who').innerHTML=womanAt(id).filter(w=>S.women[w].met).map((w,i)=>`<circle cx="${14+i*10}" cy="-22" r="6" fill="${WOMEN[w].hair}" style="stroke:var(--ink)" stroke-width="1.5"/>`).join('')}
   if(ovOpen)return;
   if(S.hook.gam&&S.blk===2&&S.flags.gamDay!==S.day&&can({holds:1})){S.flags.gamDay=S.day;
     choose('The tables are calling','You can hear the faro dealer from the street. Your hand is already in your pocket.',[

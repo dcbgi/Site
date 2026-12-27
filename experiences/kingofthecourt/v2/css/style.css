@@ -1,5 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#efe4cc,#1b1512);--pa:light-dark(#f8f1e0,#2a211b);--ink:light-dark(#2a1a12,#f1e6d0);--mut:light-dark(#6f5a48,#b8a58c);--acc:light-dark(#8c1c2b,#e0697a);--brass:light-dark(#a67c2e,#d6ad5c);--grn:light-dark(#4f6b3a,#8fb36e);--lake:light-dark(#7fa3b0,#2c4a57);--land:light-dark(#e3d3ae,#3a2f24);--line:light-dark(#c9b48c,#4d3f31)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#1b1512;--pa:#2a211b;--ink:#f1e6d0;--mut:#b8a58c;--acc:#e0697a;--brass:#d6ad5c;--grn:#8fb36e;--lake:#2c4a57;--land:#3a2f24;--line:#4d3f31}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -8,7 +7,7 @@ button,.keys,.morse,.code{touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--pa);padding:8px 14px}
 button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
-.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pri{background:var(--acc);color:var(--ink);border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #app{max-width:720px;margin:0 auto;display:flex;flex-direction:column;height:100vh;height:100dvh}
@@ -18,7 +17,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #hud .dt{font-size:15px;color:#d8c7a6;margin-top:2px}
 #hud .money{font-family:"Playfair Display",serif;font-size:26px;color:#e2b864;text-align:right;line-height:1}
 #hud .row2{display:flex;flex-wrap:wrap;gap:6px 5px;grid-column:1/-1;margin-top:6px}
-#hud .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px;padding:3px 10px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff22;white-space:nowrap}
+#hud .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);white-space:nowrap}
 #hud .chip svg{width:14px;height:14px}
 #hud .hol{background:#8c1c2b;border-color:#8c1c2b}
 #hud .low{background:#8c1c2b;border-color:#e0697a;font-weight:600}
@@ -76,7 +75,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .wkt tbody th{width:5.2em}.wkt th small{display:block;font-weight:400;color:var(--acc);font-size:11px;line-height:1.1}
 .wkt tr.now{background:var(--bg)}.wkt tr.past{opacity:.45}.wkt td.cur{outline:2px solid var(--brass);outline-offset:-2px}
 .wk{display:inline-block;padding:1px 7px;border-radius:99px;font-size:12px;margin:1px 2px 1px 0}
-.wk.job{background:var(--ink);color:var(--bg)}.wk.date{background:var(--acc);color:#fff}
+.wk.job{background:var(--ink);color:var(--bg)}.wk.date{background:var(--acc);color:var(--ink)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .tabs button{min-height:38px;padding:4px 12px}
 .tabs .sel{background:var(--ink);color:var(--bg)}
@@ -138,9 +137,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .coins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
 .cards button{padding:6px 0;font-family:"Playfair Display",serif;font-size:18px}
-/* Hearts and diamonds: a red card in the dark, a red suit in the light. */
-.cards .red{background:light-dark(transparent,color-mix(in srgb,var(--acc) 38%,var(--bg)))}.cards .red:not(.pick) span{color:light-dark(var(--acc),var(--ink))}
-.cards .pick{background:var(--acc);color:#fff}
+/* Hearts and diamonds are red cards. */
+.cards .red{background:color-mix(in srgb,var(--acc) 38%,var(--bg))}
+.cards .pick{background:var(--acc);color:var(--ink)}
 .big2{font-family:"Playfair Display",serif;font-size:22px}
 .timer{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}
 .timer b{display:block;height:100%;background:var(--acc)}
@@ -155,7 +154,7 @@ button.rv-pick{background:#f6e2a8;border-color:#b8860b;opacity:1}
 /* job titles: cut off with … so the chip shares a row with Clean, Age and the bug button */
 #hud #hJob{display:block;max-width:calc(min(100vw,720px) - 220px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* bug button: end of the chips row, and the top right corner of every pop-up */
-.bugb{display:grid;place-items:center;width:26px;height:28px;min-height:28px;padding:0;font-size:14px;line-height:1;border-radius:99px;background:#ffffff14;border:1px solid #ffffff22}
+.bugb{display:grid;place-items:center;width:26px;height:28px;min-height:28px;padding:0;font-size:14px;line-height:1;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 13%,transparent)}
 #bBug{margin-left:auto}
 #ovc{position:relative}#ovBug{position:absolute;top:14px;right:14px;width:32px;height:32px;min-height:32px;font-size:16px;background:var(--bg);border-color:var(--line)}
 #ovc>:first-child:not(.scene):not(.title),.scene>div>:first-child{padding-right:40px}

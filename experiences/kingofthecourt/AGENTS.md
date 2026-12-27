@@ -78,7 +78,8 @@ for every woman.
 **Numbers.** Tuning numbers live in `v2/js/data/tuning.js`, each marked as the designer's or a draft.
 
 **Theme.** New code uses the theme: the colors defined at the top of `v2/css/style.css`. Need a color
-that isn't there? Ask to add it to the theme; don't write it by hand. White isn't in the theme.
+that isn't there? Ask to add it to the theme; don't write it by hand. White isn't in the theme. The game is
+dark only: there is no light mode, so never write one.
 
 **Scrolling.** The browser page never scrolls, on the main screen or on a pop-up. The main screen
 always fits. Menus and lists may scroll inside their own pop-up.
@@ -115,5 +116,5 @@ so. Update `CHANGELOG.md` with every change. Undecided questions go in `docs/OPE
 decided but unbuilt work goes in `docs/PROPOSALS.md`.
 
 ## 7. Still to bring up to standard
-- Older colors written by hand, including a few whites.
+- Older colors written by hand.
 - Code comments point to `docs/SPEC.txt`, which isn't in the repo.

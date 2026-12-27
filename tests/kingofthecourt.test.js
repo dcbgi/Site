@@ -259,7 +259,7 @@ test("the page never scrolls; only what's inside a pop-up does", () => {
 });
 
 // Colors written by hand from before this rule. These numbers may only go down.
-const OLD_COLORS = { css: 46, white: 6 };
+const OLD_COLORS = { css: 46, white: 0 };
 
 test("new styles use the theme's colors, and never white", () => {
   const hand = css().replace(/:root[^{]*\{[^}]*\}/g, "").match(/#[0-9a-f]{3,8}\b(?![^{}]*\{)/gi) || [];
@@ -267,4 +267,5 @@ test("new styles use the theme's colors, and never white", () => {
   const white = all.match(/#fff(?:fff)?\b|(?:fill|color|background|stroke)[:=]["']?white\b/gi) || [];
   expect(hand.length).toBeLessThanOrEqual(OLD_COLORS.css);
   expect(white.length).toBeLessThanOrEqual(OLD_COLORS.white);
+  expect(all).not.toMatch(/light-dark\(|prefers-color-scheme|color-scheme:\s*light/); // dark only
 });

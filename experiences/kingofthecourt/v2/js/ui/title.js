@@ -7,7 +7,7 @@ function title(){
   const yr=sv&&!sv.over?dayOf(sv.day,sv.startYear).year:nextStart;
   if(!S){const d=sv&&!sv.over?sv.day:0;$('#hDate').textContent=`${dayOf(d).name} · ${dayOf(d).seasonName} ${yr}`}
   openOv(`<div class="title"><h1>King of the Court</h1><p class="sub">Chicago, ${yr}</p>
-   <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:#fff">${dayOf(sv.day).seasonName} ${yr}, ${fmt(sv.money)}</small></button>`:''}
+   <div class="acts">${sv&&!sv.over?`<button class="act pri" id="cont">Continue<small style="color:var(--ink)">${dayOf(sv.day).seasonName} ${yr}, ${fmt(sv.money)}</small></button>`:''}
    ${Object.values(CHARACTERS).map((c,i)=>`<button class="act" id="n${i+1}" ${!c.unlock||u[c.unlock]?'':'disabled'}>New life: ${c.name}<small>${!c.unlock||u[c.unlock]?c.sub:c.locked}</small></button>`).join('')}</div>
    <p class="muted">Tap places on the map to work, shop and court. Greyed-out places have nothing open right now. Rent is due every Sunday: pay it at your boarding house. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p><p><a href="../../../index.html" style="color:var(--mut)">← Back to Home</a></p></div>`);
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);logEvent('Loaded','the saved game');closeOv();resumeAnswer()};
