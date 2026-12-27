@@ -2,7 +2,7 @@
    are the designer's table; the rest is a draft.
      title  what you're called
      pay    one shift at 1880s wages: [worst, best]. tips: that much more for each point of Charisma
-     misses shifts you can miss in a season and keep the job (designer: 3 at the top); 1 if not listed
+     misses shifts you can miss in a season and keep the job (designer: 2 at the top, so the third gets you fired); 1 if not listed
      after  good shifts at the step below before the boss offers this one (never shown)
      skill  what you need by then: [skill, how much]
      (the hours and days each step works: SHIFTS in systems/calendar.js)
@@ -11,21 +11,21 @@ const LADDER={
  dock:[
   {title:'Dock laborer',pay:[.8,1.6],game:{crates:6,zone:1,speed:1}},
   {title:'Gang boss',pay:[1.33,2.67],after:12,skill:['mig',4],game:{crates:5,zone:.75,speed:1.3}},
-  {title:'Dock superintendent',misses:3,pay:[2.33,4.67],after:24,skill:['cha',5],game:{crates:4,zone:.55,speed:1.6}}],
+  {title:'Dock superintendent',misses:2,pay:[2.33,4.67],after:24,skill:['cha',5],game:{crates:4,zone:.55,speed:1.6}}],
  smithy:[
   {title:'Blacksmith’s striker',pay:[1.1,2.4],game:{strikes:8,speed:1}},
   {title:'Blacksmith',pay:[1.53,3.33],after:12,skill:['mig',5],game:{strikes:6,speed:1.7}},
-  {title:'Master smith',misses:3,pay:[2.6,5.67],after:24,skill:['mig',7],game:{strikes:5,speed:2.4}}],
+  {title:'Master smith',misses:2,pay:[2.6,5.67],after:24,skill:['mig',7],game:{strikes:5,speed:2.4}}],
  telegraph:[
   {title:'Telegraph operator',pay:[.35,.8],game:{send:'words',count:3,time:1}},
   {title:'First-class operator',pay:[1.1,2.5],after:12,skill:['acu',4],game:{send:'long',count:2,time:.5}},
-  {title:'Chief operator',misses:3,pay:[2,4.5],after:24,skill:['acu',6],game:{send:'message',count:1,time:.27}}],
+  {title:'Chief operator',misses:2,pay:[2,4.5],after:24,skill:['acu',6],game:{send:'message',count:1,time:.27}}],
  clerk:[
   {title:'Shop clerk',pay:[.4,.9],tips:.05,game:{customers:5,seconds:40}},
   {title:'Floorwalker',pay:[.95,2.1],tips:.05,after:12,skill:['cha',4],game:{customers:4,seconds:25}},
-  {title:'Store manager',misses:3,pay:[2.1,4.7],tips:.05,after:24,skill:['acu',5],game:{customers:3,seconds:15}}],
+  {title:'Store manager',misses:2,pay:[2.1,4.7],tips:.05,after:24,skill:['acu',5],game:{customers:3,seconds:15}}],
  bartend:[
   {title:'Bartender',pay:[.5,1.2],tips:.05,game:{waves:[3,4,5],look:1}},
   {title:'Head bartender',pay:[1.2,2.75],tips:.05,after:4,skill:['cha',4],game:{waves:[5,6],look:.75}},
-  {title:'Saloon manager',misses:3,pay:[1.45,3.22],tips:.05,after:16,skill:['cha',6],game:{waves:[8],look:.6}}]
+  {title:'Saloon manager',misses:2,pay:[1.45,3.22],tips:.05,after:16,skill:['cha',6],game:{waves:[8],look:.6}}]
 };
