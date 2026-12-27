@@ -43,6 +43,7 @@ function actions(id){
     add('Buy a week of groceries',`${priceOf('groceries_week')} · 7 days of food · no time taken`,ITEMS.groceries_week,()=>{eat(7,'Bought a week of groceries');closeOv()});
     add('Buy a month of provisions',`${priceOf('groceries_month')} · 28 days of food · no time taken`,ITEMS.groceries_month,()=>{eat(28,'Bought a month of provisions');closeOv()});
     add('Shop for gifts','No time taken',{open:'store'},()=>shop());
+    buyFurniture(add);
     paper();
   }
   if(id==='bakery'){
@@ -69,8 +70,8 @@ function actions(id){
   if(id==='tailor'){
     for(const [lv,n,pr,sub] of CLOTHES.slice(1)){add(`${n} — ${fmt(todays(pr))}`,sub,{open:'tailor',plainer_than:lv,money:todays(pr)},()=>{S.clothes=lv;toast(`You're now wearing ${n.toLowerCase()}.`);closeOv()})}}
   if(id==='coal'){
-    add('Buy a week of coal',`${priceOf('coal_week')} · 7 nights of heat in winter`,ITEMS.coal_week,()=>{S.coal+=7;toast(`Coal for ${S.coal} nights.`);closeOv()});
-    add('Buy a month of coal',`${priceOf('coal_month')} · 28 nights of heat in winter`,ITEMS.coal_month,()=>{S.coal+=28;toast(`Coal for ${S.coal} nights.`);closeOv()});
+    add('Buy a week of coal',`${priceOf('coal_week')} · 7 nights of heat in winter`,ITEMS.coal_week,()=>{buyCoal(7);toast(`Coal for ${coalNights()} nights.`);closeOv()});
+    add('Buy a month of coal',`${priceOf('coal_month')} · 28 nights of heat in winter`,ITEMS.coal_month,()=>{buyCoal(28);toast(`Coal for ${coalNights()} nights.`);closeOv()});
   }
   if(id==='lecture'){add('Attend the lecture',`${priceOf('lecture')} · takes the evening`,ITEMS.lecture,()=>{advance(1);gain('acu',.15);toast('A lecture on electricity.');closeOv()})}
   if(id==='ice'){add('A dish of ice cream',`${priceOf('ice_cream')} · takes this part of the day`,ITEMS.ice_cream,()=>{const m=hereToTalk('ice');advance(1);if(m)talkTo(m);else{toast('Strawberry ice. Worth every cent.');closeOv()}})}

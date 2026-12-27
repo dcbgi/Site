@@ -32,8 +32,23 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
   Sources: Citizens' Association tenement report (1884); Dexter, Co-operative
   Savings and Loan Associations (1889); 1886 flat ads. The boarding house is
   from undated ads, and the mansion's terms are worked out from the house's.
-- The bigger the home, the more coal it needs, and a home of your own needs
-  furniture (designer, 2026-12-27; not built).
+- The bigger the home, the more coal it burns, and every step up needs one more
+  set of furniture, bought once (designer, 2026-12-27; built).
+
+  Home        Coal, next to   Furniture on top of the last home's
+              one room
+  Cottage     1.5 times       stove $14, ash bedroom set $17, table $1.25,
+                              4 chairs $1.60: $33.85
+  Apartment   2.5 times       oak parlor set $35, dining table $8,
+                              6 chairs $3: $46
+  House       3 times         oak bedroom set $23, sideboard $9, mirror $12: $44
+  Mansion     24 times        the top of the same list: $1,396
+
+  Furniture is from the Mutual Furniture Co. price list (New York, 1887), at
+  its lowest prices except for the mansion. The stove is from Sears, 1897.
+  Coal: a four-room dwelling burned about 4 tons a year (Philadelphia, 1892);
+  the mansion is from Glensheen in Duluth, 65-150 tons a year (from 1908).
+  The apartment and house go by their seven rooms.
 
 MEANS FROM HOME AND BUSINESS (agreed)
 - Means = what people can see or hear: where you work, what business you

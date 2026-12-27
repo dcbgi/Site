@@ -308,8 +308,8 @@ test("prices and wages rise with the years: nobody reads a starting price direct
 
 function homes(S) {
   const src = ["data/tuning.js", "data/homes.js", "systems/homes.js"].map((f) => fs.readFileSync(path.join(JS, f), "utf8")).join("\n");
-  return new Function("S", "today", "todays", "cents", "toast", "fmt", "HALF_CENT", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt,newLoan,payDown};`)(
-    S, () => ({ years: 0 }), (n) => n, (n) => Math.round(n * 100) / 100, () => {}, String, 0.005);
+  return new Function("S", "today", "todays", "cents", "toast", "fmt", "HALF_CENT", "closeOv", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt,newLoan,payDown,nextSet,buyFurniture,coalNights,buyCoal,burnCoal};`)(
+    S, () => ({ years: 0 }), (n) => n, (n) => Math.round(n * 100) / 100, () => {}, String, 0.005, () => {});
 }
 
 test("homes cost what the designer set", () => {
@@ -348,6 +348,25 @@ test("a mortgage payment covers the interest first, and the rest comes off what 
   G.payDown("house", 500);
   week();
   expect(S.loans.house.owed).toBeLessThan(675); // after paying extra, the payments bring it down
+});
+
+test("every step up in homes needs one more set of furniture, and more coal", () => {
+  const S = { coal: 0, money: 1e4 }, G = homes(S), names = Object.keys(G.HOMES);
+  expect(G.HOMES.boarding.furniture).toBeUndefined();
+  for (const h of names.slice(1)) {
+    expect(G.nextSet()).toBe(G.HOMES[h]);
+    G.buyFurniture((label, sub, needs, run) => run());
+  }
+  expect([S.furniture, G.nextSet()]).toEqual([4, undefined]);
+  const burns = names.map((h) => G.HOMES[h].coal);
+  expect(burns).toEqual([...new Set(burns)].sort((a, b) => a - b));
+  S.home = "house"; G.buyCoal(7);
+  expect(G.coalNights()).toBe(7);
+  S.home = "boarding";
+  expect(G.coalNights()).toBe(21);
+  S.home = "cottage"; S.coal = 0; G.buyCoal(7);
+  for (let i = 0; i < 7; i++) { expect(G.coalNights()).toBe(7 - i); G.burnCoal(); }
+  expect(G.coalNights()).toBe(0);
 });
 
 test("every encounter happens somewhere the game knows", () => {

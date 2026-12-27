@@ -9,7 +9,7 @@ function endDay(){
   if(S.board)S.unfed=0;else if(S.food>0){S.unfed=0;S.food--;if(S.food===0)quietly('Your food has run out. Buy bread or groceries.')}
   else{wasHungry=true;S.unfed=(S.unfed||0)+1;quietly('You went to bed hungry.')}
   S.clean=Math.max(0,S.clean-8);
-  let cold=false;if(season()===3){if(S.coal>0){S.coal--;if(!S.coal)quietly('Your coal has run out. Buy more at the coal yard.')}else{cold=true;quietly('A freezing night with no coal in the stove.')}}
+  let cold=false;if(season()===3){if(coalNights()>0){burnCoal();if(!coalNights())quietly('Your coal has run out. Buy more at the coal yard.')}else{cold=true;quietly('A freezing night with no coal in the stove.')}}
   nightlyHealth(wasHungry,cold);
   laudanumNight();
   /* Missed shifts are only noted here; you hear about it at work (bossWord in jobs.js). */
