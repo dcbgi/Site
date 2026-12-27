@@ -69,20 +69,31 @@ const coalNights=()=>Math.floor(S.coal/coalUse()+.001);
 const buyCoal=nights=>{S.coal=cents(S.coal+nights*coalUse())};
 const burnCoal=()=>{S.coal=cents(S.coal-coalUse())};
 
-/* The homes on offer at a place. known is false: the map doesn't light up for them. */
+/* THE ADS. Each home's listing: what it has, what else you'd need, and the ways to take it. A place
+   shows one button per home; it never lights the map up. */
+const firstUp=t=>t[0].toUpperCase()+t.slice(1);
+const askingPrice=h=>{const H=HOMES[h];return owns(h)?'Yours':H.buy?`For sale · ${H.buy.map(b=>fmt(todays(b.price))).join(' or ')}`:`To let · ${fmt(rentFor(h))} a week`};
 function homeOffers(id,add){
-  const next=nextHome(),wait='once Sunday’s rent is paid';
-  const offer=(label,sub,needs,run)=>add(label,sub,needs,()=>{run();closeOv()},false);
-  const stay=h=>offer('Change your mind about moving',`Stay where you are, in the ${HOMES[myHome()].n}`,{not_buying:true},()=>{plan(myHome(),S.board);toast('You’ll stay where you are.')});
-  const rent=(h,board,label,free)=>offer(label,`${h==='boarding'?`${fmt(rentFor(h,board))} a week · you`:'You'} move ${wait}`,free,()=>{plan(h,board);toast(`It’s yours ${wait}.`)});
-  for(const h in HOMES){
-    const H=HOMES[h];if(H.at!==id||h===myHome())continue;
-    const free={not_buying:true,furnished:homeRank(h)};
-    if(next.home===h&&!(S.moving||{}).loan){stay(h);continue}
-    if(owns(h)){offer(`Move back to your ${H.n}`,`It’s yours · you move ${wait}`,free,()=>{plan(h);toast(`You’ll move back ${wait}.`)});continue}
-    if(h==='boarding'){rent(h,false,'Take a room at the boarding house',free);rent(h,true,'Take a room with meals',free);continue}
-    if(H.week)rent(h,false,`Rent the ${H.n}, ${fmt(rentFor(h))} a week`,free);
-    for(const b of H.buy||[])offer(`Buy a ${H.n} ${b.how}, ${fmt(todays(b.price))}`,`${fmt(todays(b.down))} down, then ${fmt(todays(b.week))} a week${b.rate?'':', interest only'} · you move ${wait}`,{...free,savings:todays(b.down)},()=>{
-      plan(h,false,newLoan(b));toast(`Signed. The keys are yours ${wait}.`)});
-  }
+  for(const h in HOMES)if(HOMES[h].at===id)
+    add(h===myHome()?'What your home has':`${firstUp(HOMES[h].n)}: read the ad`,h===myHome()?`The ${HOMES[h].n}`:askingPrice(h),{},()=>homeAd(h,id),false);
+}
+/* The ways to take a home: [label, small print, what you need, what happens] */
+function waysToTake(h){
+  const H=HOMES[h],wait='once Sunday’s rent is paid',needs={not_buying:true,furnished:homeRank(h)};
+  if(h===myHome())return [];
+  if(nextHome().home===h&&!(S.moving||{}).loan)return [['Change your mind about moving',`Stay where you are, in the ${HOMES[myHome()].n}`,{not_buying:true},()=>{plan(myHome(),S.board);toast('You’ll stay where you are.')}]];
+  if(owns(h))return [['Move back in',`You move ${wait}`,needs,()=>{plan(h);toast(`You’ll move back ${wait}.`)}]];
+  const rent=(label,board)=>[`${label}, ${fmt(rentFor(h,board))} a week`,`You move ${wait}`,needs,()=>{plan(h,board);toast(`It’s yours ${wait}.`)}];
+  if(H.board)return [rent('Take the room',false),rent('Take the room with meals',true)];
+  if(H.week)return [rent('Rent it',false)];
+  return H.buy.map(b=>[`Buy it ${b.how}, ${fmt(todays(b.price))}`,`${fmt(todays(b.down))} down, then ${fmt(todays(b.week))} a week${b.rate?'':', interest only'} · you move ${wait}`,{...needs,savings:todays(b.down)},()=>{
+    plan(h,false,newLoan(b));toast(`Signed. The keys are yours ${wait}.`)}]);
+}
+function homeAd(h,back){
+  const H=HOMES[h],[line,...has]=H.ad,ways=waysToTake(h).map(w=>({w,check:circumstanceCheck(w[2])}));
+  openOv(`<h2>${firstUp(H.n)}</h2><p class="muted">${h===myHome()?'You live here.':`${askingPrice(h)}.`}</p><p>${line}</p><ul class="notes">${has.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <p class="muted">${H.furniture?'Comes unfurnished.':'Comes furnished.'} A week of coal in winter: ${price(todays(COAL_WEEK*H.coal))}.</p>
+  <div class="acts">${ways.map(({w,check},i)=>`<button class="act" data-i="${i}" ${check.pass?'':'disabled'}>${w[0]}<small>${check.pass?w[1]:check.why}</small></button>`).join('')}<button class="act" id="cl">Back</button></div>`);
+  $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const {w}=ways[+b.dataset.i];attempt(w[2],{pass:()=>{w[3]();closeOv()}})});
+  $('#cl').onclick=()=>openLoc(back);
 }

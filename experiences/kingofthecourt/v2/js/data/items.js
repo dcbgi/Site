@@ -3,6 +3,7 @@
    charged when you press it. Order matters: the first need you don't meet is the reason shown.
    Prices are written here and nowhere else. Gifts have theirs in GIFTS, outings in VENUES. */
 const PAPER_PRICES=[[1888,.02],[1919,.01],[1937,.02],[1947,.03],[Infinity,.05]];   // [before this year, price]
+const COAL_WEEK=.7;   // for a boarding house room; a bigger home burns more (data/homes.js)
 const ITEMS={
  wash_at_basin:   {before:3},
  bath_and_laundry:{dirty:true,money:.15},
@@ -17,7 +18,7 @@ const ITEMS={
  pool_table:      {open:'saloon',money:TUNING.pool.price},
  opera_tickets:   {open:'boxoffice',money:3},
  opera_seat:      {open:'operashow',money:.75},
- coal_week:       {open:'coal',money:()=>todays(.7*coalUse())},
+ coal_week:       {open:'coal',money:()=>todays(COAL_WEEK*coalUse())},
  beer:            {open:'beer',money:.05},
  beer_concert:    {open:'beerconcert',money:.05},
  beer_dance:      {open:'beerdance',money:.05},

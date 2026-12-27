@@ -369,6 +369,11 @@ test("every step up in homes needs one more set of furniture, and more coal", ()
   expect(G.coalNights()).toBe(0);
 });
 
+test("every home has an ad that says what it comes with", () => {
+  const { HOMES: H } = homes({});
+  for (const h in H) expect([h, H[h].ad.length >= 5, H[h].ad.every((x) => x.length > 5)]).toEqual([h, true, true]);
+});
+
 test("Turner Hall has exactly one amateur night every week", () => {
   const src = fs.readFileSync(path.join(JS, "places", "turner-hall.js"), "utf8"), S = { day: 0 };
   const week = new Function("S", "TUNING", "rnd", "season", "year", "onPlace", `${src}; return turnerWeek;`)(
