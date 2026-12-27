@@ -120,6 +120,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tbar{position:relative;height:44px;background:var(--bg);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .tbar .z{position:absolute;top:0;bottom:0;background:var(--grn);opacity:.7}
 .tbar .m{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--acc)}
+/* the docks: a board across a man's back, and a barrow among the freight */
+.yard,.dockrun{position:relative;height:min(38vh,250px);background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.yard svg{width:100%;height:100%;display:block}.yard .plank{fill:var(--line)}.yard .man{fill:var(--mut)}
+#bd{fill:var(--brass);transform-box:view-box;transform-origin:150px 96px}
+.dockrun{background:linear-gradient(90deg,transparent 33%,var(--line) 33% 33.6%,transparent 33.6% 66.4%,var(--line) 66.4% 67%,transparent 67%),var(--bg)}
+.dockrun div{position:absolute;width:33.33%;height:17%}.dockrun svg{display:block;width:100%;height:100%}
+.dockrun .barrow{top:71%;height:27%;transition:left 70ms linear}.barrow svg{fill:var(--brass)}.barrow .wh,.barrow .guy{fill:var(--mut)}.barrow .arm{fill:none;stroke:var(--mut);stroke-width:2.5}.barrow.hit svg path{fill:var(--acc)}
+.thing svg{fill:var(--land);stroke:var(--ink);stroke-width:2}.thing.hit svg{stroke:var(--acc)}
 .forge{position:relative;height:200px;background:var(--bg);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .forge div{position:absolute;height:18px;border-radius:3px;background:linear-gradient(#ffcf6b,#d9541e);border:1px solid #6b2a0f}
 .morse{font-family:"Playfair Display",serif;font-size:34px;letter-spacing:6px;text-align:center}

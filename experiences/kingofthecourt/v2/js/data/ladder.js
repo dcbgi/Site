@@ -10,7 +10,7 @@
      game   how the minigame plays: each step up is shorter and harder */
 const LADDER={
  dock:[
-  {title:'Dock laborer',pay:[.8,1.6],game:{crates:6,zone:1,speed:1}},
+  {title:'Dock laborer',pay:[.8,1.6],game:{boards:6,bumps:16}},
   {title:'Gang boss',misses:2,danger:.5,pay:[1.33,2.67],after:12,skill:['mig',4],game:{crates:5,zone:.75,speed:1.3}},
   {title:'Dock superintendent',danger:.2,misses:3,pay:[2.33,4.67],after:24,skill:['cha',5],game:{crates:4,zone:.55,speed:1.6}}],
  smithy:[

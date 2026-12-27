@@ -1,3 +1,8 @@
+/* What a laborer does today: lumber and barrows take turns, shift by shift. The bosses still have the hoist
+   (a stand-in until each has a game of his own). */
+const dockWork=()=>rung('dock')?{label:'Load freight',sub:'timing game',go:mgDock}
+  :(S.jobs.dock||0)%2?{label:'Wheel freight',sub:'steering game',go:mgBarrow}:{label:'Carry lumber',sub:'balancing game',go:mgLumber};
+
 /* Docks: timing game */
 function mgDock(){
   const G=step('dock').game,N=G.crates;

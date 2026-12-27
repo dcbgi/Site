@@ -48,7 +48,7 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
 const ladder = () => new Function(`${fs.readFileSync(path.join(JS, "data", "ladder.js"), "utf8")}; return LADDER;`)();
 
 test("every promotion pays more, asks more of you, and makes the work shorter", () => {
-  const rounds = (g) => g.crates || g.strikes || g.count || g.customers || g.waves.length;
+  const rounds = (g) => g.boards || g.crates || g.strikes || g.count || g.customers || g.waves.length;
   for (const [k, steps] of Object.entries(ladder())) {
     expect([k, steps.length]).toEqual([k, 3]);
     steps.slice(1).forEach((s, i) => {
@@ -74,7 +74,8 @@ test("a job's wage is written once, and only a full score counts toward a mindle
   const src = fs.readFileSync(path.join(JS, "systems", "jobs.js"), "utf8"), jobs = Object.keys(calendar(0).SHIFTS).sort();
   expect(Object.keys(ladder()).sort()).toEqual(jobs);
   const calls = files(path.join(JS, "minigames")).flatMap((f) => [...code(f).matchAll(/payout\('(\w+)',([^)]*)\)/g)].map((m) => [m[1], m[2]]));
-  expect(calls.sort()).toEqual(jobs.map((j) => [j, "q"]));
+  expect([...new Set(calls.map(([j]) => j))].sort()).toEqual(jobs);
+  expect(calls.every(([, q]) => q === "q")).toBe(true);
   expect(src).toMatch("if(q>=1)(S.perfect");
 });
 

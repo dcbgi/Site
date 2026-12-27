@@ -35,7 +35,7 @@ function actions(id){
     readAction(add)}
   if(b===3){if(id!==homeAt())notice('Closed for the night','It\'s late. Everything is shut. Go home and sleep.');return A}
   homeOffers(id,add);
-  if(id==='docks'){job('dock','Load freight','timing game',mgDock)}
+  if(id==='docks'){const w=dockWork();job('dock',w.label,w.sub,w.go)}
   if(id==='smithy'){job('smithy','Work the forge','precision game',mgForge)}
   if(id==='telegraph'){job('telegraph','Telegraph shift','Morse rhythm game',mgMorse)}
   const paper=()=>add('Buy a paper from the newsboy',`${priceOf('newspaper')} · today’s news and help-wanted ads, kept in your notebook · no time taken`,{open:id,...ITEMS.newspaper},()=>{S.paper=S.day;Object.keys(S.open).forEach(learnHiring);gain('hum',TUNING.growth.paperHumor);toast('Bought today’s paper.');closeOv()});
