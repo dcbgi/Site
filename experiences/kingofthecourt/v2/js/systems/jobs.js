@@ -7,6 +7,9 @@ const lc=s=>s[0].toLowerCase()+s.slice(1);
 const rung=k=>(S.rung||{})[k]||0;
 const step=k=>LADDER[k][rung(k)];
 const jobTitle=k=>step(k).title;
+const missesAllowed=k=>step(k).misses||1;
+/* One more missed shift this season and you're out. */
+const lastChance=k=>S.miss[k]>=missesAllowed(k)&&S.word[k]!=='fired';
 /* A new step is new work: good shifts and perfect ones are counted afresh. */
 function setRung(k,n){(S.rung=S.rung||{})[k]=n;delete (S.good||{})[k];delete (S.perfect||{})[k]}
 function hire(k){delete S.left[k];delete S.word[k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${jobTitle(k)}. Expected: ${shiftOf(k).text}.`)}
@@ -32,9 +35,9 @@ const bossIn=k=>!closed(SHIFTS[k].at)||!noShift(k,S.day,S.blk);
 function bossWord(id){
   const k=Object.keys(S.word).find(k=>S.hired[k]&&SHIFTS[k].at===id);if(!k||!bossIn(k))return false;
   const word=S.word[k],was=jobTitle(k);delete S.word[k];
-  if(word==='fired'){const pay=lastPay(k);leaveJob(k,'fired');repAdd(TUNING.reputation.fired);S.flags.badRec=S.day+14;
-    choose(was,`“Twice you were meant to be here, and twice you weren’t. You’re done.”${pay}`,[{t:'Continue',f:()=>openLoc(id)}])}
-  else choose(was,'“You missed your shift. That’s your warning. Miss another this season and you’re out.”',[{t:'Continue',f:()=>openLoc(id)}]);
+  if(word==='fired'){const pay=lastPay(k),done=missesAllowed(k)>1?'“Time and again you were meant to be here, and you weren’t. You’re done.”':'“Twice you were meant to be here, and twice you weren’t. You’re done.”';leaveJob(k,'fired');repAdd(TUNING.reputation.fired);S.flags.badRec=S.day+14;
+    choose(was,`${done}${pay}`,[{t:'Continue',f:()=>openLoc(id)}])}
+  else choose(was,lastChance(k)?'“You missed your shift. That’s your warning. Miss another this season and you’re out.”':'“You missed your shift. I can cover for a man in your position now and then. Don’t make a habit of it.”',[{t:'Continue',f:()=>openLoc(id)}]);
   return true;
 }
 /* PROMOTIONS. When you turn up and the boss is there: enough good shifts since the last step, the skill

@@ -14,7 +14,7 @@ function endDay(){
   laudanumNight();
   /* Missed shifts are only noted here; you hear about it at work (bossWord in jobs.js). */
   for(const k in S.hired)if(expected(k)&&S.worked[k]!==S.day&&S.hiredOn[k]!==S.day&&S.word[k]!=='fired'){
-    S.miss[k]=(S.miss[k]||0)+1;S.word[k]=S.miss[k]>=2?'fired':'warned';quietly(`Missed a shift as ${lc(jobTitle(k))}.`)}
+    S.miss[k]=(S.miss[k]||0)+1;S.word[k]=S.miss[k]>missesAllowed(k)?'fired':'warned';quietly(`Missed a shift as ${lc(jobTitle(k))}.`)}
   if(wd()===RENT_DAY&&S.rentDue>0){S.missedRent++;if(S.missedRent>=2){S.over=true;setTimeout(()=>ending('evicted'),300);return}}
   const oldY=year();
   S.day++;S.blk=0;S.rc=0;

@@ -24,7 +24,7 @@ function weekly(){
     return out.join('')};
   const rows=[...Array(7)].map((_,i)=>{const d=start+i,now=d===S.day;return `<tr class="${now?'now':''}${d<S.day?' past':''}"><th>${dayOf(d).name.slice(0,3)}${dayOf(d).holiday?`<small>${dayOf(d).holiday}</small>`:''}</th>${[0,1,2].map(b=>`<td class="${now&&b===S.blk?'cur':''}">${cell(d,b)}</td>`).join('')}</tr>`}).join('');
   const tel=S.hired.telegraph?`<p class="muted">Telegraph operator: one shift a day, any time, Monday to Saturday, except holidays.</p>`:'';
-  const miss=Object.keys(S.hired).filter(k=>S.miss[k]).map(k=>`${jobTitle(k)}: ${S.miss[k]} missed this season${S.word[k]==='fired'?'':` (one more and you're out)`}`).join(' · ');
+  const miss=Object.keys(S.hired).filter(k=>S.miss[k]).map(k=>`${jobTitle(k)}: ${S.miss[k]} missed this season${lastChance(k)?` (one more and you're out)`:''}`).join(' · ');
   openOv(`<h2>This week</h2><p class="muted">${today().seasonName} ${year()} · ${Object.keys(S.hired).length?Object.keys(S.hired).map(k=>jobTitle(k)).join(', '):'Unemployed'}</p>
   <table class="wkt"><thead><tr><th></th><th>Morning</th><th>Afternoon</th><th>Evening</th></tr></thead><tbody>${rows}</tbody></table>${tel}${miss?`<p class="muted">${miss}</p>`:''}
   <p class="muted"><span class="wk job">Work</span> <span class="wk date">Date</span></p><div class="row"><button class="pri" id="cl">Close</button></div>`);
