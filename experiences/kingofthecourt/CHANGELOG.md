@@ -4,6 +4,8 @@ Newest first.
 
 ## Not merged yet
 
+- Promotions: two steps up at the docks, forge, telegraph office, store and saloon. The boss offers one when you turn up, once you've done enough good work, have the skill and haven't missed a shift that season. The work gets shorter and harder and pays more. Leave the job and you start at the bottom again.
+- Board of Trade: no more $10 limit. You choose your stake, from $10 up to all your cash.
 - Groceries and coal: no more "buy a month". One button, then you pick how many weeks (#41).
 - The beer garden serves beer, with a program on Saturday evenings and dancing on Sunday afternoons (#40).
 - Turner Hall has an amateur night every week.

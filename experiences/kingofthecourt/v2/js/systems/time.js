@@ -14,12 +14,12 @@ function endDay(){
   laudanumNight();
   /* Missed shifts are only noted here; you hear about it at work (bossWord in jobs.js). */
   for(const k in S.hired)if(expected(k)&&S.worked[k]!==S.day&&S.hiredOn[k]!==S.day&&S.word[k]!=='fired'){
-    S.miss[k]=(S.miss[k]||0)+1;S.word[k]=S.miss[k]>=2?'fired':'warned';quietly(`Missed a shift as ${lc(TITLE[k])}.`)}
+    S.miss[k]=(S.miss[k]||0)+1;S.word[k]=S.miss[k]>=2?'fired':'warned';quietly(`Missed a shift as ${lc(jobTitle(k))}.`)}
   if(wd()===RENT_DAY&&S.rentDue>0){S.missedRent++;if(S.missedRent>=2){S.over=true;setTimeout(()=>ending('evicted'),300);return}}
   const oldY=year();
   S.day++;S.blk=0;S.rc=0;
   if(S.health<=0){const fee=Math.min(todays(1),worth());spendSavings(fee);S.health=35;S.blk=3;toast(`You collapsed. The doctor charged ${fmt(fee)}, and you spent the whole day in bed.`)}
-  for(const k in S.open)if(S.open[k]<S.day)delete S.open[k];for(const k of Object.keys(TITLE))if(!S.hired[k]&&!S.open[k]&&!(S.ban[k]>S.day)&&rnd()<hireChance(k))S.open[k]=S.day+1+Math.floor(rnd()*4);
+  for(const k in S.open)if(S.open[k]<S.day)delete S.open[k];for(const k of Object.keys(LADDER))if(!S.hired[k]&&!S.open[k]&&!(S.ban[k]>S.day)&&rnd()<hireChance(k))S.open[k]=S.day+1+Math.floor(rnd()*4);
   if(S.inj>0){S.inj--;if(!S.inj)S.injMode=null}
   if(wd()===PAYDAY)writeChecks();
   if(wd()===RENT_DAY)chargeRent();

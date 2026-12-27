@@ -14,13 +14,13 @@ function actions(id){
   const job=(k,label,sub,mg,arrive=()=>{})=>{
     if(S.checks[k])add('Collect your pay',checkList(k),{open:id},()=>{collectPay(k);closeOv()});
     if(!S.hired[k]){
-      if(S.ban[k]>S.day)return notice(`${TITLE[k]} — not hiring you`,LEFT_SAY[S.left[k]]||LEFT_SAY.quit);
-      if(!can({hiring:k}))return add(`${TITLE[k]} — not hiring`,'',{hiring:k});
-      return add(`Take the job: ${TITLE[k]}`,`Help wanted · expected ${EXPECT[k]} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()},knowsHiring(k))}
+      if(S.ban[k]>S.day)return notice(`${jobTitle(k)} — not hiring you`,LEFT_SAY[S.left[k]]||LEFT_SAY.quit);
+      if(!can({hiring:k}))return add(`${jobTitle(k)} — not hiring`,'',{hiring:k});
+      return add(`Take the job: ${jobTitle(k)}`,`Help wanted · expected ${EXPECT[k]} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()},knowsHiring(k))}
     const needs={...(isDangerous(k)?{unhurt:true}:{}),shift:k,...JOB_NEEDS[k]};
     add(label,`${sub} · ${paysText(k)}`,needs,()=>{arrive();mg()});
-    if(canMindless(k)){const q=TUNING.jobs.mindlessScore;add('Mindless shift',`You could do this in your sleep · pays ${fmt(shiftPay(WAGE[k](q)))}`,needs,()=>{arrive();payout(k,q)})}
-    add(`Quit: ${TITLE[k]}`,'Think it over. A boss remembers.',{open:id},()=>choose(`Quit as ${lc(TITLE[k])}?`,`“Walk out and don’t expect to walk back in.”${lastPay(k)}`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
+    if(canMindless(k)){const q=TUNING.jobs.mindlessScore;add('Mindless shift',`You could do this in your sleep · pays ${fmt(shiftPay(wage(k,q)))}`,needs,()=>{arrive();payout(k,q)})}
+    add(`Quit: ${jobTitle(k)}`,'Think it over. A boss remembers.',{open:id},()=>choose(`Quit as ${lc(jobTitle(k))}?`,`“Walk out and don’t expect to walk back in.”${lastPay(k)}`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
   };
   if(id===homeAt()){
     if(S.rentDue>0)add(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
@@ -50,7 +50,7 @@ function actions(id){
     add(who&&S.women[who].met?`Buy bread and see ${WOMEN[who].first}`:'Buy a loaf of bread',`Takes the morning · ${priceOf('bread')} · 2 days of food`,ITEMS.bread,()=>{eat(2,'Bought a loaf');advance(1);who?talkTo(who):closeOv()});
     paper();
   }
-  if(id==='trade'){add('Trade on the floor','Morning · read the news, buy or sell · stake up to $10',ITEMS.trading_floor,mgTrade)}
+  if(id==='trade'){add('Trade on the floor','Morning · read the news, buy or sell · you choose the stake',ITEMS.trading_floor,mgTrade)}
   if(id==='bank'){add('Deposit or withdraw',`Cash ${fmt(S.money)} · in the bank ${fmt(S.bank)} · no time taken`,{open:'bank'},()=>bankUI());
     for(const h in S.loans||{})add('Pay extra on your mortgage',`${fmt(S.loans[h].owed)} left to pay on the ${HOMES[h].n} · no time taken`,{open:'bank'},()=>mortgageUI(h),false)}
   if(id==='saloon'){job('bartend','Tend bar','Evening · memory game · tips on top',mgBar,saloonVisit)}
@@ -100,7 +100,7 @@ function weeksUI(label,gives,item,buy,n=1){
    not refuse when one is open. The map and Home button check that themselves. */
 function openLoc(id){
   if(S.over)return;
-  if(bossWord(id))return;
+  if(bossWord(id)||bossOffer(id))return;
   const L=LOC[id],A=actions(id),here=womanAt(id);
   S.visited[id]=1;for(const k in SHIFTS)if(SHIFTS[k].at===id&&!closed(id))learnHiring(k);autosave();
   const who={greta:'A young woman with flour to her elbows is working the counter.',nora:'A red-haired shopgirl is working the glove counter.'};

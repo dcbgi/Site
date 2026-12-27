@@ -66,6 +66,9 @@ At a place, a failed circumstance check greys the action out and shows why. On a
 are rows in `v2/js/data/homes.js`; rent, moving and house payments are in `v2/js/systems/homes.js`. Code that
 means "where you live" asks `homeAt()`, never the boarding house by name.
 
+**Jobs.** Titles, pay, what a promotion takes and how each minigame plays are rows in `v2/js/data/ladder.js`, one for
+each step of each job. Code asks `jobTitle(job)`, `wage(job,score)` and `step(job).game`; it never writes them itself.
+
 **Encounters.** A row in `v2/js/data/encounters.js`. One at a place never plays when the place is closed; `on` is a
 calendar rule for anything the opening hours don't settle. `gives` is what it changes for the shift or fight
 it happens in.

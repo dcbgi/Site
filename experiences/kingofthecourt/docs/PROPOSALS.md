@@ -62,11 +62,6 @@ MEANS FROM HOME AND BUSINESS (agreed)
   only; home and business are to be added once homes and ownership exist.
 - Each family weighs job, business and home by its own preferences.
 
-PROMOTIONS (agreed)
-- A job's relevant skills help you get promoted; Charisma does this for
-  people jobs (clerk, bartender) the way Might does for physical work.
-  There is no promotion system yet. Design TBD.
-
 SKILL USES AGREED BUT NOT YET WIRED IN
 - Acumen die on checks in non-dangerous careers: v2 hires through
   help-wanted ads, so there are no career checks for it to apply to yet.

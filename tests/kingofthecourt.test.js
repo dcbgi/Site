@@ -45,10 +45,34 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
   }
 });
 
+const ladder = () => new Function(`${fs.readFileSync(path.join(JS, "data", "ladder.js"), "utf8")}; return LADDER;`)();
+
+test("every promotion pays more, asks more of you, and makes the work shorter", () => {
+  const rounds = (g) => g.crates || g.strikes || g.count || g.customers || g.waves.length;
+  for (const [k, steps] of Object.entries(ladder())) {
+    expect([k, steps.length]).toEqual([k, 3]);
+    steps.slice(1).forEach((s, i) => {
+      const was = steps[i];
+      expect([s.title, s.pay[1] > was.pay[1], rounds(s.game) < rounds(was.game), s.after > (was.after || 0), s.skill.length]).toEqual([s.title, true, true, true, 2]);
+    });
+  }
+});
+
+test("the boss offers a step up for good work, the skill and no missed shift, and leaving starts you over", () => {
+  const src = fs.readFileSync(path.join(JS, "systems", "jobs.js"), "utf8"), pick = (re) => src.match(re)[0];
+  const S = { good: { dock: 12 }, perfect: { dock: 4 }, miss: {}, word: {} }; let might = 3;
+  const G = new Function("S", "sk", "LADDER", `${pick(/const rung=[\s\S]*?function setRung.*/)}\n${pick(/const readyFor=.*/)} return {readyFor,setRung,jobTitle};`)(S, () => might, ladder());
+  expect(G.readyFor("dock")).toBe(false);
+  might = 4; expect(G.readyFor("dock")).toBe(true);
+  S.miss.dock = 1; expect(G.readyFor("dock")).toBe(false);
+  S.miss = {}; G.setRung("dock", 1);
+  expect([G.jobTitle("dock"), G.readyFor("dock"), S.perfect.dock]).toEqual(["Gang boss", false, undefined]);
+  expect(src).toMatch("if(rung(k))setRung(k,0)");
+});
+
 test("a job's wage is written once, and only a full score counts toward a mindless shift", () => {
   const src = fs.readFileSync(path.join(JS, "systems", "jobs.js"), "utf8"), jobs = Object.keys(calendar(0).SHIFTS).sort();
-  const WAGE = new Function("sk", `${src.match(/const WAGE=.*/)[0]} return WAGE;`)(() => 0);
-  expect(Object.keys(WAGE).sort()).toEqual(jobs);
+  expect(Object.keys(ladder()).sort()).toEqual(jobs);
   const calls = files(path.join(JS, "minigames")).flatMap((f) => [...code(f).matchAll(/payout\('(\w+)',([^)]*)\)/g)].map((m) => [m[1], m[2]]));
   expect(calls.sort()).toEqual(jobs.map((j) => [j, "q"]));
   expect(src).toMatch("if(q>=1)(S.perfect");
