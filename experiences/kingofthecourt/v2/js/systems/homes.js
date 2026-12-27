@@ -9,8 +9,19 @@ const homeRank=h=>Object.keys(HOMES).indexOf(h);
 const rentFor=(h,board)=>owns(h)||HOMES[h].buy?0
   :h==='boarding'?HOMES.boarding[board?'board':'week']+TUNING.economy.rentRise*today().years
   :todays(HOMES[h].week);
+/* MORTGAGES. S.loans[home]: {owed, week, rate}: what's left of the price, the weekly payment, and
+   a week's interest as a share of what's owed. A payment covers the interest first; the rest
+   comes off what you owe. Paying extra at the bank all comes off what you owe. */
+const WEEKS_A_YEAR=52;
+const newLoan=b=>{const owed=todays(b.price)-todays(b.down),week=todays(b.week);return {owed:cents(owed),week,rate:b.rate?b.rate/WEEKS_A_YEAR:week/owed}};
 const loans=()=>Object.values(S.loans||{});
-const rentAmt=()=>cents(rentFor(myHome(),S.board)+loans().reduce((a,l)=>a+l.week,0));
+const interestOn=l=>l.owed*l.rate;
+const paymentOn=l=>cents(Math.min(l.week,l.owed+interestOn(l)));
+const rentAmt=()=>cents(rentFor(myHome(),S.board)+loans().reduce((a,l)=>a+paymentOn(l),0));
+function payDown(h,n){
+  const l=S.loans[h];l.owed=Math.max(0,cents(l.owed-n));
+  if(l.owed<HALF_CENT){delete S.loans[h];toast(`Nothing left to pay. The ${HOMES[h].n} is yours, free and clear.`)}
+}
 
 /* Every change of home or meals waits until Sunday's rent is paid, so you can't switch mid-week.
    S.moving: {home, board, loan} */
@@ -30,14 +41,15 @@ function moveIn(){
 /* Due every Sunday for the week gone by, and paid by you at home. What's unpaid adds up; two
    Sunday nights in a row still owing and you're out. */
 function chargeRent(){
-  S.rentDue=cents(S.rentDue+rentAmt());
-  for(const l of loans())if(l.left)l.left--;
+  S.rentDue=cents(S.rentDue+rentAmt());S.dueOn=S.dueOn||{};   // dueOn: how much of what's due comes off each mortgage, once it's paid
+  for(const h in S.loans||{}){const l=S.loans[h];S.dueOn[h]=(S.dueOn[h]||0)+paymentOn(l)-interestOn(l)}
   if(S.rentDue>0)toast(`${owns(myHome())?'Your payment':'Rent'} is due today: ${fmt(S.rentDue)}.`);
   else{S.missedRent=0;moveIn()}
 }
 function payRent(){
   toast(`Paid. ${fmt(S.rentDue)}.`);S.rentDue=0;S.missedRent=0;
-  for(const h in S.loans||{})if(S.loans[h].left===0){delete S.loans[h];toast(`That was the last payment. The ${HOMES[h].n} is yours, free and clear.`)}
+  for(const h in S.dueOn||{})if((S.loans||{})[h])payDown(h,S.dueOn[h]);
+  S.dueOn={};
   moveIn();
 }
 
@@ -53,7 +65,7 @@ function homeOffers(id,add){
     if(owns(h)){offer(`Move back to your ${H.n}`,`It’s yours · you move ${wait}`,free,()=>{plan(h);toast(`You’ll move back ${wait}.`)});continue}
     if(h==='boarding'){rent(h,false,'Take a room at the boarding house');rent(h,true,'Take a room with meals');continue}
     if(H.week)rent(h,false,`Rent the ${H.n}`);
-    for(const b of H.buy||[])offer(`Buy a ${H.n} ${b.how}`,`${fmt(todays(b.price))} · ${fmt(todays(b.down))} down, then ${fmt(todays(b.week))} a week${b.weeks?' until it’s paid off':', interest only'} · you move ${wait}`,{...free,savings:todays(b.down)},()=>{
-      plan(h,false,{week:todays(b.week),...(b.weeks?{left:b.weeks}:{})});toast(`Signed. The keys are yours ${wait}.`)});
+    for(const b of H.buy||[])offer(`Buy a ${H.n} ${b.how}`,`${fmt(todays(b.price))} · ${fmt(todays(b.down))} down, then ${fmt(todays(b.week))} a week${b.rate?'':', interest only'} · you move ${wait}`,{...free,savings:todays(b.down)},()=>{
+      plan(h,false,newLoan(b));toast(`Signed. The keys are yours ${wait}.`)});
   }
 }

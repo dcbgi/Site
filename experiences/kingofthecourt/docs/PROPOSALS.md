@@ -14,27 +14,26 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
 - Where you live counts toward your means (what people can see), and toward
   her parents' "lowest home they accept."
 - The mansion can't be bought on wages: it needs a business (designer, 2026-12-27).
-- Prices (designer, 2026-12-27: "these are the prices. it should work exactly
-  like this"). Real 1880s Chicago prices. A game week is a season, so it costs
-  three months.
+- Prices (designer, 2026-12-27): real 1880s Chicago prices. A day costs what a
+  day cost then; monthly prices are divided into real weeks.
 
-  Place                       Price         Down   Per month      Per game week
-  Boarding house, room only   -             -      about $9-17    $26-52
-  Boarding house, with meals  -             -      about $22-30   $65-91
-  Cottage, rented             -             -      $10            $30
-  Apartment, rented           -             -      $37.50         $112.50
-  House, building and loan    $1,230        $308   $9.20          $28
-  House, from a builder       $1,050-1,500  $100   $9-11          $27-33
-  Mansion                     $20,000       $5,000 $150           $450
+  Place                       Price     Down     Per month   Each Sunday
+  Boarding house, room only   -         -        -           $2
+  Boarding house, with meals  -         -        -           $5
+  Cottage, rented             -         -        $10         $2.30
+  Apartment, rented           -         -        $37.50      $8.65
+  House, building and loan    $1,230    $308     $9.20       $2.12
+  House, from a builder       $1,275    $100     $10         $2.30
+  Mansion                     $20,000   $5,000   $150        $34.60
 
-  Building and loan: 25% down, $10 a month per $1,000 borrowed at 6%, paid off
-  in about 11-12 years. Builder: the payments only cover interest.
+  Building and loan: 25% down, $10 a month per $1,000 borrowed at 6%. Builder:
+  the payments only cover interest. A mortgage has a remaining principal, and
+  you can pay extra on it at the bank (designer; built).
   Sources: Citizens' Association tenement report (1884); Dexter, Co-operative
   Savings and Loan Associations (1889); 1886 flat ads. The boarding house is
   from undated ads, and the mansion's terms are worked out from the house's.
-- Where a price is a range, the game uses the middle: $39 and $78 for the
-  boarding house, $1,275 for the builder's house. Paid off means 47 game weeks.
-- Wages haven't changed: they're still for one real week.
+- The bigger the home, the more coal it needs, and a home of your own needs
+  furniture (designer, 2026-12-27; not built).
 
 MEANS FROM HOME AND BUSINESS (agreed)
 - Means = what people can see or hear: where you work, what business you

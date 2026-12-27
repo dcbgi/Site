@@ -51,7 +51,8 @@ function actions(id){
     paper();
   }
   if(id==='trade'){add('Trade on the floor','Morning · read the news, buy or sell · stake up to $10',ITEMS.trading_floor,mgTrade)}
-  if(id==='bank'){add('Deposit or withdraw',`Cash ${fmt(S.money)} · in the bank ${fmt(S.bank)} · no time taken`,{open:'bank'},()=>bankUI())}
+  if(id==='bank'){add('Deposit or withdraw',`Cash ${fmt(S.money)} · in the bank ${fmt(S.bank)} · no time taken`,{open:'bank'},()=>bankUI());
+    for(const h in S.loans||{})add('Pay extra on your mortgage',`${fmt(S.loans[h].owed)} left to pay on the ${HOMES[h].n} · no time taken`,{open:'bank'},()=>mortgageUI(h),false)}
   if(id==='saloon'){job('bartend','Tend bar','Evening · memory game · tips on top',mgBar,saloonVisit)}
   if(id==='saloon'){add('Gamble','Evening · faro, chuck-a-luck or draw poker',ITEMS.saloon_tables,()=>{saloonVisit();gambleMenu()})}
   if(id==='opera'){add('Buy two opera tickets',`${priceOf('opera_tickets')} · a gift`,ITEMS.opera_tickets,()=>{S.inv.opera=(S.inv.opera||0)+1;toast('Bought two opera tickets.');closeOv()})}
