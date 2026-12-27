@@ -65,7 +65,7 @@ const TUNING={
     repSmall:.15, repBig:.30           // (designer)
   },
   economy:{inflation:.03, rentRise:.5},   // (designer) prices and wages rise 3% a year; the boarding house 50¢ a week each year
-  jobs:{holidayPay:1.5, quitDays:14, firedDays:21},    // (designer) holidayPay: time and a half. The days: how long before they'd take you back; never shown
+  jobs:{holidayPay:1.5, autoAfter:3, quitDays:14, firedDays:21},    // (designer) holidayPay: time and a half. autoAfter: perfect shifts before Auto shift. The days: how long before they'd take you back; never shown
   fight:{rounds:3, green:5, red:3, show:[700,550,450], gap:120,   // (draft) circles per round, how long each stays up (ms), pause between
     roundsForBonus:2, bonusDie:4},     // (designer) win at least 2 of 3 rounds: +1d4 on the roll that decides it
   pickpocket:{holds:10, chance:.05, share:.3},   // (existing) once a day, on your way somewhere with this much cash

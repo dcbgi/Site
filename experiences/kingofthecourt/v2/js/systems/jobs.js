@@ -30,12 +30,19 @@ function bossWord(id){
 const PAY={dock:[.8,1.6],smithy:[1.1,2.4],telegraph:[.35,.8],clerk:[.45,1],bartend:[.5,1.2]};
 /* A shift's pay at today's wages, with extra for working a holiday. */
 const shiftPay=n=>todays(n*(holiday()?TUNING.jobs.holidayPay:1));
+/* What each job pays for a score q, from 0 to 1 (perfect), before shiftPay. */
+const WAGE={dock:q=>.8+.8*q,smithy:q=>1.1+1.3*q,telegraph:q=>.35+.45*q,clerk:q=>.4+.5*q+.05*sk('cha'),bartend:q=>.5+.7*q+.05*sk('cha')};
 const paysText=k=>`pays ${PAY[k].map(n=>fmt(shiftPay(n))).join('–')}${holiday()?', time and a half for the holiday':''}`;
 const JNAME={dock:'the docks',smithy:'the forge',telegraph:'the telegraph office',bartend:'the saloon',clerk:'the State Street store'};
 /* Skill gains for one shift, from TUNING.jobGain. */
 const shiftGains=(job,q)=>Object.entries(TUNING.jobGain[job]).map(([k,[m,b]])=>[k,m*q+b]);
 /* The work is done: something may happen on the job, then the boss gives his verdict. */
-function payout(job,q,pay,gains){maybeEncounter('work',job,g=>shiftOver(job,q,shiftPay(pay),gains,g.extraShift||0))}
+function payout(job,q){
+  if(q>=1)(S.perfect=S.perfect||{})[job]=(S.perfect[job]||0)+1;
+  maybeEncounter('work',job,g=>shiftOver(job,q,shiftPay(WAGE[job](q)),shiftGains(job,q),g.extraShift||0));
+}
+/* Enough perfect shifts at a job (full pay) and you can work it without playing it, for the same pay. */
+const canAuto=job=>((S.perfect||{})[job]||0)>=TUNING.jobs.autoAfter;
 /* extra: the share of another man's shift you worked as well. It takes the next part of the day. */
 function shiftOver(job,q,pay,gains,extra){
   const more=shiftPay(extra*(PAY[job][0]+PAY[job][1])/2);pay=cents(pay+more);

@@ -45,6 +45,15 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
   }
 });
 
+test("a job's wage is written once, and only a full score counts toward Auto shift", () => {
+  const src = fs.readFileSync(path.join(JS, "systems", "jobs.js"), "utf8"), jobs = Object.keys(calendar(0).SHIFTS).sort();
+  const WAGE = new Function("sk", `${src.match(/const WAGE=.*/)[0]} return WAGE;`)(() => 0);
+  expect(Object.keys(WAGE).sort()).toEqual(jobs);
+  const calls = files(path.join(JS, "minigames")).flatMap((f) => [...code(f).matchAll(/payout\('(\w+)',([^)]*)\)/g)].map((m) => [m[1], m[2]]));
+  expect(calls.sort()).toEqual(jobs.map((j) => [j, "q"]));
+  expect(src).toMatch("if(q>=1)(S.perfect");
+});
+
 test("shifts fall on the right days", () => {
   const C = calendar(0);
   const days = (k, from = 0) => [0, 1, 2, 3, 4, 5, 6].filter((i) => C.expected(k, from + i));

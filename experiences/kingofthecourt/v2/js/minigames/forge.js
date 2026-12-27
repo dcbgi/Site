@@ -6,7 +6,7 @@ function mgForge(){
     const draw=()=>{fg.innerHTML=layers.map((l,i)=>`<div style="left:${l.x*100}%;width:${l.w*100}%;bottom:${4+i*20}px"></div>`).join('')+`<div style="left:${cur.x*100}%;width:${cur.w*100}%;bottom:${4+layers.length*20}px"></div>`};
     const loop=t=>{const dt=(t-last)/1000;last=t;cur.x+=dir*sp*dt;if(cur.x+cur.w>1){cur.x=1-cur.w;dir=-1}if(cur.x<0){cur.x=0;dir=1}if(!$('#fg'))return;draw();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
     $('#st').onclick=()=>{const p=layers[layers.length-1],a=Math.max(p.x,cur.x),b=Math.min(p.x+p.w,cur.x+cur.w),w=Math.max(0,b-a);n++;
-      if(w<=.01||n>=8){cancelAnimationFrame(raf);const q=w<=.01?0:w/.7;payout('smithy',q,1.1+1.3*q,shiftGains('smithy',q));return}
+      if(w<=.01||n>=8){cancelAnimationFrame(raf);const q=w<=.01?0:w/.7;payout('smithy',q);return}
       layers.push({x:a,w});if(layers.length>8)layers.shift();cur={x:0,w};dir=1;sp+=.08;$('#ct').textContent=`Strike ${n+1} of 8`};
   });
 }

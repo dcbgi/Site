@@ -5,7 +5,7 @@ function mgClerk(){
     const COINS=[[50,'50¢'],[100,'$1'],[1,'1¢'],[5,'5¢'],[10,'10¢'],[25,'25¢']];const T=40+sk('cha')*2,t0=performance.now();let n=0,good=0,given=0,price,paid,raf;
     openOv(`<h2>Behind the counter</h2><div class="timer"><b id="tm" style="width:100%"></b></div><p class="big2" id="cu"></p><p>Change in your hand: <b id="gv">$0.00</b></p><div class="till">${COINS.map(([v,l])=>`<button data-v="${v}" class="c${v}">${l}</button>`).join('')}</div><div class="row"><button id="clr">Clear</button><button class="pri" id="hand">Hand it over</button></div><p class="muted" id="fb"></p>`);
     const nextC=()=>{price=5+Math.floor(Math.random()*480);paid=price<100?100:price<200?200:500;given=0;$('#cu').textContent=`Customer ${n+1} of 5: a purchase of ${fmt(price/100)}, paid with a ${fmt(paid/100)} note.`;$('#gv').textContent=fmt(0)};
-    const end=()=>{cancelAnimationFrame(raf);const q=good/5;payout('clerk',q,.4+.5*q+.05*sk('cha'),shiftGains('clerk',q))};
+    const end=()=>{cancelAnimationFrame(raf);const q=good/5;payout('clerk',q)};
     $('#ovc').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{given+=+b.dataset.v;$('#gv').textContent=fmt(given/100)});
     $('#clr').onclick=()=>{given=0;$('#gv').textContent=fmt(0)};
     $('#hand').onclick=()=>{const ok=given===paid-price;if(ok)good++;$('#fb').textContent=ok?'"Thank you kindly."':`Wrong — they were owed ${fmt((paid-price)/100)}.`;n++;if(n>=5)return end();nextC()};
