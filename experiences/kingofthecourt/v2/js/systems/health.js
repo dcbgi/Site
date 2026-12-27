@@ -13,7 +13,7 @@ function markWorked(){if(S.lastWorkDay!==S.day){S.streak=(S.lastWorkDay===S.day-
 /* Health change for the night; returns notes for toasts. */
 function nightlyHealth(wasHungry,cold){
   let loss=0,gainH=wasHungry?0:HEALTH.rest;
-  if(wasHungry)loss+=HEALTH.hungry;
+  if(wasHungry)loss+=S.unfed>HEALTH.starvingAfter?HEALTH.starving:HEALTH.hungry;   // tonight is already counted in unfed
   if(S.clean<25)loss+=HEALTH.dirty;
   if(cold)loss+=HEALTH.cold;
   if(S.shiftsDay===S.day&&S.shifts>=HEALTH.overworkShifts)loss+=HEALTH.overwork;

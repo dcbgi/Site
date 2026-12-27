@@ -100,6 +100,14 @@ test("every woman has her own words for being asked, for dinner, and for each re
   }
 });
 
+test("a night Starving hurts twice as much as a night Hungry", () => {
+  const js = (...f) => fs.readFileSync(path.join(JS, ...f), "utf8");
+  const S = { health: 100, clean: 100, hook: {}, unfed: 0 };
+  const night = new Function("S", "sk", `${js("data", "tuning.js")};${js("systems", "health.js")}; return nightlyHealth;`)(S, () => 5);
+  const lost = [1, 2, 3, 4].map((n) => { S.health = 100; S.unfed = n; night(true, false); return 100 - S.health; });
+  expect(lost).toEqual([12, 12, 24, 24]); // the bar reads Starving after two nights
+});
+
 test("nothing stays in Current events for ever", () => {
   const src = fs.readFileSync(path.join(JS, "ui", "notebook.js"), "utf8");
   expect(src).toMatch("filter(h=>stillNews(h.day))");

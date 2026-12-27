@@ -7,6 +7,7 @@ Newest first.
 - Asking for her hand: saying you mean to ask gets her honest answer. If she's glad, you set tea or dinner with her family for a later day, and ask there or just enjoy the evening. If she isn't, nothing is lost. Whoever says no says why. The Propose button is gone.
 - A missed dinner, or turning up filthy, costs you with her and her family, and she has to invite you again.
 - Refusals from before this change are undone when a saved game loads.
+- Going to bed Starving costs twice the health that going to bed Hungry does.
 - Laudanum habit: you're told when you pick it up, and two days in a row in bed at home break it.
 - Current events drops anything more than a week old.
 - Gambling habit: you're told when you pick it up, and when you meant to walk past but went in. Walking past three times in a row breaks it; gambling in between starts the count over.
