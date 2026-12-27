@@ -18,7 +18,7 @@ function actions(id){
       return add(`Take the job: ${TITLE[k]}`,`Help wanted · expected ${EXPECT[k]} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()})}
     const needs={...(isDangerous(k)?{unhurt:true}:{}),shift:k,...JOB_NEEDS[k]};
     add(label,`${sub} · ${paysText(k)}`,needs,()=>{arrive();mg()});
-    if(canAuto(k))add('Auto shift',`You know this work by heart · pays ${fmt(shiftPay(WAGE[k](1)))}`,needs,()=>{arrive();payout(k,1)});
+    if(canMindless(k)){const q=TUNING.jobs.mindlessScore;add('Mindless shift',`You could do this in your sleep · pays ${fmt(shiftPay(WAGE[k](q)))}`,needs,()=>{arrive();payout(k,q)})}
     add(`Quit: ${TITLE[k]}`,'Think it over. A boss remembers.',{open:id},()=>choose(`Quit as ${lc(TITLE[k])}?`,`“Walk out and don’t expect to walk back in.”${lastPay(k)}`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
   };
   if(id==='home'){

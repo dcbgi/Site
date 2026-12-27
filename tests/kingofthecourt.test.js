@@ -45,7 +45,7 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
   }
 });
 
-test("a job's wage is written once, and only a full score counts toward Auto shift", () => {
+test("a job's wage is written once, and only a full score counts toward a mindless shift", () => {
   const src = fs.readFileSync(path.join(JS, "systems", "jobs.js"), "utf8"), jobs = Object.keys(calendar(0).SHIFTS).sort();
   const WAGE = new Function("sk", `${src.match(/const WAGE=.*/)[0]} return WAGE;`)(() => 0);
   expect(Object.keys(WAGE).sort()).toEqual(jobs);

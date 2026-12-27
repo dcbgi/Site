@@ -41,8 +41,9 @@ function payout(job,q){
   if(q>=1)(S.perfect=S.perfect||{})[job]=(S.perfect[job]||0)+1;
   maybeEncounter('work',job,g=>shiftOver(job,q,shiftPay(WAGE[job](q)),shiftGains(job,q),g.extraShift||0));
 }
-/* Enough perfect shifts at a job (full pay) and you can work it without playing it, for the same pay. */
-const canAuto=job=>((S.perfect||{})[job]||0)>=TUNING.jobs.autoAfter;
+/* Enough perfect shifts at a job (full pay) and you can work it without playing it. A mindless
+   shift counts as a score of mindlessScore, for pay and for skills. */
+const canMindless=job=>((S.perfect||{})[job]||0)>=TUNING.jobs.mindlessAfter;
 /* extra: the share of another man's shift you worked as well. It takes the next part of the day. */
 function shiftOver(job,q,pay,gains,extra){
   const more=shiftPay(extra*(PAY[job][0]+PAY[job][1])/2);pay=cents(pay+more);
