@@ -3,12 +3,23 @@
    Everything about the pace is in his row on the ladder:
      ships  how many of each size, small to large          gap     seconds between them, first to last
      cross  seconds a ship takes to drift past             unload  seconds in the slip, small to large
-     fumble seconds the slips ignore you after a wrong tap  lost   this many ships gone and it's the lowest pay */
+     fumble seconds the slips ignore you after a tap on one too small  lost   this many ships gone and it's the lowest pay
+     react  how quick you have to be, in seconds, for a perfect day */
 const berthScore=(G,gone)=>Math.max(0,1-(gone/G.lost)**2);   // losing one costs little, and it gets worse faster
-/* The ships in a random order, but never two large ones in a row: there's only one slip for them. */
-function shipLine(ships){
-  const mixed=()=>ships.flatMap((n,size)=>Array(n).fill(size)).map(s=>[rnd(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  let line=mixed();while(line.some((s,i)=>s===2&&line[i+1]===2))line=mixed();return line;
+const shipGap=(G,k,N)=>G.gap[0]+(G.gap[1]-G.gap[0])*k/(N-1);   // seconds from ship k to the next
+/* Can this line-up be cleared by plain good play? That is: each ship, G.react seconds after you could act on it,
+   goes in the smallest slip that's empty and fits, or the first to empty. No seeing ahead. */
+function clearable(line,G){
+  const free=[0,0,0];let came=0,prev=-G.react;
+  return line.every((size,k)=>{
+    const ready=Math.max(came,prev)+G.react;let best=null;
+    for(let i=size;i<3;i++){const at=free[i]>ready-G.react?free[i]+G.react:ready;if(!best||at<best.at)best={i,at}}
+    const ok=best.at<=came+G.cross;free[best.i]=best.at+G.unload[size];prev=best.at;came+=shipGap(G,k,line.length);return ok});
+}
+/* The day's ships in a random order, dealt again until the line-up can be cleared: a perfect day is always possible. */
+function shipLine(G){
+  const deal=()=>G.ships.flatMap((n,size)=>Array(n).fill(size)).map(s=>[rnd(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  let line=deal();while(!clearable(line,G))line=deal();return line;
 }
 const SLIPS=['Small','Medium','Large'];
 /* One hull and as many masts as its size, so you can tell them apart at a glance. */
@@ -18,7 +29,7 @@ function shipPic(size){
 }
 
 function mgBerths(){
-  const G=step('dock').game,N=G.ships.reduce((a,b)=>a+b),line=shipLine(G.ships);
+  const G=step('dock').game,N=G.ships.reduce((a,b)=>a+b),line=shipLine(G);
   mgShell('Bring in the ships','They’re coming down the river. Tap a slip to bring in the ship in front. It has to be empty, and big enough. Don’t let any drift past.',()=>{
     openOv(`<h2>Bring in the ships</h2><div class="mg river" id="rv"></div><div class="slips">${SLIPS.map((s,i)=>`<button id="slip${i}" aria-label="${s} slip"><i></i></button>`).join('')}</div>`);
     const page=$('#rv'),slips=SLIPS.map((_,i)=>({el:$('#slip'+i),left:0})),cross=G.cross+sk('cha')*.06;
@@ -26,14 +37,14 @@ function mgBerths(){
     const front=()=>{river.forEach((s,i)=>s.el.classList.toggle('front',i===0))};
     const wrong=sl=>{fumble=G.fumble;sl.el.classList.add('no');setTimeout(()=>sl.el.classList.remove('no'),220)};
     const bring=i=>{const sl=slips[i],s=river[0];if(fumble>0||!s)return;
-      if(sl.left>0||s.size>i)return wrong(sl);
+      if(s.size>i)return wrong(sl);if(sl.left>0)return;   // tapping early costs nothing
       river.shift();sl.left=sl.all=G.unload[s.size];sl.ship=s;s.el.className='ship in s'+s.size;s.el.style.left='';sl.el.append(s.el);sl.el.classList.add('full');front()};
     quickKeys(Object.fromEntries(slips.map((_,i)=>['#slip'+i,()=>bring(i)])));
     const finish=()=>{const q=berthScore(G,gone);dayTally([[!gone,gone?`${Count(gone)} ${gone===1?'ship':'ships'} found no berth, and went on to another dock.`:'Every ship found a berth.']],()=>payout('dock',q))};
     const loop=t=>{
       if($('#rv')!==page)return;
       const dt=Math.min(.05,(t-last)/1000);last=t;fumble-=dt;wait-=dt;
-      if(made<N&&wait<=0){const size=line[made],el=document.createElement('div');el.className='ship s'+size;el.innerHTML=shipPic(size);page.append(el);river.push({size,el,at:0});wait=G.gap[0]+(G.gap[1]-G.gap[0])*made/(N-1);made++;front()}
+      if(made<N&&wait<=0){const size=line[made],el=document.createElement('div');el.className='ship s'+size;el.innerHTML=shipPic(size);page.append(el);river.push({size,el,at:0});wait=shipGap(G,made,N);made++;front()}
       for(const s of river){s.at+=dt/cross;s.el.style.left=(s.at*130-30)+'%'}
       if(river.length&&river[0].at>=1){const s=river.shift();s.el.remove();gone++;done++;page.classList.add('lost');setTimeout(()=>page.classList.remove('lost'),260);front()}
       for(const sl of slips)if(sl.left>0){sl.left-=dt;sl.el.querySelector('i').style.width=Math.max(0,sl.left/sl.all*100)+'%';if(sl.left<=0){sl.ship.el.remove();sl.el.classList.remove('full');done++}}

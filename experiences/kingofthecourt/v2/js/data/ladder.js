@@ -12,7 +12,7 @@ const LADDER={
  dock:[
   {title:'Dock laborer',pay:[.8,1.6],game:{boards:6,bumps:16}},
   {title:'Gang boss',misses:2,danger:.5,pay:[1.33,2.67],after:12,skill:['mig',4],game:{crew:[3,5],wait:[2.6,1.4]}},
-  {title:'Dock superintendent',danger:.2,misses:3,pay:[2.33,4.67],after:24,skill:['cha',5],game:{ships:[5,4,3],gap:[1.8,1],cross:2.8,unload:[3,3.5,4],fumble:.8,lost:4}}],
+  {title:'Dock superintendent',danger:.2,misses:3,pay:[2.33,4.67],after:24,skill:['cha',5],game:{ships:[5,4,3],gap:[1.8,1],cross:2.8,unload:[3,3.5,4],fumble:.8,lost:4,react:.7}}],
  smithy:[
   {title:'Blacksmith’s striker',pay:[1.1,2.4],game:{strikes:8,speed:1}},
   {title:'Blacksmith',misses:2,danger:.5,pay:[1.53,3.33],after:12,skill:['mig',5],game:{strikes:6,speed:1.7}},

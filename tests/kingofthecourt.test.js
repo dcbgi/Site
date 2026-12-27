@@ -85,15 +85,16 @@ test("a gang boss's crew is judged as a whole: the men even each other out, and 
 
 test("the superintendent's ships can always be brought in, and losing one costs little", () => {
   const src = fs.readFileSync(path.join(JS, "minigames", "berths.js"), "utf8"), G = ladder().dock[2].game;
-  const { berthScore, shipLine } = new Function("rnd", `${src.slice(src.indexOf("const berthScore"), src.indexOf("/* One hull"))} return { berthScore, shipLine };`)(Math.random);
+  const { berthScore, shipLine, clearable } = new Function("rnd", `${src.slice(src.indexOf("const berthScore"), src.indexOf("/* One hull"))} return { berthScore, shipLine, clearable };`)(Math.random);
   const pay = [0, 1, 2, 3, G.lost, 12].map((n) => berthScore(G, n));
   expect([pay[0], pay[4], pay[5]]).toEqual([1, 0, 0]);
   expect(pay[1]).toBeGreaterThan(0.85);
   expect(pay[1] - pay[2]).toBeGreaterThan(pay[0] - pay[1]);
+  expect(clearable([2, 2, 2, 2, 1, 1, 0, 0], G)).toBe(false);
   for (let k = 0; k < 200; k++) {
-    const line = shipLine(G.ships);
+    const line = shipLine(G);
     expect(G.ships.map((_, size) => line.filter((s) => s === size).length)).toEqual(G.ships);
-    expect(line.some((s, i) => s === 2 && line[i + 1] === 2)).toBe(false);
+    expect(clearable(line, G)).toBe(true);
   }
 });
 
