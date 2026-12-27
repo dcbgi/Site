@@ -11,7 +11,7 @@
 const LADDER={
  dock:[
   {title:'Dock laborer',pay:[.8,1.6],game:{boards:6,bumps:16}},
-  {title:'Gang boss',misses:2,danger:.5,pay:[1.33,2.67],after:12,skill:['mig',4],game:{crew:[3,5],each:1.3}},
+  {title:'Gang boss',misses:2,danger:.5,pay:[1.33,2.67],after:12,skill:['mig',4],game:{crew:[3,5],wait:[2.6,1.4]}},
   {title:'Dock superintendent',danger:.2,misses:3,pay:[2.33,4.67],after:24,skill:['cha',5],game:{crates:4,zone:.55,speed:1.6}}],
  smithy:[
   {title:'Blacksmith’s striker',pay:[1.1,2.4],game:{strikes:8,speed:1}},

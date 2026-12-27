@@ -1,10 +1,10 @@
-/* Gang boss: pick the day's crew at the gate. The work wants so many men, strong or quick enough. Each man is a
-   face and two bars: swipe right to hire him, left to send him home, against a clock that's a little short.
-   Nothing stops you hiring too many or too few. The tally at the end shows every mistake. */
+/* Gang boss: pick the day's crew at the gate. You're told the work and how many men; who suits it is for you to
+   see. Each man is a face and three bars, and comes by once: swipe right to hire him, left to send him home.
+   Wait too long and he walks off. Hire the wrong man and he botches the work; be too picky and you're short. */
 
 /* What each mistake costs, as a share of a full score: each is out of the number of men you needed. */
-const CREW_COST={wrong:1.5,extra:1,short:1};
-const crewScore=(need,hired,wrong)=>Math.max(0,1-(wrong*CREW_COST.wrong+Math.max(0,hired-need)*CREW_COST.extra+Math.max(0,need-hired)*CREW_COST.short)/need);
+const CREW_COST={wrong:1.5,short:1};
+const crewScore=(need,hired,wrong)=>Math.max(0,1-(wrong*CREW_COST.wrong+(need-hired)*CREW_COST.short)/need);
 
 /* A face made up at random. Stronger men are broader. */
 function dockFace(strength){
@@ -24,43 +24,39 @@ function dockFace(strength){
 }
 
 function mgHiring(){
-  const G=step('dock').game,M=DOCK_MEN,roll=(lo,hi)=>lo+Math.floor(rnd()*(hi-lo+1)),mix=a=>a.map(x=>[rnd(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-  const want=rnd()<.5?'strength':'speed',other=want==='speed'?'strength':'speed',need=roll(...G.crew),bar=roll(3,4),W=M.stats[want];
-  const man=right=>({right,[want]:right?roll(bar,5):roll(1,bar-1),[other]:roll(1,5)});
-  /* two more good men than you need, and a few more than that who won't do */
-  const names=mix(M.names),men=mix([...Array(need+2).fill(true),...Array(need+3).fill(false)]).map((r,i)=>({...man(r),name:names[i]}));
-  const pips=(t,n)=>`<div class="stat${t===want?' key':''}"><span>${M.stats[t].name}</span><i>${[1,2,3,4,5].map(k=>`<b class="${k<=n?'on':''}"></b>`).join('')}</i></div>`;
-  mgShell('Hiring at the gate',`${W.say} Hire <b>${Count(need).toLowerCase()} men</b> with <b>${W.name} ${bar} or better</b>. Swipe right to hire, left to send home. Tap Start work when you have your crew.`,()=>{
-    const all=men.length*G.each+sk('cha')*.2,crew=[];let i=0,left=all,over=false,last=performance.now();
-    openOv(`<h2>${W.name} ${bar} or better</h2><p id="ct"></p><div class="timer"><b id="tm"></b></div><div class="mg gate" id="gt"></div><p class="ends"><span>← Send home</span><span>Hire →</span></p><div class="row"><button class="pri" id="sw">Start work</button></div>`);
-    const page=$('#gt');
-    const finish=late=>{if(over)return;over=true;
-      const wrong=crew.filter(m=>!m.right),off=crew.length-need,q=crewScore(need,crew.length,wrong.length),some=n=>`${COUNT[n]||n} ${n===1?'man':'men'}`;
+  const G=step('dock').game,M=DOCK_MEN,ALL=Object.keys(M.stats),roll=(lo,hi)=>lo+Math.floor(rnd()*(hi-lo+1)),any=a=>a[Math.floor(rnd()*a.length)],mix=a=>a.map(x=>[rnd(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  const J=M.jobs[any(Object.keys(M.jobs))],need=roll(...G.crew);
+  /* good at what the work takes, or plainly bad at one part of it and often good at the rest: never in between */
+  const man=suits=>{const lacks=suits?null:any(J.takes),m={lacks};ALL.forEach(t=>m[t]=t===lacks?roll(1,2):J.takes.includes(t)?roll(4,5):suits?roll(1,5):roll(3,5));return m};
+  const names=mix(M.names),men=mix([...Array(need+1).fill(true),...Array(need+3).fill(false)]).map((ok,i)=>({...man(ok),name:names[i]}));
+  mgShell('Hiring at the gate',`${J.say} You need <b>${Count(need).toLowerCase()} men</b>. Swipe right to hire a man, left to send him home. Each comes by once, and he won’t wait long.`,()=>{
+    const crew=[];let i=0,over=false,left=0,all=1,last=performance.now();
+    openOv(`<h2>${J.title}</h2><p id="ct"></p><div class="timer"><b id="tm"></b></div><div class="mg gate" id="gt"></div><p class="ends"><span>← Send home</span><span>Hire →</span></p>`);
+    const page=$('#gt');let gone=()=>{};
+    const finish=()=>{over=true;
+      const wrong=crew.filter(m=>m.lacks).length,short=need-crew.length,q=crewScore(need,crew.length,wrong);
       const row=(ok,t)=>`<li class="${ok?'ok':'bad'}">${ok?'✓':'✕'} ${t}</li>`;
-      openOv(`<h2>The day’s crew</h2>${late?'<p>The clock ran out.</p>':''}<ul class="tally">${
-        row(!off,`Hired ${crew.length}, needed ${need}${off>0?`: ${some(off)} too many`:off<0?`: ${some(-off)} short`:''}`)}${
-        crew.length?row(!wrong.length,wrong.length?`${Count(wrong.length)} not ${W.enough}`:`All ${W.enough}`):''}${
-        wrong.map(m=>`<li class="who"><b>${m.name}</b> ${W.name} ${m[want]}, needed ${bar}</li>`).join('')}</ul>
-        <p>${q>=1?'Full pay':'Pay'}: <b>${fmt(wage('dock',q))}</b>${q>=1?'':` of ${fmt(wage('dock',1))}`}</p><div class="row"><button class="pri" id="cont2">Continue</button></div>`);
+      openOv(`<h2>The day’s work</h2><ul class="tally">${crew.map(m=>row(!m.lacks,`<b>${m.name}</b> ${m.lacks?J.botched[m.lacks]:J.did}`)).join('')}${short?row(false,`You were ${Count(short).toLowerCase()} ${short===1?'man':'men'} short, and the work ran late.`):''}</ul><div class="row"><button class="pri" id="cont2">Continue</button></div>`);
       $('#cont2').onclick=()=>payout('dock',q)};
-    $('#sw').onclick=()=>finish(false);
     const show=()=>{
-      $('#ct').textContent=`Need ${need} · Hired ${crew.length}`;
-      if(i>=men.length)return finish(false);
+      $('#ct').textContent=`${crew.length} of ${need} men`;
+      if(crew.length>=need||i>=men.length)return finish();
       const m=men[i],c=document.createElement('div');let from=null,dx=0;
-      c.className='man-card';c.tabIndex=0;c.setAttribute('role','group');c.setAttribute('aria-label',`${m.name}. Strength ${m.strength}, speed ${m.speed}. Right arrow to hire, left arrow to send home.`);
-      c.innerHTML=`${dockFace(m.strength)}<div><h3>${m.name}</h3>${pips('strength',m.strength)}${pips('speed',m.speed)}</div>`;
+      all=left=G.wait[0]+(G.wait[1]-G.wait[0])*i/(men.length-1)+sk('cha')*.04;
+      c.className='man-card';c.tabIndex=0;c.setAttribute('role','group');c.setAttribute('aria-label',`${m.name}. ${ALL.map(t=>`${M.stats[t]} ${m[t]}`).join(', ')}. Right arrow to hire, left arrow to send home.`);
+      c.innerHTML=`${dockFace(m.strength)}<div><h3>${m.name}</h3>${ALL.map(t=>`<div class="stat"><span>${M.stats[t]}</span><i>${[1,2,3,4,5].map(k=>`<b class="${k<=m[t]?'on':''}"></b>`).join('')}</i></div>`).join('')}</div>`;
       const drag=x=>{dx=x;c.style.transform=`translateX(${x}px) rotate(${x/18}deg)`;c.classList.toggle('yes',x>20);c.classList.toggle('no',x<-20)};
-      const choose=yes=>{if(over||men[i]!==m)return;i++;if(yes)crew.push(m);
-        c.classList.add('off');drag(yes?460:-460);setTimeout(()=>c.remove(),180);show()};
+      const next=()=>{i++;c.classList.add('off');setTimeout(()=>c.remove(),180);show()};
+      const choose=yes=>{if(over||men[i]!==m)return;if(yes)crew.push(m);next();drag(yes?460:-460)};
+      gone=()=>{next();c.style.transform='translateY(-120%)'};
       c.onpointerdown=e=>{e.preventDefault();from=e.clientX;try{c.setPointerCapture(e.pointerId)}catch(_){}};
-      c.onpointermove=e=>{if(from!==null)drag(e.clientX-from)};
-      c.onpointerup=()=>{if(from===null)return;from=null;Math.abs(dx)>45?choose(dx>0):drag(0)};
-      c.onpointercancel=()=>{from=null;drag(0)};
+      c.onpointermove=e=>{if(from!==null&&men[i]===m)drag(e.clientX-from)};
+      c.onpointerup=()=>{if(from===null)return;from=null;if(men[i]===m)Math.abs(dx)>45?choose(dx>0):drag(0)};
+      c.onpointercancel=()=>{from=null;if(men[i]===m)drag(0)};
       c.onkeydown=e=>{if(e.key==='ArrowRight')choose(true);if(e.key==='ArrowLeft')choose(false)};
       page.prepend(c);c.focus({preventScroll:true});
     };
-    const tick=t=>{if(over||$('#gt')!==page)return;left-=Math.min(.25,(t-last)/1000);last=t;$('#tm').style.width=Math.max(0,left/all*100)+'%';if(left<=0)return finish(true);requestAnimationFrame(tick)};
+    const tick=t=>{if(over||$('#gt')!==page)return;left-=Math.min(.25,(t-last)/1000);last=t;if(left<=0)gone();if(over)return;$('#tm').style.width=Math.max(0,left/all*100)+'%';requestAnimationFrame(tick)};
     show();requestAnimationFrame(tick);
   });
 }

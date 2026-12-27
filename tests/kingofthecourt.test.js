@@ -59,16 +59,21 @@ test("every promotion pays more, asks more of you, and gives you a new game or a
   }
 });
 
-test("a gang boss gets full pay only for the right number of the right men", () => {
+test("a gang boss gets full pay only for a full crew of the right men", () => {
   const src = fs.readFileSync(path.join(JS, "minigames", "hiring.js"), "utf8");
   const score = new Function(`${src.match(/const CREW_COST=.*/)[0]}\n${src.match(/const crewScore=.*/)[0]} return crewScore;`)();
   const M = new Function(`${fs.readFileSync(path.join(JS, "data", "dock-men.js"), "utf8")}; return DOCK_MEN;`)();
   const [least, most] = ladder().dock[1].game.crew;
   for (let n = least; n <= most; n++) {
     expect([score(n, n, 0), score(n, 0, 0)]).toEqual([1, 0]);
-    for (const bad of [score(n, n + 1, 0), score(n, n - 1, 0), score(n, n, 1)]) expect(bad).toBeLessThan(1);
+    expect(score(n, n - 1, 0)).toBeLessThan(1);
+    expect(score(n, n, 1)).toBeLessThan(score(n, n - 1, 0));
   }
-  expect(M.names.length).toBeGreaterThanOrEqual(2 * most + 5);
+  expect(M.names.length).toBeGreaterThanOrEqual(2 * most + 4);
+  for (const J of Object.values(M.jobs)) {
+    expect(Object.keys(J.botched)).toEqual(J.takes);
+    J.takes.forEach((t) => expect(M.stats[t]).toBeTruthy());
+  }
 });
 
 test("the boss offers a step up for good work, the skill and no missed shift, and leaving starts you over", () => {
