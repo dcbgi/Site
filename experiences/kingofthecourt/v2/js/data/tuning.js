@@ -71,7 +71,7 @@ const TUNING={
   pickpocket:{holds:10, chance:.05, share:.3},   // (existing) once a day, on your way somewhere with this much cash
   races:{tipReal:.5},                  // (draft) chance that a tip you overhear is real
   luck:{faroVoid:24, racesWin:26, tradeHalve:24},   // (draft) d20 + Nerve + Odds die
-  gambling:{nerveGain:.15, habitPerGame:.05},   // (existing) per night at the tables
+  gambling:{nerveGain:.15, habitPerGame:.05, breakAfter:3},   // (existing) per night at the tables; (designer) breakAfter: times in a row you walk past to end the habit
   prestige:{
     respectWeight:.5, earningsWeight:.5,   // (draft) Prestige = r×Respect + e×middle earnings
     outOfFavor:-1                          // (draft)

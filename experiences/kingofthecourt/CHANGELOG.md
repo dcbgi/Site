@@ -4,6 +4,10 @@ Newest first.
 
 ## Not merged yet
 
+- Gambling habit: you're told when you pick it up, and when you meant to walk past but went in. Walking past three times in a row breaks it; gambling in between starts the count over.
+
+## King of the Court: red poker cards, dark only (merged through `release`)
+
 - Draw poker: hearts and diamonds are red cards.
 - The game is dark only: the light theme is gone, and so is every white.
 

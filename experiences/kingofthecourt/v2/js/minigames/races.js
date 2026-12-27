@@ -10,7 +10,7 @@ function mgRaces(){
     $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;draw(log)});$('#b1').onclick=()=>{bet=.25;draw(log)};$('#b2').onclick=()=>{bet=1;draw(log)};
     $('#run').onclick=()=>{const T=tip(),on=T?H.findIndex(([n])=>n===T.horse):-1;if(T)T.run=1;
       const wts=H.map(([,o],i)=>i===on?(T.real?1:0):T&&T.real?0:1/(o+1)*.9+.02),tot=wts.reduce((a,b)=>a+b),r=Math.random()*tot;let acc=0,win=0;for(let i=0;i<H.length;i++){acc+=wts[i];if(r<acc){win=i;break}}
-      S.gamN++;if(win!==pick&&!(T&&(T.real||pick===on))&&luck(TUNING.luck.racesWin))win=pick;if(win===pick){const g=bet*H[pick][1];S.money+=g;draw(`<b>${H[win][0]} wins! You collect ${fmt(g)}.</b>`)}else{spend(bet);draw(`${H[win][0]} wins. You lose ${fmt(bet)}.`)}};
-    $('#quit').onclick=()=>{gain('ner',TUNING.gambling.nerveGain);if(!S.hook.gam&&rnd()<TUNING.gambling.habitPerGame*S.gamN)S.hook.gam=true;advance(1);closeOv()}};
+      madeBet();if(win!==pick&&!(T&&(T.real||pick===on))&&luck(TUNING.luck.racesWin))win=pick;if(win===pick){const g=bet*H[pick][1];S.money+=g;draw(`<b>${H[win][0]} wins! You collect ${fmt(g)}.</b>`)}else{spend(bet);draw(`${H[win][0]} wins. You lose ${fmt(bet)}.`)}};
+    $('#quit').onclick=()=>{advance(1);nightOver(closeOv)}};
   draw();
 }

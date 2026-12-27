@@ -54,6 +54,19 @@ test("a job's wage is written once, and only a full score counts toward a mindle
   expect(src).toMatch("if(q>=1)(S.perfect");
 });
 
+test("the gambling habit is kept in one place, and three walks past in a row break it", () => {
+  const elsewhere = files(JS).filter((f) => !f.endsWith("gambling.js") && /S\.gamN\+\+|S\.hook\.gam\s*=[^=]/.test(code(f)));
+  expect(elsewhere).toEqual([]);
+  const src = fs.readFileSync(path.join(JS, "minigames", "gambling.js"), "utf8");
+  const S = { hook: { gam: true }, gamN: 12, money: 9 }; let pass, screen;
+  const call = new Function("S", "choose", "skillCheck", "follow", "reveal", "gain", "spend", "TUNING", "closeOv", `${src}; return tablesCall;`)(
+    S, (h, t, o) => { screen = [h, o]; }, () => ({ pass }), (c, r) => (c.pass ? r.pass() : r.fail()), (el, ok, x, next) => next(),
+    () => {}, () => {}, { gambling: { breakAfter: 3 } }, () => {});
+  const evening = (ok) => { pass = ok; call(); screen[1][0].f(); return [screen[0], S.hook.gam]; };
+  expect([true, true, false, true, true].map((ok) => evening(ok)[1])).toEqual([true, true, true, true, true]);
+  expect(evening(true)).toEqual(["You’ve broken the habit", false]);
+});
+
 test("shifts fall on the right days", () => {
   const C = calendar(0);
   const days = (k, from = 0) => [0, 1, 2, 3, 4, 5, 6].filter((i) => C.expected(k, from + i));
