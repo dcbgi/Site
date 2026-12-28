@@ -2,18 +2,20 @@
 /* The title shows the saved life's year, or the year a new life will start in. */
 let nextStart=null;
 function title(){
-  const sv=load(),u=unlocks();
+  const sv=load();
   nextStart=1885+Math.floor(Math.random()*6);
   const yr=sv&&!sv.over?dayOf(sv.day,sv.startYear).year:nextStart;
   if(!S){const d=sv&&!sv.over?sv.day:0;$('#hDate').textContent=`${dayOf(d).name} · ${dayOf(d).seasonName} ${yr}`}
   openOv(`<div class="title-page"><h1>King of the Court</h1><p class="title-subtitle">Chicago, ${yr}</p>
    <div class="ui-actions">${sv&&!sv.over?`<button class="ui-action ui-primary" id="cont">Continue<small style="color:var(--ink)">${dayOf(sv.day).seasonName} ${yr}, ${fmt(sv.money)}</small></button>`:''}
-   ${Object.values(CHARACTERS).map((c,i)=>`<button class="ui-action" id="n${i+1}" ${!c.unlock||u[c.unlock]?'':'disabled'}>New life: ${c.name}<small>${!c.unlock||u[c.unlock]?c.sub:c.locked}</small></button>`).join('')}</div>
+   <button class="ui-action" id="new">New life</button></div>
    <p class="ui-muted">Tap places on the map to work, shop and court. Greyed-out places have nothing open right now. Rent is due every Sunday: pay it at home. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p><p><a href="../../../index.html" style="color:var(--mut)">← Back to Home</a></p></div>`);
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);logEvent('Loaded','the saved game');closeOv();resumeAnswer()};
-  Object.keys(CHARACTERS).forEach((k,i)=>{$('#n'+(i+1)).onclick=()=>begin(k)});
+  $('#new').onclick=begin;
 }
-function begin(bg){S=newState(bg);S.startYear=nextStart;save();closeOv();toast(bg==='clerk'?`Spring ${S.startYear}. You have $25 saved and a room in a West Side boarding house.`:`Spring ${S.startYear}. You arrive in Chicago with $3 and 3 days of food. Rent is ${fmt(rentAmt())}, due every Sunday.`)}
+function begin(){S=newState();S.startYear=nextStart;save();closeOv();
+  const how=NEW_LIFE.money.find(([n])=>n===S.money)[2];
+  choose(`Chicago, ${S.startYear}`,`You arrive with ${fmt(S.money)}. ${how[Math.floor(Math.random()*how.length)]}<br><br>You have 3 days of food and a room in a West Side boarding house. Rent is ${fmt(rentAmt())}, due every Sunday.`,[{t:'Continue',f:closeOv}])}
 
 function weekly(){
   if(!S||S.over||ovOpen)return;

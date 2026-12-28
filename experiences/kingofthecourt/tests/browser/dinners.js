@@ -9,7 +9,7 @@ module.exports = async (browser) => {
     const lives = Object.keys(LADDER).flatMap((job) => LADDER[job].map((_, rung) => ({ job, rung })))
       .flatMap((w) => Object.keys(HOMES).map((home) => ({ ...w, home })));
     const start = (id, l) => {
-      closeOv(); nextStart = 1888; begin("broke"); closeOv();
+      closeOv(); nextStart = 1888; begin(); closeOv();
       S.roster = [...ALLW]; S.money = 500; S.encAt = 1e9; S.home = l.home; S.hired = { [l.job]: 1 }; S.rung = { [l.job]: l.rung }; S.rep = l.rep ?? 5;
       Object.assign(S.women[id], { met: true, named: true, called: true, invited: true, dined: true, court: l.court ?? 10, charm: 10, funny: 10, dates: 9, fam: l.fam ?? 6, last: 0 });
     };

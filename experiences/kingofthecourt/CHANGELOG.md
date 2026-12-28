@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- One New life button, and every life is random: starting money from $3 to $50, the more the rarer, and +2 in any skill but Odds. The laborer and the clerk are gone, and nothing needs unlocking. A new life opens with how you came by the money.
+
 ## King of the Court: home menu, Turner Hall holidays, extra shifts (2026-12-28, live)
 
 - Home has its own menu. Where you live in a neighborhood or over the bakery, that place just has a Go home button. The Home button still goes straight in.

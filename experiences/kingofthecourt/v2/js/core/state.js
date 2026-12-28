@@ -1,8 +1,8 @@
 /* ---------- state ---------- */
 const W=()=>({met:false,fam:TUNING.favor.start,dates:0,last:-1,notes:[],gone:false,called:false});
-function newState(bg){
-  return {seed:(Math.random()*1e9)|0,day:0,blk:0,rc:0,money:CHARACTERS[bg].money,food:3,coal:0,bank:0,clothes:0,health:100,clean:100,board:false,rentDue:0,owed:{},checks:{},checkNo:{},word:{},left:{},seen:{},visited:{},hired:{},ban:{},open:{dock:4,telegraph:2},miss:{},worked:{},hiredOn:{},startAge:22,bg,
-    sk:newSkills(CHARACTERS[bg].trait),looks:newLooks(),
+function newState(){
+  return {seed:(Math.random()*1e9)|0,day:0,blk:0,rc:0,money:startMoney(),food:3,coal:0,bank:0,clothes:0,health:100,clean:100,board:false,rentDue:0,owed:{},checks:{},checkNo:{},word:{},left:{},seen:{},visited:{},hired:{},ban:{},open:{dock:4,telegraph:2},miss:{},worked:{},hiredOn:{},startAge:22,
+    sk:newSkills(),looks:newLooks(),
     rep:TUNING.reputation.start,inj:0,laudN:0,gamN:0,hook:{laud:false,gam:false},missedRent:0,inv:{},dates:[],jobs:{},
     women:Object.fromEntries(ALLW.map(k=>[k,W()])),roster:[...ALLW].sort(()=>Math.random()-.5).slice(0,3+Math.floor(Math.random()*5)),flags:{},dinners:true,over:false};
 }
@@ -23,8 +23,6 @@ function autosave(){if(S&&!S.over)save()}
 window.addEventListener('pagehide',()=>{if(!ovOpen)autosave()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!ovOpen)autosave()});
 function load(){try{return JSON.parse(localStorage.getItem(SAVEKEY))}catch(e){return null}}
-function unlocks(){try{return JSON.parse(localStorage.getItem('chi1885v2u'))||{}}catch(e){return {}}}
-function setUnlock(k){try{const u=unlocks();u[k]=1;localStorage.setItem('chi1885v2u',JSON.stringify(u))}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>({S}));
 
 function toast(t){logEvent('Note',t);const d=document.createElement('div');d.className='ui-toast';d.textContent=t;const T=$('#toasts');T.append(d);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>d.remove(),4200)}

@@ -27,7 +27,7 @@ module.exports = async (browser) => {
       if (/They asked for/.test(last) !== (wed && !noFamily(id))) bad.push(`${name}, last page: her family is wrong`);
       if (/Eloped/.test(last) !== /eloping/.test(name)) bad.push(`${name}, last page: married or eloped is wrong`);
     };
-    const life = () => { closeOv(); nextStart = 1888; begin("clerk"); closeOv(); S.roster = [...ALLW]; };
+    const life = () => { closeOv(); nextStart = 1888; begin(); closeOv(); S.roster = [...ALLW]; };
     for (const id of ALLW) for (const eloped of [false, true]) {
       life(); Object.assign(S.women[id], { met: true, named: true }); if (eloped) S.flags.eloped = id;
       vows(id); await walk(`${id}${eloped ? ", eloping" : ""}`);

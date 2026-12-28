@@ -7,7 +7,7 @@ const { open } = require("./lib");
 const GOALS = ["court", "dock", "smithy", "telegraph", "clerk", "bartend", "trade", "everything"], DAYS = 112;
 
 /* Runs inside the page. Presses only what a player could press. */
-const play=async({goal,days,skill,bg})=>{
+const play=async({goal,days,skill,money})=>{
  const bugs=[],ev=[],any=a=>a[Math.floor(Math.random()*a.length)];
  const bug=(k,t)=>{if(bugs.length<60&&!bugs.some(b=>b.k===k&&b.t===t))bugs.push({k,t:String(t).slice(0,400),day:S.day,blk:S.blk})};
  window.addEventListener('error',e=>bug('error',e.message+' '+(e.error&&e.error.stack||'').split('\n').slice(0,3).join(' ')));
@@ -53,7 +53,7 @@ const play=async({goal,days,skill,bg})=>{
  const washUp=async()=>{const c0=S.clean;openHome();const all=()=>[...document.querySelectorAll('#ovc .ui-action')];all().find(x=>/^Wash/.test(x.innerText))?.click();const w=all().filter(x=>!x.disabled),t=(S.money>1&&w.find(x=>/^Bath/.test(x.innerText)))||w.find(x=>/^Basin/.test(x.innerText));if(t)t.click();closeOv();await settle();return S.clean>c0};
  const doIt=async(p,l)=>{const r=await press(p,l);if(r)await settle();return r};
  const PL={dock:'docks',smithy:'smithy',telegraph:'telegraph',clerk:'store',bartend:'saloon'},main=PL[goal]?goal:null;
- nextStart=1885+Math.floor(Math.random()*6);begin(bg);const did=[],rungs={};let lastDay=-1,guard=0,home=myHome();
+ nextStart=1885+Math.floor(Math.random()*6);begin();closeOv();S.money=money;const did=[],rungs={};let lastDay=-1,guard=0,home=myHome();
  const shiftLabel=k=>{const a=actions(PL[k]).filter(a=>a.needs&&a.needs.shift===k&&a.check.pass);const m=a.find(x=>x.label==='Mindless shift');return (m&&skill<.7?m:a.find(x=>x.label!=='Mindless shift')||{label:'~none'}).label};
  const LAB=/shift|Work the|Tend bar|Load|Mindless/;
  while(!S.over&&S.day<days){
@@ -106,7 +106,7 @@ module.exports = async (browser) => {
   return Promise.all(GOALS.map(async (goal, n) => {
     const { page, errors, close } = await open(browser, seed * 100 + n);
     const late = new Promise((r) => setTimeout(() => r({ bugs: [{ k: "never finished", t: "still going after four minutes", day: "?" }], story: [] }), 240000).unref());
-    const life = page.evaluate(play, { goal, days: DAYS, skill: n % 2 && goal !== "telegraph" ? 0.55 : 0.75, bg: n % 3 ? "broke" : "clerk" })
+    const life = page.evaluate(play, { goal, days: DAYS, skill: n % 2 && goal !== "telegraph" ? 0.55 : 0.75, money: n % 3 ? 3 : 25 })
       .catch((e) => ({ bugs: [{ k: "crashed", t: e.message.slice(0, 500), day: "?" }], story: [] }));
     const r = await Promise.race([life, late]);
     await close();

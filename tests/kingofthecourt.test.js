@@ -290,6 +290,21 @@ test("an extra shift makes up for a missed one, before or after, but not once yo
   expect([S.miss.bartend, S.word.bartend]).toEqual([2, "fired"]);
 });
 
+test("a new life starts with random money, rarer the more it is, and a trait in any skill but Odds", () => {
+  const TUNING = new Function(`${read("data", "tuning.js")}; return TUNING;`)();
+  const G = new Function("TUNING", "S", `${read("data", "new-life.js")}\n${read("systems", "skills.js")}; return {NEW_LIFE,startMoney,newSkills,SK};`)(TUNING, {});
+  const M = G.NEW_LIFE.money;
+  expect(M.reduce((t, [, c]) => t + c, 0)).toBe(100);
+  for (let i = 1; i < M.length; i++) expect([M[i][0] > M[i - 1][0], M[i][1] < M[i - 1][1]]).toEqual([true, true]);
+  const got = {};
+  for (let i = 0; i < 100; i++) { const m = G.startMoney((i + 0.5) / 100); got[m] = (got[m] || 0) + 1; }
+  expect(got).toEqual(Object.fromEntries(M));
+  expect(M.filter(([, , how]) => !how.length || how.some((t) => !t)).length).toBe(0);
+  const raised = new Set(), K = TUNING.skills;
+  for (let i = 0; i < 3000; i++) { const s = G.newSkills(); for (const k in s) if (k !== "odd" && s[k] > K.startMax) raised.add(k); expect(s.odd <= K.oddsMax).toBe(true); }
+  expect([...raised].sort()).toEqual(Object.keys(G.SK).filter((k) => k !== "odd").sort());
+});
+
 test("each promotion forgives one more missed shift a season", () => {
   for (const [k, steps] of Object.entries(ladder())) expect([k, steps.map((s) => s.misses || 1)]).toEqual([k, [1, 2, 3].slice(0, steps.length)]);
   expect(fs.readFileSync(path.join(JS, "systems", "time.js"), "utf8")).toMatch("S.miss[k]>missesAllowed(k)?'fired'");

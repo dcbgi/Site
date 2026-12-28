@@ -13,7 +13,7 @@ module.exports = async (browser) => {
     const rich = () => { S.money = S.bank = 1e5; S.food = 5; S.health = 100; S.encAt = 1e9; };
     const toMonday = async () => { closeOv(); do { rich(); if (S.rentDue) payRent(); S.blk = 3; sleep(); await tick(); closeOv(); } while (wd() !== 0 && !S.over); S.blk = 0; rich(); };
     const take = (h) => press(HOMES[h].at, HOMES[h].name, HOMES[h].buy ? "Buy it" : "Rent it");
-    nextStart = 1885; begin("clerk"); closeOv(); rich();
+    nextStart = 1885; begin(); closeOv(); rich();
     // what you do at home leaves you on the home menu, except sleep, which closes it
     const stays = async () => {
       closeOv(); rich(); S.blk = 0; S.clean = 10; S.rentDue = 1; S.loan = { i: 0, due: S.day + 7, need: 9, done: 0 }; S.hook.gam = false; S.roster = [...ALLW];
