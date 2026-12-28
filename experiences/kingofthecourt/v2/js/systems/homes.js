@@ -78,10 +78,26 @@ function homeOffers(id,add){
   for(const h in HOMES)if(HOMES[h].at===id)
     add(h===myHome()?'My home':HOMES[h].name,h===myHome()?`The ${HOMES[h].n}`:askingPrice(h),{},()=>homeAd(h,id),false);
 }
+/* Every way to do something at home: [label, small print, what you need, what happens] */
+const waysToWash=()=>HOMES[myHome()].wash.map(k=>{const W=WASHING[k];
+  return [W.label,W.sub(),W.needs(),()=>{S.clean=Math.min(100,S.clean+W.clean);if(W.blocks)advance(W.blocks);toast(W.says);closeOv()}]});
+/* Meals or no meals, where a home offers both. It changes once Sunday's rent is paid. */
+function mealsChoice(){
+  const n=nextHome(),here=n.home===myHome(),now=here?n.board:S.board,wait=here&&now!==S.board?`${now?'Meals start':'Meals stop'} once Sunday’s rent is paid`:'from next week, once Sunday’s rent is paid';
+  return [now?'Ask for room only':'Ask for room and board',`${fmt(rentFor(myHome(),!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{not_buying:true},()=>{plan(myHome(),!now);toast(S.moving?'“From next week, then. Once I’ve had Sunday’s rent.”':'Things stay as they are.')}];
+}
+/* A menu inside a place's menu. What you do at home leaves you on the home menu. */
+function subMenu(top,ways,back){
+  const all=ways.map(w=>({w,check:circumstanceCheck(w[2])}));
+  openOv(`${top}<div class="ui-actions">${all.map(({w,check},i)=>`<button class="ui-action" data-i="${i}" ${check.pass?'':'disabled'}>${w[0]}<small>${check.pass?w[1]:check.why}</small></button>`).join('')}<button class="ui-action" id="cl">Back</button></div>`);
+  $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const {w}=all[+b.dataset.i];attempt(w[2],{pass:()=>{w[3]();closeOv();if(back===homeAt())stayHome()}})});
+  $('#cl').onclick=()=>openLoc(back);
+}
+const washMenu=()=>subMenu('<h2>Wash</h2>',waysToWash(),homeAt());
 /* The ways to take a home: [label, small print, what you need, what happens] */
 function waysToTake(h){
   const H=HOMES[h],wait='once Sunday’s rent is paid',here=homeRank(myHome()),needs={not_buying:true,...(homeRank(h)>here?{furnished:here}:{})};
-  if(h===myHome())return [];
+  if(h===myHome())return H.board?[mealsChoice()]:[];
   if(nextHome().home===h&&!(S.moving||{}).loan)return [['Change your mind about moving',`Stay where you are, in the ${HOMES[myHome()].n}`,{not_buying:true},()=>{plan(myHome(),S.board);toast('You’ll stay where you are.')}]];
   if(owns(h))return [['Move back in',`You move ${wait}`,needs,()=>{plan(h);toast(`You’ll move back ${wait}.`)}]];
   const rent=(label,board)=>[`${label}, ${fmt(rentFor(h,board))} a week`,`You move ${wait}`,needs,()=>{plan(h,board);toast(`It’s yours ${wait}.`)}];
@@ -91,9 +107,6 @@ function waysToTake(h){
     plan(h,false,newLoan(b));toast(`Signed. The keys are yours ${wait}.`)}]);
 }
 function homeAd(h,back){
-  const H=HOMES[h],has=[...H.ad,H.furniture?'Unfurnished':null,`Winter coal ${price(todays(COAL_WEEK*H.coal))} a week`].filter(Boolean),ways=waysToTake(h).map(w=>({w,check:circumstanceCheck(w[2])}));
-  openOv(`<h2>${H.name}</h2><p class="ui-muted">${h===myHome()?'You live here.':`${askingPrice(h)}.`}</p><ul class="ui-list">${has.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="ui-actions">${ways.map(({w,check},i)=>`<button class="ui-action" data-i="${i}" ${check.pass?'':'disabled'}>${w[0]}<small>${check.pass?w[1]:check.why}</small></button>`).join('')}<button class="ui-action" id="cl">Back</button></div>`);
-  $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const {w}=ways[+b.dataset.i];attempt(w[2],{pass:()=>{w[3]();closeOv()}})});
-  $('#cl').onclick=()=>openLoc(back);
+  const H=HOMES[h],has=[...H.ad,H.furniture?'Unfurnished':null,`Winter coal ${price(todays(COAL_WEEK*H.coal))} a week`].filter(Boolean);
+  subMenu(`<h2>${H.name}</h2><p class="ui-muted">${h===myHome()?'You live here.':`${askingPrice(h)}.`}</p><ul class="ui-list">${has.map(x=>`<li>${x}</li>`).join('')}</ul>`,waysToTake(h),back);
 }

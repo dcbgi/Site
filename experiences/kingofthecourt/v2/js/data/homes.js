@@ -59,7 +59,7 @@ const HOMES={
    bath; a home of your own has a tub.
      needs  its row in ITEMS   clean  what it adds, out of 100   blocks  parts of the day it takes */
 const WASHING={
- basin:    {label:'Wash up',sub:()=>'The basin · free · takes this part of the day',needs:()=>ITEMS.wash_at_basin,clean:30,blocks:1,says:'You scrub up at the basin.'},
+ basin:    {label:'Basin',sub:()=>'Free · takes this part of the day',needs:()=>ITEMS.wash_at_basin,clean:30,blocks:1,says:'You scrub up at the basin.'},
  paid_bath:{label:'Bath and laundry',sub:()=>`${priceOf('bath_and_laundry')} · no time taken`,needs:()=>ITEMS.bath_and_laundry,clean:100,blocks:0,says:'Bathed, shaved, and your clothes are fresh.'},
  tub:      {label:'Bath',sub:()=>'Your own tub · free · no time taken',needs:()=>ITEMS.own_tub,clean:100,blocks:0,says:'Bathed, shaved, and your clothes are fresh.'}
 };

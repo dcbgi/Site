@@ -5,6 +5,7 @@ Newest first.
 ## Not merged yet
 
 - Going to sleep closes the home menu. Everything else at home still leaves it open.
+- A shorter boarding house menu: the basin and the bath are under Wash, and room and board is under My home.
 - 29 of the women's lines say plainly what they used to hide behind an odd comparison. Same meaning, same points.
 
 ## King of the Court: your life at the end, room and board (2026-12-28, live)

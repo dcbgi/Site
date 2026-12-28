@@ -71,7 +71,7 @@ const play=async({goal,days,skill,bg})=>{
   if(!S.board&&S.food<=2&&S.money>=1.6&&rich()-1.6>=S.rentDue+(wd()===6?0:rentAmt())&&await doIt('store','Buy groceries'))continue;
   if(!S.board&&S.food<=1&&S.money>=.1&&await doIt('bakery',/^Buy (a loaf|bread)/))continue;
   if(season()>=2&&coalNights()<3&&S.money>1.5&&await doIt('coal','Buy coal'))continue;
-  if(S.clean<45){if(S.money>1&&await doIt(h,'Bath'))continue;if(await doIt(h,'Wash up'))continue}
+  if(S.clean<45){openLoc(h);[...document.querySelectorAll('#ovc .ui-action')].find(x=>/^Wash/.test(x.innerText))?.click();const c0=S.clean,w=[...document.querySelectorAll('#ovc .ui-action')].filter(x=>!x.disabled),t=(S.money>1&&w.find(x=>/^Bath/.test(x.innerText)))||w.find(x=>/^Basin/.test(x.innerText));if(t)t.click();closeOv();await settle();if(S.clean>c0)continue}
   const keep2=()=>S.rentDue+rentAmt()+2;
   /* homes */
   if(b<2&&S.money>4&&wd()<5&&!S.moving&&['smithy','everything','trade','telegraph','dock','clerk'].includes(goal)){

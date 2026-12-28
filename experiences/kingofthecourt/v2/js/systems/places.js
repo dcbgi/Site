@@ -27,11 +27,9 @@ function actions(id){
     const home=(label,sub,needs,run)=>add(label,sub,needs,()=>{run();stayHome()});
     if(S.rentDue>0)home(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
     add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
-    for(const k of HOMES[myHome()].wash){const W=WASHING[k];
-      home(W.label,W.sub(),W.needs(),()=>{S.clean=Math.min(100,S.clean+W.clean);if(W.blocks)advance(W.blocks);toast(W.says);closeOv()})}
+    const wash=waysToWash();
+    if(wash.length===1)home(...wash[0]);else add('Wash','The basin, or a bath and laundry',{},washMenu);
     if(S.hook.laud)add('Sweat it out','A couple of days in bed without laudanum · no work, no visits',ITEMS.sweat_it_out,sweatItOut);
-    if(myHome()==='boarding'){const n=nextHome(),here=n.home==='boarding',now=here?n.board:S.board,wait=here&&now!==S.board?`${now?'Meals start':'Meals stop'} once Sunday’s rent is paid`:'from next week, once Sunday’s rent is paid';
-     home(now?'Ask for room only':'Ask for room and board',`${fmt(rentFor('boarding',!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{not_buying:true},()=>{plan('boarding',!now);toast(S.moving?'“From next week, then. Once I’ve had Sunday’s rent.”':'Things stay as they are.');closeOv()})}
     if(b<3)home('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()});
     readAction(home)}
   if(b===3){if(id!==homeAt())notice('Closed for the night','It\'s late. Everything is shut. Go home and sleep.');return A}

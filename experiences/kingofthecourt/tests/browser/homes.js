@@ -17,12 +17,16 @@ module.exports = async (browser) => {
     // what you do at home leaves you on the home menu, except sleep, which closes it
     const stays = async () => {
       closeOv(); rich(); S.blk = 0; S.clean = 10; S.rentDue = 1; S.loan = { i: 0, due: S.day + 7, need: 9, done: 0 }; S.hook.gam = false; S.roster = [...ALLW];
-      for (const l of [owns(myHome()) ? "Make your payment" : "Pay the rent", myHome() === "boarding" ? "Wash up" : "Your own tub", "Read ", "Rest a while"]) {
-        openLoc(homeAt()); const b = acts().find((x) => x.innerText.startsWith(l) || x.innerText.includes(l));
+      const inRoom = myHome() === "boarding", box = document.querySelector("#ov");
+      openLoc(homeAt()); if (inRoom && acts().some((x) => /^(Basin|Bath|Ask for)/.test(x.innerText))) bad.push("boarding: washing and meals belong in their own menus");
+      for (const path of [[owns(myHome()) ? "Make your payment" : "Pay the rent"], ...(inRoom ? [["Wash", "Basin"], ["Wash", "Bath and laundry"], ["My home", "Ask for room and board"]] : [["Your own tub"]]), ["Read "], ["Rest a while"]]) {
+        const l = path.join(", "); S.blk = 0; S.clean = 10; openLoc(homeAt()); let b;
+        for (const step of path) { b = acts().find((x) => x.innerText.startsWith(step) || x.innerText.includes(step)); if (!b || b.disabled) break; b.click(); }
         if (!b || b.disabled) { bad.push(`${myHome()}: no "${l}"`); continue; }
-        b.click(); await tick();
+        await tick();
         if (!ovOpen || document.querySelector("#ovc h2").innerText !== LOC[homeAt()].n) bad.push(`${myHome()}: "${l}" left the home menu`);
       }
+      if (inRoom) { if (!S.moving || !S.moving.board) bad.push("boarding: asking for board did nothing"); plan("boarding", false); S.rentDue = 0; S.blk = 0; openLoc(homeAt()); if (box.scrollHeight > box.clientHeight + 1) bad.push(`boarding: the home menu scrolls with a book out (${box.scrollHeight - box.clientHeight}px)`); }
       openLoc(homeAt()); const bed = acts().find((x) => x.innerText.includes("Ends the day")), night = S.day;
       if (!bed || bed.disabled) bad.push(`${myHome()}: no way to go to bed`);
       else { bed.click(); await tick(); if (S.day !== night + 1) bad.push(`${myHome()}: sleep didn't end the day`); if (ovOpen && document.querySelector("#ovc h2").innerText === LOC[homeAt()].n) bad.push(`${myHome()}: the home menu was still up after sleep`); }
