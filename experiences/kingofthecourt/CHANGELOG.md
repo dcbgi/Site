@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: shorter home menu, plainer lines (2026-12-28, live)
 
 - Going to sleep closes the home menu. Everything else at home still leaves it open.
 - A shorter boarding house menu: the basin and the bath are under Wash, and room and board is under My home.
