@@ -115,7 +115,7 @@ VIEWS.clara={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.clara={
- h:["“You're agreeable to look at,” says Clara, in the voice she'd use for a rock. “I'd be a poor scientist if I stopped there.”","“I find you handsome,” Clara says. “It's a nuisance. It keeps getting in the way of finding out what you think.”"],
+ h:["“You're agreeable to look at,” says Clara. “But I'd be a poor scientist if I stopped there.”","“I find you handsome,” Clara says. “It's a nuisance. It keeps getting in the way of finding out what you think.”"],
  c:["“You talk to me sensibly,” says Clara. “I'm not certain yet that you'd go on doing it once you'd got what you came for.”","“I like the way you ask things,” she says. “I'm still waiting to see whether you mind the answers.”"],
  f:["“You're very funny,” says Clara. “I can't always tell when you've stopped. I'd like to be sure you take some things seriously.”","“I laugh a good deal around you,” Clara says, frowning. “It isn't evidence. I wish it were.”"],
  none:["“I haven't enough to go on,” says Clara. “A name and an opinion about the weather. You must see that.”"]
@@ -133,7 +133,7 @@ const CLARA_LIBRARY=[
    {line:'lib_give_it_up_soon',t:'“You’ll be glad to give this up one day.”',r:"The pen stops. “Shall I,” says Clara."}]},
  {txt:"“There's a geology they won't let me take out,” Clara whispers. “It's reference. I've been copying it. I'm up to the letter M.”",opts:[
    {line:'lib_read_it_out',t:'Read it out to her while she writes.',r:"You do four pages, very low, with your heads close together over the lamp. It's all about gravel."},
-   {line:'lib_why_copy',tags:['asks'],note:['copying','Copying out a geology by hand, because the library won’t lend it. She means to write her own.'],t:'“What will you do when you get to Z?”',r:"“Write a better one,” says Clara. Then she looks as if she wished she hadn't said it, and then as if she didn't."},
+   {line:'lib_why_copy',tags:['asks'],note:['copying','Copying out a geology by hand, because the library won’t lend it. She means to write her own.'],t:'“What will you do when you get to Z?”',r:"“Write a better one,” says Clara. She looks surprised that she said it out loud. She doesn't take it back."},
    {line:'lib_under_my_coat',t:'“I could get it out under my coat.”',chk:['ner',12],r:"She's tempted. You can see it. “It's nine pounds,” she says at last. “They'd notice.”"},
    {line:'lib_sounds_dull',t:'“Isn’t there anything livelier?”',r:"“Than the age of the earth?” says Clara."}]}
 ];

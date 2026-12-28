@@ -26,7 +26,7 @@ function vivGate(){return S.clothes>=2||S.flags.vivIntro}
 function vivMeet(){
   const w=S.women.vivienne;w.met=true;addNote(w,'where','Sits in the Ashford box at the opera on Wednesday and Saturday evenings.');
   runScene('vivienne',[
-   {learn:["ashford","Vivienne Ashford of Prairie Avenue. Very rich, very still, very sharp."],txt:S.flags.vivIntro?"At the intermission, you mention Eleanor Price's name at the Ashford box. A dark-haired young woman turns and looks at you the way a jeweler looks at paste.":"At the intermission, in your best suit, you manage to be in the corridor outside the Ashford box. A dark-haired young woman looks at you the way a jeweler looks at paste.",opts:[
+   {learn:["ashford","Vivienne Ashford of Prairie Avenue. Very rich, very still, very sharp."],txt:S.flags.vivIntro?"At the intermission, you mention Eleanor Price's name at the Ashford box. A dark-haired young woman turns and looks you over. She isn't impressed.":"At the intermission, in your best suit, you manage to be in the corridor outside the Ashford box. A dark-haired young woman looks you over. She isn't impressed.",opts:[
      {line:'a_pleasure_miss_ashford',t:'“A pleasure, Miss Ashford.”',r:"“Is it.”"},
      {line:'you_are_the_loveliest_thing',t:'“You are the loveliest thing in this building.”',chk:['cha',13],r:"“Is that the line you use in the cheap seats?” Flattery is not the way."},
      {line:'you_dont_seem_to_be',t:'“You don’t seem to be enjoying the opera.”',chk:['acu',12],r:"A long pause. “...No one has ever noticed that.”"},
@@ -89,7 +89,7 @@ HEARTS.vivienne={
 SENT_AWAY.vivienne={txt:"A maid leaves you on the step. It's Vivienne who comes, in evening gloves, and she looks at your collar, and then behind her at the lit hall. “They're all in there,” she says, very low. “They'd be so pleased, if you looked like this. They'd dine out on it for a month. I won't give it to them.”",
  sorry:"“I believe you,” she says. She touches your sleeve, just where it's worst, with one white finger. It leaves a mark on the glove. She doesn't rub it off.",work:"“Of course you did,” says Vivienne. “You're the only man I know who could have.” The door closes, all the same.",go:"When you look back, there's a curtain drawn aside on the second floor. It falls."};
 VIEWS.vivienne={
- park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Three people have bowed to Vivienne already. She's given each of them the same smile, like a coin.",
+ park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Three people have bowed to Vivienne already. She's given each of them exactly the same smile.",
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Everyone is looking at Vivienne. Her ice has melted. She hasn't been able to find a way to eat it.",
  lecture:"A packed public lecture on electricity, gaslight hissing overhead. In the dark, with no one looking, Vivienne leans forward. When the lamps come up she's sitting perfectly straight again.",
  dance:"Turner Hall on a Wednesday night: a loud band, a louder crowd, polkas until ten. A brewer has asked Vivienne to dance. Then another. She's holding your arm as if the floor were tilting.",
@@ -104,5 +104,5 @@ NOT_YET.vivienne={
  h:["“You are very decorative,” says Vivienne. “I'm surrounded by decorative things. I'm not certain what else you are.”","“I've no objection to your face,” she says. “It's that I can't tell what it wants.”"],
  c:["“You speak well,” says Vivienne. “Everyone who comes to our house speaks well. I listen for the place where it stops being true. I haven't found yours. I'm still listening.”","“I find I like what you say,” she says slowly. “I don't yet know why you say it to me.”"],
  f:["“You amuse me,” says Vivienne. From her that's a great deal. “I'd like to know if you can also be quiet.”","“I nearly laughed just then,” she says. “I don't know you well enough to do it in public.”"],
- none:["“I don't know what you are,” says Vivienne. It isn't unkind. She might be reading it off a label."]
+ none:["“I don't know you,” says Vivienne. It isn't unkind. It's only true."]
 };

@@ -81,7 +81,7 @@ function hannahDate(d){
    an outing she has no scenes of her own for (see own-moments.js). */
 HEARTS.hannah={
  looking:{learn:['lookingfor',"Wants a man who’ll hold the other end of whatever she’s building."],txt:"“In the books the cowboy rides away,” Hannah says. “Always. She stands by the fence, and he rides away.” She frowns. “I used to think that was the good part. Now I think, who is going to help her with the fence?”",opts:[
-  {line:'look_i_would_id_hold_the',t:"“I would. I’d hold the posts.”",r:"She looks at your hands. She turns one over, like something she's thinking of buying. “You would,” she says."},
+  {line:'look_i_would_id_hold_the',t:"“I would. I’d hold the posts.”",r:"She looks at your hands. She turns one over and nods. “You would,” she says."},
   {line:'look_whats_wrong_with_the_fence',t:"“What’s wrong with the fence?”",r:"“Everything is wrong with the fence,” says Hannah, and tells you, for ten minutes. It's the happiest you've seen her all day."},
   {line:'look_maybe_he_comes_back_in',t:"“Maybe he comes back in volume twelve.”",r:"She stops dead. “Do you think?” she says."},
   {line:'look_you_wouldnt_want_a_man',t:"“You wouldn’t want a man underfoot anyway.”",r:"“No?” says Hannah. “You know this about me?”"}]},
@@ -94,10 +94,10 @@ SENT_AWAY.hannah={txt:"The door opens. It's Hannah. She looks at your boots, and
  sorry:"“Ja,” says Hannah. “It is a small thing. Water. Then come.” She almost touches your face, sees her clean hand, and doesn't.",work:"“I know,” she says. “I can see it's honest. But it's honest on my floor.”",go:"“He goes!” you hear Hannah say, inside, surprised. Lars says one word. It's probably ‘skinny.’"};
 VIEWS.hannah={
  park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Hannah has stopped to look at a bench. “Who built this?” she says. “He should be ashamed.” She fixes it.",
- ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Hannah's chair is very small and gold. She's sitting on it as one might sit on an egg.",
+ ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Hannah's chair is very small and gold. She's sitting on it very carefully.",
  dawn:"The lakefront at dawn, empty and gray and enormous. Hannah has gone very quiet. “It looks like the sea,” she says. “If you don't taste it.”",
  lecture:"A packed public lecture on electricity, gaslight hissing overhead. Hannah listens with her brow furrowed. At the end she asks who puts up the poles. He doesn't know. She shakes her head at him.",
- dance:"Turner Hall on a Wednesday night: a loud band, a louder crowd, polkas until ten. Hannah doesn't know the steps. She goes through them like a gate. People have started to clap.",
+ dance:"Turner Hall on a Wednesday night: a loud band, a louder crowd, polkas until ten. Hannah doesn't know the steps. She stamps through them anyway. People have started to clap.",
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. Hannah finds you a rock. It takes both of you to lift. “This is a good one,” she says.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. A man comes on in a cowboy hat and twirls a rope. Hannah stands up. Everyone behind her shouts. She doesn't hear.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. Hannah's knees are against the rail. On the stage, someone has been stabbed and is singing about it. “She has a lot of breath,” Hannah whispers, “for somebody who is dead.”"
@@ -105,8 +105,8 @@ VIEWS.hannah={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.hannah={
- h:["“You are good to look at,” Hannah says. “So is a horse with a bad leg. I look at the leg.”","“Yes, the face is good,” says Hannah. “I have not seen you carry anything.”"],
- c:["“You talk nicely,” says Hannah. “In my village the one who talked nicely did not finish the roof.”","“I like how you say things to me,” she says. “Now I wait to see you do one.”"],
+ h:["“You are good to look at,” Hannah says. “That does not tell me if you work.”","“Yes, the face is good,” says Hannah. “I have not seen you carry anything.”"],
+ c:["“You talk nicely,” says Hannah. “I have known men who talked nicely and did not finish anything.”","“I like how you say things to me,” she says. “Now I wait to see you do one.”"],
  f:["“You are funny,” Hannah says, quite seriously. “I do not know what is under the funny. I will wait.”","“I laughed,” Hannah admits. “It is not the same as yes.”"],
  none:["“I do not know you,” says Hannah. “I know the man who sells coal better, and I do not like him.”"]
 };

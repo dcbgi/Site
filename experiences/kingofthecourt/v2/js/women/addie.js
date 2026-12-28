@@ -106,7 +106,7 @@ VIEWS.addie={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.addie={
- h:["“You're good-looking. I've noted it,” says Addie. “It goes in the column with the weather. Pleasant. Can't be relied on.”","“You'd look very well in our parlor,” Addie says. “I'm trying to work out what you'd do when somebody on the street had something to say about it.”"],
+ h:["“You're good-looking. I've noted it,” says Addie. “It doesn't tell me if I can rely on you.”","“You'd look very well in our parlor,” Addie says. “I'm trying to work out what you'd do when somebody on the street had something to say about it.”"],
  c:["“You say good things,” says Addie. “I've a whole book of things men say. I'd like to see one hold up.”","“I like the way you talk to me,” she says. “It's cost you nothing so far. That's all I'm waiting on.”"],
  f:["“You make me laugh and I resent it,” says Addie. “A man can joke his way right past a question. I've got questions.”","“That's very funny,” says Addie, who is trying not to show it. “Now say something you'd have to stand behind.”"],
  none:["“On what grounds?” says Addie. She'd honestly like to know. “I've nothing in the ledger under your name.”"]

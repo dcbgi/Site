@@ -92,7 +92,7 @@ function eleanorDate(d){
 HEARTS.eleanor={
  looking:{learn:['lookingfor',"Wants someone to run away with, not someone to be kept safe by."],txt:"“Mother's got a list,” Eleanor says. “For my husband. Income, church, teeth. I told her I'd got one too.” She counts on her fingers. “He has to laugh when it goes wrong. That's the first. I haven't needed a second.”",opts:[
   {line:'look_whats_going_to_go_wrong',t:"“What’s going to go wrong?”",r:"“Everything!” says Eleanor radiantly. “Boats! Camels! I can't WAIT.”"},
-  {line:'look_im_excellent_when_it_goes',t:"“I’m excellent when it goes wrong. I’ve had practice.”",r:"She looks at you as if you'd just told her you owned a ship."},
+  {line:'look_im_excellent_when_it_goes',t:"“I’m excellent when it goes wrong. I’ve had practice.”",r:"She looks delighted. “Then you'll be very useful,” she says."},
   {line:'look_how_are_your_mothers_views',t:"“How are your mother’s views on teeth?”",r:"“Firm,” says Eleanor. “Like the teeth.”"},
   {line:'look_youll_want_someone_steady',t:"“You’ll want someone steady.”",r:"“I've had steady,” she says. “It came with a banker.”"}]},
  h:{note:"Likes the look of me, and says so.",txt:"“I may as well tell you,” Eleanor says. “When you come round a corner I think, oh GOOD. Before you've said a word. It's a very satisfactory face.”"},
@@ -103,7 +103,7 @@ HEARTS.eleanor={
 SENT_AWAY.eleanor={txt:"Eleanor flings the door open, sees you, and pulls it nearly shut behind her. “Oh, you gorgeous idiot,” she whispers. “Mother's in the hall with a banker's son for comparison. I can't take you past her like that!”",
  sorry:"“You ARE sorry, aren't you,” she says. “Go home and get in a tub. Go on. Run.”",work:"“I know you did, I think it's splendid,” she whispers, “and she'll have you put out with the ashes.” The door shuts.",go:"You hear her in the hall, loudly: “Nobody, Mother! A man about some coal!”"};
 VIEWS.eleanor={
- park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Eleanor walks as if walking were a race she was too polite to mention.",
+ park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Eleanor walks so fast that you have to keep catching up.",
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Eleanor has tried yours, hers, and, when the gentleman wasn't looking, some of the next table's.",
  dawn:"The lakefront at dawn, empty and gray and enormous. Eleanor is up on the breakwater with her arms out. “You could just GO,” she says. “You could just get on something and go.”",
  lecture:"A packed public lecture on electricity, gaslight hissing overhead. Eleanor sat through forty minutes for the promise of a spark. When it came she shouted “HA!” and a professor turned around.",

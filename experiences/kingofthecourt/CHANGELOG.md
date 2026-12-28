@@ -5,6 +5,7 @@ Newest first.
 ## Not merged yet
 
 - Going to sleep closes the home menu. Everything else at home still leaves it open.
+- 29 of the women's lines say plainly what they used to hide behind an odd comparison. Same meaning, same points.
 
 ## King of the Court: your life at the end, room and board (2026-12-28, live)
 

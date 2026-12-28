@@ -37,12 +37,12 @@ const POINTS=[
  {txt:'You get to talking about home.',asks:{
   cook:'“Do you cook?”',pin:'“Do you ever bake?”',shawl:'“Do you feel the cold?”'},says:[
   {line:'home_landlady',when:()=>myHome()==='boarding',t:'“Home’s a room and a landlady, just now.”',warm:'She takes that as it was meant. It’s a start.',cool:'She can’t find anything to say about the room.'},
-  {line:'home_place_own',when:()=>!owns(myHome()),t:'“I’d like a place of my own one day.”',warm:'She asks what it would have in it, and listens to the answer.',cool:'She says that would be nice, in the voice people use for weather.'},
+  {line:'home_place_own',when:()=>!owns(myHome()),t:'“I’d like a place of my own one day.”',warm:'She asks what it would have in it, and listens to the answer.',cool:'She says that would be nice, but she doesn’t sound interested.'},
   {line:'home_not_written',t:'“I haven’t written home in months.”',warm:'She doesn’t scold you. She looks as if she knows how it happens.',cool:'“You should,” she says, and that’s the end of that.'}]},
  {txt:'You get to talking about evenings out.',asks:{
   dance:'“Do you like dancing?”',opera:'“What do you think of the opera?”',music:'“Do you play, or sing?”'},says:[
   {line:'eve_asleep_boots',t:'“By eight I’m usually asleep in my boots.”',warm:'She can see it. It seems to please her.',cool:'She looks at the clock, and then at your boots.'},
-  {line:'eve_crowd_noise',t:'“I like a crowd and a bit of noise.”',warm:'So does she, by the look of her.',cool:'She takes a small step back, as if you’d brought one with you.'},
+  {line:'eve_crowd_noise',t:'“I like a crowd and a bit of noise.”',warm:'So does she, by the look of her.',cool:'She takes a small step back. That isn’t her idea of a good evening.'},
   {line:'eve_one_person',t:'“I’d sooner have one person to talk to.”',warm:'She’s quiet for a moment. It’s a good sort of quiet.',cool:'She looks around for the other people.'}]},
  {txt:'You get to talking about the city’s parks.',asks:{
   violets:'“Do you like flowers?”',comb:'“Do you like horses?”',compass:'“Do you ever get lost?”'},says:[

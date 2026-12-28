@@ -196,7 +196,7 @@ VIEWS.greta={
 /* She isn't ready to say yes (notSure). */
 NOT_YET.greta={
  h:["“You've a good face,” Greta says. “That's no reason. I've seen good crust on a raw loaf.”","“Don't stand there looking like that,” says Greta. “I'm trying to think. Papa would like your shoulders. I want to know what's behind them.”"],
- c:["“You talk sense,” Greta says. “Plenty of people talk sense. I want to see if you turn up.”","“I like talking to you,” she says, as if it were a bill come due. “I don't know yet what you're like when you're tired.”"],
+ c:["“You talk sense,” Greta says. “Plenty of people talk sense. I want to see if you turn up.”","“I like talking to you,” she admits. “I don't know yet what you're like when you're tired.”"],
  f:["“You make me laugh,” says Greta. “So does Fritz. I wouldn't have him call on me.”","“It's easy to be funny,” Greta says. “Is there somebody under it who gets up in the morning?”"],
  none:["“I don't know you,” says Greta. “I know what you order.”"]
 };

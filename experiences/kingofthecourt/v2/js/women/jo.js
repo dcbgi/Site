@@ -77,11 +77,11 @@ function joDate(d){
    an outing she has no scenes of her own for (see own-moments.js). */
 HEARTS.jo={
  looking:{learn:['lookingfor',"Wants someone who’ll still be there when the lights go up."],txt:"“You want to know what's wrong with every man who ever came through that door?” Jo says. “They're in love with her.” She jerks a thumb. There's a playbill on the wall, or a passing omnibus, with a painted face on it that's nearly hers. “I'm forty minutes a night. The rest of the time I've got a cold, and I'm darning. I want someone who's come for the darning.”",opts:[
-  {line:'look_i_cant_darn_i_could',t:"“I can’t darn. I could hold the wool.”",r:"“Could you,” says Jo. She looks away over your shoulder for a bit, like someone hunting for a prompt."},
+  {line:'look_i_cant_darn_i_could',t:"“I can’t darn. I could hold the wool.”",r:"“Could you,” says Jo. She looks away for a bit. For once she hasn't got a line."},
   {line:'look_ive_seen_her_i_like',t:"“I’ve seen her. I like this one better.”",r:"“You've got no taste,” says Jo. It comes out all wrong. It comes out nearly gentle."},
   {line:'look_what_do_you_darn',t:"“What do you darn?”",r:"“Stockings. Tights. The tenor,” says Jo. “He splits.”"},
   {line:'look_but_youre_wonderful_up_there',t:"“But you’re wonderful up there!”",r:"“I know I am,” says Jo. She picks up her bag. “Isn't she just.”"}]},
- h:{note:"Likes my face, claims it’s because she’s tired.",txt:"“You've a face for the front row,” Jo says. “I look for it. I've got nine hundred faces out there, and I go along like a woman after her own coat.” She sniffs. “It's the footlights. They're very flattering.”"},
+ h:{note:"Likes my face, claims it’s because she’s tired.",txt:"“You've a face for the front row,” Jo says. “There are nine hundred faces out there, and yours is the one I look for.” She sniffs. “It's the footlights. They're very flattering.”"},
  c:{note:"Likes that I don’t flatter her.",txt:"“You've never told me I was marvelous,” Jo says. “Not once. You said the second verse dragged.” She's fiddling with a hook on her sleeve. “It did drag. I fixed it. I sang it at you to see if you'd notice.”"},
  f:{note:"Likes that I’m funny when I’m not trying to be.",txt:"“I stole a line off you,” Jo says. “Tuesday's second house. It stopped the show. I stood there, and I thought, he's not even IN tonight, the idiot, and I wanted to run out and tell you.”"},
  answers:{more:"“Never give them two encores,” says Jo.",back:"You leave out the singing altogether. She waits for it, and waits, and it doesn't come. When you've finished, she says a very bad word in German, quite tenderly.",head:"“Now you're getting it!” says Jo. “Pause longer. Then hit ‘insufferable.’”",shrug:"“Take the bow, you donkey,” says Jo. “God knows when there'll be another.”"}
@@ -89,7 +89,7 @@ HEARTS.jo={
 SENT_AWAY.jo={txt:"Jo comes out of the stage door with her coat on over the spangles. She stops on the step and walks round you, once, the whole way, like a woman buying a horse. “Well, I've played with a mud act,” she says. “But the German's just had her tablecloths done, and she's the only cook in Chicago who'll feed me after eleven.”",
  sorry:"“You're forgiven, you're disgusting, good night,” says Jo, and kisses her own finger and puts it on the one clean bit of your forehead.",work:"“I know the look,” she says. “I've had it myself, with sequins.” She buttons her coat. “Go to bed. I can eat a herring by myself. I've had the practice.”",go:"“And he's OFF,” says Jo to the alley. There's some applause from a window."};
 VIEWS.jo={
- park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Jo's in a gray skirt with her face scrubbed. No one knows her. She's lying flat on the grass like a dropped glove. “Daylight,” she says. “I'd heard about it.”",
+ park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Jo's in a gray skirt with her face scrubbed. No one knows her. She's lying flat on her back in the grass. “Daylight,” she says. “I'd heard about it.”",
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. One lady's stopped pretending. Jo lifts her spoon to her, very graciously, with her little finger out.",
  dawn:"The lakefront at dawn, empty and gray and enormous. “I've only ever seen this from the other end,” says Jo. She's got her shoes in her hand.",
  lecture:"A packed public lecture on electricity, gaslight hissing overhead. “He's dying up there,” Jo mutters. “Look at him. He's lost the balcony. Do a FALL, man.”",
@@ -101,10 +101,10 @@ VIEWS.jo={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.jo={
- h:["“You've a face for the front row,” says Jo. “I've met the front row. They go home at eleven.”","“Look at you,” Jo says. “You could be on a poster. I'm on a poster. It's no way to know a person.”"],
+ h:["“You've a handsome face,” says Jo. “I meet plenty of those after a show. They never stay.”","“Look at you,” Jo says. “You could be on a poster. I'm on a poster. It's no way to know a person.”"],
  c:["“You've good lines,” says Jo. “I know good lines. I just can't tell who's writing them.”","“I like you,” Jo says, looking for something in her bag. “I've liked people before. They were ever so sorry when they left.”"],
- f:["“You're funny,” says Jo. “God help me, you're actually funny. That isn't the same as sticking about.”","“Two comics in one house,” says Jo. “Who sees to the stove? Think about it. I am.”"],
- none:["“Get in line, love,” says Jo, not unkindly. “I don't know you from the tenor.”"]
+ f:["“You're funny,” says Jo. “God help me, you're actually funny. That isn't the same as sticking about.”","“We're both funny,” says Jo. “One of us would have to be sensible now and then. I can't tell if you could.”"],
+ none:["“I don't know you, love,” says Jo, not unkindly. “Not yet.”"]
 };
 AWAY.jo={where:()=>'Sings at the Vaudeville Theater on Saturday nights.',
  learn:["thirty", "Thirty, and the theater thinks that's old. She's sharp about it."],

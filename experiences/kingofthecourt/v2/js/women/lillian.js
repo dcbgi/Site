@@ -117,7 +117,7 @@ AWAY.lillian={where:()=>'Comes to the ice cream parlor on Tuesday, Thursday and 
   {line:'away_wheres_everyone',t:'“Where are your friends?”',r:"“Oh, about,” says Lillian. “They're about.”"}],
  spots:{
   "Independence Day":{see:'Look for some shade',first:"The society picnic's under the elms, all white linen. One very well-dressed girl is sitting just off the end of it, by herself, with a bag of peanuts she plainly bought from a cart.",
-   again:"Lillian's sitting just off the end of the society picnic with a bag of peanuts. Her whole face goes up like a blind when she sees you."},
+   again:"Lillian's sitting just off the end of the society picnic with a bag of peanuts. Her whole face lights up when she sees you."},
   Christmas:{see:'Stop at the chestnut cart',first:"A very well-dressed girl's standing by the chestnut cart in a fur too big for her. She's bought three bags, and seems to be trying to look like someone who's waiting for people.",
    again:"Lillian's by the chestnut cart, in a fur that's too big for her, with three bags of chestnuts. “I always buy too many,” she says. “It's in case.”"}}
 };

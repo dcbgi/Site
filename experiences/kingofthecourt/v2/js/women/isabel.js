@@ -80,12 +80,12 @@ HEARTS.isabel={
   {line:'look_this_is_easy',t:"“This is easy.”",r:"“Yes,” says Isabel. It seems to surprise her all over again. “It isn't, usually.”"},
   {line:'look_you_thought_about_it_all',t:"“You thought about it all week?”",r:"“Except Tuesday,” she says. “He threw a shoe.”"},
   {line:'look_this_what_do_you_mean',t:"“This? What do you mean, this?”",r:"“Never mind,” says Isabel. The horse, if there were a horse, would have sighed."}]},
- h:{note:"Likes looking at me. Says it like a fact.",txt:"“You're well made,” Isabel says. She's looking at your shoulders, quite openly, the way she'd look over a gate. “I meant to say it in the spring.” She goes scarlet then, all at once, a long way after the words."},
+ h:{note:"Likes looking at me. Says it like a fact.",txt:"“You're well made,” Isabel says. She's looking at your shoulders, quite openly. “I meant to say it in the spring.” Then she goes scarlet, all at once."},
  c:{note:"Likes that I let her finish, however long it takes.",txt:"She gives you a note. It says: ‘You wait for me to get to the end. Everyone else finishes it for me. They always get it wrong. I. C.’ She studies the sky while you read it."},
  f:{note:"Likes that I make her laugh out loud.",txt:"“Father asked what the noise was,” Isabel says. “On Sunday. After you'd gone.” She thinks it over. “It was me. I was laughing. In the hall.”"},
  answers:{more:"“That's all of it,” says Isabel. She checks. “Yes. That's all.”",back:"You keep it short. You do the horse, and the letters, and the quiet. “Write it down,” she says. “So I can have it.”",head:"One corner of her mouth goes. “He'd eat your hat,” says Isabel. “Then where would you put it?”",shrug:"She nods. You've both been let off. You walk on, a good deal closer than before."}
 };
-SENT_AWAY.isabel={txt:"The butler looks at you as though you'd been left by the cat. Isabel's behind him. She has straw on her skirt. “I don't mind it,” she says. “I look like that by six.” There's a rustle of newspaper from the parlor, and a voice says, “Is it a tradesman?” Isabel sighs. “Father minds it,” she says.",
+SENT_AWAY.isabel={txt:"The butler looks at your clothes and doesn't move aside. Isabel's behind him. She has straw on her skirt. “I don't mind it,” she says. “I look like that by six.” There's a rustle of newspaper from the parlor, and a voice says, “Is it a tradesman?” Isabel sighs. “Father minds it,” she says.",
  sorry:"“Don't be sorry,” says Isabel. “Be clean. It's only for him.” She gives you something. It's a stable brush.",work:"“I can tell,” she says. She takes hold of your hand and turns it over, and looks at the palm, and gives it back. It's the butler who shuts the door.",go:"She watches you all the way to the gate. She'd have done the same thing herself."};
 VIEWS.isabel={
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Isabel's sitting where she can see the cab horses through the window. She's telling you about the bay. You've got eleven words so far.",
@@ -100,10 +100,10 @@ VIEWS.isabel={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.isabel={
- h:["“You're handsome,” says Isabel. A pause. “I'm not looking for that.”","She looks you over, as she would a colt. “Sound,” she says. “I don't know his temper yet.”"],
+ h:["“You're handsome,” says Isabel. A pause. “I'm not looking for that.”","She looks you over. “You look well enough,” she says. “I don't know your temper yet.”"],
  c:["“You talk well,” Isabel says. “I'd like to know what you're like when you don't.”","“I like your company,” she says. It has cost her something to say it. “I don't know yet if I'd like it every day.”"],
  f:["“You're funny,” says Isabel, not smiling. After a moment: “It's a little loud. Sometimes.”","The corner of her mouth moves. “That's one thing,” she says. “I'm waiting to see if there's another.”"],
- none:["“No,” says Isabel. She thinks about it. “I don't know you. Neither does he.”"]
+ none:["“No,” says Isabel. She thinks about it. “I don't know you.”"]
 };
 AWAY.isabel={where:()=>'Rides the bridle path in Lincoln Park on Sunday mornings.',
  learn:["ezekiel", "Her horse is an enormous gray named Ezekiel. She watches how he reacts to people."],

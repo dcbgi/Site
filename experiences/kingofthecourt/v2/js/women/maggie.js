@@ -106,7 +106,7 @@ VIEWS.maggie={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.maggie={
- h:["“Oh, you're handsome,” says Maggie. “I've done handsome. Handsome didn't fix the step.”","“Take that face away,” says Maggie, laughing. “I've a boy to think of. He'll want more than a face at breakfast.”"],
+ h:["“Oh, you're handsome,” says Maggie. “I married handsome once. It was never any help around the house.”","“Take that face away,” says Maggie, laughing. “I've a boy to think of. He'll want more than a face at breakfast.”"],
  c:["“You've a lovely way of talking,” Maggie says. Her smile goes a little crooked. “So had he.”","“I like you,” says Maggie. “That's what's worrying me. I'd want to see you turn up a few more times.”"],
  f:["“You'd have me laughing at a wake,” Maggie says. “It isn't the laughing I'm short of. It's the staying.”","“We're a pair of clowns,” says Maggie. “One of us would have to remember the coal. I'd need to know it wasn't always me.”"],
  none:["“And you'd be who, exactly?” says Maggie, kindly enough. “I've a son who'll ask.”"]
