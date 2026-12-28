@@ -54,19 +54,14 @@ function payRent(){
 }
 
 /* FURNITURE. A boarding house room comes furnished. Every step up from there needs one more set,
-   bought once: S.furniture is how many you own. The store sells them in order. You can move in empty,
+   bought once: S.furniture is how many you own. The store sells the next one. You can move in empty,
    but the home you're in has to be furnished before you can take a better one (designer). */
 const setsOwned=()=>S.furniture||0;
-/* The sets in the store, in order: {H, needs, buy}. needs is empty for one you own. */
-const furnitureSets=()=>Object.values(HOMES).filter(H=>H.furniture).map((H,i)=>({H,
-  needs:i<setsOwned()?null:{open:'store',earlier_sets:i,savings:todays(H.furniture.price)},
-  buy:()=>{S.furniture=i+1;toast(`Bought: furniture for the ${H.n}.`)}}));
-function furnitureShop(){
-  const sets=furnitureSets().map(x=>({...x,check:x.needs&&circumstanceCheck(x.needs)}));
-  openOv(`<h2>Furniture</h2><p class="muted">You have ${fmt(worth())}, with the bank.</p>
-  <div class="acts">${sets.map(({H,needs,check},i)=>`<button class="act" data-i="${i}" ${check&&check.pass?'':'disabled'}>For the ${H.n} · ${needs?fmt(todays(H.furniture.price)):'yours'}<small>${firstUp(H.furniture.n)}${needs&&!check.pass?`<br>${check.why}`:''}</small></button>`).join('')}<button class="act" id="cl">Back</button></div>`);
-  $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=sets[+b.dataset.i];attempt(x.needs,{pass:()=>{x.buy();furnitureShop()}})});
-  $('#cl').onclick=()=>openLoc('store');
+const nextSet=()=>HOMES[Object.keys(HOMES)[setsOwned()+1]];
+function buyFurniture(add){
+  const H=nextSet();if(!H)return;
+  const cost=todays(H.furniture.price);
+  add(`Buy furniture for the ${H.n}`,`${H.furniture.n[0].toUpperCase()+H.furniture.n.slice(1)} · ${fmt(cost)}`,{open:'store',savings:cost},()=>{S.furniture=setsOwned()+1;toast('Bought.');closeOv()},false);
 }
 
 /* COAL. S.coal is counted in nights for a boarding house room. A bigger home burns more. */
