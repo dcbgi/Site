@@ -7,7 +7,7 @@ function quickKeys(keys){
 }
 /* One bar you slide a thumb along. slideBar() is the markup; slider(move) wires it up and calls move(x) with
    x from -1 (left end) to 1 (right end). rest:true springs back to the middle when you let go. */
-const slideBar=label=>`<div class="slide" id="sl" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><b></b></div>`;
+const slideBar=label=>`<div class="slidebar" id="sl" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><b></b></div>`;
 function slider(move,rest){
   const el=$('#sl'),knob=el.querySelector('b');let x=0;
   const to=v=>{x=Math.max(-1,Math.min(1,v));knob.style.left=50+x*40+'%';el.setAttribute('aria-valuenow',x.toFixed(2));move(x)};

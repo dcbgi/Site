@@ -122,6 +122,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Existing saves keep working | `tests/browser/old-saves.js`. Changed what a save holds? Add one from the version before |
 | Every answer to a proposal, and its reason, is the one the tables give | `tests/browser/dinners.js` |
 | Every home can be taken, furnished and lived in, in order | `tests/browser/homes.js` |
+| Every wedding and ending page fits its box | `tests/browser/endings.js` |
 | No life runs into errors, screens you can't leave, broken text or a page that scrolls | `tests/browser/lives.js` |
 
 Run `npm test` from the repo root. GitHub runs it on every change to `release` and `main`.

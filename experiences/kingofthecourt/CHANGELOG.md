@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- The wedding and every ending page are full size again. The dock games' sliding bar had taken over their look.
+
 ## King of the Court: Clara at the library, gifts, holidays, home menu (2026-12-28)
 
 - What you do at home (washing, resting, sleeping, rent, reading) leaves you on the home menu instead of sending you back to the map.
