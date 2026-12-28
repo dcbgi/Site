@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: your life at the end, room and board (2026-12-28, live)
 
 - Room and board is $3.75 a week, down from $5.00: the room, a week of groceries and a little for the cooking (#43).
 - The wedding and every ending page are full size again. The dock games' sliding bar had taken over their look.
