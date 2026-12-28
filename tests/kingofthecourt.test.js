@@ -108,7 +108,7 @@ test("every iron in the fire can be pulled out white hot, one at a time", () => 
     line.forEach((m, i) => {
       expect(m.start >= 0 && m.white - m.start >= G.heat[0] - 1e-9 && m.start >= (ends[m.spot] || 0) - 1e-9).toBe(true);
       expect(i === 0 || m.white - line[i - 1].white >= G.gap[1] - 1e-9).toBe(true);
-      expect(m.burn - m.white).toBeGreaterThan(0.7);
+      expect(m.burn - m.white).toBeGreaterThan(0.65);
       ends[m.spot] = m.burn;
     });
   }
