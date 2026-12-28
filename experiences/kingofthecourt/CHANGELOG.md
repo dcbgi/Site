@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: Clara at the library, gifts, holidays, home menu (2026-12-28)
 
 - What you do at home (washing, resting, sleeping, rent, reading) leaves you on the home menu instead of sending you back to the map.
 - Clara also reads at the Public Library on Tuesday evenings, with things to talk about there.
