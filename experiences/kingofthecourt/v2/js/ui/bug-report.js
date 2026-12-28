@@ -11,7 +11,7 @@ const bugState=()=>S||load();   // the game in play, or the save if none is open
 function bugReport(){
   const B=$('#bugov'),shut=()=>{B.hidden=true;B.innerHTML=''};
   if(!B.hidden)return;
-  B.innerHTML=`<div class="bug"><h2>Report</h2><p>What didn’t you like at this point?</p><textarea id="bugtx" rows="5" maxlength="${BUG_NOTE_MAX}"></textarea><p class="muted" id="bugmsg">Your latest screens and choices, and your saved game, are added for you. Reports are public on GitHub.</p><div class="row"><button class="pri" id="bugsend">Send</button><button id="bugdl">Download</button></div><div class="row"><button id="bugcl">Back</button></div></div>`;
+  B.innerHTML=`<div class="bug-form"><h2>Report</h2><p>What didn’t you like at this point?</p><textarea id="bugtx" rows="5" maxlength="${BUG_NOTE_MAX}"></textarea><p class="ui-muted" id="bugmsg">Your latest screens and choices, and your saved game, are added for you. Reports are public on GitHub.</p><div class="ui-row"><button class="ui-primary" id="bugsend">Send</button><button id="bugdl">Download</button></div><div class="ui-row"><button id="bugcl">Back</button></div></div>`;
   B.hidden=false;
   /* Taken as it opens, so the report is about this moment. */
   const rep={where:bugWhere(),log:bugLog(BUG_LOG_MAX)},packed=packSave(bugState()).catch(()=>'');

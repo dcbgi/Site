@@ -31,6 +31,6 @@ function tablesCall(){
 function gambled(net){
   madeBet();
   advance(1);
-  openOv(`<h2>You leave the table</h2><p class="big2">${net>=0?'Up':'Down'} ${fmt(Math.abs(net))} tonight</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);
+  openOv(`<h2>You leave the table</h2><p class="ui-large">${net>=0?'Up':'Down'} ${fmt(Math.abs(net))} tonight</p><div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
   $('#cont').onclick=()=>nightOver(closeOv);
 }

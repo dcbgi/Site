@@ -36,6 +36,6 @@ function afterDate(id){
 }
 function vows(id){
   const w=S.women[id],her=S.flags.eloped===id&&VOW[id].herEloped||VOW[id].her,mine=VOW[id].mine(w);
-  openOv(`<div class="slide"><div class="yr">${year()}</div><h2>The wedding</h2>${portrait(id)}<p class="say">${her}</p><p class="muted">Your vow:</p><div class="opts">${mine.map((m,i)=>`<button data-i="${i}">${m}</button>`).join('')}</div></div>`);
+  openOv(`<div class="ending-page"><div class="ending-year">${year()}</div><h2>The wedding</h2>${portrait(id)}<p class="ui-story">${her}</p><p class="ui-muted">Your vow:</p><div class="ui-options">${mine.map((m,i)=>`<button data-i="${i}">${m}</button>`).join('')}</div></div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{setUnlock('clerk');ending('married',id)});
 }

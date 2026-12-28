@@ -4,7 +4,7 @@ const { open } = require("./lib");
 module.exports = async (browser) => {
   const { page, errors, close } = await open(browser);
   const result = await page.evaluate(async () => {
-    const bad = [], names = Object.keys(HOMES), acts = () => [...document.querySelectorAll("#ovc .act")];
+    const bad = [], names = Object.keys(HOMES), acts = () => [...document.querySelectorAll("#ovc .ui-action")];
     const press = (place, ...labels) => {
       closeOv(); openLoc(place);
       for (const l of labels) { const b = acts().find((x) => x.innerText.toLowerCase().includes(l.toLowerCase())); if (!b || b.disabled) return false; b.click(); if (badText()) bad.push(`${place}, ${l}: broken text`); }

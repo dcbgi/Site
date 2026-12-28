@@ -27,10 +27,10 @@ const play=async({goal,days,skill,bg})=>{
  let steps=0,stall=0;
  async function settle(){let n=0,same='';while(ovOpen&&!S.over&&n++<260){await tick();if(!ovOpen||S.over)break;check();steps++;
    const B=btns(),q=s=>{const e=document.querySelector('#ovc '+s);return e&&!e.disabled?e:null};
-   if([...document.querySelectorAll('#ovc .acts .act')].some(b=>b.innerText==='Back to the map')){closeOv();break}
+   if([...document.querySelectorAll('#ovc .ui-actions .ui-action')].some(b=>b.innerText==='Back to the map')){closeOv();break}
    if(!B.length){if(++stall>80){bug('stuck: nothing to press',$('#ovc').innerText);closeOv();stall=0}continue}stall=0;
-   if(q('.slide [data-i]')){note('MARRIED '+S.flags.vows+(S.flags.eloped?' (eloped)':''));any([...document.querySelectorAll('#ovc .slide [data-i]')]).click();continue}
-   const lines=[...document.querySelectorAll('#ovc .opts [data-j]')].filter(b=>!b.disabled);
+   if(q('.ending-page [data-i]')){note('MARRIED '+S.flags.vows+(S.flags.eloped?' (eloped)':''));any([...document.querySelectorAll('#ovc .ending-page [data-i]')]).click();continue}
+   const lines=[...document.querySelectorAll('#ovc .ui-options [data-j]')].filter(b=>!b.disabled);
    if(lines.length&&cur){const os=lines.map(b=>{const o=(cur.st.opts||[]).find(o=>{const d=document.createElement('i');d.innerHTML=o.t;return d.textContent===b.textContent});return {b,o}});
      const ask=os.find(x=>/I mean to ask/.test(x.b.textContent)),out=decide(cur.id);
      if(ask&&(goal==='court'||goal==='everything'||S.day>60)&&(out==='yes'||(S.day>days*.8&&Math.random()<.3))){note(`asked ${cur.id}, liking ${liking(cur.id).toFixed(1)}, would be ${out}`);ask.b.click();continue}
@@ -47,8 +47,8 @@ const play=async({goal,days,skill,bg})=>{
    const T=B.filter(b=>!/^Quit|^Back/.test(b.innerText));any(T.length?T:B).click()}
   if(n>=260&&ovOpen){bug('never closes',$('#ovc').innerText);closeOv()}}
  async function press(place,label){if(ovOpen)await settle();if(S.over)return false;openLoc(place);await tick();check();
-   if(!document.querySelector('#ovc .acts')||!$('#ovc h2').textContent.includes(LOC[place].n)){note('boss: '+$('#ovc').innerText.replace(/\n+/g,' ').slice(0,110));const y=btns().find(b=>/Take it/.test(b.innerText));(y||btns()[0])?.click();await settle();if(S.over)return false;openLoc(place);await tick()}
-   const b=btns().find(b=>b.classList.contains('act')&&(label instanceof RegExp?label.test(b.innerText):b.innerText.startsWith(label)));
+   if(!document.querySelector('#ovc .ui-actions')||!$('#ovc h2').textContent.includes(LOC[place].n)){note('boss: '+$('#ovc').innerText.replace(/\n+/g,' ').slice(0,110));const y=btns().find(b=>/Take it/.test(b.innerText));(y||btns()[0])?.click();await settle();if(S.over)return false;openLoc(place);await tick()}
+   const b=btns().find(b=>b.classList.contains('ui-action')&&(label instanceof RegExp?label.test(b.innerText):b.innerText.startsWith(label)));
    if(!b){closeOv();return false}did.push(place+': '+b.innerText.split('\n')[0].slice(0,40));b.click();await tick();return true}
  const doIt=async(p,l)=>{const r=await press(p,l);if(r)await settle();return r};
  const PL={dock:'docks',smithy:'smithy',telegraph:'telegraph',clerk:'store',bartend:'saloon'},main=PL[goal]?goal:null;
@@ -77,7 +77,7 @@ const play=async({goal,days,skill,bg})=>{
    const names=Object.keys(HOMES),up=names[names.indexOf(myHome())+1],H=HOMES[up],wage=Object.keys(S.hired).reduce((t,k)=>t+wageAt(step(k),.7)*(k==='bartend'?3:6),0);
    const F=names.indexOf(myHome())>(S.furniture||0)?HOMES[names[(S.furniture||0)+1]]:null;
    if(F&&rich()>todays(F.furniture.price)+10&&await doIt('store','Furniture'))  {note('furnished '+S.furniture);continue}
-   if(!F&&H){const w=H.week||H.buy[0].week,d=H.week?0:Math.min(...H.buy.map(x=>x.down));if(rich()>todays(d)+w*2+10&&wage+rich()/20>w+3){await press(H.at,H.name);const t=[...document.querySelectorAll('#ovc .act')].reverse().find(x=>!x.disabled&&/^(Rent it|Buy it)/.test(x.innerText));if(t){t.click();note('took '+up)}closeOv();if(t)continue}}}
+   if(!F&&H){const w=H.week||H.buy[0].week,d=H.week?0:Math.min(...H.buy.map(x=>x.down));if(rich()>todays(d)+w*2+10&&wage+rich()/20>w+3){await press(H.at,H.name);const t=[...document.querySelectorAll('#ovc .ui-action')].reverse().find(x=>!x.disabled&&/^(Rent it|Buy it)/.test(x.innerText));if(t){t.click();note('took '+up)}closeOv();if(t)continue}}}
   /* work */
   let worked=false;for(const k of Object.keys(S.hired)){if(expected(k)&&S.worked[k]!==S.day&&!S.inj&&can({shift:k})&&!(goal==='court'&&Math.random()<.05)){if(await doIt(PL[k],shiftLabel(k))){worked=true;break}}}if(worked)continue;
   if(goal==='trade'&&b===0&&rich()>keep()+6&&S.money>2&&await doIt('trade','Trade on the floor'))continue;

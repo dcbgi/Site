@@ -3,7 +3,7 @@
 function mgJuggling(done){
   mgShell('Juggling','Clubs fly up and fall. Tap each one before it hits the stage.',()=>{
     const N=18;let items=[],spawned=0,caught=0,missed=0,raf,last=performance.now(),next=0,ended=false;
-    openOv(`<h2>Juggling</h2><p id="js" class="muted">Caught 0</p><div id="jf" style="position:relative;height:340px;background:var(--bg);border-radius:10px;overflow:hidden;touch-action:manipulation"></div>`);
+    openOv(`<h2>Juggling</h2><p id="js" class="ui-muted">Caught 0</p><div id="jf" style="position:relative;height:340px;background:var(--bg);border-radius:10px;overflow:hidden;touch-action:manipulation"></div>`);
     const f=$('#jf');
     f.onpointerdown=e=>{const r=f.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const it=items.find(o=>!o.done&&Math.hypot(o.x-x,o.y-y)<34);if(it){it.done=true;caught++;$('#js').textContent=`Caught ${caught}`}};
     const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;next-=dt;

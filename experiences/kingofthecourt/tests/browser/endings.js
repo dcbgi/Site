@@ -8,11 +8,11 @@ module.exports = async (browser) => {
     const bad = [], spills = () => [...document.querySelectorAll("#ovc *")].find((e) => !e.closest("svg") && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowY === "visible" && e.clientHeight && e.scrollHeight > e.clientHeight + 6);
     const walk = async (name) => {
       let pages = 0;
-      for (; pages < 20 && document.querySelector("#ovc .slide:not(.fade)"); pages++) {
+      for (; pages < 20 && document.querySelector("#ovc .ending-page:not(.ending-fade)"); pages++) {
         const s = spills();
         if (s) { bad.push(`${name}, page ${pages + 1}: "${s.innerText.slice(0, 40)}" doesn't fit its box`); return; }
         if (badText()) bad.push(`${name}, page ${pages + 1}: broken text`);
-        const b = document.querySelector("#ovc .opts [data-i], #nx");
+        const b = document.querySelector("#ovc .ui-options [data-i], #nx");
         if (!b) { bad.push(`${name}, page ${pages + 1}: no way on`); return; }
         b.click(); await tick();
       }

@@ -624,6 +624,41 @@ test("the page never scrolls; only what's inside a pop-up does", () => {
   expect(css()).toMatch(/#ovc\{[^}]*overflow:auto/);
 });
 
+// Where a style can belong: the first word of its name. A new screen or game adds its own.
+const STYLE_AREAS = ["ui", "game", "hud", "map", "scene", "title", "ending", "notebook", "week", "library", "bug", "reveal",
+  "fight", "lumber", "barrow", "hiring", "ship", "irons", "anvil", "telegraph", "till", "cards"];
+
+test("every style is named for where it belongs, is used, and means one thing", () => {
+  const rules = [...css().replace(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "").matchAll(/([^{}@;]+)\{[^{}]*\}/g)].map((m) => m[1].trim());
+  const parts = rules.flatMap((r) => r.split(",")).map((r) => r.trim());
+  const named = (s) => [...s.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]);
+  const styled = [...new Set(parts.flatMap(named))], good = new RegExp(`^(?:${STYLE_AREAS.join("|")}|is)(?:-[a-z]{2,}|-\\d+)+$`);
+  expect(styled.length).toBeGreaterThan(100);
+  expect(styled.filter((n) => !good.test(n))).toEqual([]);
+  // how something is right now is only styled together with what it belongs to
+  expect(parts.filter((p) => /\.is-/.test(p) && !/#\w/.test(p) && !named(p).some((n) => !n.startsWith("is-")))).toEqual([]);
+  // a name's own look is written once
+  const own = rules.filter((r) => /^\.[\w-]+$/.test(r));
+  expect(own.filter((r, i) => own.indexOf(r) !== i && r !== ".title-page")).toEqual([]);   // the title page has one more for tiny phones
+  const game = [...files(JS).filter((f) => !f.endsWith("words.js")).map(code), fs.readFileSync(path.join(JS, "..", "index.html"), "utf8")].join("\n");
+  const used = (n) => new RegExp(`(?<![\\w-])${n}(?![\\w-])`).test(game) || (/-\d+$/.test(n) && game.includes(n.replace(/\d+$/, "${")))
+    || (n.startsWith("is-") && game.includes("'is-'+how") && game.includes(`'${n.slice(3)}'`));
+  expect(styled.filter((n) => !used(n))).toEqual([]);
+  // and what the game puts on the page follows the same pattern, styled or not
+  const worn = [...game.matchAll(/(?<!\w)class="([^"$]+)"/g)].flatMap((m) => m[1].split(/\s+/));
+  expect([...new Set(worn)].filter((n) => !good.test(n))).toEqual([]);
+  // and so does what it looks for
+  const sought = [...game.matchAll(/(?:\$\$?|querySelector(?:All)?|closest|matches)\((['"`])(.*?)\1/g)].flatMap((m) => named(m[2].replace(/\$\{.*?\}/g, "")));
+  expect(sought.length).toBeGreaterThan(5);
+  expect([...new Set(sought)].filter((n) => !good.test(n) || !new RegExp(`(?<![\\w.-])${n}(?![\\w-])`).test(game))).toEqual([]);
+});
+
+test("no two files share a function or table name", () => {
+  const seen = {};
+  for (const f of files(JS)) for (const m of fs.readFileSync(f, "utf8").matchAll(/^(?:async )?(?:function|const|let|var) (\w+)/gm)) (seen[m[1]] ||= []).push(path.basename(f));
+  expect(Object.entries(seen).filter(([, where]) => where.length > 1)).toEqual([]);
+});
+
 // Colors written by hand from before this rule. These numbers may only go down.
 const OLD_COLORS = { css: 46, white: 0 };
 

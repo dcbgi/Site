@@ -39,9 +39,9 @@ function encCheck(e){
 function showEncounter(e,next,at){
   (S.encDone=S.encDone||{})[e.id]=S.day;S.encAt=encSlot();
   const who=e.who?e.who(at):e.trig==='date'?at:null,say=x=>typeof x==='function'?x(who):x,gives=k=>(e.gives||{})[k]||{};
-  openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="say">${say(e.txt)}</p><div class="opts"><button id="eg">${e.go}</button><button id="ea">${e.alt}</button></div>`);
-  const result=(txt,k)=>{openOv(`<p class="say">${txt}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);$('#cont').onclick=()=>next(gives(k))};
-  const more=t=>{openOv(`<p class="say">${t.txt}</p><div class="opts">${t.opts.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join('')}</div>`);
+  openOv(`<h2>${{street:'On the way',place:'Meanwhile',work:'On the job',date:'A moment'}[e.trig]}</h2><p class="ui-story">${say(e.txt)}</p><div class="ui-options"><button id="eg">${e.go}</button><button id="ea">${e.alt}</button></div>`);
+  const result=(txt,k)=>{openOv(`<p class="ui-story">${txt}</p><div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);$('#cont').onclick=()=>next(gives(k))};
+  const more=t=>{openOv(`<p class="ui-story">${t.txt}</p><div class="ui-options">${t.opts.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join('')}</div>`);
     $('#ovc').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const o=t.opts[+b.dataset.j];if(o.fx)o.fx();result(o.r,'ok')})};
   $('#eg').onclick=()=>{
     const c=encCheck(e);

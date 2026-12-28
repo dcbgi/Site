@@ -27,7 +27,7 @@ function unlocks(){try{return JSON.parse(localStorage.getItem('chi1885v2u'))||{}
 function setUnlock(k){try{const u=unlocks();u[k]=1;localStorage.setItem('chi1885v2u',JSON.stringify(u))}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>({S}));
 
-function toast(t){logEvent('Note',t);const d=document.createElement('div');d.className='toast';d.textContent=t;const T=$('#toasts');T.append(d);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>d.remove(),4200)}
+function toast(t){logEvent('Note',t);const d=document.createElement('div');d.className='ui-toast';d.textContent=t;const T=$('#toasts');T.append(d);while(T.children.length>3)T.firstChild.remove();setTimeout(()=>d.remove(),4200)}
 /* Things that happen while you sleep and can be seen elsewhere: kept for the bug log, not shouted at you. */
 const quietly=t=>logEvent('Overnight',t);
 /* A note is something you know about her. hide = you heard it but it didn't

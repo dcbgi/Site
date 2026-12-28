@@ -21,7 +21,7 @@ function brawl(){
     gain(won?'mig':'ref',.05);gain('sta',TUNING.growth.physicalShiftStamina);gain('ner',TUNING.growth.dangerousShiftNerve);markWorked();
     const I=quit?null:dangerousMoment('brawl');
     advance(1);
-    openOv(`<h2>${won?'You win':quit?'You leave the ring':'You lose'}</h2><p class="say">${won?'The other man stays down. The crowd roars and the hat comes round.':quit?'The crowd lets you know what it thinks of that.':'You go down hard on the sawdust. Someone pours beer on your head.'}</p><p class="big2">${won?'Purse':'For showing up'}: ${fmt(purse)}</p><div class="row"><button class="pri" id="cont">Continue</button></div>`);
+    openOv(`<h2>${won?'You win':quit?'You leave the ring':'You lose'}</h2><p class="ui-story">${won?'The other man stays down. The crowd roars and the hat comes round.':quit?'The crowd lets you know what it thinks of that.':'You go down hard on the sawdust. Someone pours beer on your head.'}</p><p class="ui-large">${won?'Purse':'For showing up'}: ${fmt(purse)}</p><div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{I?injuryScreen(I):closeOv()};
   });
 }

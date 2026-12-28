@@ -5,6 +5,7 @@ Newest first.
 ## Not merged yet
 
 - The wedding and every ending page are full size again. The dock games' sliding bar had taken over their look.
+- Every style has a clear name of its own, and a check stops two things from sharing one. Nothing looks different.
 
 ## King of the Court: Clara at the library, gifts, holidays, home menu (2026-12-28)
 

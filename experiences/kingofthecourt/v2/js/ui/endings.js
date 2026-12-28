@@ -25,8 +25,8 @@ function ending(kind,id){
   }
   let i=0;
   const show=()=>{
-    if(i>=sl.length){openOv(`<div class="slide fade"><h2>Fade to black</h2></div>`);setTimeout(title,3200);return}
-    const s=sl[i];openOv(`<div class="slide"><div class="yr">${s.y}</div><h2>${s.h}</h2><p class="say">${s.x}</p><div class="row"><button class="pri" id="nx">${i===sl.length-1?'…':'Next'}</button></div></div>`);$('#nx').onclick=()=>{i++;show()};
+    if(i>=sl.length){openOv(`<div class="ending-page ending-fade"><h2>Fade to black</h2></div>`);setTimeout(title,3200);return}
+    const s=sl[i];openOv(`<div class="ending-page"><div class="ending-year">${s.y}</div><h2>${s.h}</h2><p class="ui-story">${s.x}</p><div class="ui-row"><button class="ui-primary" id="nx">${i===sl.length-1?'…':'Next'}</button></div></div>`);$('#nx').onclick=()=>{i++;show()};
   };
   show();
 }

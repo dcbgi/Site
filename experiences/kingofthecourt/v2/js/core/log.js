@@ -16,10 +16,10 @@ function logEvent(kind,text){
   }catch(e){}
 }
 /* The title screen isn't part of the story. */
-function logScreen(){const o=$('#ovc');if(!o.querySelector('.title'))logEvent('Screen',o.innerText)}
+function logScreen(){const o=$('#ovc');if(!o.querySelector('.title-page'))logEvent('Screen',o.innerText)}
 document.addEventListener('click',e=>{
-  const b=e.target.closest&&e.target.closest('button,.bld');
-  if(b&&!b.closest('.keys,#bugov,.bugb'))logEvent('Tapped',b.innerText||b.getAttribute('aria-label')||b.textContent);
+  const b=e.target.closest&&e.target.closest('button,.map-place');
+  if(b&&!b.closest('.telegraph-keys,#bugov,.bug-button'))logEvent('Tapped',b.innerText||b.getAttribute('aria-label')||b.textContent);
 },true);
 window.addEventListener('error',e=>logEvent('ERROR',`${e.message} (${String(e.filename).split('/').pop()}:${e.lineno})`));
 window.addEventListener('unhandledrejection',e=>logEvent('ERROR',e.reason));

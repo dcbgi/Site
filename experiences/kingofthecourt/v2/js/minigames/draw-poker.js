@@ -22,17 +22,17 @@ function mgPoker(){
     if(!can(ITEMS.poker_hand)||hands>=5)return gambled(net);
     const deck=pkDeck(),me=[...Array(5)].map(()=>deck.pop()),npc=[0,1,2].map(()=>[...Array(5)].map(()=>deck.pop()));
     const keep=new Set([0,1,2,3,4]);spend(.25);net-=.25;let pot=1;
-    const card=(c,i,sel)=>`<button data-c="${i}" class="${isRed(c)?'red':''}${sel?' pick':''}" style="font-size:18px">${c[0].replace('T','10')}<span>${c[1]}\uFE0E</span></button>`   /* \uFE0E: a plain suit, not an emoji */;
-    const pickScreen=()=>{openOv(`<h2>Draw poker · hand ${hands+1} of 5</h2><p class="muted">Ante paid. Tap the cards you want to throw away, then draw.</p><div class="cards" style="grid-template-columns:repeat(5,1fr)">${me.map((c,i)=>card(c,i,!keep.has(i))).join('')}</div><div class="row"><button class="pri" id="dr">Draw</button></div>`);
+    const card=(c,i,sel)=>`<button data-c="${i}" class="${isRed(c)?'is-red-suit':''}${sel?' is-picked':''}" style="font-size:18px">${c[0].replace('T','10')}<span>${c[1]}\uFE0E</span></button>`   /* \uFE0E: a plain suit, not an emoji */;
+    const pickScreen=()=>{openOv(`<h2>Draw poker · hand ${hands+1} of 5</h2><p class="ui-muted">Ante paid. Tap the cards you want to throw away, then draw.</p><div class="cards-row" style="grid-template-columns:repeat(5,1fr)">${me.map((c,i)=>card(c,i,!keep.has(i))).join('')}</div><div class="ui-row"><button class="ui-primary" id="dr">Draw</button></div>`);
       $('#ovc').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;keep.has(i)?keep.delete(i):keep.add(i);pickScreen()});
       $('#dr').onclick=()=>{for(let i=0;i<5;i++)if(!keep.has(i))me[i]=deck.pop();npc.forEach((h,j)=>npc[j]=pkDrawNpc(h,deck));betScreen()}};
     const betScreen=()=>{const bet=.25+(Math.random()<.5?.25:0);
-      openOv(`<h2>Draw poker · hand ${hands+1} of 5</h2><div class="cards" style="grid-template-columns:repeat(5,1fr)">${me.map((c,i)=>card(c,i,false)).join('')}</div><p>${PK_NAMES[pkScore(me)[0]]}. A man across the table bets ${fmt(bet)}.</p><div class="row"><button class="pri" id="call" ${can({holds:bet})?'':'disabled'}>Call ${fmt(bet)}</button><button id="fold">Fold</button></div>`);
-      $('#fold').onclick=()=>{hands++;openOv(`<h2>You fold</h2><p>Down the ante.</p><div class="row"><button class="pri" id="cont">Next hand</button><button id="quit">Leave the table</button></div>`);$('#cont').onclick=play;$('#quit').onclick=()=>gambled(net)};
+      openOv(`<h2>Draw poker · hand ${hands+1} of 5</h2><div class="cards-row" style="grid-template-columns:repeat(5,1fr)">${me.map((c,i)=>card(c,i,false)).join('')}</div><p>${PK_NAMES[pkScore(me)[0]]}. A man across the table bets ${fmt(bet)}.</p><div class="ui-row"><button class="ui-primary" id="call" ${can({holds:bet})?'':'disabled'}>Call ${fmt(bet)}</button><button id="fold">Fold</button></div>`);
+      $('#fold').onclick=()=>{hands++;openOv(`<h2>You fold</h2><p>Down the ante.</p><div class="ui-row"><button class="ui-primary" id="cont">Next hand</button><button id="quit">Leave the table</button></div>`);$('#cont').onclick=play;$('#quit').onclick=()=>gambled(net)};
       $('#call').onclick=()=>{spend(bet);net-=bet;pot+=bet*4;hands++;
         const mine=pkScore(me),best=npc.map(pkScore).sort((a,b)=>-pkBeat(a,b))[0],won=pkBeat(mine,best)>0;
         if(won){S.money+=pot;net+=pot}
-        openOv(`<h2>${won?'You take the pot':'Beaten'}</h2><p>You: ${PK_NAMES[mine[0]].toLowerCase()}. Best of the others: ${PK_NAMES[best[0]].toLowerCase()}.</p><p class="big2">${won?'+'+fmt(pot):'−'+fmt(.25+bet)}</p><div class="row"><button class="pri" id="cont">Next hand</button><button id="quit">Leave the table</button></div>`);
+        openOv(`<h2>${won?'You take the pot':'Beaten'}</h2><p>You: ${PK_NAMES[mine[0]].toLowerCase()}. Best of the others: ${PK_NAMES[best[0]].toLowerCase()}.</p><p class="ui-large">${won?'+'+fmt(pot):'−'+fmt(.25+bet)}</p><div class="ui-row"><button class="ui-primary" id="cont">Next hand</button><button id="quit">Leave the table</button></div>`);
         $('#cont').onclick=play;$('#quit').onclick=()=>gambled(net)}};
     pickScreen();
   };

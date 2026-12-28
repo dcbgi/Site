@@ -85,6 +85,6 @@ function shiftOver(job,q,pay,gains,extra){
   const injured=isDangerous(job)?dangerousMoment(job):null;
   const friday=wd()<PAYDAY?'Friday':'next Friday';
   advance(long+(extra?1:0));
-  openOv(`<h2>${grade}</h2><p class="big2">${weekly?`Earned ${fmt(pay)}`:`Paid ${fmt(pay)}`}</p>${extra?`<p class="muted">${fmt(more)} of that is for the extra shift.</p>`:''}${weekly?`<p class="muted">It goes on your next check, ${fmt(S.owed[job])} so far. Collect it here from ${friday}.</p>`:''}<div class="row"><button class="pri" id="cont">Continue</button></div>`);
+  openOv(`<h2>${grade}</h2><p class="ui-large">${weekly?`Earned ${fmt(pay)}`:`Paid ${fmt(pay)}`}</p>${extra?`<p class="ui-muted">${fmt(more)} of that is for the extra shift.</p>`:''}${weekly?`<p class="ui-muted">It goes on your next check, ${fmt(S.owed[job])} so far. Collect it here from ${friday}.</p>`:''}<div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
   $('#cont').onclick=()=>{injured?injuryScreen(injured):closeOv()};
 }

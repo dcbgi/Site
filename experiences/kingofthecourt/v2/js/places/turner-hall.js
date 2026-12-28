@@ -72,6 +72,6 @@ function turnerRows(){
 }
 function turnerBill(){
   const rows=turnerRows().map(r=>`<li>${r}</li>`).join('');S.turnerRead=Math.floor(S.day/7);
-  openOv(`<h2>Turner Hall — this week</h2><ul class="notes">${rows}<li><b>Sunday</b>: closed</li></ul><p class="muted">The gymnasium is open whenever the hall is, except during the class and the exhibitions.</p><div class="row"><button class="pri" id="cl">Back</button></div>`);
+  openOv(`<h2>Turner Hall — this week</h2><ul class="ui-list">${rows}<li><b>Sunday</b>: closed</li></ul><p class="ui-muted">The gymnasium is open whenever the hall is, except during the class and the exhibitions.</p><div class="ui-row"><button class="ui-primary" id="cl">Back</button></div>`);
   $('#cl').onclick=()=>openLoc('turner');
 }

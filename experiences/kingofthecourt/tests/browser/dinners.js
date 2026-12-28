@@ -34,7 +34,7 @@ module.exports = async (browser) => {
       }
       const at = `a dinner with ${id} (${l.job} ${l.rung}, ${l.home}, ${check.outcome}, ${answer})`;
       if (!last) { problems.push(`${at}: never got an answer`); return; }
-      const said = document.querySelector("#ovc .say").innerText.replace(/\s+/g, " ");
+      const said = document.querySelector("#ovc .ui-story").innerText.replace(/\s+/g, " ");
       if (!want || !said.includes(plain(want))) problems.push(`${at}: gave the wrong answer or reason`);
       if (badText()) problems.push(`${at}: broken text`);
       const yes = answer === "yes" || answer === "elope";

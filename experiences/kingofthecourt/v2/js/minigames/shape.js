@@ -5,11 +5,11 @@
      look  seconds to take in a new piece    move  seconds to get to each bump, first piece to last    hit  seconds for each blow more
      lost  this many spots spoiled and it's the lowest pay */
 const SHAPES={
-  shoe:{body:'<path class="bar" d="M100 188V100a60 60 0 0 1 120 0V188"/>',
+  shoe:{body:'<path class="anvil-bar" d="M100 188V100a60 60 0 0 1 120 0V188"/>',
     spots:[[83,166],[83,105],[108,47],[160,23],[212,47],[237,105],[237,166]]},
-  hook:{body:'<path class="bar" d="M50 40H190a55 55 0 0 1 0 110H135"/>',
+  hook:{body:'<path class="anvil-bar" d="M50 40H190a55 55 0 0 1 0 110H135"/>',
     spots:[[65,23],[128,23],[190,23],[245,49],[260,114],[220,160],[150,167]]},
-  axe:{body:'<path class="slab" d="M60 70H150C185 70 210 45 245 25Q275 100 245 175C210 155 185 130 150 130H60Z"/><path class="eye" d="M84 90h26v20H84z"/>',
+  axe:{body:'<path class="anvil-slab" d="M60 70H150C185 70 210 45 245 25Q275 100 245 175C210 155 185 130 150 130H60Z"/><path class="anvil-eye" d="M84 90h26v20H84z"/>',
     spots:[[78,70],[142,70],[205,49],[257,64],[257,136],[205,151],[142,130],[78,130]]}};
 const shuffled=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 /* The day's pieces: a shape, its bumps and the blows each takes, and the seconds there are for it. */
@@ -31,9 +31,9 @@ function mgShape(){
       dayTally(rows.length?rows:[[true,'Every piece came out true.']],()=>payout('smithy',q))};
     const piece=k=>{
       const P=work[k],left=P.bumps.map(b=>b.blows);let over=false;
-      openOv(`<h2>Hammer it to shape</h2><div class="timer"><b id="tm" style="width:100%"></b></div><div class="mg anvil" id="av"><svg viewBox="0 0 320 200" aria-hidden="true">${P.bumps.map((b,i)=>`<circle id="bu${i}" cx="${b.at[0]}" cy="${b.at[1]}"/>`).join('')}${SHAPES[P.shape].body}<g id="dn"></g></svg>${P.bumps.map((b,i)=>`<button id="sp${i}" aria-label="Bump ${i+1}" style="left:${b.at[0]/3.2}%;top:${b.at[1]/2}%"></button>`).join('')}</div>`);
+      openOv(`<h2>Hammer it to shape</h2><div class="game-timer"><b id="tm" style="width:100%"></b></div><div class="game-box anvil-face" id="av"><svg viewBox="0 0 320 200" aria-hidden="true">${P.bumps.map((b,i)=>`<circle id="bu${i}" cx="${b.at[0]}" cy="${b.at[1]}"/>`).join('')}${SHAPES[P.shape].body}<g id="dn"></g></svg>${P.bumps.map((b,i)=>`<button id="sp${i}" aria-label="Bump ${i+1}" style="left:${b.at[0]/3.2}%;top:${b.at[1]/2}%"></button>`).join('')}</div>`);
       const page=$('#av'),draw=i=>$('#bu'+i).setAttribute('r',BUMP[Math.max(0,left[i])]);left.forEach((_,i)=>draw(i));
-      const end=how=>{over=true;page.classList.add(how);setTimeout(()=>{if($('#av')!==page)return;k+1<work.length?piece(k+1):finish()},420)};
+      const end=how=>{over=true;page.classList.add('is-'+how);setTimeout(()=>{if($('#av')!==page)return;k+1<work.length?piece(k+1):finish()},420)};
       const strike=i=>{if(over||left[i]<0)return;left[i]--;draw(i);
         if(left[i]<0){dents++;$('#dn').insertAdjacentHTML('beforeend',`<circle cx="${P.bumps[i].at[0]}" cy="${P.bumps[i].at[1]}" r="11"/>`)}
         if(left.every(n=>n<=0))end('done')};

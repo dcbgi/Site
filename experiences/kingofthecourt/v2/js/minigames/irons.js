@@ -22,9 +22,9 @@ function mgIrons(){
   const G=step('smithy').game,line=fireLine(G),more=sk('mig')*.02-(S.inj?.12:0);
   mgShell('Irons in the fire','Watch the irons heat up. Tap each one when it’s <b>white hot</b>, and you’ll pull it out and strike it. Too early and it’s too cold to work. Too late and it burns.',()=>{
     const spots=Array.from({length:FIRE_SPOTS},(_,i)=>i);
-    openOv(`<h2>Irons in the fire</h2><div class="mg fire" id="fr">${spots.map(i=>`<button id="iron${i}" aria-label="Fire, spot ${i+1}"><b></b></button>`).join('')}</div>`);
+    openOv(`<h2>Irons in the fire</h2><div class="game-box irons-fire" id="fr">${spots.map(i=>`<button id="iron${i}" aria-label="Fire, spot ${i+1}"><b></b></button>`).join('')}</div>`);
     const page=$('#fr'),lying=spots.map(()=>null);let now=0,next=0,done=0,cold=0,burnt=0,last=performance.now();
-    const leave=(i,how)=>{const el=$('#iron'+i);lying[i]=null;done++;el.className=how;setTimeout(()=>{if(!lying[i])el.className=''},320)};
+    const leave=(i,how)=>{const el=$('#iron'+i);lying[i]=null;done++;el.className='is-'+how;setTimeout(()=>{if(!lying[i])el.className=''},320)};
     const pull=i=>{const m=lying[i];if(!m)return;if(now>=m.white)leave(i,'struck');else{cold++;leave(i,'cold')}};
     quickKeys(Object.fromEntries(spots.map(i=>['#iron'+i,()=>pull(i)])));
     const finish=()=>{const q=missScore(cold+burnt,G.lost),n=(k,t)=>`${Count(k)} ${k===1?'iron':'irons'} ${t}`,rows=[];
@@ -35,7 +35,7 @@ function mgIrons(){
       now+=Math.min(.05,(t-last)/1000);last=t;
       while(next<line.length&&line[next].start<=now){const m=line[next++];lying[m.spot]=m}
       lying.forEach((m,i)=>{if(!m)return;if(now>=m.burn+more){burnt++;return leave(i,'burnt')}
-        const f=(now-m.start)/(m.white-m.start);$('#iron'+i).className=f>=1?'white':f>.62?'orange':'red'});
+        const f=(now-m.start)/(m.white-m.start);$('#iron'+i).className=f>=1?'is-white':f>.62?'is-orange':'is-red-hot'});
       if(done>=line.length)return finish();
       requestAnimationFrame(loop)};requestAnimationFrame(loop);
   });

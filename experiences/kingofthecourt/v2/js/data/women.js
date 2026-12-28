@@ -43,7 +43,7 @@ const FIRST_WOMEN=['greta','nora','clara','eleanor','vivienne'];
 function portrait(id){
   const p=WOMEN[id]||{hair:'#5a4636',dress:'#3a3a3a',bg:'#e2d6c0'},sk=p.skin||'#f0d3b4',nk=p.skin||'#e9c9a8';
   const curls=(WAYS[id]||{}).curls?[[33,40],[67,40],[36,30],[64,30],[50,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${p.hair}"/>`).join(''):`<circle cx="50" cy="24" r="10" fill="${p.hair}"/>`;
-  return `<svg class="cam" viewBox="0 0 100 124" aria-hidden="true"><ellipse cx="50" cy="62" rx="46" ry="58" fill="${p.bg}" stroke="#a67c2e" stroke-width="4"/>
+  return `<svg class="scene-portrait" viewBox="0 0 100 124" aria-hidden="true"><ellipse cx="50" cy="62" rx="46" ry="58" fill="${p.bg}" stroke="#a67c2e" stroke-width="4"/>
   <path d="M18 112 Q22 84 50 82 Q78 84 82 112 Q66 118 50 118 Q34 118 18 112Z" fill="${p.dress}"/>
   <rect x="44" y="64" width="12" height="18" fill="${nk}"/>${curls}
   <ellipse cx="50" cy="50" rx="17" ry="20" fill="${sk}"/>

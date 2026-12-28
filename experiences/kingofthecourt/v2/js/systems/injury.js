@@ -47,8 +47,8 @@ const injuredBlock=()=>S.inj>0&&!S.injMode?`You're hurt (${S.injName}). Heals in
 
 function injuryScreen(I,then){
   const d=`${I.days} day${I.days>1?'s':''}`;
-  openOv(`<h2>Hurt on the job</h2><p class="say">You sustained a ${SEVERITY[I.sev].toLowerCase()} injury while on the job: ${anInjury(I.name)}. It will fully heal in ${d}.</p>
-   <div class="opts"><button data-m="rest">Rest</button><button data-m="laud" ${can(ITEMS.laudanum)?'':'disabled'}>Take pain medication (${priceOf('laudanum')})</button><button data-m="suffer">Suffer through</button></div>`);
+  openOv(`<h2>Hurt on the job</h2><p class="ui-story">You sustained a ${SEVERITY[I.sev].toLowerCase()} injury while on the job: ${anInjury(I.name)}. It will fully heal in ${d}.</p>
+   <div class="ui-options"><button data-m="rest">Rest</button><button data-m="laud" ${can(ITEMS.laudanum)?'':'disabled'}>Take pain medication (${priceOf('laudanum')})</button><button data-m="suffer">Suffer through</button></div>`);
   $('#ovc').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
     const m=b.dataset.m;
     if(m==='laud'){

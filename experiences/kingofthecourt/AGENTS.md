@@ -117,6 +117,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
 | Every place she goes has her words for it; some women are out on every holiday | `tests/kingofthecourt.test.js` |
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
+| Every name follows the naming rules, is used, and means one thing | `tests/kingofthecourt.test.js` |
 | The page never scrolls | `tests/kingofthecourt.test.js` |
 | Confirm the request first; report against it | The written list in steps 1 and 4 of section 1 |
 | Existing saves keep working | `tests/browser/old-saves.js`. Changed what a save holds? Add one from the version before |
@@ -131,16 +132,29 @@ The checks in `tests/browser/` (in this folder) play the real game in a browser:
 runs them on every change to `release` only. Run them yourself before you push there. A new screen or a new way
 to spend a day should be something the lives can do. How a minigame feels, and how a screen looks, still needs a person.
 
-## 5. Talking to the designer
+## 5. Naming
+One name means one thing, everywhere. (Once, the wedding page and the docks' sliding bar were both called
+`slide`, and the bar squashed the wedding.)
+- **Styles** are `<where it belongs>-<what it is>`: `ending-page`, `ship-river`, `notebook-tabs`. The first word is
+  one of `STYLE_AREAS` in `tests/kingofthecourt.test.js`; a new screen or game adds its own there.
+- **`ui-` is shared** by every screen and **`game-`** by every job game. Changing one changes it everywhere, so to
+  change one screen, give that screen its own name.
+- **`is-` is how something is right now**: `is-picked`, `is-gone`. It's only styled together with its owner:
+  `.cards-row .is-picked`, never `.is-picked` alone.
+- **Whole words**, no `nbt` or `wc1`.
+- **A name's look is written in one place.** The same goes for functions and tables: no two files share a name.
+
+## 6. Talking to the designer
 The designer also plays the game, and the interactions are partly a surprise. Don't give away
 intimate details of them: say what kind of thing changed, not the lines, a woman's secrets or what
 she likes. Show details only when the designer asks for them.
 
-## 6. Getting changes out
+## 7. Getting changes out
 Work on a branch → `release` when the designer approves → `main` (the live site) only when they say
 so. Update `CHANGELOG.md` with every change. Undecided questions go in `docs/OPEN_DECISIONS.md`;
 decided but unbuilt work goes in `docs/PROPOSALS.md`.
 
-## 7. Still to bring up to standard
+## 8. Still to bring up to standard
+- Many ids are short (`cl`, `cont`, `tm`). They only name one button on one pop-up, but they aren't whole words.
 - Older colors written by hand.
 - Code comments point to `docs/SPEC.txt`, which isn't in the repo.

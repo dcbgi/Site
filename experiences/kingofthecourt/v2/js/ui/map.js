@@ -28,7 +28,7 @@ const HS={turner:[113,57,193,138],coal:[137,202,256,294],beer:[408,47,598,140],p
 const MAPIMG="assets/map.jpg";
 function bld(id,L){
   const [x0,y0,x1,y1]=HS[id],w=x1-x0,h=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2;
-  return `<g class="bld" id="m-${id}" tabindex="0" role="button" aria-label="${L.n}"><rect class="dim" x="${x0-4}" y="${y0-4}" width="${w+8}" height="${h+8}" rx="10"/><circle class="ring" cx="${cx}" cy="${cy}" r="50"/><rect class="hit" x="${x0-6}" y="${y0-6}" width="${w+12}" height="${h+12}"/><g class="who" transform="translate(${x1-40} ${y0+14}) scale(2.6)"></g></g>`;
+  return `<g class="map-place" id="m-${id}" tabindex="0" role="button" aria-label="${L.n}"><rect class="map-shade" x="${x0-4}" y="${y0-4}" width="${w+8}" height="${h+8}" rx="10"/><circle class="map-ring" cx="${cx}" cy="${cy}" r="50"/><rect class="map-target" x="${x0-6}" y="${y0-6}" width="${w+12}" height="${h+12}"/><g class="map-woman" transform="translate(${x1-40} ${y0+14}) scale(2.6)"></g></g>`;
 }
 function buildMap(){
   $('#map').innerHTML=`<image href="${MAPIMG}" width="1062" height="1054"/>${Object.entries(LOC).map(([id,L])=>bld(id,L)).join('')}`;

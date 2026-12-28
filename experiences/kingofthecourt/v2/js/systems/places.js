@@ -90,9 +90,9 @@ function addWeeks(add,label,gives,item,buy){
 }
 function weeksUI(label,gives,item,buy,n=1){
   const each=needValue(item.money),needs=k=>({...item,money:cents(each*k)});
-  openOv(`<h2>${label}</h2><p class="muted">${price(each)} a week, for ${gives}. You have ${fmt(S.money)}.</p><p class="big2" style="text-align:center;font-size:34px">${n} week${n>1?'s':''}</p>
-  <div class="row"><button id="less" ${n>1?'':'disabled'}>− 1 week</button><button id="more" ${can(needs(n+1))?'':'disabled'}>+ 1 week</button></div>
-  <div class="row"><button class="pri" id="buy">Buy for ${price(cents(each*n))}</button></div><div class="row"><button id="cl">Never mind</button></div>`);
+  openOv(`<h2>${label}</h2><p class="ui-muted">${price(each)} a week, for ${gives}. You have ${fmt(S.money)}.</p><p class="ui-large" style="text-align:center;font-size:34px">${n} week${n>1?'s':''}</p>
+  <div class="ui-row"><button id="less" ${n>1?'':'disabled'}>− 1 week</button><button id="more" ${can(needs(n+1))?'':'disabled'}>+ 1 week</button></div>
+  <div class="ui-row"><button class="ui-primary" id="buy">Buy for ${price(cents(each*n))}</button></div><div class="ui-row"><button id="cl">Never mind</button></div>`);
   $('#less').onclick=()=>weeksUI(label,gives,item,buy,n-1);
   $('#more').onclick=()=>weeksUI(label,gives,item,buy,n+1);
   $('#buy').onclick=()=>attempt(needs(n),{pass:()=>{buy(n);closeOv()}});
@@ -108,8 +108,8 @@ function openLoc(id){
   const L=LOC[id],A=actions(id),here=womanAt(id);
   S.visited[id]=1;for(const k in SHIFTS)if(SHIFTS[k].at===id&&!closed(id))learnHiring(k);autosave();
   const who={greta:'A young woman with flour to her elbows is working the counter.',nora:'A red-haired shopgirl is working the glove counter.'};
-  openOv(`<h2>${L.n}</h2><p class="muted">${today().name} ${BL[S.blk].toLowerCase()} · ${today().seasonName} ${year()}${holiday()?' · '+holiday():''}</p><p class="muted"><b>Hours:</b> ${placeHours(id)}</p>${id===homeAt()&&HOMES[myHome()].here?`<p>${HOMES[myHome()].here}</p>`:''}${here.filter(w=>S.women[w].met).map(w=>`<p>${WOMEN[w].first} is here.</p>`).join('')}
-  <div class="acts">${A.map((a,i)=>`<button class="act" data-i="${i}" ${a.check.pass?'':'disabled'}>${a.label}<small>${a.check.pass?a.sub:a.check.why}</small></button>`).join('')}<button class="act" id="cl">Back to the map</button></div>`);
+  openOv(`<h2>${L.n}</h2><p class="ui-muted">${today().name} ${BL[S.blk].toLowerCase()} · ${today().seasonName} ${year()}${holiday()?' · '+holiday():''}</p><p class="ui-muted"><b>Hours:</b> ${placeHours(id)}</p>${id===homeAt()&&HOMES[myHome()].here?`<p>${HOMES[myHome()].here}</p>`:''}${here.filter(w=>S.women[w].met).map(w=>`<p>${WOMEN[w].first} is here.</p>`).join('')}
+  <div class="ui-actions">${A.map((a,i)=>`<button class="ui-action" data-i="${i}" ${a.check.pass?'':'disabled'}>${a.label}<small>${a.check.pass?a.sub:a.check.why}</small></button>`).join('')}<button class="ui-action" id="cl">Back to the map</button></div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const a=A[+el.dataset.i];attempt(a.needs,{pass:a.run})});
   $('#cl').onclick=closeOv;
 }

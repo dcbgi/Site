@@ -32,7 +32,7 @@ function mgHiring(){
   const names=mix(M.names),men=Array(4*need).fill().map((_,i)=>({name:names[i],...Object.fromEntries(ALL.map(t=>[t,any(M.spread)]))}));
   mgShell('Hiring at the gate',`${J.say} You need <b>${Count(need).toLowerCase()} men</b>. Swipe right to hire a man, left to send him home. He won’t wait long, and he won’t come by twice.`,()=>{
     const crew=[];let i=0,over=false,left=0,all=1,last=performance.now();
-    openOv(`<h2>${J.title}</h2><svg class="work" viewBox="0 0 200 60" aria-hidden="true">${J.pic}</svg><p id="ct"></p><div class="timer"><b id="tm"></b></div><div class="mg gate" id="gt"></div><p class="ends"><span>← Send home</span><span>Hire →</span></p>`);
+    openOv(`<h2>${J.title}</h2><svg class="hiring-work" viewBox="0 0 200 60" aria-hidden="true">${J.pic}</svg><p id="ct"></p><div class="game-timer"><b id="tm"></b></div><div class="game-box hiring-gate" id="gt"></div><p class="hiring-ends"><span>← Send home</span><span>Hire →</span></p>`);
     const page=$('#gt');let gone=()=>{};
     const finish=()=>{over=true;
       const short=need-crew.length,q=crewScore(J,need,crew);
@@ -44,10 +44,10 @@ function mgHiring(){
       if(crew.length>=need||i>=men.length)return finish();
       const m=men[i],c=document.createElement('div');let from=null,dx=0;
       all=left=G.wait[0]+(G.wait[1]-G.wait[0])*i/(men.length-1)+sk('cha')*.04;
-      c.className='man-card';c.tabIndex=0;c.setAttribute('role','group');c.setAttribute('aria-label',`${m.name}. ${ALL.map(t=>`${M.stats[t]} ${m[t]}`).join(', ')}. Right arrow to hire, left arrow to send home.`);
-      c.innerHTML=`${dockFace(m.strength)}<div><h3>${m.name}</h3>${ALL.map(t=>`<div class="stat"><span>${M.stats[t]}</span><i>${[1,2,3,4,5].map(k=>`<b class="${k<=m[t]?'on':''}"></b>`).join('')}</i></div>`).join('')}</div>`;
-      const drag=x=>{dx=x;c.style.transform=`translateX(${x}px) rotate(${x/18}deg)`;c.classList.toggle('yes',x>20);c.classList.toggle('no',x<-20)};
-      const next=()=>{i++;c.classList.add('off');setTimeout(()=>c.remove(),180);show()};
+      c.className='hiring-card';c.tabIndex=0;c.setAttribute('role','group');c.setAttribute('aria-label',`${m.name}. ${ALL.map(t=>`${M.stats[t]} ${m[t]}`).join(', ')}. Right arrow to hire, left arrow to send home.`);
+      c.innerHTML=`${dockFace(m.strength)}<div><h3>${m.name}</h3>${ALL.map(t=>`<div class="hiring-stat"><span>${M.stats[t]}</span><i>${[1,2,3,4,5].map(k=>`<b class="${k<=m[t]?'is-filled':''}"></b>`).join('')}</i></div>`).join('')}</div>`;
+      const drag=x=>{dx=x;c.style.transform=`translateX(${x}px) rotate(${x/18}deg)`;c.classList.toggle('is-yes',x>20);c.classList.toggle('is-no',x<-20)};
+      const next=()=>{i++;c.classList.add('is-leaving');setTimeout(()=>c.remove(),180);show()};
       const choose=yes=>{if(over||men[i]!==m)return;if(yes)crew.push(m);next();drag(yes?460:-460)};
       gone=()=>{next();c.style.transform='translateY(-120%)'};
       c.onpointerdown=e=>{e.preventDefault();from=e.clientX;try{c.setPointerCapture(e.pointerId)}catch(_){}};
