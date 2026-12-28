@@ -107,10 +107,13 @@ test("every iron in the fire can be pulled out white hot, one at a time", () => 
     expect(line.length).toBe(G.irons);
     line.forEach((m, i) => {
       expect(m.start >= 0 && m.white - m.start >= G.heat[0] - 1e-9 && m.start >= (ends[m.spot] || 0) - 1e-9).toBe(true);
-      expect(i === 0 || m.white - line[i - 1].white >= G.gap[1] - 1e-9).toBe(true);
       expect(m.burn - m.white).toBeGreaterThan(0.65);
       ends[m.spot] = m.burn;
     });
+    // 0.45 seconds to answer each one, and as long again between taps in a pair
+    let tapped = -1;
+    expect(line.every((m) => (tapped = Math.max(m.white, tapped) + 0.45) <= m.burn)).toBe(true);
+    expect(line.filter((m, i) => i && m.white - line[i - 1].white < G.gap[1] - 1e-9).length).toBe(G.pairs);
   }
 });
 

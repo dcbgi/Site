@@ -3,14 +3,16 @@
    The pace is in his row on the ladder:
      irons how many    gap  seconds between one turning white and the next, first to last
      heat  [quickest, slowest] seconds to turn white    white  seconds it stays white, first to last
+     pairs how many times two turn white together, `close` seconds apart
      lost  this many spoiled and it's the lowest pay */
 const FIRE_SPOTS=6;
-/* When each iron goes in, turns white and burns, and where it lies. Whites come at least a gap apart, so there's
-   always time for every one. */
+/* When each iron goes in, turns white and burns, and where it lies. Whites come a gap apart, except for the pairs,
+   which never come one straight after another: there's always time for every one. */
 function fireLine(G){
   const free=Array(FIRE_SPOTS).fill(0),at=(r,k)=>r[0]+(r[1]-r[0])*k/(G.irons-1);let white=G.heat[1];
+  const second=[];while(second.length<G.pairs){const k=2+Math.floor(rnd()*(G.irons-2));if(second.every(x=>Math.abs(x-k)>1))second.push(k)}
   return Array.from({length:G.irons},(_,k)=>{
-    if(k)white+=at(G.gap,k);
+    if(k)white+=second.includes(k)?G.close:at(G.gap,k);
     const open=free.map((t,i)=>[t,i]).filter(([t])=>t<=white-G.heat[0]),[t,spot]=open[Math.floor(rnd()*open.length)];
     const heat=Math.min(white-t,G.heat[0]+(G.heat[1]-G.heat[0])*rnd()),burn=white+at(G.white,k);
     free[spot]=burn+.5;return {spot,start:white-heat,white,burn}});

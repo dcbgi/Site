@@ -14,7 +14,7 @@ const LADDER={
   {title:'Gang boss',misses:2,danger:.5,pay:[1.33,2.67],after:12,skill:['mig',4],game:{crew:[3,5],wait:[2.6,1.4]}},
   {title:'Dock superintendent',danger:.2,misses:3,pay:[2.33,4.67],after:24,skill:['cha',5],game:{ships:[5,4,3],gap:[1.8,1],cross:2.8,unload:[3,3.5,4],fumble:.8,lost:4,react:.7}}],
  smithy:[
-  {title:'Blacksmith',pay:[1.28,2.8],game:{irons:12,gap:[1.32,.75],heat:[1.6,3],white:[.97,.7],lost:4}},   // $16.80 a week: real pay for the time
+  {title:'Blacksmith',pay:[1.28,2.8],game:{irons:12,gap:[1.32,.75],heat:[1.6,3],white:[.97,.7],pairs:3,close:.25,lost:4}},   // $16.80 a week: real pay for the time
   {title:'Master smith',danger:.5,misses:2,pay:[2.6,5.67],after:24,skill:['mig',7],game:{strikes:5,speed:2.4}}],
  telegraph:[
   {title:'Telegraph operator',pay:[.35,.8],game:{send:'words',count:3,time:1}},
