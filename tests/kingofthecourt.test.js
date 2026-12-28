@@ -500,7 +500,7 @@ function homes(S) {
 
 test("homes cost what the designer set", () => {
   const { HOMES: H } = homes({});
-  expect([H.boarding.week, H.boarding.board, H.cottage.week, H.apartment.week]).toEqual([2, 5, 2.3, 8.65]);
+  expect([H.boarding.week, H.boarding.board, H.cottage.week, H.apartment.week]).toEqual([2, 3.75, 2.3, 8.65]);
   expect(H.house.buy.map((b) => [b.price, b.down, b.week])).toEqual([[1230, 308, 2.12], [1275, 100, 2.3]]);
   expect(H.brick.buy.map((b) => [b.price, b.down, b.week])).toEqual([[6150, 1537.5, 10.64]]);
   expect(H.mansion.buy.map((b) => [b.price, b.down, b.week])).toEqual([[20000, 5000, 34.6]]);

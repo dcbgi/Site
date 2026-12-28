@@ -20,7 +20,7 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
 
   Place                       Price     Down     Per month   Each Sunday
   Boarding house, room only   -         -        -           $2
-  Boarding house, with meals  -         -        -           $4
+  Boarding house, with meals  -         -        -           $3.75
   Cottage, rented             -         -        $10         $2.30
   Apartment, rented           -         -        $37.50      $8.65
   House, building and loan    $1,230    $308     $9.20       $2.12
@@ -32,10 +32,9 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
   the payments only cover interest. A mortgage has a remaining principal, and
   you can pay extra on it at the bank (designer; built).
   Sources: Citizens' Association tenement report (1884); Dexter, Co-operative
-  Savings and Loan Associations (1889); 1886 flat ads. A boarding house
-  with meals is the middle of $3.50 to $4.50 a week, a home on Michigan Avenue in
-  Working Women in Large Cities (Commissioner of Labor, 1889, p. 40); the room
-  alone is from undated ads. The mansion's terms are worked out from the house's.
+  Savings and Loan Associations (1889); 1886 flat ads. The boarding
+  house room is from undated ads; meals add a week of groceries plus a little for
+  her labor, since she buys and cooks in bulk (designer, 2026-12-28). The mansion's terms are worked out from the house's.
   Brick house: Design 36, $5,000 to build (National Building Plan Association,
   Detroit, 1888), plus a lot in the same proportion as the worker's house (23%).
   No Near North lot price found.

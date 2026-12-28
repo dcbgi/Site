@@ -4,7 +4,7 @@ Newest first.
 
 ## Not merged yet
 
-- Room and board is $4.00 a week, down from $5.00: what a good Chicago boarding home charged in the 1880s (#43).
+- Room and board is $3.75 a week, down from $5.00: the room, a week of groceries and a little for the cooking (#43).
 - The wedding and every ending page are full size again. The dock games' sliding bar had taken over their look.
 - The very last page of a life shows all your stats: what she felt, what her family felt and what they needed, your reputation, skills, work and the rest.
 - Every style has a clear name of its own, and a check stops two things from sharing one. Nothing looks different.

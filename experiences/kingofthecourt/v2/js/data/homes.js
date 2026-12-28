@@ -17,7 +17,7 @@
 const HOMES={
  boarding:{is:['rents_a_room'],offers:0,n:'boarding house',name:'Boarding house',wash:['basin','paid_bath'],
    ad:['Furnished room','Shared parlor','Shared dining room','Clean sheets weekly','Basin, bath extra','Meals optional'],
-   at:'home',coal:1,week:2,board:4,
+   at:'home',coal:1,week:2,board:3.75,
    waits:'The landlady is still waiting for her rent. She won’t wait past Sunday.',
    out:'Two Sundays without rent, and the landlady put your trunk on the street.'},
  cottage:{is:['rents_plain_rooms'],offers:.5,n:'cottage flat',name:'Rustic cottage',wash:['tub'],
