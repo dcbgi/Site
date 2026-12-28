@@ -34,7 +34,7 @@ function plan(home,board=false,loan=null){
 function moveIn(){
   const m=S.moving;if(!m)return;
   const was=settled();delete S.moving;S.home=m.home;S.board=m.board;
-  if(m.loan){(S.owned=S.owned||{})[m.home]=true;(S.loans=S.loans||{})[m.home]=m.loan}
+  if(m.loan){heardOf('firstHomeBought','home');(S.owned=S.owned||{})[m.home]=true;(S.loans=S.loans||{})[m.home]=m.loan}
   toast(m.home!==was.home?`You’ve moved to ${owns(m.home)?'your own':'the'} ${HOMES[m.home].n}.`:S.board?'The landlady will feed you from now on.':'You buy your own food from now on.');
 }
 

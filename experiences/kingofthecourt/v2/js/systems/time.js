@@ -12,6 +12,7 @@ function endDay(){
   let cold=false;if(season()===3){if(coalNights()>0){burnCoal();if(!coalNights())quietly('Your coal has run out. Buy more at the coal yard.')}else{cold=true;quietly('A freezing night with no coal in the stove.')}}
   nightlyHealth(wasHungry,cold);
   laudanumNight();
+  for(const k in S.hired)if(expected(k)&&S.worked[k]===S.day)S.kept=(S.kept||0)+1;
   /* Missed shifts are only noted here; you hear about it at work (bossWord in jobs.js). */
   for(const k in S.hired)if(expected(k)&&S.worked[k]!==S.day&&S.hiredOn[k]!==S.day&&S.word[k]!=='fired'){
     S.miss[k]=(S.miss[k]||0)+1;S.word[k]=S.miss[k]>missesAllowed(k)?'fired':'warned';quietly(`Missed a shift as ${lc(jobTitle(k))}.`)}
@@ -24,7 +25,7 @@ function endDay(){
   if(wd()===PAYDAY)writeChecks();
   if(wd()===RENT_DAY)chargeRent();
   else if(wd()===0&&S.rentDue>0)toast(HOMES[myHome()].waits);
-  if(wd()===0){S.miss={};for(const k in S.word)if(S.word[k]==='warned')delete S.word[k];const i=Math.round(S.bank*100)/10000;if(i>0)S.bank+=i}
+  if(wd()===0){weekOfWork();S.miss={};for(const k in S.word)if(S.word[k]==='warned')delete S.word[k];const i=Math.round(S.bank*100)/10000;if(i>0)S.bank+=i}
   if(year()!==oldY){for(const k in S.sk)gain(k,TUNING.skills.yearlyGain);newYear();hear(`Prices and wages are both up a little this year. The boarding house wants ${price(TUNING.economy.rentRise)} more a week.`)}
   for(const id in S.women){const w=S.women[id];if(w.met&&w.dates>=1&&!w.gone&&S.day-w.last>21){w.gone=true;dropDates(id);addNote(w,'gone',`She accepted another man's proposal. I waited too long.`);hear(`${WOMEN[id].name} is engaged to another man.`);}}
   if(S.roster.every(k=>S.women[k].gone)){S.over=true;setTimeout(()=>ending('alone'),300)}

@@ -49,7 +49,7 @@ const TUNING={
   turner:{                             // (draft) admission
     priceConcert:.25, priceShow:.1, priceDance:.25, priceLecture:.1, priceFree:0
   },
-  amateur:{base:.5},                   // (draft) gain = activity × (base + score)
+  amateur:{warm:.6, base:.5},                   // (draft) gain = activity × (base + score)
   pool:{price:.1},                     // (draft)
   brawl:{dc:{won:23, lost:27},   // what the last roll has to beat, by who had the better of the rounds: at average skills you win about 60% or 25% (designer)
     winMin:1.2, winMax:3.6, lose:.4},   // (draft)
@@ -88,7 +88,8 @@ const TUNING={
   howItWent:{delighted:1, warmly:.5, pleasant:.1, cooled:-.5},     // (draft) all she felt in one conversation, added up
   heart:{looksWeight:.5},                                          // (draft) your looks count this much when she says what she likes about you
   reputation:{start:5, poor:3, good:6,  // (designer) 0–10; below poor = poor, good and up = good
-    fired:-2, seenWithActress:-1, bribe:-.5},
+    fired:-2, seenWithActress:-1, bribe:-.5,
+    promoted:1, firstHomeBought:1, fullWeek:.25, goodShow:.25},   // (designer, 2026-12-28) ways to earn it
   favor:{start:5, cold:3, warm:6},      // (designer) her family's favor, 0–10; + first impression on the first call
   parents:{lowMoneyLove:4},             // (designer) a family that cares little about money: love for money ≤ this
   elope:{repLoss:-2}                   // (draft)

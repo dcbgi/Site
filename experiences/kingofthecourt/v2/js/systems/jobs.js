@@ -47,7 +47,7 @@ function bossOffer(id){
   const k=Object.keys(S.hired).find(k=>SHIFTS[k].at===id&&readyFor(k));if(!k||!bossIn(k))return false;
   const up=rung(k)+1,n=LADDER[k][up],now=shiftOf(k).text,then=((SHIFTS[k].promoted||[])[up-1]||SHIFTS[k]).text;
   choose(n.title,`“You do good work. I need a ${lc(n.title)}, and I’d like it to be you. It’s quicker work, and harder. It pays ${payRange(n)} a shift.${then===now?'':` I’d want you here ${then}.`}”`,[
-    {t:'Take it',f:()=>{setRung(k,up);S.hiredOn[k]=S.day;toast(`Promoted: ${n.title}.`);openLoc(id)}},
+    {t:'Take it',f:()=>{setRung(k,up);S.hiredOn[k]=S.day;heardOf('promoted',n.title);toast(`Promoted: ${n.title}.`);openLoc(id)}},
     {t:'Stay where you are',f:()=>{S.good[k]=0;openLoc(id)}}]);
   return true;
 }

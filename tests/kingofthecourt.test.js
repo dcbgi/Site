@@ -458,9 +458,9 @@ test("prices and wages rise with the years: nobody reads a starting price direct
 });
 
 function homes(S) {
-  const src = ["data/tuning.js", "data/homes.js", "systems/homes.js"].map((f) => fs.readFileSync(path.join(JS, f), "utf8")).join("\n");
-  return new Function("S", "today", "todays", "cents", "toast", "fmt", "HALF_CENT", "closeOv", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt,newLoan,payDown,nextSet,buyFurniture,waysToTake,coalNights,buyCoal,burnCoal};`)(
-    S, () => ({ years: 0 }), (n) => n, (n) => Math.round(n * 100) / 100, () => {}, String, 0.005, () => {});
+  const src = ["data/tuning.js", "data/homes.js", "systems/reputation.js", "systems/homes.js"].map((f) => fs.readFileSync(path.join(JS, f), "utf8")).join("\n");
+  return new Function("S", "today", "todays", "cents", "toast", "fmt", "HALF_CENT", "closeOv", "logEvent", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt,newLoan,payDown,nextSet,buyFurniture,waysToTake,coalNights,buyCoal,burnCoal};`)(
+    S, () => ({ years: 0 }), (n) => n, (n) => Math.round(n * 100) / 100, () => {}, String, 0.005, () => {}, () => {});
 }
 
 test("homes cost what the designer set", () => {
@@ -583,4 +583,17 @@ test("new styles use the theme's colors, and never white", () => {
   expect(hand.length).toBeLessThanOrEqual(OLD_COLORS.css);
   expect(white.length).toBeLessThanOrEqual(OLD_COLORS.white);
   expect(all).not.toMatch(/light-dark\(|prefers-color-scheme|color-scheme:\s*light/); // dark only
+});
+
+test("reputation can be earned, and a one-time thing only counts once", () => {
+  const src = fs.readFileSync(path.join(JS, "systems", "reputation.js"), "utf8");
+  const TUNING = new Function(`${fs.readFileSync(path.join(JS, "data", "tuning.js"), "utf8")}; return TUNING;`)();
+  const S = { rep: 5, miss: {} }, G = new Function("S", "TUNING", "logEvent", `${src}; return {heardOf,weekOfWork};`)(S, TUNING, () => {});
+  const R = TUNING.reputation;
+  G.heardOf("promoted", "Gang boss"); G.heardOf("promoted", "Gang boss");
+  expect(S.rep).toBe(5 + R.promoted);
+  S.rep = 5; G.weekOfWork(); expect(S.rep).toBe(5);                       // no shifts, nothing to hear about
+  S.kept = 6; S.miss = { dock: 1 }; G.weekOfWork(); expect(S.rep).toBe(5);  // one missed
+  S.kept = 6; S.miss = { dock: 0 }; G.weekOfWork(); expect([S.rep, S.kept]).toEqual([5 + R.fullWeek, 0]);
+  for (const k of ["promoted", "firstHomeBought", "fullWeek", "goodShow"]) expect(R[k]).toBeGreaterThan(0);
 });
