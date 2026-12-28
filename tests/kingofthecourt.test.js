@@ -49,6 +49,17 @@ test("Turner Hall is open on every holiday, all day", () => {
   for (const d of HOLIDAYS) for (const b of [0, 1, 2]) expect([d, b, calendar(d, b).closed("turner")]).toEqual([d, b, ""]);
 });
 
+test("every holiday has its own event at Turner Hall, at a different time from the usual one", () => {
+  const src = read("places", "turner-hall.js"), S = { day: 0 };
+  for (const d of HOLIDAYS) {
+    S.day = d;
+    const C = calendar(d), on = new Function("S", "TUNING", "rnd", "season", "year", "onPlace", "dayOf", "whyNot", "WHEN", `${src}; return turnerEvents();`)(
+      S, { turner: { priceFree: 0, priceConcert: 0.25, priceShow: 0.1 } }, Math.random, () => C.dayOf(d).season, () => 1887, () => {}, C.dayOf, C.whyNot, C.WHEN);
+    expect([d, on.map((e) => e.k === "holiday")]).toEqual([d, [true, false]]);
+    expect(on[0].n && on[0].txt && on[0].blk < on[1].blk && on[0].c >= 0).toBe(true);
+  }
+});
+
 test("Turner Hall is closed on Tuesdays and every other Monday, and open on Sundays", () => {
   for (let wk = 0; wk < 8; wk++) {
     const shut = (d) => calendar(wk * 7 + d).closed("turner");

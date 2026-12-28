@@ -4,7 +4,7 @@
    them is always amateur night (designer).
    Weekday events are in the evening; Saturday and Sunday events can be any part of the day.
    Closed Tuesday, and every other Monday for cleaning; open on holidays with that day's
-   usual event (designer). The gym is open whenever the hall is, except during events
+   usual event and one for the holiday itself, at another part of the day (designer). The gym is open whenever the hall is, except during events
    that use it. Admission prices are drafts. */
 const TURNER_POOL={
   choir:   {n:'Männerchor concert',c:TUNING.turner.priceConcert,txt:'Forty men in black coats sing Schubert until the windows hum.'},
@@ -23,6 +23,13 @@ const TURNER_POOL={
   union:   {n:'Knights of Labor meeting',c:TUNING.turner.priceFree,txt:'Talk of a strike at the McCormick works. Men sign the roll at a long table.'},
   rally:   {n:'Political rally',c:TUNING.turner.priceFree,elec:1,txt:'Bunting, a brass band, and a candidate who promises everyone everything.'}
 };
+/* One for each holiday. blk: never the evening, which is when the usual weekday event is on. */
+const TURNER_HOLIDAY={
+  'Decoration Day':  {n:'Memorial for the Turner regiments',c:TUNING.turner.priceFree,blk:0,txt:'Old soldiers in Union blue stand under their torn flag while the names are read. It takes a long time. Then they walk out together to the graves, with lilacs.'},
+  'Independence Day':{n:'Reading of the Declaration',c:TUNING.turner.priceFree,blk:1,txt:'It’s read out twice, once in English and once in German. Both times, the whole hall cheers the part about the King.'},
+  'Thanksgiving':    {n:'Thanksgiving concert',c:TUNING.turner.priceConcert,blk:1,txt:'The choir sings the harvest hymns, and the brass band plays everyone out. The whole building smells of somebody’s goose.'},
+  'Christmas':       {n:'Christmas tree',c:TUNING.turner.priceFree,blk:1,txt:'A fir tree up to the balcony, lit with a hundred candles, and two men beside it with wet sponges. Every child in the neighborhood gets an orange. Then they all sing “O Tannenbaum.”'}
+};
 const TURNER_FLOATING=[3,5,6];
 const TURNER_FIXED={0:{n:'Men\'s gymnastics class',gym:1,blk:2},2:{n:'Dance',blk:2},4:{n:'Freethinkers\' lecture and debate',blk:2}};
 /* Election seasons: autumn of even years (national), spring of odd years (city). */
@@ -36,19 +43,19 @@ function turnerWeek(){
   const ev={};TURNER_FLOATING.forEach((d,i)=>{ev[d]={k:pool[i],blk:d>=5?Math.floor(rnd()*3):2}});
   S.turner={wk,ev};return ev;
 }
-/* Today's event and its part of the day, or null. */
-function turnerToday(){
-  const d=wd();if(whyNot(WHEN.turner))return null;
-  if(TURNER_FIXED[d])return {...TURNER_FIXED[d],k:'fixed'+d};
-  const e=turnerWeek()[d];return {...TURNER_POOL[e.k],k:e.k,blk:e.blk};
+/* Everything on at the hall that day, in order. */
+function turnerEvents(day=S.day){
+  if(whyNot(WHEN.turner,day))return [];
+  const {day:d,holiday:h}=dayOf(day),e=!TURNER_FIXED[d]&&turnerWeek()[d];
+  return [...(h?[{...TURNER_HOLIDAY[h],k:'holiday'}]:[]),e?{...TURNER_POOL[e.k],k:e.k,blk:e.blk}:{...TURNER_FIXED[d],k:'fixed'+d}];
 }
 
 onPlace('turner',add=>{
   const shut=closed('turner');if(shut)return add.notice('The hall is closed',shut);
-  const ev=turnerToday(),now=ev&&ev.blk===S.blk;
+  const ev=turnerEvents().find(e=>e.blk===S.blk);
   add('Weekly bill','What\'s on at the hall this week · no time taken',{},()=>turnerBill());
-  if(now)turnerEventAction(add,ev);
-  const gym={gym_free:now&&ev.gym?ev:null};
+  if(ev)turnerEventAction(add,ev);
+  const gym={gym_free:ev&&ev.gym?ev:null};
   add('Gymnastics in the gym','Takes this part of the day',gym,()=>{gymnastics();advance(1);toast('Rings, bars and the vaulting horse.');closeOv()});
   add('Spar in the gym','Gloved sparring · takes this part of the day',gym,()=>{sparring();advance(1);toast('A few rounds in padded gloves.');closeOv()});
 });
@@ -67,10 +74,9 @@ function turnerEventAction(add,ev){
 
 /* The week's bill, one line per day. */
 function turnerRows(){
-  const ev=turnerWeek(),start=S.day-wd();return WD.map((_,d)=>{
+  const start=S.day-wd();return WD.map((_,d)=>{
     const shut=whyNot(WHEN.turner,start+d);if(shut)return `<b>${WD[d]}</b>: ${lc(shut).replace(/( on \w+)?\.$/,'')}`;
-    const e=TURNER_FIXED[d]?TURNER_FIXED[d]:{...TURNER_POOL[ev[d].k],blk:ev[d].blk};
-    return `<b>${WD[d]}</b> ${BL[e.blk].toLowerCase()}: ${e.n}`});
+    return turnerEvents(start+d).map(e=>`<b>${WD[d]}</b> ${BL[e.blk].toLowerCase()}: ${e.n}`).join('<br>')});
 }
 function turnerBill(){
   const rows=turnerRows().map(r=>`<li>${r}</li>`).join('');S.turnerRead=Math.floor(S.day/7);
