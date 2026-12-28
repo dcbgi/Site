@@ -536,6 +536,15 @@ test("every home has an ad that says what it comes with", () => {
   for (const h in H) expect([h, H[h].ad.length >= 5, H[h].ad.every((x) => x.length <= 30)]).toEqual([h, true, true]);
 });
 
+test("she'd rather live in the apartment; every family would rather you owned the house", () => {
+  const G = new Function(`${read("data", "homes.js")}${read("data", "families.js")}${read("data", "family-views.js")}; return {HOMES,FAMILY_VIEWS};`)(), { cottage, apartment, house, brick } = G.HOMES;
+  expect([cottage, house, apartment, brick].every((H, i, a) => !i || H.offers > a[i - 1].offers)).toBe(true);
+  for (const [id, V] of Object.entries(G.FAMILY_VIEWS)) {
+    const sees = (H) => H.is.reduce((n, l) => n + V[l][0], 0);
+    expect([id, sees(house) > sees(apartment)]).toEqual([id, true]);
+  }
+});
+
 test("only the boarding house has a basin and a paid bath; every other home has a tub", () => {
   const src = read("data", "homes.js"), G = new Function(`${src}; return {HOMES,WASHING};`)();
   for (const [h, H] of Object.entries(G.HOMES)) expect([h, H.wash]).toEqual([h, h === "boarding" ? ["basin", "paid_bath"] : ["tub"]]);

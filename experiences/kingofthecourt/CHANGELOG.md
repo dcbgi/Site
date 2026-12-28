@@ -5,6 +5,7 @@ Newest first.
 ## Not merged yet
 
 - "What your home has" is now "My home". Button names are kept short, and each home of your own has an adjective, like Rustic cottage.
+- The apartment and the house each have their own draw: she'd rather live in the apartment, and her family would rather you owned the house.
 - Only the boarding house has a basin and a paid bath. Every other home has its own tub: free, no time taken.
 
 ## King of the Court: homes, promotions, job games, families and reputation (2026-12-28)

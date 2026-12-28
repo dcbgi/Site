@@ -2,7 +2,8 @@
    prices from the 1880s, set by the designer on 2026-12-27; sources are in docs/PROPOSALS.md.
    A day costs what a day cost then: monthly prices are divided into real weeks.
      is      labels for what living there says about you; what people make of each one is in data/family-views.js
-     offers  what it adds to the life you can offer her, 0–10 with your pay (draft)
+     offers  what it adds to the life you can offer her, 0–10 with your pay (draft).
+             She cares how you'd live, so comforts count; her family cares that you own it (designer)
      n       what sentences call it; name: what its button and ad call it
      wash    the ways to wash there (WASHING, below)
      at      the place on the map
@@ -25,13 +26,13 @@ const HOMES={
    furniture:{n:'a stove, a pine bed and bureau, a kitchen table and four chairs',price:22.85},
    waits:'The landlord is still waiting for his rent. He won’t wait past Sunday.',
    out:'Two Sundays without rent, and the landlord put your trunk on the street.'},
- apartment:{is:['rents_with_comforts'],offers:1,n:'apartment above the bakery',name:'Modern apartment',wash:['tub'],
+ apartment:{is:['rents_with_comforts'],offers:1.5,n:'apartment above the bakery',name:'Modern apartment',wash:['tub'],
    ad:['3BR','Parlor and dining room','Gas light','Hot water','Private bath','Kitchen range','Janitor'],
    at:'bakery',coal:2.5,week:8.65,here:'You live upstairs.',
    furniture:{n:'a parlor set, a dining table and six chairs',price:46},
    waits:'The landlord is still waiting for his rent. He won’t wait past Sunday.',
    out:'Two Sundays without rent, and the landlord put your trunk on the street.'},
- house:{is:['owns_home'],offers:1.5,n:'house in Bridgeport',name:'Cozy house',wash:['tub'],
+ house:{is:['owns_home'],offers:1,n:'house in Bridgeport',name:'Cozy house',wash:['tub'],
    ad:['3BR','2 floors','New build','Parlor and dining room','Tub','Closets','Yard','Stove heat'],
    at:'bridgeport',coal:3,here:'Your own house is here.',
    furniture:{n:'an oak bedroom set, a sideboard and a mirror',price:44},buy:[

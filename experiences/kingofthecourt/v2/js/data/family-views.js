@@ -43,7 +43,7 @@ const FAMILY_VIEWS={
   rents_a_room:[0,'they shared one bed among four'],
   rents_plain_rooms:[0,'same as next door'],
   rents_with_comforts:[.25,'hot water!'],
-  owns_home:[.25,'nobody can put them out'],
+  owns_home:[.5,'nobody can put them out'],
   good_address:[.25,'the aunts would hear of it'],
   prairie_avenue:[.5,'she would never stop talking about it']},
  eleanor:{asks:1,
