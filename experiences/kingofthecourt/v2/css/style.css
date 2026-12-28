@@ -85,7 +85,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .notebook-tabs{display:grid;grid-template-columns:repeat(4,1fr)}
 .notebook-tabs button{padding:4px 2px;font-size:14px;line-height:1.15;min-height:46px}
 .notebook-heading{margin-top:16px}
-.notebook-skills{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:15px}.notebook-skills .notebook-skill{grid-template-columns:5em minmax(0,1fr) 1.2em;gap:6px}
+.notebook-skills{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:15px}.notebook-skills .ui-stat{grid-template-columns:5em minmax(0,1fr) 1.2em;gap:6px}
 #ovc details{border-top:1px solid var(--line);margin-top:8px}#ovc summary{cursor:pointer;padding:9px 0 5px;font:700 17px/1.2 "Playfair Display",Georgia,serif}#ovc details .ui-list{margin:4px 0 8px}
 .notebook-newspaper{font:900 22px/1.2 "Playfair Display",Georgia,serif;text-align:center;border-block:3px double var(--line);padding:8px 0;margin:14px 0 0}.notebook-newspaper small{display:block;font:400 14px/1.5 "Source Serif 4",Georgia,serif;color:var(--mut)}
 .notebook-women{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -93,12 +93,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .notebook-women small{color:var(--mut)}.notebook-women .is-gone{opacity:.55}
 #allc{min-height:36px;padding:4px 12px;font-size:14px}
 .notebook-woman{display:flex;align-items:center;gap:14px;margin-top:12px}.notebook-woman p{margin:4px 0 0}
-.notebook-skill{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:8px;align-items:center;margin:4px 0}
-.notebook-skill i{display:block;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
-.notebook-skill i b{display:block;height:100%;background:var(--brass)}
+.ui-stat{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:8px;align-items:center;margin:4px 0}
+.ui-stat i{display:block;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.ui-stat i b{display:block;height:100%;background:var(--brass)}
 .ending-page{text-align:center;padding:30px 10px}
 .ending-page .ending-year{font-family:"Playfair Display",serif;font-size:44px;color:var(--brass)}
 .ending-page h2{font-size:28px;margin:6px 0 12px}
+.ending-stats{text-align:left;margin-top:14px}.ending-stats h3{margin:18px 0 6px}
+.ending-fact{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:5px 0}.ending-fact span{color:var(--mut)}.ending-fact b{font-weight:400;text-align:right}
 .ending-fade{animation:fd 3s forwards}
 @keyframes fd{to{background:#000;color:#000}}
 .title-page{text-align:center;padding:28px 8px}

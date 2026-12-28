@@ -7,6 +7,8 @@ function choose(title,text,btns){
   openOv(`<h2>${title}</h2><p>${text}</p><div class="ui-row">${btns.map((b,i)=>`<button data-i="${i}" class="${i===0?'ui-primary':''}" ${can(b.needs)?'':'disabled'}>${b.t}</button>`).join('')}</div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>btns[+el.dataset.i].f(el));
 }
+/* A stat out of 10, as a bar. */
+const statBar=(label,v,shown)=>`<div class="ui-stat"><span>${label}</span><i><b style="width:${v*10}%"></b></i><span>${shown}</span></div>`;
 /* A row of tabs you swipe sideways (library shelves, the store). Take swipeAt() before
    redrawing, then keepSwipe(x): it stays where it was, with the open tab in view. */
 const swipeAt=()=>$('#ovc .ui-swipe')?.scrollLeft||0;

@@ -5,6 +5,7 @@ Newest first.
 ## Not merged yet
 
 - The wedding and every ending page are full size again. The dock games' sliding bar had taken over their look.
+- The very last page of a life shows all your stats: what she felt, what her family felt and what they needed, your reputation, skills, work and the rest.
 - Every style has a clear name of its own, and a check stops two things from sharing one. Nothing looks different.
 
 ## King of the Court: Clara at the library, gifts, holidays, home menu (2026-12-28)

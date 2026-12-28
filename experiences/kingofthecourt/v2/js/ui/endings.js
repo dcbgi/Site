@@ -1,5 +1,23 @@
 /* ---------- endings ---------- */
 function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+/* THE LAST PAGE (designer, 2026-12-28): every stat of the life you led. Her family judged three things, and
+   each is shown next to what they needed (see familyCheck). id: who you married, if anyone. died: the year. */
+const WORKED_AT={dock:'The docks',smithy:'The forge',telegraph:'Telegraph office',clerk:'State Street store',bartend:'Saloon',trade:'Board of Trade',brawl:'Back-room fights'};
+function lifeStats(kind,id,died){
+  const one=n=>String(+n.toFixed(1)),signed=n=>(n>0?'+':n<0?'−':'')+Math.abs(+n.toFixed(2)),bar=(l,v=0)=>statBar(l,v,one(v));
+  const fact=(l,v)=>`<div class="ending-fact"><span>${l}</span><b>${v}</b></div>`,part=(h,...rows)=>`<h3>${h}</h3>${rows.join('')}`;
+  const w=id&&S.women[id],P=id&&WOMEN[id],eloped=id&&S.flags.eloped===id;
+  const kin=id&&!noFamily(id),work=kin&&viewOf(id,workLabels()),home=kin&&viewOf(id,homeLabels());
+  const had=Object.keys(S.hired),shifts=Object.keys(WORKED_AT).filter(k=>S.jobs[k]>0);
+  return `<div class="ending-year">${S.startYear||1885}–${died}</div><h2>Your life</h2>${id?portrait(id):''}
+    <p class="ui-story">${id?`${eloped?'Eloped with':'Married'} ${P.name}, ${SEAS[season()]} ${year()}`:kind==='evicted'?'Turned out, and never married':'Never married'}</p><div class="ending-stats">`
+    +(id?part(`What ${P.first} felt`,bar('Courtship',w.court),bar('Charm',w.charm),bar('Funny',w.funny),fact('Outings',w.dates),fact('Dates missed',w.notes.filter(n=>/^(stood|dirty)/.test(n.k)).length),fact('Gifts',Object.keys(w.given||{}).length)):'')
+    +(kin?part(`What the ${P.name.split(' ').pop()} family felt`,bar('The visits',w.fam),fact('They needed',TUNING.favor.cold),fact('Your work',signed(work)),fact('Your home',signed(home)),fact('Together',signed(work+home)),fact('They asked for',signed(FAMILY_VIEWS[id].asks))):'')
+    +part('What Chicago felt',bar('Reputation',S.rep))
+    +part('You',...Object.keys(SK).map(k=>bar(SK[k],S.sk[k])))
+    +part('Your work',...had.map(k=>fact('Position',jobTitle(k))),...shifts.map(k=>fact(WORKED_AT[k],`${S.jobs[k]} ${{trade:'day',brawl:'night'}[k]||'shift'}${S.jobs[k]>1?'s':''}`)),had.length||shifts.length?'':fact('Position','None'))
+    +part('Everything else',fact('Home',HOMES[myHome()].name),fact('Money',fmt(S.money+S.bank)),fact('Books read',Object.keys(S.read||{}).length),fact('Women you met',`${S.roster.filter(k=>S.women[k].met).length} of ${S.roster.length}`))+'</div>';
+}
 function ending(kind,id){
   S.over=true;try{localStorage.removeItem(SAVEKEY)}catch(e){}
   const a0=age(),y0=year(),deathAge=Math.max(a0+3,Math.min(88,Math.round(64+gauss()*9))),dy=y0+(deathAge-a0);
@@ -24,8 +42,10 @@ function ending(kind,id){
     sl.push({y:dy,h:'The end of your life',x:`You died in ${dy}, aged ${deathAge}, unmarried.`});
   }
   let i=0;
+  const stats=lifeStats(kind,id,dy);
   const show=()=>{
-    if(i>=sl.length){openOv(`<div class="ending-page ending-fade"><h2>Fade to black</h2></div>`);setTimeout(title,3200);return}
+    if(i===sl.length){openOv(`<div class="ending-page">${stats}<div class="ui-row"><button class="ui-primary" id="nx">The end</button></div></div>`);$('#ovc').scrollTop=0;$('#nx').onclick=()=>{i++;show()};return}
+    if(i>sl.length){openOv(`<div class="ending-page ending-fade"><h2>Fade to black</h2></div>`);setTimeout(title,3200);return}
     const s=sl[i];openOv(`<div class="ending-page"><div class="ending-year">${s.y}</div><h2>${s.h}</h2><p class="ui-story">${s.x}</p><div class="ui-row"><button class="ui-primary" id="nx">${i===sl.length-1?'…':'Next'}</button></div></div>`);$('#nx').onclick=()=>{i++;show()};
   };
   show();

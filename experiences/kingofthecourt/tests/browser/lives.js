@@ -1,7 +1,7 @@
 /* Whole lives, played through the real screens by a player with a goal: courting, one trade or
    another, or a bit of everything. Looks for what no life should ever have: errors, screens you
    can't leave, broken text, money below zero, a page that scrolls. The minigames are swapped for
-   typical scores; how they feel is for people to judge.
+   typical scores (an operator's pay barely covers rent, so theirs is a good one with savings); how they feel is for people to judge.
    The same lives are played every time. Try others with: SEED=5 npm run test:browser */
 const { open } = require("./lib");
 const GOALS = ["court", "dock", "smithy", "telegraph", "clerk", "bartend", "trade", "everything"], DAYS = 112;
@@ -67,7 +67,8 @@ const play=async({goal,days,skill,bg})=>{
   if(b===3){sleep();await tick();continue}
   const due=S.dates.find(d=>d.day===S.day&&d.blk===b);if(due&&!S.inj){if(S.clean<60&&S.money>.5)await doIt(h,'Bath');const x=await doIt(HOME[due.who],dateButton(due));if(x)continue;note('date not kept: '+due.who+' '+due.kind+' '+(due.venue||''));S.dates=S.dates.filter(x=>x!==due)}
   for(const k in S.checks)if(S.checks[k])if(await doIt(PL[k],'Collect your pay'))break;
-  if(!S.board&&S.food<=2&&S.money>=1.6&&await doIt('store','Buy groceries'))continue;
+  /* rent comes first; bread will do until there's enough for both */
+  if(!S.board&&S.food<=2&&S.money>=1.6&&rich()-1.6>=S.rentDue+(wd()===6?0:rentAmt())&&await doIt('store','Buy groceries'))continue;
   if(!S.board&&S.food<=1&&S.money>=.1&&await doIt('bakery',/^Buy (a loaf|bread)/))continue;
   if(season()>=2&&coalNights()<3&&S.money>1.5&&await doIt('coal','Buy coal'))continue;
   if(S.clean<45){if(S.money>1&&await doIt(h,'Bath'))continue;if(await doIt(h,'Wash up'))continue}
@@ -79,9 +80,12 @@ const play=async({goal,days,skill,bg})=>{
    if(F&&rich()>todays(F.furniture.price)+10&&await doIt('store','Furniture'))  {note('furnished '+S.furniture);continue}
    if(!F&&H){const w=H.week||H.buy[0].week,d=H.week?0:Math.min(...H.buy.map(x=>x.down));if(rich()>todays(d)+w*2+10&&wage+rich()/20>w+3){await press(H.at,H.name);const t=[...document.querySelectorAll('#ovc .ui-action')].reverse().find(x=>!x.disabled&&/^(Rent it|Buy it)/.test(x.innerText));if(t){t.click();note('took '+up)}closeOv();if(t)continue}}}
   /* work */
-  let worked=false;for(const k of Object.keys(S.hired)){if(expected(k)&&S.worked[k]!==S.day&&!S.inj&&can({shift:k})&&!(goal==='court'&&Math.random()<.05)){if(await doIt(PL[k],shiftLabel(k))){worked=true;break}}}if(worked)continue;
+  /* the floor is only open mornings, so a trader goes there before any other work */
   if(goal==='trade'&&b===0&&rich()>keep()+6&&S.money>2&&await doIt('trade','Trade on the floor'))continue;
+  let worked=false;for(const k of Object.keys(S.hired)){if(expected(k)&&S.worked[k]!==S.day&&!S.inj&&can({shift:k})&&!(goal==='court'&&Math.random()<.05)){if(await doIt(PL[k],shiftLabel(k))){worked=true;break}}}if(worked)continue;
   if(b<3&&Object.keys(S.hired).length<(main||S.hired.dock||S.hired.smithy||S.hired.clerk?1:2)&&!(b>0&&S.food>1&&Object.keys(S.hired).length)){if(S.paper!==S.day&&b<2&&S.money>.2)await doIt('store','Newspaper');const n0=Object.keys(S.hired).length,w=n0?['bartend']:main?[main,...(S.day>=(main==='bartend'?0:4)?['dock','smithy','telegraph','clerk']:[])]:['smithy','dock','telegraph','clerk'];let got=false;for(const k of w)if(!S.hired[k]&&S.open[k]>=S.day&&await doIt(PL[k],jobTitle(k))){got=true;break}if(got)continue}
+  /* another job only until their own trade is hiring: the paper says when */
+  if(main&&b<2&&!S.hired[main]&&S.open[main]>=S.day&&S.paper!==S.day&&S.money>.2)await doIt('store','Newspaper');
   if(main&&Object.keys(S.hired).some(k=>k!==main)&&S.open[main]>=S.day&&!S.hired[main]&&await doIt(PL[main],jobTitle(main))){const o=Object.keys(S.hired).find(k=>k!==main);if(o)quitJob(o);continue}
   if(goal!=='trade'&&wd()<5&&S.money>40&&b<2&&!closed('bank')){const a=S.money-15;S.money=cents(S.money-a);S.bank=cents(S.bank+a)}
   if(b<2&&S.clothes<1&&rich()>todays(CLOTHES[1][2])+keep2()+4&&await doIt('tailor',CLOTHES[1][1]))continue;
@@ -94,19 +98,20 @@ const play=async({goal,days,skill,bg})=>{
   if(!went&&!S.over&&!ovOpen){advance(1);render();await tick()}
  }
  if(!S.over)await settle();
- return {day:S.day,over:S.over,steps,did:new Set(did.map(x=>x.split(':')[0])).size,bugs,story:ev.slice(-6)}};
+ return {trade:main?!!S.jobs[main]:goal==="trade"?!!S.jobs.trade:true,day:S.day,over:S.over,steps,did:new Set(did.map(x=>x.split(':')[0])).size,bugs,story:ev.slice(-6)}};
 
 module.exports = async (browser) => {
   const seed = +process.env.SEED || 1;
   return Promise.all(GOALS.map(async (goal, n) => {
     const { page, errors, close } = await open(browser, seed * 100 + n);
     const late = new Promise((r) => setTimeout(() => r({ bugs: [{ k: "never finished", t: "still going after four minutes", day: "?" }], story: [] }), 240000).unref());
-    const life = page.evaluate(play, { goal, days: DAYS, skill: n % 2 ? 0.55 : 0.75, bg: n % 3 === 2 ? "clerk" : "broke" })
+    const life = page.evaluate(play, { goal, days: DAYS, skill: n % 2 && goal !== "telegraph" ? 0.55 : 0.75, bg: n % 3 ? "broke" : "clerk" })
       .catch((e) => ({ bugs: [{ k: "crashed", t: e.message.slice(0, 500), day: "?" }], story: [] }));
     const r = await Promise.race([life, late]);
     await close();
     const problems = [...r.bugs.map((b) => `day ${b.day}, ${b.k}: ${b.t.replace(/\s+/g, " ")}`), ...new Set(errors)];
     if (r.day != null && !r.over && r.day < DAYS) problems.push(`stopped on day ${r.day} of ${DAYS}`);
+    if (r.trade === false && (r.day >= 28 || !r.over)) problems.push(`never worked as ${goal}`);
     if (r.day != null && r.did < 4) problems.push(`only got into ${r.did} places`);
     return { name: `a life of ${goal}${r.day == null ? "" : `, ${r.day} days`}`, problems: problems.length ? [...problems, "what led up to it: " + r.story.join("; ")] : [] };
   }));

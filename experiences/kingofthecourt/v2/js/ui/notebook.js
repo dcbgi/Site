@@ -17,7 +17,7 @@ function notebook(tab='life',who){
   const DID={dock:'the docks',smithy:'the forge',telegraph:'the telegraph',clerk:'the store counter',trade:'the trading floor',bartend:'behind the bar'};
   const status=w=>w.gone?'Lost to another man.':w.dates?`Courting · ${w.dates} outing${w.dates>1?'s':''}`:'Acquaintance';
   const TABS={
-   life:['My life',()=>'<div class="notebook-skills">'+Object.keys(SK).map(k=>`<div class="notebook-skill"><span>${SK[k]}</span><i><b style="width:${S.sk[k]*10}%"></b></i><span>${sk(k)}</span></div>`).join('')+'</div>'
+   life:['My life',()=>'<div class="notebook-skills">'+Object.keys(SK).map(k=>statBar(SK[k],S.sk[k],sk(k))).join('')+'</div>'
     +fold(sec('Dates',[...S.dates].sort((a,b)=>a.day-b.day||a.blk-b.blk).map(d=>`<b>${WOMEN[d.who].first}</b>: ${d.label} (${dayOf(d.day).name} ${BL[d.blk].toLowerCase()}${d.day===S.day?', today':''}). Starts at <b>${startPlace(d)}</b>: call for her there.`),'None set.'),1)
     +fold(sec('Work',[...Object.keys(S.hired).map(k=>`<b>${jobTitle(k)}</b> at ${JNAME[k]}. Expected: ${shiftOf(k).text}.${S.miss[k]?` Missed ${S.miss[k]} shift${S.miss[k]>1?'s':''} this season${lastChance(k)?` (one more and you're out)`:''}.`:''}`),...Object.keys(S.checks).map(k=>`To collect at ${JNAME[k]}: ${checkList(k)}.`),...Object.keys(S.owed).filter(k=>S.owed[k]>0).map(k=>`On your next check as ${lc(jobTitle(k))}: ${fmt(S.owed[k])} so far.`)],'Unemployed.'))
     +(S.loan?fold(sec('Library book',[`${bookName(S.loan.i)}, ${readSoFar()} read, due ${dayOf(S.loan.due).name}${S.loan.due<S.day?' (overdue)':''}.`])):'')
