@@ -459,7 +459,7 @@ test("prices and wages rise with the years: nobody reads a starting price direct
 
 function homes(S) {
   const src = ["data/tuning.js", "data/homes.js", "systems/homes.js"].map((f) => fs.readFileSync(path.join(JS, f), "utf8")).join("\n");
-  return new Function("S", "today", "todays", "cents", "toast", "fmt", "HALF_CENT", "closeOv", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt,newLoan,payDown,nextSet,buyFurniture,coalNights,buyCoal,burnCoal};`)(
+  return new Function("S", "today", "todays", "cents", "toast", "fmt", "HALF_CENT", "closeOv", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt,newLoan,payDown,nextSet,buyFurniture,waysToTake,coalNights,buyCoal,burnCoal};`)(
     S, () => ({ years: 0 }), (n) => n, (n) => Math.round(n * 100) / 100, () => {}, String, 0.005, () => {});
 }
 
@@ -500,6 +500,16 @@ test("a mortgage payment covers the interest first, and the rest comes off what 
   G.payDown("house", 500);
   week();
   expect(S.loans.house.owed).toBeLessThan(675); // after paying extra, the payments bring it down
+});
+
+test("you can move in empty, but the home you have must be furnished before you take a better one", () => {
+  const S = { home: "boarding", furniture: 0 }, G = homes(S), needs = (h) => G.waysToTake(h).map((w) => w[2].furnished);
+  expect(needs("cottage")).toEqual([0]); // the boarding house comes furnished
+  S.home = "cottage";
+  expect(needs("apartment")).toEqual([1]);
+  expect(needs("boarding")).toEqual([undefined, undefined]); // moving down needs nothing
+  S.home = "apartment";
+  expect(needs("house")).toEqual([2, 2]);
 });
 
 test("every step up in homes needs one more set of furniture, and more coal", () => {

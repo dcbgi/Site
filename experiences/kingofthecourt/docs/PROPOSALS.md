@@ -38,7 +38,9 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
   Detroit, 1888), plus a lot in the same proportion as the worker's house (23%).
   No Near North lot price found.
 - The bigger the home, the more coal it burns, and every step up needs one more
-  set of furniture, bought once (designer, 2026-12-27; built).
+  set of furniture, bought once (designer, 2026-12-27; built). You can move in
+  empty; the home you have must be furnished before you take the next one up
+  (designer, 2026-12-28; built).
 
   Home        Coal, next to   Furniture on top of the last home's
               one room

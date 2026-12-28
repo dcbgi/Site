@@ -54,13 +54,14 @@ function payRent(){
 }
 
 /* FURNITURE. A boarding house room comes furnished. Every step up from there needs one more set,
-   bought once: S.furniture is how many you own. The store sells the next one. */
+   bought once: S.furniture is how many you own. The store sells the next one. You can move in empty,
+   but the home you're in has to be furnished before you can take a better one (designer). */
 const setsOwned=()=>S.furniture||0;
 const nextSet=()=>HOMES[Object.keys(HOMES)[setsOwned()+1]];
 function buyFurniture(add){
   const H=nextSet();if(!H)return;
   const cost=todays(H.furniture.price);
-  add(`Buy furniture for the ${H.n}`,`${H.furniture.n[0].toUpperCase()+H.furniture.n.slice(1)} · ${fmt(cost)}`,{open:'store',savings:cost},()=>{S.furniture=setsOwned()+1;toast('Bought. The store will keep it until you need it.');closeOv()},false);
+  add(`Buy furniture for the ${H.n}`,`${H.furniture.n[0].toUpperCase()+H.furniture.n.slice(1)} · ${fmt(cost)}`,{open:'store',savings:cost},()=>{S.furniture=setsOwned()+1;toast('Bought.');closeOv()},false);
 }
 
 /* COAL. S.coal is counted in nights for a boarding house room. A bigger home burns more. */
@@ -79,7 +80,7 @@ function homeOffers(id,add){
 }
 /* The ways to take a home: [label, small print, what you need, what happens] */
 function waysToTake(h){
-  const H=HOMES[h],wait='once Sunday’s rent is paid',needs={not_buying:true,furnished:homeRank(h)};
+  const H=HOMES[h],wait='once Sunday’s rent is paid',here=homeRank(myHome()),needs={not_buying:true,...(homeRank(h)>here?{furnished:here}:{})};
   if(h===myHome())return [];
   if(nextHome().home===h&&!(S.moving||{}).loan)return [['Change your mind about moving',`Stay where you are, in the ${HOMES[myHome()].n}`,{not_buying:true},()=>{plan(myHome(),S.board);toast('You’ll stay where you are.')}]];
   if(owns(h))return [['Move back in',`You move ${wait}`,needs,()=>{plan(h);toast(`You’ll move back ${wait}.`)}]];
