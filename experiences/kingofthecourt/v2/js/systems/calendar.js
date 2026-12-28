@@ -29,7 +29,7 @@ const WHEN={
  bank:{days:MON_SAT,holidays:false,blks:[0,1],say:{blk:'The bank has closed for the day.'}},
  tailor:{days:MON_SAT,holidays:false,blks:[0,1],say:{blk:'The clothier has closed for the day.'}},
  coal:{days:MON_SAT,holidays:false,blks:[0,1],say:{blk:'The coal yard has closed for the day.'}},
- turner:{days:MON_SAT,holidays:false,blks:[0,1,2]},
+ turner:{days:MON_SAT,blks:[0,1,2]},
  library:{days:MON_SAT,holidays:false,blks:[0,1,2]},
  boxoffice:{days:MON_SAT,holidays:false,blks:[0,1],say:{blk:'The box office is closed during the performance.'}},
  operashow:{days:[2,5],blks:[2]},

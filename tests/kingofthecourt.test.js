@@ -45,6 +45,10 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
   }
 });
 
+test("Turner Hall is open on every holiday, all day", () => {
+  for (const d of HOLIDAYS) for (const b of [0, 1, 2]) expect([d, b, calendar(d, b).closed("turner")]).toEqual([d, b, ""]);
+});
+
 const ladder = () => new Function(`${fs.readFileSync(path.join(JS, "data", "ladder.js"), "utf8")}; return LADDER;`)();
 
 test("every promotion pays more, asks more of you, and gives you a new game or a shorter one", () => {

@@ -3,7 +3,7 @@
    Floating: Tuesday, Thursday and Saturday draw from the pool each week, and one of
    them is always amateur night (designer).
    Weekday events are in the evening; Saturday events can be any part of the day.
-   Closed Sunday. The gym is open whenever the hall is, except during events
+   Closed Sunday, open on holidays with that day's usual event (designer). The gym is open whenever the hall is, except during events
    that use it. Admission prices are drafts. */
 const TURNER_POOL={
   choir:   {n:'Männerchor concert',c:TUNING.turner.priceConcert,txt:'Forty men in black coats sing Schubert until the windows hum.'},
