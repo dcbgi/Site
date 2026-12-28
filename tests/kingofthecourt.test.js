@@ -459,7 +459,7 @@ test("prices and wages rise with the years: nobody reads a starting price direct
 
 function homes(S) {
   const src = ["data/tuning.js", "data/homes.js", "systems/homes.js"].map((f) => fs.readFileSync(path.join(JS, f), "utf8")).join("\n");
-  return new Function("S", "today", "todays", "cents", "toast", "fmt", "HALF_CENT", "closeOv", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt,newLoan,payDown,nextSet,buyFurniture,waysToTake,coalNights,buyCoal,burnCoal};`)(
+  return new Function("S", "today", "todays", "cents", "toast", "fmt", "HALF_CENT", "closeOv", `${src}; return {HOMES,rentAmt,plan,chargeRent,payRent,myHome,homeAt,newLoan,payDown,furnitureSets,waysToTake,coalNights,buyCoal,burnCoal};`)(
     S, () => ({ years: 0 }), (n) => n, (n) => Math.round(n * 100) / 100, () => {}, String, 0.005, () => {});
 }
 
@@ -515,11 +515,14 @@ test("you can move in empty, but the home you have must be furnished before you 
 test("every step up in homes needs one more set of furniture, and more coal", () => {
   const S = { coal: 0, money: 1e4 }, G = homes(S), names = Object.keys(G.HOMES);
   expect(G.HOMES.boarding.furniture).toBeUndefined();
-  for (const h of names.slice(1)) {
-    expect(G.nextSet()).toBe(G.HOMES[h]);
-    G.buyFurniture((label, sub, needs, run) => run());
-  }
-  expect([S.furniture, G.nextSet()]).toEqual([5, undefined]);
+  names.slice(1).forEach((h, i) => {
+    const sets = G.furnitureSets();
+    expect(sets.map((x) => x.H)).toEqual(names.slice(1).map((n) => G.HOMES[n]));
+    // the ones you own are done; the next can be bought; the rest wait for the ones before them
+    expect(sets.map((x) => (x.needs ? x.needs.earlier_sets : "yours"))).toEqual([0, 1, 2, 3, 4].map((n) => (n < i ? "yours" : n)));
+    sets[i].buy();
+  });
+  expect([S.furniture, G.furnitureSets().filter((x) => x.needs)]).toEqual([5, []]);
   const burns = names.map((h) => G.HOMES[h].coal);
   expect(burns).toEqual([...new Set(burns)].sort((a, b) => a - b));
   S.home = "house"; G.buyCoal(7);

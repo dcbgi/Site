@@ -43,7 +43,7 @@ function actions(id){
     job('clerk','Clerk shift','make change against the clock',mgClerk);
     addWeeks(add,'Buy groceries','7 days of food',ITEMS.groceries_week,n=>eat(7*n,`Bought ${weeks(n)} of groceries`));
     add('Shop for gifts','No time taken',{open:'store'},()=>shop());
-    buyFurniture(add);
+    add('Shop for furniture','No time taken',{open:'store'},()=>furnitureShop());
     paper();
   }
   if(id==='bakery'){
