@@ -10,14 +10,14 @@ const HOL=[[4,'Decoration Day'],[2,'Independence Day'],[3,'Thanksgiving'],[2,'Ch
 const dayOf=(d,start=(typeof S!=='undefined'&&S&&S.startYear)||1885)=>{
   const day=d%7,season=Math.floor(d/7)%4,holiday=HOL[season][0]===day?HOL[season][1]:'';
   const years=Math.floor(d/28);
-  return {year:start+years,years,season,day,weekType:day>=5?'weekend':'weekday',working:!holiday,holiday,name:WD[day],seasonName:SEAS[season]};
+  return {year:start+years,years,season,week:Math.floor(d/7),day,weekType:day>=5?'weekend':'weekday',working:!holiday,holiday,name:WD[day],seasonName:SEAS[season]};
 };
 const today=()=>dayOf(S.day);
 const wd=()=>today().day, season=()=>today().season, year=()=>today().year, holiday=()=>today().holiday;
 const PAYDAY=4, RENT_DAY=6;   // checks are written Friday morning; rent is due Sunday
 
 /* When each place or event is open. days / weekType / seasons / blks not listed: all.
-   holidays:false = shut on holidays. say: what you're told when it's shut. */
+   holidays:false = shut on holidays. everyOther: a day it's shut in every second week. say: what you're told when it's shut. */
 const MON_SAT=[0,1,2,3,4,5], NOT_WINTER=[0,1,2];
 const WHEN={
  docks:{days:MON_SAT,holidays:false,seasons:NOT_WINTER,blks:[0,1],say:{season:'The river is frozen. No ships until spring.'}},
@@ -29,7 +29,7 @@ const WHEN={
  bank:{days:MON_SAT,holidays:false,blks:[0,1],say:{blk:'The bank has closed for the day.'}},
  tailor:{days:MON_SAT,holidays:false,blks:[0,1],say:{blk:'The clothier has closed for the day.'}},
  coal:{days:MON_SAT,holidays:false,blks:[0,1],say:{blk:'The coal yard has closed for the day.'}},
- turner:{days:MON_SAT,blks:[0,1,2]},
+ turner:{days:[0,2,3,4,5,6],everyOther:0,blks:[0,1,2],say:{day:'Closed on Tuesday.',everyOther:'Closed for cleaning.'}},
  library:{days:MON_SAT,holidays:false,blks:[0,1,2]},
  boxoffice:{days:MON_SAT,holidays:false,blks:[0,1],say:{blk:'The box office is closed during the performance.'}},
  operashow:{days:[2,5],blks:[2]},
@@ -49,6 +49,7 @@ function whyNot(rule,d=S.day,blk){
   const t=dayOf(d),say=rule.say||{};
   if(rule.seasons&&!rule.seasons.includes(t.season))return say.season||'Closed for the season.';
   if(rule.days&&!rule.days.includes(t.day))return say.day||(t.day===6?'Closed on Sunday.':'Not today.');
+  if(rule.everyOther===t.day&&t.week%2)return say.everyOther||'Not this week.';
   if(rule.weekType&&rule.weekType!==t.weekType)return say.day||`Only on ${rule.weekType}s.`;
   if(rule.holidays===false&&!t.working)return say.holiday||`Closed for ${t.holiday}.`;
   if(blk!=null&&rule.blks&&!rule.blks.includes(blk))return say.blk||'Closed for the day.';
@@ -137,8 +138,9 @@ function possibleDates(id){
 /* Opening hours as shown in the game, written from WHEN so they always match. */
 const CLOCK=['7am','noon','6pm','10pm'];
 function hoursText(what){
-  const r=WHEN[what],ds=r.days||(r.weekType&&[0,1,2,3,4,5,6].filter(d=>dayOf(d).weekType===r.weekType)),n=ds&&ds.map(d=>WD[d].slice(0,3));
-  return [!ds?'Daily':ds.length>2?`${n[0]}–${n[n.length-1]}`:n.join(' & '),
+  const r=WHEN[what],ds=r.days||(r.weekType&&[0,1,2,3,4,5,6].filter(d=>dayOf(d).weekType===r.weekType)),n=ds&&ds.map(d=>WD[d].slice(0,3)),
+    from=ds&&ds.findIndex(d=>!ds.includes((d+6)%7));   // where the run of days starts, so Wed to Mon reads as one run
+  return [!ds?'Daily':ds.length>2?`${n[from]}–${n[(from+n.length-1)%n.length]}`:n.join(' & '),
     `${CLOCK[r.blks[0]]}–${CLOCK[r.blks[r.blks.length-1]+1]}`,
     r.seasons&&!r.seasons.includes(3)?'closed winter':''].filter(Boolean).join(' · ');
 }

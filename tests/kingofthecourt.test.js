@@ -49,6 +49,15 @@ test("Turner Hall is open on every holiday, all day", () => {
   for (const d of HOLIDAYS) for (const b of [0, 1, 2]) expect([d, b, calendar(d, b).closed("turner")]).toEqual([d, b, ""]);
 });
 
+test("Turner Hall is closed on Tuesdays and every other Monday, and open on Sundays", () => {
+  for (let wk = 0; wk < 8; wk++) {
+    const shut = (d) => calendar(wk * 7 + d).closed("turner");
+    expect([0, 1, 2, 3, 4, 5, 6].map(shut)).toEqual([wk % 2 ? "Closed for cleaning." : "", "Closed on Tuesday.", "", "", "", "", ""]);
+  }
+  expect(calendar(0).placeHours("turner")).toMatch(/^Wed–Mon /);
+  expect(calendar(0).placeHours("store")).toMatch(/^Mon–Sat /);
+});
+
 const ladder = () => new Function(`${fs.readFileSync(path.join(JS, "data", "ladder.js"), "utf8")}; return LADDER;`)();
 
 test("every promotion pays more, asks more of you, and gives you a new game or a shorter one", () => {
@@ -601,7 +610,7 @@ test("Turner Hall has exactly one amateur night every week", () => {
     expect(on.length).toBe(1);
     days.add(on[0][0]);
   }
-  expect(days.size).toBe(3);
+  expect([...days].sort()).toEqual(["3", "5", "6"]);
 });
 
 test("every encounter happens somewhere the game knows", () => {
