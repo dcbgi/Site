@@ -137,6 +137,19 @@ test("every piece on the anvil can be hammered to shape in time", () => {
   }
 });
 
+test("the first-class operator sends a grain price and a stock price, all of it in Morse", () => {
+  const src = fs.readFileSync(path.join(JS, "minigames", "telegraph.js"), "utf8");
+  const { MC, dayPrices } = new Function("rnd", `${src.slice(src.indexOf("const MC"), src.indexOf("function mgMorse"))} return { MC, dayPrices };`)(Math.random);
+  expect(ladder().telegraph[1].game.send).toBe("prices");
+  expect(new Set(Object.values(MC)).size).toBe(36);
+  for (let k = 0; k < 200; k++) {
+    const day = dayPrices();
+    expect(day.length).toBe(ladder().telegraph[1].game.count);
+    day.forEach((p) => expect(p).toMatch(/^[A-Z]+ \d\d$/));
+    expect([...day.join("").replace(/ /g, "")].every((c) => MC[c])).toBe(true);
+  }
+});
+
 test("there is a word for every number a job's game can report", () => {
   const words = new Function(`${fs.readFileSync(path.join(JS, "minigames", "shell.js"), "utf8").match(/const COUNT=.*/)[0]} return COUNT;`)();
   const most = Object.values(ladder()).flat().map((s) => [s.game.ships?.reduce((a, b) => a + b), s.game.irons, s.game.pieces?.reduce((a, b) => a + b), ...(s.game.crew || [])]).flat().filter(Boolean);

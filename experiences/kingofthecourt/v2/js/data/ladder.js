@@ -18,7 +18,7 @@ const LADDER={
   {title:'Master smith',danger:.5,misses:2,pay:[2.6,5.67],after:24,skill:['mig',7],game:{pieces:[3,4,4,5],big:3,strong:9,look:.6,move:[.5,.38],hit:.24,lost:5}}],
  telegraph:[
   {title:'Telegraph operator',pay:[.35,.8],game:{send:'words',count:3,time:1}},
-  {title:'First-class operator',misses:2,pay:[1.1,2.5],after:12,skill:['acu',4],game:{send:'long',count:2,time:.5}},
+  {title:'First-class operator',misses:2,pay:[1.1,2.5],after:12,skill:['acu',4],game:{send:'prices',count:2,time:.5}},
   {title:'Chief operator',misses:3,pay:[2,4.5],after:24,skill:['acu',6],game:{send:'message',count:1,time:.27}}],
  clerk:[
   {title:'Shop clerk',pay:[.4,.9],tips:.05,game:{customers:5,seconds:40}},
