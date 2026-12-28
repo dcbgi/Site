@@ -321,6 +321,13 @@ npm install   # first time only
 npm test
 ```
 
+King of the Court is also played in a real browser, on every change to `release` (`.github/workflows/browser.yml`):
+
+```bash
+npx playwright install chromium   # first time only
+npm run test:browser
+```
+
 Each project in the `projects` array is checked to ensure it:
 - Has required non-empty string fields: `title`, `icon`, `desc`
 - Has `tags` as an array of non-empty strings

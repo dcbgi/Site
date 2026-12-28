@@ -1,0 +1,245 @@
+{
+ "seed": 529946408,
+ "day": 18,
+ "blk": 0,
+ "rc": 4,
+ "money": 12.5,
+ "food": 0,
+ "coal": 0,
+ "bank": 30,
+ "clothes": 0,
+ "health": 17.5,
+ "clean": 0,
+ "board": false,
+ "owed": {
+  "telegraph": 1.4
+ },
+ "seen": {},
+ "visited": {
+  "telegraph": 1,
+  "bakery": 1,
+  "park": 1,
+  "store": 1,
+  "library": 1,
+  "turner": 1
+ },
+ "hired": {
+  "telegraph": 1
+ },
+ "ban": {},
+ "open": {
+  "dock": 20
+ },
+ "miss": {
+  "telegraph": 1
+ },
+ "worked": {
+  "telegraph": 16
+ },
+ "hiredOn": {
+  "telegraph": 0
+ },
+ "startAge": 22,
+ "bg": "clerk",
+ "sk": {
+  "mig": 2,
+  "odd": 5,
+  "ner": 3,
+  "acu": 4.999999999999998,
+  "ref": 1,
+  "cha": 2,
+  "hum": 2,
+  "sta": 2.2
+ },
+ "looks": {
+  "height": 74,
+  "hair": "brown",
+  "face": "rough"
+ },
+ "rep": 5,
+ "inj": 0,
+ "laudN": 0,
+ "gamN": 0,
+ "hook": {
+  "laud": false,
+  "gam": false
+ },
+ "missedRent": 0,
+ "inv": {},
+ "dates": [],
+ "jobs": {
+  "telegraph": 10
+ },
+ "women": {
+  "greta": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "nora": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "clara": {
+   "met": true,
+   "fam": 6,
+   "dates": 3,
+   "last": -1,
+   "notes": [
+    {
+     "k": "where",
+     "t": "Hunts fossils on the Lincoln Park lakeshore, Saturday afternoons."
+    },
+    {
+     "k": "fossils",
+     "t": "Hunts fossils on the lakeshore. Doesn't care what it does to her dress.",
+     "hide": 1
+    },
+    {
+     "k": "gift_comb",
+     "t": "Has no use for a fine curry comb for a horse.",
+     "hide": 1
+    },
+    {
+     "k": "teacher",
+     "t": "Teaches at a school on Wells Street. Came west alone from New England.",
+     "hide": 1
+    }
+   ],
+   "gone": false,
+   "called": true,
+   "charm": 3,
+   "funny": 2,
+   "court": 4,
+   "hints": [
+    "comb2"
+   ],
+   "named": true
+  },
+  "eleanor": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "vivienne": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "hannah": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "maggie": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "lillian": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "addie": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "jo": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  },
+  "isabel": {
+   "met": false,
+   "fam": 5,
+   "dates": 0,
+   "last": -1,
+   "notes": [],
+   "gone": false,
+   "called": false
+  }
+ },
+ "roster": [
+  "greta",
+  "nora",
+  "clara",
+  "eleanor",
+  "vivienne",
+  "hannah"
+ ],
+ "flags": {},
+ "over": false,
+ "startYear": 1885,
+ "outFavor": [],
+ "encAt": 1000000000,
+ "turner": {
+  "wk": 1,
+  "ev": {
+   "1": {
+    "k": "theater",
+    "blk": 2
+   },
+   "3": {
+    "k": "brass",
+    "blk": 2
+   },
+   "5": {
+    "k": "union",
+    "blk": 2
+   }
+  }
+ },
+ "shifts": 1,
+ "shiftsDay": 16,
+ "streak": 1,
+ "lastWorkDay": 16,
+ "bookLen": {
+  "0": 5
+ },
+ "loan": {
+  "i": 0,
+  "due": 21,
+  "need": 5,
+  "done": 0
+ },
+ "turnerRead": 1
+}

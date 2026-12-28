@@ -88,11 +88,8 @@ SCHOOL (agreed; left out of v2)
 - Acumen sets how hard school is on your Health, how fast you finish, and
   whether you finish at all.
 
-TESTS (requested 2026-12-24)
-- Playthrough tests in code, run against the game: five 56-day runs, each
-  with its own goal (courtship; jobs; money and life progression; all three;
-  a single life of jobs, money and activities). A first bot exists in
-  tests/playthroughs/run.py.
-- A review of each run for skills, money, health, courtship pace and jobs
-  growing too fast or too slow for a 2–8 year game.
+TESTS (requested 2026-12-24; whole lives are played on every change to
+release since 2026-12-28, see tests/browser)
+- A review of the lives for skills, money, health, courtship pace and jobs
+  growing too fast or too slow.
 - Bounds tests in code that fail when tuning pushes values out of range.

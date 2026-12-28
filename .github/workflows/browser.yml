@@ -1,0 +1,30 @@
+name: Play the game
+
+# Plays King of the Court in a real browser on every change to `release`, and only there.
+# What it checks is in experiences/kingofthecourt/tests/browser.
+on:
+  push:
+    branches: [release]
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Play the game
+        run: npm run test:browser

@@ -112,9 +112,16 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
 | The page never scrolls | `tests/kingofthecourt.test.js` |
 | Confirm the request first; report against it | The written list in steps 1 and 4 of section 1 |
-| Existing saves keep working | Load an old save before every merge |
+| Existing saves keep working | `tests/browser/old-saves.js`. Changed what a save holds? Add one from the version before |
+| Every answer to a proposal, and its reason, is the one the tables give | `tests/browser/dinners.js` |
+| Every home can be taken, furnished and lived in, in order | `tests/browser/homes.js` |
+| No life runs into errors, screens you can't leave, broken text or a page that scrolls | `tests/browser/lives.js` |
 
 Run `npm test` from the repo root. GitHub runs it on every change to `release` and `main`.
+
+The checks in `tests/browser/` (in this folder) play the real game in a browser: `npm run test:browser`. GitHub
+runs them on every change to `release` only. Run them yourself before you push there. A new screen or a new way
+to spend a day should be something the lives can do. How a minigame feels, and how a screen looks, still needs a person.
 
 ## 5. Talking to the designer
 The designer also plays the game, and the interactions are partly a surprise. Don't give away
