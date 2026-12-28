@@ -17,7 +17,7 @@ function actions(id){
     if(!S.hired[k]){
       if(S.ban[k]>S.day)return notice(`${jobTitle(k)} — not hiring you`,LEFT_SAY[S.left[k]]||LEFT_SAY.quit);
       if(!can({hiring:k}))return add(`${jobTitle(k)} — not hiring`,'',{hiring:k});
-      return add(`Take the job: ${jobTitle(k)}`,`Help wanted · expected ${shiftOf(k).text} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()},knowsHiring(k))}
+      return add(jobTitle(k),`Take the job · expected ${shiftOf(k).text} · ${sub}`,{open:id,...JOB_NEEDS[k]},()=>{hire(k);closeOv()},knowsHiring(k))}
     const needs={...(isDangerous(k)?{unhurt:true}:{}),shift:k,...JOB_NEEDS[k]};
     add(label,`${partsOfDay(k)} · ${sub} · ${paysText(k)}`,needs,()=>{arrive();mg()});
     if(canMindless(k)){const q=TUNING.jobs.mindlessScore;add('Mindless shift',`You could do this in your sleep · pays ${fmt(shiftPay(wage(k,q)))}`,needs,()=>{arrive();payout(k,q)})}
@@ -26,9 +26,9 @@ function actions(id){
   if(id===homeAt()){
     if(S.rentDue>0)add(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
     add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
-    add('Wash up at the basin','Free · takes this part of the day',ITEMS.wash_at_basin,()=>{S.clean=Math.min(100,S.clean+30);advance(1);toast('You scrub up at the basin.');closeOv()});
-    add('Bath and laundry',`${priceOf('bath_and_laundry')} · no time taken`,ITEMS.bath_and_laundry,()=>{S.clean=100;toast('Bathed, shaved, and your clothes are fresh.');closeOv()});
-    if(S.hook.laud)add('Sweat out the laudanum','A couple of days in bed without it · no work, no visits',ITEMS.sweat_it_out,sweatItOut);
+    for(const k of HOMES[myHome()].wash){const W=WASHING[k];
+      add(W.label,W.sub(),W.needs(),()=>{S.clean=Math.min(100,S.clean+W.clean);if(W.blocks)advance(W.blocks);toast(W.says);closeOv()})}
+    if(S.hook.laud)add('Sweat it out','A couple of days in bed without laudanum · no work, no visits',ITEMS.sweat_it_out,sweatItOut);
     if(myHome()==='boarding'){const n=nextHome(),here=n.home==='boarding',now=here?n.board:S.board,wait=here&&now!==S.board?`${now?'Meals start':'Meals stop'} once Sunday’s rent is paid`:'from next week, once Sunday’s rent is paid';
      add(now?'Ask for room only':'Ask for room and board',`${fmt(rentFor('boarding',!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{not_buying:true},()=>{plan('boarding',!now);toast(S.moving?'“From next week, then. Once I’ve had Sunday’s rent.”':'Things stay as they are.');closeOv()})}
     if(b<3)add('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()});
@@ -38,11 +38,11 @@ function actions(id){
   if(id==='docks'){const w=dockWork();job('dock',w.label,w.sub,w.go)}
   if(id==='smithy'){const w=FORGE_WORK[rung('smithy')];job('smithy',w.label,w.sub,w.go)}
   if(id==='telegraph'){job('telegraph','Telegraph shift','Morse rhythm game',mgMorse)}
-  const paper=()=>add('Buy a paper from the newsboy',`${priceOf('newspaper')} · today’s news and help-wanted ads, kept in your notebook · no time taken`,{open:id,...ITEMS.newspaper},()=>{S.paper=S.day;Object.keys(S.open).forEach(learnHiring);gain('hum',TUNING.growth.paperHumor);toast('Bought today’s paper.');closeOv()});
+  const paper=()=>add('Newspaper',`${priceOf('newspaper')} · today’s news and help-wanted ads, kept in your notebook · no time taken`,{open:id,...ITEMS.newspaper},()=>{S.paper=S.day;Object.keys(S.open).forEach(learnHiring);gain('hum',TUNING.growth.paperHumor);toast('Bought today’s paper.');closeOv()});
   if(id==='store'){
     job('clerk','Clerk shift','make change against the clock',mgClerk);
     addWeeks(add,'Buy groceries','7 days of food',ITEMS.groceries_week,n=>eat(7*n,`Bought ${weeks(n)} of groceries`));
-    add('Shop for gifts','No time taken',{open:'store'},()=>shop());
+    add('Gifts','Something for her · no time taken',{open:'store'},()=>shop());
     buyFurniture(add);
     paper();
   }
@@ -52,8 +52,8 @@ function actions(id){
     paper();
   }
   if(id==='trade'){add('Trade on the floor','Morning · read the news, buy or sell · you choose the stake',ITEMS.trading_floor,mgTrade)}
-  if(id==='bank'){add('Deposit or withdraw',`Cash ${fmt(S.money)} · in the bank ${fmt(S.bank)} · no time taken`,{open:'bank'},()=>bankUI());
-    for(const h in S.loans||{})add('Pay extra on your mortgage',`${fmt(S.loans[h].owed)} left to pay on the ${HOMES[h].n} · no time taken`,{open:'bank'},()=>mortgageUI(h),false)}
+  if(id==='bank'){add('My account',`Deposit or withdraw · cash ${fmt(S.money)} · in the bank ${fmt(S.bank)} · no time taken`,{open:'bank'},()=>bankUI());
+    for(const h in S.loans||{})add('My mortgage',`Pay extra · ${fmt(S.loans[h].owed)} left to pay on the ${HOMES[h].n} · no time taken`,{open:'bank'},()=>mortgageUI(h),false)}
   if(id==='saloon'){job('bartend','Tend bar','memory game · tips on top',mgBar,saloonVisit)}
   if(id==='saloon'){add('Gamble','Evening · faro, chuck-a-luck or draw poker',ITEMS.saloon_tables,()=>{saloonVisit();gambleMenu()})}
   if(id==='opera'){add('Buy two opera tickets',`${priceOf('opera_tickets')} · a gift`,ITEMS.opera_tickets,()=>{S.inv.opera=(S.inv.opera||0)+1;toast('Bought two opera tickets.');closeOv()})}

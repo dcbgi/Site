@@ -44,7 +44,7 @@ function turnerToday(){
 onPlace('turner',add=>{
   const shut=closed('turner');if(shut)return add.notice('The hall is closed',shut);
   const ev=turnerToday(),now=ev&&ev.blk===S.blk;
-  add('Read the weekly bill','What\'s on at the hall this week · no time taken',{},()=>turnerBill());
+  add('Weekly bill','What\'s on at the hall this week · no time taken',{},()=>turnerBill());
   if(now)turnerEventAction(add,ev);
   const gym={gym_free:now&&ev.gym?ev:null};
   add('Gymnastics in the gym','Takes this part of the day',gym,()=>{gymnastics();advance(1);toast('Rings, bars and the vaulting horse.');closeOv()});
@@ -60,7 +60,7 @@ function turnerEventAction(add,ev){
     add('Perform at amateur night','Free for performers · takes this part of the day',{},()=>amateurNight());
     return add('Watch amateur night',`${price(todays(ev.c))} · takes this part of the day`,{money:todays(ev.c)},()=>{advance(1);toast('A tenor, a man with performing dogs, and a boy who recites the whole of "Casabianca."');closeOv()});
   }
-  add(`Attend: ${ev.n}`,`${ev.c?price(todays(ev.c)):'Free'} · takes this part of the day`,{money:todays(ev.c)},()=>{advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
+  add(ev.n,`${ev.c?price(todays(ev.c)):'Free'} · takes this part of the day`,{money:todays(ev.c)},()=>{advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
 }
 
 /* The week's bill, one line per day. */

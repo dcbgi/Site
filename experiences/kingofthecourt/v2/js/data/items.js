@@ -7,6 +7,7 @@ const COAL_WEEK=.7;   // for a boarding house room; a bigger home burns more (da
 const ITEMS={
  wash_at_basin:   {before:3},
  bath_and_laundry:{dirty:true,money:.15},
+ own_tub:         {dirty:true},
  newspaper:       {no_paper_yet:true,money:()=>PAPER_PRICES.find(([y])=>year()<y)[1]},
  groceries_week:  {open:'store',money:1.5},
  /* half a session by candlelight, once a night */

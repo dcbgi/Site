@@ -61,7 +61,7 @@ const nextSet=()=>HOMES[Object.keys(HOMES)[setsOwned()+1]];
 function buyFurniture(add){
   const H=nextSet();if(!H)return;
   const cost=todays(H.furniture.price);
-  add(`Buy furniture for the ${H.n}`,`${H.furniture.n[0].toUpperCase()+H.furniture.n.slice(1)} · ${fmt(cost)}`,{open:'store',savings:cost},()=>{S.furniture=setsOwned()+1;toast('Bought.');closeOv()},false);
+  add('Furniture',`For a ${H.name.toLowerCase()} · ${H.furniture.n[0].toUpperCase()+H.furniture.n.slice(1)} · ${fmt(cost)}`,{open:'store',savings:cost},()=>{S.furniture=setsOwned()+1;toast('Bought.');closeOv()},false);
 }
 
 /* COAL. S.coal is counted in nights for a boarding house room. A bigger home burns more. */
@@ -76,7 +76,7 @@ const firstUp=t=>t[0].toUpperCase()+t.slice(1);
 const askingPrice=h=>{const H=HOMES[h];return owns(h)?'Yours':H.buy?`For sale · ${H.buy.map(b=>fmt(todays(b.price))).join(' or ')}`:`To let · ${fmt(rentFor(h))} a week`};
 function homeOffers(id,add){
   for(const h in HOMES)if(HOMES[h].at===id)
-    add(h===myHome()?'My home':`${firstUp(HOMES[h].n)}: read the ad`,h===myHome()?`The ${HOMES[h].n}`:askingPrice(h),{},()=>homeAd(h,id),false);
+    add(h===myHome()?'My home':HOMES[h].name,h===myHome()?`The ${HOMES[h].n}`:askingPrice(h),{},()=>homeAd(h,id),false);
 }
 /* The ways to take a home: [label, small print, what you need, what happens] */
 function waysToTake(h){
@@ -92,7 +92,7 @@ function waysToTake(h){
 }
 function homeAd(h,back){
   const H=HOMES[h],has=[...H.ad,H.furniture?'Unfurnished':null,`Winter coal ${price(todays(COAL_WEEK*H.coal))} a week`].filter(Boolean),ways=waysToTake(h).map(w=>({w,check:circumstanceCheck(w[2])}));
-  openOv(`<h2>${firstUp(H.n)}</h2><p class="muted">${h===myHome()?'You live here.':`${askingPrice(h)}.`}</p><ul class="notes">${has.map(x=>`<li>${x}</li>`).join('')}</ul>
+  openOv(`<h2>${H.name}</h2><p class="muted">${h===myHome()?'You live here.':`${askingPrice(h)}.`}</p><ul class="notes">${has.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="acts">${ways.map(({w,check},i)=>`<button class="act" data-i="${i}" ${check.pass?'':'disabled'}>${w[0]}<small>${check.pass?w[1]:check.why}</small></button>`).join('')}<button class="act" id="cl">Back</button></div>`);
   $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const {w}=ways[+b.dataset.i];attempt(w[2],{pass:()=>{w[3]();closeOv()}})});
   $('#cl').onclick=()=>openLoc(back);

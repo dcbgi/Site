@@ -536,6 +536,13 @@ test("every home has an ad that says what it comes with", () => {
   for (const h in H) expect([h, H[h].ad.length >= 5, H[h].ad.every((x) => x.length <= 30)]).toEqual([h, true, true]);
 });
 
+test("only the boarding house has a basin and a paid bath; every other home has a tub", () => {
+  const src = read("data", "homes.js"), G = new Function(`${src}; return {HOMES,WASHING};`)();
+  for (const [h, H] of Object.entries(G.HOMES)) expect([h, H.wash]).toEqual([h, h === "boarding" ? ["basin", "paid_bath"] : ["tub"]]);
+  expect([G.WASHING.tub.clean, G.WASHING.tub.blocks]).toEqual([100, 0]);
+  expect(read("data", "items.js")).toMatch(/\n own_tub: *\{dirty:true\}/);
+});
+
 test("Turner Hall has exactly one amateur night every week", () => {
   const src = fs.readFileSync(path.join(JS, "places", "turner-hall.js"), "utf8"), S = { day: 0 };
   const week = new Function("S", "TUNING", "rnd", "season", "year", "onPlace", `${src}; return turnerWeek;`)(

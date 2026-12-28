@@ -65,29 +65,29 @@ const play=async({goal,days,skill,bg})=>{
   const h=homeAt(),b=S.blk;
   if(S.rentDue>0&&rich()>=S.rentDue&&await doIt(h,/^(Pay the rent|Make your payment)/))continue;
   if(b===3){sleep();await tick();continue}
-  const due=S.dates.find(d=>d.day===S.day&&d.blk===b);if(due&&!S.inj){if(S.clean<60&&S.money>.5)await doIt(h,'Bath and laundry');const x=await doIt(HOME[due.who],dateButton(due));if(x)continue;note('date not kept: '+due.who+' '+due.kind+' '+(due.venue||''));S.dates=S.dates.filter(x=>x!==due)}
+  const due=S.dates.find(d=>d.day===S.day&&d.blk===b);if(due&&!S.inj){if(S.clean<60&&S.money>.5)await doIt(h,'Bath');const x=await doIt(HOME[due.who],dateButton(due));if(x)continue;note('date not kept: '+due.who+' '+due.kind+' '+(due.venue||''));S.dates=S.dates.filter(x=>x!==due)}
   for(const k in S.checks)if(S.checks[k])if(await doIt(PL[k],'Collect your pay'))break;
   if(!S.board&&S.food<=2&&S.money>=1.6&&await doIt('store','Buy groceries'))continue;
   if(!S.board&&S.food<=1&&S.money>=.1&&await doIt('bakery',/^Buy (a loaf|bread)/))continue;
   if(season()>=2&&coalNights()<3&&S.money>1.5&&await doIt('coal','Buy coal'))continue;
-  if(S.clean<45){if(S.money>1&&await doIt(h,'Bath and laundry'))continue;if(await doIt(h,'Wash up'))continue}
+  if(S.clean<45){if(S.money>1&&await doIt(h,'Bath'))continue;if(await doIt(h,'Wash up'))continue}
   const keep2=()=>S.rentDue+rentAmt()+2;
   /* homes */
   if(b<2&&S.money>4&&wd()<5&&!S.moving&&['smithy','everything','trade','telegraph','dock','clerk'].includes(goal)){
    const names=Object.keys(HOMES),up=names[names.indexOf(myHome())+1],H=HOMES[up],wage=Object.keys(S.hired).reduce((t,k)=>t+wageAt(step(k),.7)*(k==='bartend'?3:6),0);
    const F=names.indexOf(myHome())>(S.furniture||0)?HOMES[names[(S.furniture||0)+1]]:null;
-   if(F&&rich()>todays(F.furniture.price)+10&&await doIt('store','Buy furniture'))  {note('furnished '+S.furniture);continue}
-   if(!F&&H){const w=H.week||H.buy[0].week,d=H.week?0:Math.min(...H.buy.map(x=>x.down));if(rich()>todays(d)+w*2+10&&wage+rich()/20>w+3){await press(H.at,new RegExp(H.n+': read','i'));const t=[...document.querySelectorAll('#ovc .act')].reverse().find(x=>!x.disabled&&/^(Rent it|Buy it)/.test(x.innerText));if(t){t.click();note('took '+up)}closeOv();if(t)continue}}}
+   if(F&&rich()>todays(F.furniture.price)+10&&await doIt('store','Furniture'))  {note('furnished '+S.furniture);continue}
+   if(!F&&H){const w=H.week||H.buy[0].week,d=H.week?0:Math.min(...H.buy.map(x=>x.down));if(rich()>todays(d)+w*2+10&&wage+rich()/20>w+3){await press(H.at,H.name);const t=[...document.querySelectorAll('#ovc .act')].reverse().find(x=>!x.disabled&&/^(Rent it|Buy it)/.test(x.innerText));if(t){t.click();note('took '+up)}closeOv();if(t)continue}}}
   /* work */
   let worked=false;for(const k of Object.keys(S.hired)){if(expected(k)&&S.worked[k]!==S.day&&!S.inj&&can({shift:k})&&!(goal==='court'&&Math.random()<.05)){if(await doIt(PL[k],shiftLabel(k))){worked=true;break}}}if(worked)continue;
   if(goal==='trade'&&b===0&&rich()>keep()+6&&S.money>2&&await doIt('trade','Trade on the floor'))continue;
-  if(b<3&&Object.keys(S.hired).length<(main||S.hired.dock||S.hired.smithy||S.hired.clerk?1:2)&&!(b>0&&S.food>1&&Object.keys(S.hired).length)){if(S.paper!==S.day&&b<2&&S.money>.2)await doIt('store','Buy a paper');const n0=Object.keys(S.hired).length,w=n0?['bartend']:main?[main,...(S.day>=(main==='bartend'?0:4)?['dock','smithy','telegraph','clerk']:[])]:['smithy','dock','telegraph','clerk'];let got=false;for(const k of w)if(!S.hired[k]&&S.open[k]>=S.day&&await doIt(PL[k],'Take the job')){got=true;break}if(got)continue}
-  if(main&&Object.keys(S.hired).some(k=>k!==main)&&S.open[main]>=S.day&&!S.hired[main]&&await doIt(PL[main],'Take the job')){const o=Object.keys(S.hired).find(k=>k!==main);if(o)quitJob(o);continue}
+  if(b<3&&Object.keys(S.hired).length<(main||S.hired.dock||S.hired.smithy||S.hired.clerk?1:2)&&!(b>0&&S.food>1&&Object.keys(S.hired).length)){if(S.paper!==S.day&&b<2&&S.money>.2)await doIt('store','Newspaper');const n0=Object.keys(S.hired).length,w=n0?['bartend']:main?[main,...(S.day>=(main==='bartend'?0:4)?['dock','smithy','telegraph','clerk']:[])]:['smithy','dock','telegraph','clerk'];let got=false;for(const k of w)if(!S.hired[k]&&S.open[k]>=S.day&&await doIt(PL[k],jobTitle(k))){got=true;break}if(got)continue}
+  if(main&&Object.keys(S.hired).some(k=>k!==main)&&S.open[main]>=S.day&&!S.hired[main]&&await doIt(PL[main],jobTitle(main))){const o=Object.keys(S.hired).find(k=>k!==main);if(o)quitJob(o);continue}
   if(goal!=='trade'&&wd()<5&&S.money>40&&b<2&&!closed('bank')){const a=S.money-15;S.money=cents(S.money-a);S.bank=cents(S.bank+a)}
   if(b<2&&S.clothes<1&&rich()>todays(CLOTHES[1][2])+keep2()+4&&await doIt('tailor',CLOTHES[1][1]))continue;
   /* women here now, then anything else that can be done */
   const cost=a=>(a.sub.match(/\$[\d.]+/)?+a.sub.match(/\$([\d.]+)/)[1]:a.sub.match(/(\d+)¢/)?+a.sub.match(/(\d+)¢/)[1]/100:0);
-  const ways=[];for(const p in LOC)for(const a of actions(p))if(a.check.pass&&(!cost(a)||rich()-cost(a)>=keep())&&!/^(Sleep|Go to bed|Quit|Rest a while|Pay the|Make your|Buy|Take the job|Ask for|Deposit|Shop|Bath|Wash|Collect|Mindless|Pay extra|What your|Rent|Trade)/.test(a.label)&&!/read the ad/.test(a.label)&&!(a.needs&&a.needs.shift))ways.push([p,a.label]);
+  const ways=[];for(const p in LOC)for(const a of actions(p))if(a.check.pass&&(!cost(a)||rich()-cost(a)>=keep())&&!/^(Sleep|Go to bed|Quit|Rest a while|Pay the|Make your|Buy|Ask for|Gifts|Furniture|Newspaper|Bath|Wash|Sweat|Collect|Mindless|My |Rent|Trade)/.test(a.label)&&!Object.values(HOMES).some(H=>H.name===a.label)&&!Object.keys(LADDER).some(k=>jobTitle(k)===a.label)&&!(a.needs&&a.needs.shift))ways.push([p,a.label]);
   const spots=Object.keys(LOC).filter(p=>womanAt(p).some(w=>!hasDate(w))),see=ways.filter(([p,l])=>spots.includes(p)&&!/^(Stroll|Skate|Read|Fight|Gamble)/.test(l));
   let went=false;if(see.length&&Math.random()<(goal==='court'?1:.7)){const [p,l]=any(see);went=await doIt(p,l)}
   if(!went&&ways.length&&Math.random()<.85){let w=ways;if(goal!=='everything')w=ways.filter(x=>!/Gamble|Fight|Bet on/.test(x[1]));if(w.length){const [p,l]=any(w);went=await doIt(p,l)}}
