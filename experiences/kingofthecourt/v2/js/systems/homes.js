@@ -76,7 +76,7 @@ const firstUp=t=>t[0].toUpperCase()+t.slice(1);
 const askingPrice=h=>{const H=HOMES[h];return owns(h)?'Yours':H.buy?`For sale · ${H.buy.map(b=>fmt(todays(b.price))).join(' or ')}`:`To let · ${fmt(rentFor(h))} a week`};
 function homeOffers(id,add){
   for(const h in HOMES)if(HOMES[h].at===id)
-    add(h===myHome()?'What your home has':`${firstUp(HOMES[h].n)}: read the ad`,h===myHome()?`The ${HOMES[h].n}`:askingPrice(h),{},()=>homeAd(h,id),false);
+    add(h===myHome()?'My home':`${firstUp(HOMES[h].n)}: read the ad`,h===myHome()?`The ${HOMES[h].n}`:askingPrice(h),{},()=>homeAd(h,id),false);
 }
 /* The ways to take a home: [label, small print, what you need, what happens] */
 function waysToTake(h){

@@ -86,6 +86,9 @@ for every woman.
 
 **Numbers.** Tuning numbers live in `v2/js/data/tuning.js`, each marked as the designer's or a draft.
 
+**Names.** Keep button and menu names short, a name rather than a description: "My home", not "What your home
+has". They have to be easy to refer to later. Details go on the line underneath.
+
 **Theme.** New code uses the theme: the colors defined at the top of `v2/css/style.css`. Need a color
 that isn't there? Ask to add it to the theme; don't write it by hand. White isn't in the theme. The game is
 dark only: there is no light mode, so never write one.

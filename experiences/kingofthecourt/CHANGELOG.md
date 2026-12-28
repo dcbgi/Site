@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- "What your home has" is now "My home". Button names are kept short.
+
 ## King of the Court: homes, promotions, job games, families and reputation (2026-12-28)
 
 - Every change to `release` is now played in a real browser on GitHub: old saves, proposals, moving through every home, and eight whole lives (`tests/browser`). They replace the old playthrough script.
