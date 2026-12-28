@@ -24,15 +24,16 @@ function actions(id){
     add(`Quit: ${jobTitle(k)}`,'Think it over. A boss remembers.',{open:id},()=>choose(`Quit as ${lc(jobTitle(k))}?`,`“Walk out and don’t expect to walk back in.”${lastPay(k)}`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
   };
   if(id===homeAt()){
-    if(S.rentDue>0)add(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
-    add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
+    const home=(label,sub,needs,run)=>add(label,sub,needs,()=>{run();stayHome()});
+    if(S.rentDue>0)home(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
+    home(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
     for(const k of HOMES[myHome()].wash){const W=WASHING[k];
-      add(W.label,W.sub(),W.needs(),()=>{S.clean=Math.min(100,S.clean+W.clean);if(W.blocks)advance(W.blocks);toast(W.says);closeOv()})}
+      home(W.label,W.sub(),W.needs(),()=>{S.clean=Math.min(100,S.clean+W.clean);if(W.blocks)advance(W.blocks);toast(W.says);closeOv()})}
     if(S.hook.laud)add('Sweat it out','A couple of days in bed without laudanum · no work, no visits',ITEMS.sweat_it_out,sweatItOut);
     if(myHome()==='boarding'){const n=nextHome(),here=n.home==='boarding',now=here?n.board:S.board,wait=here&&now!==S.board?`${now?'Meals start':'Meals stop'} once Sunday’s rent is paid`:'from next week, once Sunday’s rent is paid';
-     add(now?'Ask for room only':'Ask for room and board',`${fmt(rentFor('boarding',!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{not_buying:true},()=>{plan('boarding',!now);toast(S.moving?'“From next week, then. Once I’ve had Sunday’s rent.”':'Things stay as they are.');closeOv()})}
-    if(b<3)add('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()});
-    readAction(add)}
+     home(now?'Ask for room only':'Ask for room and board',`${fmt(rentFor('boarding',!now))} a week · ${now?'buy your own food':'breakfast and supper included'} · ${wait}`,{not_buying:true},()=>{plan('boarding',!now);toast(S.moving?'“From next week, then. Once I’ve had Sunday’s rent.”':'Things stay as they are.');closeOv()})}
+    if(b<3)home('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()});
+    readAction(home)}
   if(b===3){if(id!==homeAt())notice('Closed for the night','It\'s late. Everything is shut. Go home and sleep.');return A}
   homeOffers(id,add);
   if(id==='docks'){const w=dockWork();job('dock',w.label,w.sub,w.go)}
@@ -97,6 +98,8 @@ function weeksUI(label,gives,item,buy,n=1){
   $('#buy').onclick=()=>attempt(needs(n),{pass:()=>{buy(n);closeOv()}});
   $('#cl').onclick=closeOv;
 }
+/* What you do at home leaves you on the home menu, unless something else has come up. */
+const stayHome=()=>{if(!ovOpen)openLoc(homeAt())};
 /* Also called from inside other pop-ups (encounters, Back buttons), so it must
    not refuse when one is open. The map and Home button check that themselves. */
 function openLoc(id){

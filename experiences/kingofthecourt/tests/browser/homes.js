@@ -14,6 +14,18 @@ module.exports = async (browser) => {
     const toMonday = async () => { closeOv(); do { rich(); if (S.rentDue) payRent(); S.blk = 3; sleep(); await tick(); closeOv(); } while (wd() !== 0 && !S.over); S.blk = 0; rich(); };
     const take = (h) => press(HOMES[h].at, HOMES[h].name, HOMES[h].buy ? "Buy it" : "Rent it");
     nextStart = 1885; begin("clerk"); closeOv(); rich();
+    // what you do at home leaves you on the home menu
+    const stays = async () => {
+      closeOv(); rich(); S.blk = 0; S.clean = 10; S.rentDue = 1; S.loan = { i: 0, due: S.day + 7, need: 9, done: 0 }; S.hook.gam = false; S.roster = [...ALLW];
+      for (const l of [owns(myHome()) ? "Make your payment" : "Pay the rent", myHome() === "boarding" ? "Wash up" : "Your own tub", "Read ", "Rest a while", "Ends the day"]) {
+        openLoc(homeAt()); const b = acts().find((x) => x.innerText.startsWith(l) || x.innerText.includes(l));
+        if (!b || b.disabled) { bad.push(`${myHome()}: no "${l}"`); continue; }
+        b.click(); await tick();
+        if (!ovOpen || document.querySelector("#ovc h2").innerText !== LOC[homeAt()].n) bad.push(`${myHome()}: "${l}" left the home menu`);
+      }
+      S.loan = null; closeOv();
+    };
+    await stays();
     if (myHome() !== names[0]) bad.push(`a life starts in ${myHome()}`);
     for (const h of names.slice(1)) {
       const before = myHome();
@@ -29,6 +41,7 @@ module.exports = async (browser) => {
       S.clean = 10; const cash = S.money, blk = S.blk;
       if (!press(homeAt(), "Your own tub") || S.clean !== 100 || S.money !== cash || S.blk !== blk) bad.push(`${h}: your own tub should be free, quick and leave you clean`);
     }
+    await stays();
     await toMonday();
     if (S.over || myHome() !== names[names.length - 1]) bad.push("a week after the last move, you no longer lived there");
     return bad;

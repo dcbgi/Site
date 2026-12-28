@@ -4,6 +4,7 @@ Newest first.
 
 ## Not merged yet
 
+- What you do at home (washing, resting, sleeping, rent, reading) leaves you on the home menu instead of sending you back to the map.
 - Clara also reads at the Public Library on Tuesday evenings, with things to talk about there.
 - You can give a woman something whenever you run into her, once you've met, not only on dates.
 - When she isn't ready to let you call, or to come out, she says what she likes about you so far and what she isn't sure of, in her own words.

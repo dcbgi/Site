@@ -28,5 +28,5 @@ function sweatItOut(){
   if(S.over)return;
   const [h,t]=S.hook.laud?['A bad day','You shook until dark and soaked the sheets through. Morning comes, and you still want it. Getting up now would mean starting over.']
     :['You’ve broken the habit','You wake up hungry. The sheets are cold, your hands are steady, and it takes you a minute to notice you haven’t thought about the bottle.'];
-  choose(h,t,[{t:'Continue',f:closeOv}]);
+  choose(h,t,[{t:'Continue',f:()=>openLoc(homeAt())}]);
 }
