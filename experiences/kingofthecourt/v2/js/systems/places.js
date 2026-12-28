@@ -1,10 +1,30 @@
 /* Places: hours, actions and the place panel */
-function actions(id){
-  const A=[],s=season(),b=S.blk;
-  /* known: whether you'd know about it from outside. The map only lights a place for what you know. */
-  /* needs: a row in ITEMS, or its own list. notice: something greyed out that only tells you something. */
-  const add=(label,sub,needs,run,known=true)=>A.push({label,sub,check:circumstanceCheck(needs),needs,run,known});
+/* known: whether you'd know about it from outside. The map only lights a place for what you know.
+   needs: a row in ITEMS, or its own list. notice: something greyed out that only tells you something. */
+function actionList(){
+  const A=[],add=(label,sub,needs,run,known=true)=>A.push({label,sub,check:circumstanceCheck(needs),needs,run,known});
   const notice=add.notice=(label,why)=>A.push({label,sub:'',check:{pass:false,why}});
+  return {A,add,notice};
+}
+/* HOME. Its own menu, apart from the place it stands in, which only has a "Go home" button. The
+   boarding house is a spot of its own on the map, so there you're home already. */
+const homeIsAPlace=()=>homeAt()==='home';
+function homeActions(){
+  const {A,add}=actionList(),b=S.blk;
+  const home=(label,sub,needs,run)=>add(label,sub,needs,()=>{run();stayHome()});
+  if(S.rentDue>0)home(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
+  add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
+  const wash=waysToWash();
+  if(wash.length===1)home(...wash[0]);else add('Wash','The basin, or a bath and laundry',{},washMenu);
+  if(S.hook.laud)add('Sweat it out','A couple of days in bed without laudanum · no work, no visits',ITEMS.sweat_it_out,sweatItOut);
+  if(b<3)home('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()});
+  readAction(home);
+  add('My home',`The ${HOMES[myHome()].n}`,{},()=>homeAd(myHome(),openHome));
+  return A;
+}
+function actions(id){
+  if(id==='home'&&homeIsAPlace())return homeActions();
+  const {A,add,notice}=actionList(),s=season(),b=S.blk;
   /* Every date starts where you call for her. Anywhere else it would take you, you're told where that is. */
   for(const d of S.dates)if(d.day===S.day&&d.blk>=S.blk&&HOME[d.who]!==id&&dateGoesTo(d)===id)notice(`Your date with ${WOMEN[d.who].first}`,`${BL[d.blk]} · starts at ${startPlace(d)}. Go there to call for her.`);
   for(const d of S.dates)if(HOME[d.who]===id&&d.day===S.day&&d.blk>S.blk)notice(dateButton(d),`You're expected here today, in the ${BL[d.blk].toLowerCase()}.`);
@@ -23,15 +43,7 @@ function actions(id){
     if(canMindless(k)){const q=TUNING.jobs.mindlessScore;add('Mindless shift',`You could do this in your sleep · pays ${fmt(shiftPay(wage(k,q)))}`,needs,()=>{arrive();payout(k,q)})}
     add(`Quit: ${jobTitle(k)}`,'Think it over. A boss remembers.',{open:id},()=>choose(`Quit as ${lc(jobTitle(k))}?`,`“Walk out and don’t expect to walk back in.”${lastPay(k)}`,[{t:'Quit',f:()=>{quitJob(k);closeOv()}},{t:'Keep the job',f:closeOv}]));
   };
-  if(id===homeAt()){
-    const home=(label,sub,needs,run)=>add(label,sub,needs,()=>{run();stayHome()});
-    if(S.rentDue>0)home(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
-    add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
-    const wash=waysToWash();
-    if(wash.length===1)home(...wash[0]);else add('Wash','The basin, or a bath and laundry',{},washMenu);
-    if(S.hook.laud)add('Sweat it out','A couple of days in bed without laudanum · no work, no visits',ITEMS.sweat_it_out,sweatItOut);
-    if(b<3)home('Rest a while','Pass this part of the day.',{},()=>{advance(1);closeOv()});
-    readAction(home)}
+  if(id===homeAt())add('Go home',`The ${HOMES[myHome()].n}`,{},openHome);
   if(b===3){if(id!==homeAt())notice('Closed for the night','It\'s late. Everything is shut. Go home and sleep.');return A}
   homeOffers(id,add);
   if(id==='docks'){const w=dockWork();job('dock',w.label,w.sub,w.go)}
@@ -97,17 +109,27 @@ function weeksUI(label,gives,item,buy,n=1){
   $('#cl').onclick=closeOv;
 }
 /* What you do at home leaves you on the home menu, unless something else has come up. */
-const stayHome=()=>{if(!ovOpen)openLoc(homeAt())};
+const stayHome=()=>{if(!ovOpen)openHome()};
+function openHome(){
+  if(S.over)return;
+  S.visited[homeAt()]=1;autosave();
+  actionMenu(HOMES[myHome()].name,'',homeActions());
+}
+/* A menu of actions, for a place or for home. */
+function actionMenu(title,lines,A){
+  openOv(`<h2>${title}</h2><p class="ui-muted">${today().name} ${BL[S.blk].toLowerCase()} · ${today().seasonName} ${year()}${holiday()?' · '+holiday():''}</p>${lines}
+  <div class="ui-actions">${A.map((a,i)=>`<button class="ui-action" data-i="${i}" ${a.check.pass?'':'disabled'}>${a.label}<small>${a.check.pass?a.sub:a.check.why}</small></button>`).join('')}<button class="ui-action" id="cl">Back to the map</button></div>`);
+  $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const a=A[+el.dataset.i];attempt(a.needs,{pass:a.run})});
+  $('#cl').onclick=closeOv;
+}
 /* Also called from inside other pop-ups (encounters, Back buttons), so it must
    not refuse when one is open. The map and Home button check that themselves. */
 function openLoc(id){
   if(S.over)return;
+  if(id==='home'&&homeIsAPlace())return openHome();
   if(bossWord(id)||bossOffer(id))return;
   const L=LOC[id],A=actions(id),here=womanAt(id);
   S.visited[id]=1;for(const k in SHIFTS)if(SHIFTS[k].at===id&&!closed(id))learnHiring(k);autosave();
   const who={greta:'A young woman with flour to her elbows is working the counter.',nora:'A red-haired shopgirl is working the glove counter.'};
-  openOv(`<h2>${L.n}</h2><p class="ui-muted">${today().name} ${BL[S.blk].toLowerCase()} · ${today().seasonName} ${year()}${holiday()?' · '+holiday():''}</p><p class="ui-muted"><b>Hours:</b> ${placeHours(id)}</p>${id===homeAt()&&HOMES[myHome()].here?`<p>${HOMES[myHome()].here}</p>`:''}${here.filter(w=>S.women[w].met).map(w=>`<p>${WOMEN[w].first} is here.</p>`).join('')}
-  <div class="ui-actions">${A.map((a,i)=>`<button class="ui-action" data-i="${i}" ${a.check.pass?'':'disabled'}>${a.label}<small>${a.check.pass?a.sub:a.check.why}</small></button>`).join('')}<button class="ui-action" id="cl">Back to the map</button></div>`);
-  $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const a=A[+el.dataset.i];attempt(a.needs,{pass:a.run})});
-  $('#cl').onclick=closeOv;
+  actionMenu(L.n,`<p class="ui-muted"><b>Hours:</b> ${placeHours(id)}</p>${id===homeAt()&&HOMES[myHome()].here?`<p>${HOMES[myHome()].here}</p>`:''}${here.filter(w=>S.women[w].met).map(w=>`<p>${WOMEN[w].first} is here.</p>`).join('')}`,A);
 }

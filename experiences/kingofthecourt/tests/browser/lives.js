@@ -46,10 +46,11 @@ const play=async({goal,days,skill,bg})=>{
    if(n>40){(q('#cl')||B[B.length-1]).click();if(n>200)bug('goes round in circles',$('#ovc').innerText);continue}
    const T=B.filter(b=>!/^Quit|^Back/.test(b.innerText));any(T.length?T:B).click()}
   if(n>=260&&ovOpen){bug('never closes',$('#ovc').innerText);closeOv()}}
- async function press(place,label){if(ovOpen)await settle();if(S.over)return false;openLoc(place);await tick();check();
-   if(!document.querySelector('#ovc .ui-actions')||!$('#ovc h2').textContent.includes(LOC[place].n)){note('boss: '+$('#ovc').innerText.replace(/\n+/g,' ').slice(0,110));const y=btns().find(b=>/Take it/.test(b.innerText));(y||btns()[0])?.click();await settle();if(S.over)return false;openLoc(place);await tick()}
+ async function press(place,label){if(ovOpen)await settle();if(S.over)return false;const go=()=>place==='@home'?openHome():openLoc(place),name=(place==='@home'?HOMES[myHome()].name:LOC[place].n).toLowerCase();go();await tick();check();
+   if(!document.querySelector('#ovc .ui-actions')||!$('#ovc h2').textContent.toLowerCase().includes(name)){note('boss: '+$('#ovc').innerText.replace(/\n+/g,' ').slice(0,110));const y=btns().find(b=>/Take it/.test(b.innerText));(y||btns()[0])?.click();await settle();if(S.over)return false;go();await tick()}
    const b=btns().find(b=>b.classList.contains('ui-action')&&(label instanceof RegExp?label.test(b.innerText):b.innerText.startsWith(label)));
    if(!b){closeOv();return false}did.push(place+': '+b.innerText.split('\n')[0].slice(0,40));b.click();await tick();return true}
+ const washUp=async()=>{const c0=S.clean;openHome();const all=()=>[...document.querySelectorAll('#ovc .ui-action')];all().find(x=>/^Wash/.test(x.innerText))?.click();const w=all().filter(x=>!x.disabled),t=(S.money>1&&w.find(x=>/^Bath/.test(x.innerText)))||w.find(x=>/^Basin/.test(x.innerText));if(t)t.click();closeOv();await settle();return S.clean>c0};
  const doIt=async(p,l)=>{const r=await press(p,l);if(r)await settle();return r};
  const PL={dock:'docks',smithy:'smithy',telegraph:'telegraph',clerk:'store',bartend:'saloon'},main=PL[goal]?goal:null;
  nextStart=1885+Math.floor(Math.random()*6);begin(bg);const did=[],rungs={};let lastDay=-1,guard=0,home=myHome();
@@ -62,16 +63,16 @@ const play=async({goal,days,skill,bg})=>{
    for(const k in S.rung||{})if(S.rung[k]!==(rungs[k]||0)){rungs[k]=S.rung[k];if(S.rung[k])note('promoted: '+jobTitle(k))}
    if(myHome()!==home){home=myHome();note('moved: '+home)}if(Object.keys(S.hired).length&&!S.__h){S.__h=1;note('first job '+Object.keys(S.hired))}}
   if(guard++>40){bug('day will not end',`${S.day} ${S.blk}`);S.blk=3;}
-  const h=homeAt(),b=S.blk;
+  const h='@home',b=S.blk;
   if(S.rentDue>0&&rich()>=S.rentDue&&await doIt(h,/^(Pay the rent|Make your payment)/))continue;
   if(b===3){sleep();await tick();continue}
-  const due=S.dates.find(d=>d.day===S.day&&d.blk===b);if(due&&!S.inj){if(S.clean<60&&S.money>.5)await doIt(h,'Bath');const x=await doIt(HOME[due.who],dateButton(due));if(x)continue;note('date not kept: '+due.who+' '+due.kind+' '+(due.venue||''));S.dates=S.dates.filter(x=>x!==due)}
+  const due=S.dates.find(d=>d.day===S.day&&d.blk===b);if(due&&!S.inj){if(S.clean<60&&S.money>.5)await washUp();const x=await doIt(HOME[due.who],dateButton(due));if(x)continue;note('date not kept: '+due.who+' '+due.kind+' '+(due.venue||''));S.dates=S.dates.filter(x=>x!==due)}
   for(const k in S.checks)if(S.checks[k])if(await doIt(PL[k],'Collect your pay'))break;
   /* rent comes first; bread will do until there's enough for both */
   if(!S.board&&S.food<=2&&S.money>=1.6&&rich()-1.6>=S.rentDue+(wd()===6?0:rentAmt())&&await doIt('store','Buy groceries'))continue;
   if(!S.board&&S.food<=1&&S.money>=.1&&await doIt('bakery',/^Buy (a loaf|bread)/))continue;
   if(season()>=2&&coalNights()<3&&S.money>1.5&&await doIt('coal','Buy coal'))continue;
-  if(S.clean<45){openLoc(h);[...document.querySelectorAll('#ovc .ui-action')].find(x=>/^Wash/.test(x.innerText))?.click();const c0=S.clean,w=[...document.querySelectorAll('#ovc .ui-action')].filter(x=>!x.disabled),t=(S.money>1&&w.find(x=>/^Bath/.test(x.innerText)))||w.find(x=>/^Basin/.test(x.innerText));if(t)t.click();closeOv();await settle();if(S.clean>c0)continue}
+  if(S.clean<45&&await washUp())continue;
   const keep2=()=>S.rentDue+rentAmt()+2;
   /* homes */
   if(b<2&&S.money>4&&wd()<5&&!S.moving&&['smithy','everything','trade','telegraph','dock','clerk'].includes(goal)){
@@ -91,7 +92,7 @@ const play=async({goal,days,skill,bg})=>{
   if(b<2&&S.clothes<1&&rich()>todays(CLOTHES[1][2])+keep2()+4&&await doIt('tailor',CLOTHES[1][1]))continue;
   /* women here now, then anything else that can be done */
   const cost=a=>(a.sub.match(/\$[\d.]+/)?+a.sub.match(/\$([\d.]+)/)[1]:a.sub.match(/(\d+)¢/)?+a.sub.match(/(\d+)¢/)[1]/100:0);
-  const ways=[];for(const p in LOC)for(const a of actions(p))if(a.check.pass&&(!cost(a)||rich()-cost(a)>=keep())&&!/^(Sleep|Go to bed|Quit|Rest a while|Pay the|Make your|Buy|Ask for|Gifts|Furniture|Newspaper|Bath|Wash|Sweat|Collect|Mindless|My |Rent|Trade)/.test(a.label)&&!Object.values(HOMES).some(H=>H.name===a.label)&&!Object.keys(LADDER).some(k=>jobTitle(k)===a.label)&&!(a.needs&&a.needs.shift))ways.push([p,a.label]);
+  const ways=[];for(const p in LOC)for(const a of actions(p))if(a.check.pass&&(!cost(a)||rich()-cost(a)>=keep())&&!/^(Sleep|Go to bed|Quit|Rest a while|Pay the|Make your|Buy|Ask for|Gifts|Furniture|Newspaper|Bath|Wash|Sweat|Collect|Mindless|My |Go home|Rent|Trade)/.test(a.label)&&!Object.values(HOMES).some(H=>H.name===a.label)&&!Object.keys(LADDER).some(k=>jobTitle(k)===a.label)&&!(a.needs&&a.needs.shift))ways.push([p,a.label]);
   const spots=Object.keys(LOC).filter(p=>womanAt(p).some(w=>!hasDate(w))),see=ways.filter(([p,l])=>spots.includes(p)&&!/^(Stroll|Skate|Read|Fight|Gamble)/.test(l));
   let went=false;if(see.length&&Math.random()<(goal==='court'?1:.7)){const [p,l]=any(see);went=await doIt(p,l)}
   if(!went&&ways.length&&Math.random()<.85){let w=ways;if(goal!=='everything')w=ways.filter(x=>!/Gamble|Fight|Bet on/.test(x[1]));if(w.length){const [p,l]=any(w);went=await doIt(p,l)}}

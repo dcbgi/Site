@@ -75,8 +75,7 @@ const burnCoal=()=>{S.coal=cents(S.coal-coalUse())};
 const firstUp=t=>t[0].toUpperCase()+t.slice(1);
 const askingPrice=h=>{const H=HOMES[h];return owns(h)?'Yours':H.buy?`For sale · ${H.buy.map(b=>fmt(todays(b.price))).join(' or ')}`:`To let · ${fmt(rentFor(h))} a week`};
 function homeOffers(id,add){
-  for(const h in HOMES)if(HOMES[h].at===id)
-    add(h===myHome()?'My home':HOMES[h].name,h===myHome()?`The ${HOMES[h].n}`:askingPrice(h),{},()=>homeAd(h,id),false);
+  for(const h in HOMES)if(HOMES[h].at===id&&h!==myHome())add(HOMES[h].name,askingPrice(h),{},()=>homeAd(h,()=>openLoc(id)),false);
 }
 /* Every way to do something at home: [label, small print, what you need, what happens] */
 const waysToWash=()=>HOMES[myHome()].wash.map(k=>{const W=WASHING[k];
@@ -90,10 +89,10 @@ function mealsChoice(){
 function subMenu(top,ways,back){
   const all=ways.map(w=>({w,check:circumstanceCheck(w[2])}));
   openOv(`${top}<div class="ui-actions">${all.map(({w,check},i)=>`<button class="ui-action" data-i="${i}" ${check.pass?'':'disabled'}>${w[0]}<small>${check.pass?w[1]:check.why}</small></button>`).join('')}<button class="ui-action" id="cl">Back</button></div>`);
-  $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const {w}=all[+b.dataset.i];attempt(w[2],{pass:()=>{w[3]();closeOv();if(back===homeAt())stayHome()}})});
-  $('#cl').onclick=()=>openLoc(back);
+  $('#ovc').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const {w}=all[+b.dataset.i];attempt(w[2],{pass:()=>{w[3]();closeOv();if(back===openHome)stayHome()}})});
+  $('#cl').onclick=()=>back();
 }
-const washMenu=()=>subMenu('<h2>Wash</h2>',waysToWash(),homeAt());
+const washMenu=()=>subMenu('<h2>Wash</h2>',waysToWash(),openHome);
 /* The ways to take a home: [label, small print, what you need, what happens] */
 function waysToTake(h){
   const H=HOMES[h],wait='once Sunday’s rent is paid',here=homeRank(myHome()),needs={not_buying:true,...(homeRank(h)>here?{furnished:here}:{})};

@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- Home has its own menu. Where you live in a neighborhood or over the bakery, that place just has a Go home button. The Home button still goes straight in.
+
 ## King of the Court: shorter home menu, plainer lines (2026-12-28, live)
 
 - Going to sleep closes the home menu. Everything else at home still leaves it open.

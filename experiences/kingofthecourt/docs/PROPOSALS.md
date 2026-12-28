@@ -11,7 +11,8 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
 - Each is bought in its own neighborhood: cottage flat and worker's house in
   Bridgeport, brick house on the Near North Side, mansion on Prairie Avenue.
 - The apartment flat is above the bakery (designer, 2026-12-27);
-  once you live there, tapping that building is also "go home."
+  once you live there, its menu has a "Go home" button. So does every neighborhood
+  you live in; the home menu itself is separate (designer, 2026-12-28; built).
 - Where you live counts toward your means (what people can see), and toward
   her parents' "lowest home they accept."
 - The mansion can't be bought on wages: it needs a business (designer, 2026-12-27).
