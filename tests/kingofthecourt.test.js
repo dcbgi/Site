@@ -48,7 +48,7 @@ test("on a holiday you can only pick up a shift where the place is open", () => 
 const ladder = () => new Function(`${fs.readFileSync(path.join(JS, "data", "ladder.js"), "utf8")}; return LADDER;`)();
 
 test("every promotion pays more, asks more of you, and gives you a new game or a shorter one", () => {
-  const KINDS = ["boards", "crew", "ships", "irons", "strikes", "count", "customers", "waves"], kind = (g) => KINDS.find((k) => g[k]);
+  const KINDS = ["boards", "crew", "ships", "irons", "pieces", "count", "customers", "waves"], kind = (g) => KINDS.find((k) => g[k]);
   const rounds = (g) => g[kind(g)].length || g[kind(g)];
   for (const [k, steps] of Object.entries(ladder())) {
     expect([k, steps.length]).toEqual([k, k === "smithy" ? 2 : 3]);
@@ -117,9 +117,29 @@ test("every iron in the fire can be pulled out white hot, one at a time", () => 
   }
 });
 
+test("every piece on the anvil can be hammered to shape in time", () => {
+  const src = fs.readFileSync(path.join(JS, "minigames", "shape.js"), "utf8"), G = ladder().smithy[1].game;
+  const { anvilWork, SHAPES } = new Function("rnd", `${src.slice(src.indexOf("const SHAPES"), src.indexOf("const BUMP"))} return { anvilWork, SHAPES };`)(Math.random);
+  for (const { spots } of Object.values(SHAPES)) {
+    expect(spots.length).toBeGreaterThanOrEqual(Math.max(...G.pieces));
+    // far enough apart for a thumb
+    spots.forEach((a, i) => spots.slice(i + 1).forEach((b) => expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeGreaterThan(50)));
+  }
+  for (let k = 0; k < 200; k++) {
+    const work = anvilWork(G, G.big);
+    expect(work.map((p) => p.bumps.length)).toEqual(G.pieces);
+    work.forEach((p, i) => {
+      expect(i === 0 || p.shape !== work[i - 1].shape).toBe(true);
+      expect(p.bumps.every((b) => b.blows >= 1 && b.blows <= G.big)).toBe(true);
+      // half a second to look, then .35 to reach each bump and .2 for each blow more
+      expect(p.bumps.reduce((t, b) => t + 0.35 + 0.2 * (b.blows - 1), 0.5)).toBeLessThan(p.time);
+    });
+  }
+});
+
 test("there is a word for every number a job's game can report", () => {
   const words = new Function(`${fs.readFileSync(path.join(JS, "minigames", "shell.js"), "utf8").match(/const COUNT=.*/)[0]} return COUNT;`)();
-  const most = Object.values(ladder()).flat().map((s) => [s.game.ships?.reduce((a, b) => a + b), s.game.irons, ...(s.game.crew || [])]).flat().filter(Boolean);
+  const most = Object.values(ladder()).flat().map((s) => [s.game.ships?.reduce((a, b) => a + b), s.game.irons, s.game.pieces?.reduce((a, b) => a + b), ...(s.game.crew || [])]).flat().filter(Boolean);
   expect(words.length).toBeGreaterThan(Math.max(...most));
 });
 
