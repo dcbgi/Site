@@ -4,7 +4,7 @@
    them is always amateur night (designer).
    Weekday events are in the evening; Saturday and Sunday events can be any part of the day.
    Closed Tuesday, and every other Monday for cleaning; open on holidays with that day's
-   usual event and one for the holiday itself, at another part of the day (designer). The gym is open whenever the hall is, except during events
+   usual event and the holiday's own (designer). The gym is open whenever the hall is, except during events
    that use it. Admission prices are drafts. */
 const TURNER_POOL={
   choir:   {n:'Männerchor concert',c:TUNING.turner.priceConcert,txt:'Forty men in black coats sing Schubert until the windows hum.'},
@@ -23,12 +23,23 @@ const TURNER_POOL={
   union:   {n:'Knights of Labor meeting',c:TUNING.turner.priceFree,txt:'Talk of a strike at the McCormick works. Men sign the roll at a long table.'},
   rally:   {n:'Political rally',c:TUNING.turner.priceFree,elec:1,txt:'Bunting, a brass band, and a candidate who promises everyone everything.'}
 };
-/* One for each holiday. blk: never the evening, which is when the usual weekday event is on. */
+/* Each holiday's own events, in order through the day; at least one is in the evening (designer).
+   The usual event is on that evening too. rep: a row in TUNING.reputation, for volunteering. */
 const TURNER_HOLIDAY={
-  'Decoration Day':  {n:'Memorial for the Turner regiments',c:TUNING.turner.priceFree,blk:0,txt:'Old soldiers in Union blue stand under their torn flag while the names are read. It takes a long time. Then they walk out together to the graves, with lilacs.'},
-  'Independence Day':{n:'Reading of the Declaration',c:TUNING.turner.priceFree,blk:1,txt:'It’s read out twice, once in English and once in German. Both times, the whole hall cheers the part about the King.'},
-  'Thanksgiving':    {n:'Thanksgiving concert',c:TUNING.turner.priceConcert,blk:1,txt:'The choir sings the harvest hymns, and the brass band plays everyone out. The whole building smells of somebody’s goose.'},
-  'Christmas':       {n:'Christmas tree',c:TUNING.turner.priceFree,blk:1,txt:'A fir tree up to the balcony, lit with a hundred candles, and two men beside it with wet sponges. Every child in the neighborhood gets an orange. Then they all sing “O Tannenbaum.”'}
+  'Decoration Day':[
+    {n:'Memorial for the Turner regiments',c:TUNING.turner.priceFree,blk:0,txt:'Old soldiers in Union blue stand under their torn flag while the names are read. It takes a long time. Then they walk out together to the graves, with lilacs.'},
+    {n:'Veterans’ campfire',c:TUNING.turner.priceFree,blk:2,txt:'There’s no fire, only beans, coffee and old soldiers telling stories. They sing “Tenting Tonight,” and nobody talks for a while afterward.'}],
+  'Independence Day':[
+    {n:'Reading of the Declaration',c:TUNING.turner.priceFree,blk:1,txt:'It’s read out twice, once in English and once in German. Both times, the whole hall cheers the part about the King.'},
+    {n:'Fireworks from the roof',c:TUNING.turner.priceFree,blk:2,txt:'Everyone climbs to the roof with their beer. Rockets go up over the lake, and the whole city shows red, then green, then gold.'}],
+  'Thanksgiving':[
+    {n:'Food pantry',c:TUNING.turner.priceFree,blk:0,rep:'volunteered',txt:'You pack baskets with potatoes, bread and a chicken each, and carry them out to the families in line. By noon the shelves are empty and your arms ache.'},
+    {n:'Thanksgiving concert',c:TUNING.turner.priceConcert,blk:1,txt:'The choir sings the harvest hymns, and the brass band plays everyone out. The whole building smells of somebody’s goose.'},
+    {n:'Harvest supper',c:TUNING.turner.priceConcert,blk:2,txt:'Long tables, roast goose, red cabbage, and strangers passing you dishes until you can’t eat any more.'}],
+  'Christmas':[
+    {n:'Toy drive',c:TUNING.turner.priceFree,blk:0,rep:'volunteered',txt:'You hand out tin soldiers, rag dolls and wooden horses until the crates are empty. One boy asks if he’s allowed to keep it.'},
+    {n:'Christmas tree',c:TUNING.turner.priceFree,blk:1,txt:'A fir tree up to the balcony, lit with a hundred candles, and two men beside it with wet sponges. Every child in the neighborhood gets an orange. Then they all sing “O Tannenbaum.”'},
+    {n:'Christmas market',c:TUNING.turner.priceFree,blk:2,txt:'Stalls fill the hall with gingerbread, glass ornaments and carved toys. Somebody hands you a cup of hot spiced wine, and a fiddler plays by the door.'}]
 };
 const TURNER_FLOATING=[3,5,6];
 const TURNER_FIXED={0:{n:'Men\'s gymnastics class',gym:1,blk:2},2:{n:'Dance',blk:2},4:{n:'Freethinkers\' lecture and debate',blk:2}};
@@ -47,15 +58,15 @@ function turnerWeek(){
 function turnerEvents(day=S.day){
   if(whyNot(WHEN.turner,day))return [];
   const {day:d,holiday:h}=dayOf(day),e=!TURNER_FIXED[d]&&turnerWeek()[d];
-  return [...(h?[{...TURNER_HOLIDAY[h],k:'holiday'}]:[]),e?{...TURNER_POOL[e.k],k:e.k,blk:e.blk}:{...TURNER_FIXED[d],k:'fixed'+d}];
+  return [...(h?TURNER_HOLIDAY[h].map(x=>({...x,k:'holiday'})):[]),e?{...TURNER_POOL[e.k],k:e.k,blk:e.blk}:{...TURNER_FIXED[d],k:'fixed'+d}].sort((a,b)=>a.blk-b.blk);
 }
 
 onPlace('turner',add=>{
   const shut=closed('turner');if(shut)return add.notice('The hall is closed',shut);
-  const ev=turnerEvents().find(e=>e.blk===S.blk);
+  const now=turnerEvents().filter(e=>e.blk===S.blk);
   add('Weekly bill','What\'s on at the hall this week · no time taken',{},()=>turnerBill());
-  if(ev)turnerEventAction(add,ev);
-  const gym={gym_free:ev&&ev.gym?ev:null};
+  for(const ev of now)turnerEventAction(add,ev);
+  const gym={gym_free:now.find(e=>e.gym)||null};
   add('Gymnastics in the gym','Takes this part of the day',gym,()=>{gymnastics();advance(1);toast('Rings, bars and the vaulting horse.');closeOv()});
   add('Spar in the gym','Gloved sparring · takes this part of the day',gym,()=>{sparring();advance(1);toast('A few rounds in padded gloves.');closeOv()});
 });
@@ -69,7 +80,7 @@ function turnerEventAction(add,ev){
     add('Perform at amateur night','Free for performers · takes this part of the day',{},()=>amateurNight());
     return add('Watch amateur night',`${price(todays(ev.c))} · takes this part of the day`,{money:todays(ev.c)},()=>{advance(1);toast('A tenor, a man with performing dogs, and a boy who recites the whole of "Casabianca."');closeOv()});
   }
-  add(ev.n,`${ev.c?price(todays(ev.c)):'Free'} · takes this part of the day`,{money:todays(ev.c)},()=>{advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
+  add(ev.n,`${ev.rep?'Volunteer':ev.c?price(todays(ev.c)):'Free'} · takes this part of the day`,{money:todays(ev.c)},()=>{if(ev.rep)heardOf(ev.rep);advance(1);choose(ev.n,ev.txt,[{t:'Continue',f:closeOv}])});
 }
 
 /* The week's bill, one line per day. */

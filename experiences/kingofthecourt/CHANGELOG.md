@@ -5,7 +5,7 @@ Newest first.
 ## Not merged yet
 
 - Home has its own menu. Where you live in a neighborhood or over the bakery, that place just has a Go home button. The Home button still goes straight in.
-- Turner Hall is open on holidays, with that day's usual event in the evening and one for the holiday during the day. It's also open on Sundays now, closed on Tuesdays, and closed every other Monday for cleaning.
+- Turner Hall is open on holidays, with that day's usual event and the holiday's own, day and evening. Volunteering at the Thanksgiving food pantry or the Christmas toy drive, both in the morning, is good for your reputation. It's also open on Sundays now, closed on Tuesdays, and closed every other Monday for cleaning.
 - An extra shift makes up for a missed one in the same week, whichever comes first. Covering for another man counts as one.
 
 ## King of the Court: shorter home menu, plainer lines (2026-12-28, live)

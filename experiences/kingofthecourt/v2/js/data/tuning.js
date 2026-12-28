@@ -86,7 +86,7 @@ const TUNING={
   heart:{looksWeight:.5, remarks:{looks:6, charm:1.5, funny:1.5}},                                          // (draft) your looks count this much when she says what she likes about you
   reputation:{start:5, poor:3, good:6,  // (designer) 0–10; below poor = poor, good and up = good
     fired:-2, seenWithActress:-1, bribe:-.5,
-    promoted:1, firstHomeBought:1, fullWeek:.25, goodShow:.25},   // (designer, 2026-12-28) ways to earn it
+    promoted:1, firstHomeBought:1, fullWeek:.25, goodShow:.25, volunteered:.25},   // (designer, 2026-12-28) ways to earn it
   favor:{start:5, cold:3, warm:6},      // (designer) her family's favor, 0–10; + first impression on the first call
   parents:{lowMoneyLove:4},             // (designer) a family that cares little about money: love for money ≤ this
   elope:{repLoss:-2}                   // (draft)

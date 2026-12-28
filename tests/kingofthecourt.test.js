@@ -49,15 +49,18 @@ test("Turner Hall is open on every holiday, all day", () => {
   for (const d of HOLIDAYS) for (const b of [0, 1, 2]) expect([d, b, calendar(d, b).closed("turner")]).toEqual([d, b, ""]);
 });
 
-test("every holiday has its own event at Turner Hall, at a different time from the usual one", () => {
-  const src = read("places", "turner-hall.js"), S = { day: 0 };
+test("every holiday has its own events at Turner Hall, day and evening, and you can volunteer on two", () => {
+  const src = read("places", "turner-hall.js"), S = { day: 0 }, helped = [];
   for (const d of HOLIDAYS) {
     S.day = d;
     const C = calendar(d), on = new Function("S", "TUNING", "rnd", "season", "year", "onPlace", "dayOf", "whyNot", "WHEN", `${src}; return turnerEvents();`)(
       S, { turner: { priceFree: 0, priceConcert: 0.25, priceShow: 0.1 } }, Math.random, () => C.dayOf(d).season, () => 1887, () => {}, C.dayOf, C.whyNot, C.WHEN);
-    expect([d, on.map((e) => e.k === "holiday")]).toEqual([d, [true, false]]);
-    expect(on[0].n && on[0].txt && on[0].blk < on[1].blk && on[0].c >= 0).toBe(true);
+    const own = on.filter((e) => e.k === "holiday"), blks = own.map((e) => e.blk);
+    expect([d, on.length - own.length, new Set(blks).size, blks.includes(2), blks.some((b) => b < 2)]).toEqual([d, 1, own.length, true, true]);
+    for (const e of own) expect(!!(e.n && e.txt && e.c >= 0)).toBe(true);
+    for (const e of own.filter((x) => x.rep)) { helped.push([d, e.n, e.blk]); expect(read("data", "tuning.js")).toMatch(`${e.rep}:.25`); }
   }
+  expect(helped).toEqual([[17, "Food pantry", 0], [23, "Toy drive", 0]]);
 });
 
 test("Turner Hall is closed on Tuesdays and every other Monday, and open on Sundays", () => {
