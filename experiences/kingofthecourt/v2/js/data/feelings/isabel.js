@@ -3,6 +3,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.isabel={
  lines:{
+  /* out on a holiday */
+  away_walk_quietly:[.25,.15,0,"Nobody else has managed it"],
+  away_holiday_noise:[.15,.1,0,"So he looks for it too"],
+  away_join_party:[-.15,0,0,"No"],
   asked_her:[.15,.25,0,"You asked, and then you listened"],
   /* getting to know her, and what you say instead */
   why_kentucky:[.25,.1,0,"He asked about the place, not the money"],

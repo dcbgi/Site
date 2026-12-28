@@ -1,6 +1,6 @@
 /* ---------- Nora ---------- */
 function noraMeet(){
-  const w=S.women.nora;w.met=true;addNote(w,'where','Works the glove counter at the State Street store, afternoons, Monday to Saturday.');
+  const w=S.women.nora;w.met=true;addNote(w,'where',AWAY.nora.where());
   runScene('nora',[
    Math.random()<.5?{learn:["fine", "Loves fine things. Tried on the $8 gloves when no one was looking."],txt:"At the glove counter, a red-haired shopgirl has slipped on the most expensive pair in the case and is admiring her hands in the mirror. She sees you and freezes.",opts:[
      {line:'suit_you',t:'“They suit you.”',r:"She flushes, pleased. “Don't they? Eight dollars. Imagine.”"},
@@ -22,8 +22,8 @@ function noraMeet(){
   ],()=>afterCasual('nora'));
 }
 function noraRepeat(){
-  runScene('nora',[pickTopic('nora',N_TOPICS),{txt:"“Well?” she says. “Floorwalker's coming.”",opts:[
-     {t:'“Let me take you out.”',tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“I thought you'd never ask.”":"“Maybe. Ask me nicer next time.”"},
+  runScene('nora',[pickTopic('nora',N_TOPICS),giftStage('nora'),{txt:"“Well?” she says. “Floorwalker's coming.”",opts:[
+     {t:'“Let me take you out.”',tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.canAsk?"“I thought you'd never ask.”":notSure('nora')},
      {line:'just_hello',t:'“Just saying hello.”',r:"“Hello, then.”"}]}
   ],()=>afterCasual('nora'));
 }
@@ -268,3 +268,28 @@ SENT_AWAY.nora={txt:how=>how==='filthy'
  sorry:"“I did,” she says. The door closes, but not hard.",work:"“So did I,” says Nora, and shuts the door.",
  more:[{line:'dirty_only',t:'“It’s only a bit of dirt.”',r:"“I've spent my whole life getting away from a bit of dirt,” she says. The bolt goes across."}],
  go:'She watches you to the corner. Across the street, a curtain twitches.'};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.nora={
+ h:["“You're very nice to look at,” Nora says, looking. “So's the window on State Street. I'd want to know what's inside.”","“Handsome's a start,” says Nora. “I've known handsome to be standing on the same corner ten years later.”"],
+ c:["“You've lovely manners,” Nora says. “I just can't tell where you're headed. Do you know, yourself?”","“You say all the right things,” says Nora. “I say the right things all day long. I sell gloves.”"],
+ f:["“You're a tonic,” says Nora, wiping her eyes. “But I can't tell if you're ever serious. I am, you know. About some things.”","“If laughing paid the rent I'd say yes this minute,” Nora says. She's only half joking."],
+ none:["“And who'd I be going with?” says Nora. “I couldn't tell the girls the first thing about you.”"]
+};
+AWAY.nora={where:()=>'Works the glove counter at the State Street store, afternoons, Monday to Saturday.',
+ learn:["mimic", "Does wicked impressions of the customers."],
+ who:"“Nora Quinn,” she says, and then says it again through her nose, like a duchess being announced. “The glove counter on State Street. That was a customer of mine. She'd faint.”",
+ end:"Nora looks round for her sisters. “They'll have eaten everything,” she says.",
+ ask:"“Would you let me take you out?”",
+ yes:"“I thought you'd never ask,” says Nora.",
+ bye:"“Mind yourself,” says Nora, and goes off to rejoin the noise.",
+ opts:[
+  {line:'away_day_off',t:'“What does a shopgirl do with a day off?”',r:"“Nothing,” says Nora blissfully. “Not one thing. I've not said ‘sir’ since breakfast.”"},
+  {line:'away_best_hat',t:'“That’s the best hat in the park.”',r:"“It's last year's,” she says. “I moved the ribbon. Don't tell anyone.” She's delighted."},
+  {line:'away_big_family',t:'“Are all of those yours?”',r:"She follows your eye to a blanket covered in Quinns. “I've never seen them before in my life,” says Nora."}],
+ spots:{
+  "Independence Day":{see:'Find a spot for the fireworks',first:"Half the city's on the grass, waiting for the fireworks. The red-haired girl beside you is telling her sisters who everyone is, and she's giving each of them a voice.",
+   again:"The whole park's waiting for the fireworks. Nora spots you, and moves over on the grass as if she'd been saving the place."},
+  Thanksgiving:{see:'Walk with the crowd',first:"Everyone's walking off their dinner in their best coats. A red-haired girl is walking a little ahead of a large family, near enough to be polite and far enough to be alone.",
+   again:"Nora's out walking off her dinner, some way ahead of the rest of the Quinns. She slows down when she sees you."}}
+};

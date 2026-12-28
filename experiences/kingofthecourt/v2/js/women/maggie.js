@@ -28,7 +28,7 @@ const M_TOPICS=[
    {line:'what_was_he_like',tags:['asks'],note:['grief','Jokes about being a widow. Misses him every day and is furious with him every day.'],t:'“What was he like?”',r:"She thinks. “Charming. Useless. I miss him every day and I'm furious with him every day.”"}]}
 ];
 function maggieMeet(){
-  const w=S.women.maggie;w.met=true;addNote(w,'where','Dances at Turner Hall on Wednesday nights.');
+  const w=S.women.maggie;w.met=true;addNote(w,'where',AWAY.maggie.where());
   runScene('maggie',[
    {learn:["dancer","Dances like she's making up for lost years."],txt:"At Turner Hall, a dark-haired woman in a slightly out-of-date dress is dancing with an eighty-year-old man and clearly having the time of her life.",opts:[
      {line:'cut_in_politely',t:'Cut in, politely.',r:"The old man hands her over with a bow. “Mind her feet. She doesn't mind yours.”"},
@@ -102,4 +102,27 @@ VIEWS.maggie={
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Maggie's gone white. She knows the smell of the place, and the men by the rail. “He used to stand just there,” she says.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. Maggie's laugh gets there before everyone else's. The comic has started playing to her. By the end he's bowing to your row.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. “Who's that?” whispers Maggie. “Is that the husband? Is he a wrong one?” He is. “I KNEW it,” she says. “Look at his boots.”"
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.maggie={
+ h:["“Oh, you're handsome,” says Maggie. “I've done handsome. Handsome didn't fix the step.”","“Take that face away,” says Maggie, laughing. “I've a boy to think of. He'll want more than a face at breakfast.”"],
+ c:["“You've a lovely way of talking,” Maggie says. Her smile goes a little crooked. “So had he.”","“I like you,” says Maggie. “That's what's worrying me. I'd want to see you turn up a few more times.”"],
+ f:["“You'd have me laughing at a wake,” Maggie says. “It isn't the laughing I'm short of. It's the staying.”","“We're a pair of clowns,” says Maggie. “One of us would have to remember the coal. I'd need to know it wasn't always me.”"],
+ none:["“And you'd be who, exactly?” says Maggie, kindly enough. “I've a son who'll ask.”"]
+};
+AWAY.maggie={where:()=>'Dances at Turner Hall on Wednesday nights.',
+ learn:["widow", "A widow two years. Says so straight off, before anyone can ask."],
+ who:"“Maggie Doyle,” she says. “Widow. I say it first, so nobody has to go feeling about for it. The one up the tree is mine.”",
+ end:"Maggie looks up into the nearest tree. “Down, now,” she tells it. “We're going.”",
+ bye:"“Mind how you go,” says Maggie. Someone small waves at you from a branch.",
+ opts:[
+  {line:'away_that_your_boy',t:'“Is that your boy in the tree?”',r:"“That's Tommy,” says Maggie. “He's not in it, he says. He's looking at it from close by.”"},
+  {line:'away_keep_company',t:'“Would you like some company?”',r:"She gives it some thought. “I would,” says Maggie, as though it surprised her."},
+  {line:'away_must_be_hard',t:'“It must be hard, a day like this.”',r:"“It's a day,” says Maggie. “It's got a morning and an evening, like the rest.”"}],
+ spots:{
+  "Decoration Day":{see:'Walk down the lilac path',first:"The paths are full of people with flowers, on their way to the cemeteries or on their way back. A dark-haired woman has sat down on the grass with her empty hands in her lap, and is looking at the lake.",
+   again:"Maggie's sitting on the grass, looking at the lake. She's been to the cemetery and back already. “There you are,” she says, as if you were late."},
+  Christmas:{see:'Watch the sledding',first:"There's one good hill in the park, and every child in the city is on it. A dark-haired woman comes down it on a tea tray, whooping. She's the oldest by twenty years.",
+   again:"Maggie comes down the hill on a tea tray, and a small boy comes down after her on his stomach. “His turn,” she says, out of breath. “I'm told.”"}}
 };

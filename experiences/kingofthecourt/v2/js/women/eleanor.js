@@ -31,7 +31,7 @@ const E_TOPICS=[
    {line:'how_friends',tags:['asks'],note:['vivienne','Knows Vivienne Ashford of Prairie Avenue. They were sent out of the same dancing class.'],t:'“How did you two get to be friends?”',r:"“We were both sent out of the same dancing class. I was laughing. She wasn't.”"}]}
 ];
 function eleanorMeet(){
-  const w=S.women.eleanor;w.met=true;addNote(w,'where',(season()===3?'Skates':'Rides her bicycle')+' in Lincoln Park on Monday, Wednesday and Friday mornings.');
+  const w=S.women.eleanor;w.met=true;addNote(w,'where',AWAY.eleanor.where());
   runScene('eleanor',[
    {learn:season()===3?["skates","Skates far too fast. Laughs at her own crashes."]:["bicycle","Rides a safety bicycle, far too fast. Laughs at her own crashes."],txt:season()===3?"A young woman comes flying across the frozen pond on skates, far too fast, misses a child, and crashes straight into you. You both go down in the snow.":"A young woman on a safety bicycle comes tearing down the path far too fast, swerves to miss a dog, and goes straight into the hedge beside you.",opts:[
      {line:'help_her_up',t:'Help her up.',r:"“Thank you. I'm fine. Mostly.”"},
@@ -50,8 +50,8 @@ function eleanorMeet(){
 }
 function eleanorRepeat(){
   const pool=E_TOPICS.filter((t,i)=>i!==4||(liking('eleanor')>=TUNING.unlock.level8&&S.roster.includes('vivienne')&&!S.women.vivienne.met&&!S.flags.vivIntro));
-  runScene('eleanor',[pickTopic('eleanor',pool),{txt:"She checks her watch. “I'm due home before Mother notices.”",opts:[
-    {t:askLine('eleanor','“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card. Mother decides.”":"“Ask me again when I'm not late.”"},
+  runScene('eleanor',[pickTopic('eleanor',pool),giftStage('eleanor'),{txt:"She checks her watch. “I'm due home before Mother notices.”",opts:[
+    {t:askLine('eleanor','“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card. Mother decides.”":notSure('eleanor')},
     {t:'“Go — I’ll see you here.”',r:"She waves without looking back."}]}],()=>afterCasual('eleanor'));
 }
 function eleanorDate(d){
@@ -111,4 +111,28 @@ VIEWS.eleanor={
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. Eleanor finds a shell and wants to know how far it swam. She's soaked to the knee and hasn't noticed.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. When they ask for a volunteer, you have to hold on to the back of Eleanor's coat.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. Eleanor crosses her ankles. She uncrosses them. “How many more verses has she got?” she whispers. There are nineteen."
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.eleanor={
+ h:["“You're awfully good-looking,” says Eleanor cheerfully. “So was the banker. I need to know you're not secretly a banker.”","“If it were only faces I'd say yes,” Eleanor says. “But you might be dull! You might be hiding it!”"],
+ c:["“You're so nice to me,” says Eleanor. She sounds worried. “You wouldn't turn out to be careful, would you?”","“I do like how you talk,” Eleanor says. “I just don't know if you'd DO any of it.”"],
+ f:["“You're the funniest person I know,” says Eleanor. “But you've never got into any trouble with me. I don't know what you're like in trouble.”","“Oh, don't make me laugh, I'm trying to decide,” says Eleanor, and doesn't."],
+ none:["“I hardly know you!” says Eleanor. “We haven't broken a single thing yet.”"]
+};
+AWAY.eleanor={where:()=>(season()===3?'Skates':'Rides her bicycle')+' in Lincoln Park on Monday, Wednesday and Friday mornings.',
+ learn:["father", "Her father Walter Price owns a dry-goods business and disapproves of everything fun."],
+ who:"“Eleanor Price!” she says, and shakes your hand hard. “If a tall man with whiskers asks, you haven't seen me. That's Father. He's in dry goods. He's against this.”",
+ end:"Eleanor looks over her shoulder. “I'm meant to be on a blanket with an aunt,” she says.",
+ yes:"“Oh, properly!” says Eleanor. “Leave your card with Mother, then. Good luck.”",
+ bye:"She's gone before you've finished saying it.",
+ opts:[
+  {line:'away_hiding',t:'“Who are we hiding from?”',r:"“Everyone,” says Eleanor, enchanted. “Keep your head down.”"},
+  {line:'away_what_next',t:'“What are you going to do next?”',r:"“I hadn't got that far!” she says. “That's the best part.”"},
+  {line:'away_go_back',t:'“Won’t they be worried?”',r:"“They're always worried,” says Eleanor. “It gives them something to do.”"}],
+ spots:{
+  "Independence Day":{see:'See what the shouting is',first:"A sack race has gone badly wrong. The young woman at the bottom of the pile isn't in the race at all. She crawls out laughing, with grass in her hair and one shoe.",
+   again:"There's been a disaster in the sack race. Eleanor crawls out from under it with grass in her hair. “It's YOU!” she says."},
+  Christmas:{see:'Skate on the pond with the crowd',first:"Somebody's made a chain of twenty skaters, and the young woman on the end of it has just been let go. She arrives at your feet, on her back, in a good deal of snow.",
+   again:"Eleanor comes off the end of a chain of skaters at a terrible speed. You're what she uses to stop."}}
 };

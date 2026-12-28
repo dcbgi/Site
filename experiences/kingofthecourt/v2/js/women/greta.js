@@ -1,7 +1,7 @@
 /* ---------- Greta ---------- */
 function gretaMeet(){
   let chased;
-  const w=S.women.greta;w.met=true;addNote(w,'where','Works her family\'s bakery on the North Side, mornings, Monday to Saturday.');
+  const w=S.women.greta;w.met=true;addNote(w,'where',AWAY.greta.where());
   runScene('greta',[
    (chased=Math.random()<.5)?{learn:["fritz", "Her little brother Fritz is always in trouble."],txt:"You step into the bakery just as a young woman chases a small boy out the back door with a broom. She turns, flour on her nose, broom still raised. “We're open. What do you want?”",opts:[
      {line:'whatever_wont_get_me_chased',t:'“Whatever won’t get me chased out with a broom.”',r:"She lowers the broom. Her mouth twitches. “Rye, then.”"},
@@ -73,10 +73,10 @@ function pickTopic(id,list,venue){
 }
 /* Once you've called at her home, asking again means asking her out. */
 const askLine=(id,t)=>S.women[id].called?'“Will you come out with me?”':t;
-const askReply=w=>w.canAsk?'“Yes. When?”':'“Not just now.”';
+const askReply=w=>w.canAsk?'“Yes. When?”':notSure(idOf(w));
 function gretaRepeat(){
-  runScene('greta',[pickTopic('greta',G_TOPICS),{txt:"“Papa's in the back. So — what are you after?”",opts:[
-     {t:askLine('greta','“Might I call on you this Sunday?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":"“Ask me again when I know your name properly.”"},
+  runScene('greta',[pickTopic('greta',G_TOPICS),giftStage('greta'),{txt:"“Papa's in the back. So — what are you after?”",opts:[
+     {t:askLine('greta','“Might I call on you this Sunday?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":notSure('greta')},
      {line:'just_the_rye',t:'“Just the rye.”',r:"“Just the rye.” She almost sounds disappointed."}]}
   ],()=>afterCasual('greta'));
 }
@@ -191,4 +191,28 @@ VIEWS.greta={
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Greta watches a man lose a week's pay in two minutes and shakes her head. But when they come round the turn she's on her toes.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. Greta doesn't clap for the tenor. She claps for the dog until her hands hurt.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. “I'm only here for the chairs,” Greta says. Then the music starts, and she takes hold of your sleeve and doesn't say another word until the curtain."
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.greta={
+ h:["“You've a good face,” Greta says. “That's no reason. I've seen good crust on a raw loaf.”","“Don't stand there looking like that,” says Greta. “I'm trying to think. Papa would like your shoulders. I want to know what's behind them.”"],
+ c:["“You talk sense,” Greta says. “Plenty of people talk sense. I want to see if you turn up.”","“I like talking to you,” she says, as if it were a bill come due. “I don't know yet what you're like when you're tired.”"],
+ f:["“You make me laugh,” says Greta. “So does Fritz. I wouldn't have him call on me.”","“It's easy to be funny,” Greta says. “Is there somebody under it who gets up in the morning?”"],
+ none:["“I don't know you,” says Greta. “I know what you order.”"]
+};
+AWAY.greta={where:()=>'Works her family\'s bakery on the North Side, mornings, Monday to Saturday.',
+ learn:["fritz", "Her little brother Fritz is always in trouble."],
+ who:"“Greta Hoffmann,” she says. “The bakery on the North Side. That was my brother Fritz who just went by in somebody else's hat.”",
+ end:"Greta gets to her feet and picks up the basket. “I should find Fritz before somebody else does,” she says.",
+ yes:"“Sunday, after church,” says Greta. “Papa will be home. Don't be late. Papa hates late.”",
+ bye:"“Good day,” says Greta. She's already shouting for Fritz.",
+ opts:[
+  {line:'away_no_bread',t:'“A whole day with no bread.”',r:"“I baked until ten,” she says. “People eat on holidays. It's most of what they do.”"},
+  {line:'away_carry_basket',t:'Offer to hold the basket.',r:"“It's empty,” says Greta. She lets you hold it anyway."},
+  {line:'away_enjoy_yourself',t:'“You’re supposed to be enjoying yourself.”',r:"“I am,” she says. “This is what it looks like.”"}],
+ spots:{
+  "Independence Day":{see:'Sit at the long table',first:"A band is playing something loud and patriotic in the beer garden. At the end of a long table sits a fair-haired young woman with a basket on her lap and flour still on one cuff, as if nobody had told her she could stop.",
+   again:"Greta's at the end of the long table with a basket on her lap. She's keeping time to the band with one finger and would deny it."},
+  Christmas:{see:'Watch the skaters',first:"The pond is thick with skaters. At the edge stands a fair-haired young woman with a basket on her arm, watching one small boy the way you'd watch a pot.",
+   again:"Greta's at the edge of the pond with a basket on her arm, watching Fritz skate the way you'd watch a pot."}}
 };

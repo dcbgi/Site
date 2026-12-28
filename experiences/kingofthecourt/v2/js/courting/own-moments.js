@@ -5,8 +5,21 @@
               answers: how she takes the four things you can say to that.
    SENT_AWAY  how she calls off a date because you turned up dirty. txt may be a
               function of 'filthy' or 'grubby'. more: extra things you can say.
+   NOT_YET    she isn't ready to let you call, or to come out: what she likes about you so
+              far (h, c, f, as above) and what she isn't sure of. none: nothing yet.
+   AWAY       meeting her anywhere but her usual place (courting/out-and-about.js).
    VIEWS      how she takes an outing she has no scenes of her own for, by venue. */
-const HEARTS={},SENT_AWAY={},VIEWS={};
+const HEARTS={},SENT_AWAY={},VIEWS={},NOT_YET={},AWAY={};
+/* What you've got going for you with her, best first: only what's worth remarking on. */
+function goingForYou(id){
+  const W=TRAITS[id].w,w=S.women[id],T=TUNING.heart,has={h:handsome(id),c:w.charm||0,f:w.funny||0};
+  return ['h','c','f'].filter(k=>W[k]&&has[k]>=T.remarks[{h:'looks',c:'charm',f:'funny'}[k]]).sort((a,b)=>W[b]*has[b]*(b==='h'?T.looksWeight:1)-W[a]*has[a]*(a==='h'?T.looksWeight:1));
+}
+/* You asked, and she doesn't like you enough yet: what she says for it, and what holds her back. */
+function notSure(id){
+  const w=S.women[id],says=NOT_YET[id][goingForYou(id)[0]||'none'],n=w.unsure||0;
+  w.unsure=n+1;return says[n%says.length];
+}
 /* Which of the three is winning her over most. */
 const wonOverBy=id=>{const W=TRAITS[id].w,w=S.women[id],v={h:W.h*handsome(id)*TUNING.heart.looksWeight,c:W.c*w.charm,f:W.f*w.funny};return Object.keys(v).sort((a,b)=>v[b]-v[a])[0]};
 /* What's on her mind tonight, or nothing. */

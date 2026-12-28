@@ -85,31 +85,40 @@ const expected=(k,d=S.day)=>{const J=shiftOf(k,d);return dayOf(d).working&&!noSh
 /* Is this part of that day inside a shift you're expected for? */
 const onShift=(k,d,blk)=>{const J=shiftOf(k,d);return expected(k,d)&&!J.once&&J.starts.some(s=>blk>=s&&blk<s+J.long)};
 
-/* Where each woman usually is. works: she's on the job, so she can't go out then. */
+/* Where each woman is, one row for each place. works: she's on the job, so she can't go out
+   then. holiday: only that day, and then she's there instead of anywhere else. A place other
+   than her first one needs her words for it, in AWAY (her file in js/women/). */
+const DEC='Decoration Day',JUL='Independence Day',THX='Thanksgiving',XMAS='Christmas';
 const WHEREABOUTS={
- greta:{at:'bakery',days:MON_SAT,blks:[0],works:1},
- nora:{at:'store',days:MON_SAT,blks:[1],works:1},
- clara:{at:'park',days:[5],blks:[1]},
- eleanor:{at:'park',days:[0,2,4],blks:[0]},
- vivienne:{at:'opera',open:'operashow',days:[2,5],blks:[2]},
- hannah:{at:'coal',days:[1,3],blks:[0]},
- maggie:{at:'turner',days:[2],blks:[2]},
- lillian:{at:'ice',days:[1,3,5],blks:[1]},
- addie:{at:'bank',days:[0,2],blks:[0]},
- isabel:{at:'park',days:[6],blks:[0]},
- jo:{at:'theater',days:[5],blks:[2],works:1}
+ greta:[{at:'bakery',days:MON_SAT,blks:[0],works:1},{holiday:JUL,at:'beer',blks:[1]},{holiday:XMAS,at:'park',blks:[1]}],
+ nora:[{at:'store',days:MON_SAT,blks:[1],works:1},{holiday:JUL,at:'park',blks:[2]},{holiday:THX,at:'park',blks:[1]}],
+ clara:[{at:'park',days:[5],blks:[1]},{at:'library',days:[1],blks:[2]},{holiday:DEC,at:'park',blks:[1]},{holiday:JUL,at:'park',blks:[2]}],
+ eleanor:[{at:'park',days:[0,2,4],blks:[0]},{holiday:JUL,at:'park',blks:[1]},{holiday:XMAS,at:'park',blks:[1]}],
+ vivienne:[{at:'opera',open:'operashow',days:[2,5],blks:[2]}],
+ hannah:[{at:'coal',days:[1,3],blks:[0]},{holiday:THX,at:'park',blks:[0]},{holiday:XMAS,at:'park',blks:[1]}],
+ maggie:[{at:'turner',days:[2],blks:[2]},{holiday:DEC,at:'park',blks:[0]},{holiday:XMAS,at:'park',blks:[0]}],
+ lillian:[{at:'ice',days:[1,3,5],blks:[1]},{holiday:JUL,at:'park',blks:[1]},{holiday:XMAS,at:'park',blks:[0]}],
+ addie:[{at:'bank',days:[0,2],blks:[0]},{holiday:DEC,at:'park',blks:[1]},{holiday:XMAS,at:'park',blks:[1]}],
+ isabel:[{at:'park',days:[6],blks:[0]},{holiday:DEC,at:'park',blks:[0]},{holiday:THX,at:'park',blks:[1]}],
+ jo:[{at:'theater',days:[5],blks:[2],works:1},{holiday:JUL,at:'beer',blks:[2]},{holiday:THX,at:'park',blks:[0]}]
 };
 /* In this life, and still free to be courted. */
 const available=id=>S.roster.includes(id)&&!S.women[id].gone;
-const usuallyAt=(id,d,blk)=>{const w=WHEREABOUTS[id];return !whyNot(w,d,blk)&&!whyNot(WHEN[w.open||w.at],d,blk)};
+/* Her row for a moment, or undefined if she's nowhere you'd find her. */
+function spotAt(id,d=S.day,blk=S.blk){
+  const h=dayOf(d).holiday,rows=WHEREABOUTS[id],today=rows.filter(r=>h&&r.holiday===h);
+  return (today.length?today:rows.filter(r=>!r.holiday)).find(r=>!whyNot(r,d,blk)&&!whyNot(WHEN[r.open||r.at],d,blk));
+}
 /* Who is at a place right now. */
-const womanAt=loc=>Object.keys(WHEREABOUTS).filter(id=>WHEREABOUTS[id].at===loc&&available(id)&&usuallyAt(id,S.day,S.blk));
+const womanAt=loc=>Object.keys(WHEREABOUTS).filter(id=>available(id)&&(spotAt(id)||{}).at===loc);
+/* The name of her words for a place that isn't her usual one ('' if it is). */
+const awayKey=(id,r=spotAt(id))=>!r||r===WHEREABOUTS[id][0]?'':r.holiday||r.at;
 
 /* POSSIBLE DATES: take each day of the coming week, then keep what fits it:
    the outing's own days and seasons, the place being open, her not being at
    work (unless the outing is to see her work), and you having no other date. */
 function possibleDates(id){
-  const W=WHEREABOUTS[id],out=[],seen=new Set();
+  const out=[],seen=new Set();
   for(let day=S.day;day<S.day+8;day++)for(let blk=0;blk<3;blk++){
     if(day===S.day&&blk<=S.blk)continue;
     if(S.dates.some(x=>x.day===day&&x.blk===blk))continue;
@@ -117,7 +126,8 @@ function possibleDates(id){
       if(o.later&&day===S.day)continue;
       const key=o.kind+(o.venue||o.meal||'');
       if(seen.has(key)||whyNot(o,day,blk)||(o.open&&whyNot(WHEN[o.open],day,blk)))continue;
-      if(o.kind!=='call'&&W.works&&usuallyAt(id,day,blk)&&o.open!==W.at)continue;
+      const at=spotAt(id,day,blk);
+      if(o.kind!=='call'&&at&&at.works&&o.open!==at.at)continue;
       seen.add(key);out.push({...o,day,blk});
     }
   }

@@ -84,6 +84,9 @@ a line to the end of another answer. If she has something to tell, give it a top
 (`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
 for every woman.
 
+**Where she is.** Her rows in `WHEREABOUTS` (`v2/js/systems/calendar.js`): her usual place first, then any
+other place or holiday. Each of those needs her words for it in `AWAY`, in her own file.
+
 **Numbers.** Tuning numbers live in `v2/js/data/tuning.js`, each marked as the designer's or a draft.
 
 **Names.** Keep button and menu names short, a name rather than a description: "My home", not "What your home
@@ -112,6 +115,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
 | Her hand is only asked for at a dinner with her family, on a later day; whoever says no has a reason in her own words | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
+| Every place she goes has her words for it; some women are out on every holiday | `tests/kingofthecourt.test.js` |
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
 | The page never scrolls | `tests/kingofthecourt.test.js` |
 | Confirm the request first; report against it | The written list in steps 1 and 4 of section 1 |

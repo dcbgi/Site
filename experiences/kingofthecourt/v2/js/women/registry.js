@@ -10,9 +10,9 @@ Object.assign(WOMEN,{
 Object.assign(HOME,{hannah:'bridgeport',maggie:'bridgeport',addie:'nearnorth',lillian:'prairie',isabel:'prairie',jo:'theater'});
 Object.assign(NATIVE,{hannah:['races'],maggie:['dance'],lillian:['lecture'],addie:['park'],jo:['show'],isabel:['park']});
 Object.assign(TOPICS,{hannah:()=>H_TOPICS,maggie:()=>M_TOPICS,lillian:()=>L_TOPICS,addie:()=>A_TOPICS,jo:()=>J_TOPICS,isabel:()=>I_TOPICS});
-const ASKN={hannah:["“Sunday. He will glare. It is how he says hello.”","“Maybe. Later.”"],maggie:["“Sunday. Tommy will inspect you.”","“Another dance first.”"],lillian:["“Oh! Yes! Leave your card with Mother.”","“Perhaps... later?”"],addie:["“Sunday. Mother will feed you. You've been warned.”","“I'm still thinking about it.”"],jo:["“Saturday. After the show. Bring pickles.”","“Come to a few more shows first.”"],isabel:["“Leave a card. Father will be rude.”","“Not yet.”"]};
-function repeatNew(id){const w=S.women[id];runScene(id,[pickTopic(id,TOPICS[id]().filter(t=>!t.when||t.when(w))),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
-  {t:askLine(id,'“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?ASKN[id][0]:ASKN[id][1]},
+const ASKN={hannah:"“Sunday. He will glare. It is how he says hello.”",maggie:"“Sunday. Tommy will inspect you.”",lillian:"“Oh! Yes! Leave your card with Mother.”",addie:"“Sunday. Mother will feed you. You've been warned.”",jo:"“Saturday. After the show. Bring pickles.”",isabel:"“Leave a card. Father will be rude.”"};
+function repeatNew(id){const w=S.women[id];runScene(id,[pickTopic(id,TOPICS[id]().filter(t=>!t.when||t.when(w))),giftStage(id),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
+  {t:askLine(id,'“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?ASKN[id]:notSure(id)},
   {t:'Say goodbye for now.',r:''}]}],()=>afterCasual(id))}
 /* Every woman's scenes, the same four names for each, so shared code never asks who she is.
    meet: the first meeting · again: seeing her at her usual place · date: her own date scenes
@@ -31,8 +31,8 @@ const SCENES={
  jo:{meet:joMeet,again:()=>repeatNew('jo'),date:joDate},
  isabel:{meet:isabelMeet,again:()=>repeatNew('isabel'),date:isabelDate}
 };
-/* Meet her, or talk to her again if you've met. */
-const talkTo=id=>S.women[id].met?SCENES[id].again():SCENES[id].meet();
+/* Meet her, or talk to her again if you've met. away: she isn't at her usual place (awayKey). */
+const talkTo=(id,away)=>away?awayTalk(id,away):S.women[id].met?SCENES[id].again():SCENES[id].meet();
 const hasDate=id=>S.dates.some(d=>d.who===id);
 /* The woman here now who you could talk to, or undefined. */
 const hereToTalk=place=>womanAt(place).find(id=>!hasDate(id));

@@ -29,7 +29,7 @@ const L_TOPICS=[
    {line:'talk_about_the_new_refrigerated',t:'Talk about the new refrigerated railcars.',chk:['acu',11],r:"She forgets to be ladylike for a whole ten minutes."}]}
 ];
 function lillianMeet(){
-  const w=S.women.lillian;w.met=true;addNote(w,'where','Comes to the ice cream parlor on Tuesday, Thursday and Saturday afternoons.');
+  const w=S.women.lillian;w.met=true;addNote(w,'where',AWAY.lillian.where());
   runScene('lillian',[
    {learn:["schopenhauer","Pretends to read philosophy in public. Held the book upside down."],txt:"At the ice cream parlor, a very well-dressed girl is reading Schopenhauer upside down, while two other society girls giggle at her behind their hands.",opts:[
      {line:'quietly_turn_her_book_the',t:'Quietly turn her book the right way up.',chk:['ner',11],r:"She stares at you, crimson, then whispers, “Thank you.”"},
@@ -97,4 +97,27 @@ VIEWS.lillian={
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Lillian has the whole card worked out in her head. “Number four is mispriced,” she says, and goes scarlet, and is right.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. Lillian sings all the choruses without any sound coming out. She's a word ahead of the tenor.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. “That one's the baritone, and he's her brother, only she doesn't KNOW,” Lillian whispers. She's been ready for this for years."
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.lillian={
+ h:["“You're so handsome,” says Lillian, and claps a hand over her mouth. “I mean — I don't know if you'd — people who look like you don't usually mean me.”","“You're very nice to look at,” Lillian tells your collar. “I keep thinking somebody's put you up to it.”"],
+ c:["“You're so kind,” says Lillian. “I can't tell if you're only being kind. People are. It's hard to know the difference.”","“I like talking to you,” she says, all in a rush. “I'm just not sure it's me you're talking to. And not Papa. Not Shaw Packing.”"],
+ f:["She honks, and stops short. “I do laugh with you,” says Lillian. “I'd just like to be certain it's with.”","“You're so funny,” says Lillian. “Would you still like me on a day when I wasn't laughing?”"],
+ none:["“Oh! I don't — we haven't — Mother would ask what you're like,” says Lillian, “and I wouldn't know what to say.”"]
+};
+AWAY.lillian={where:()=>'Comes to the ice cream parlor on Tuesday, Thursday and Saturday afternoons.',
+ learn:["shaw", "Her father runs Shaw Packing at the stockyards. New money, and old money won't let her forget it."],
+ who:"“Lillian Shaw,” she says. “Of the — yes. The packing Shaws. You can smell us from here if the wind's right.” She turns scarlet.",
+ end:"A very large hat is coming toward you across the grass. “That's Mother,” says Lillian.",
+ bye:"She waves. She goes on waving a little too long.",
+ opts:[
+  {line:'away_share_it',t:'“Are you going to eat all of that yourself?”',r:"She looks at the bag in her hand. “I was,” says Lillian bravely, and holds it out to you."},
+  {line:'away_sit_with_you',t:'“Do you mind if I sit here?”',r:"She looks at all of the empty places. “Here?” says Lillian. “No! Yes. I mean do.”"},
+  {line:'away_wheres_everyone',t:'“Where are your friends?”',r:"“Oh, about,” says Lillian. “They're about.”"}],
+ spots:{
+  "Independence Day":{see:'Look for some shade',first:"The society picnic's under the elms, all white linen. One very well-dressed girl is sitting just off the end of it, by herself, with a bag of peanuts she plainly bought from a cart.",
+   again:"Lillian's sitting just off the end of the society picnic with a bag of peanuts. Her whole face goes up like a blind when she sees you."},
+  Christmas:{see:'Stop at the chestnut cart',first:"A very well-dressed girl's standing by the chestnut cart in a fur too big for her. She's bought three bags, and seems to be trying to look like someone who's waiting for people.",
+   again:"Lillian's by the chestnut cart, in a fur that's too big for her, with three bags of chestnuts. “I always buy too many,” she says. “It's in case.”"}}
 };

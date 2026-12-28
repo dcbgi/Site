@@ -29,7 +29,7 @@ const J_TOPICS=[
    {line:'leave_her_be',t:'Leave her be.',r:"She squeezes your hand."}]}
 ];
 function joMeet(){
-  const w=S.women.jo;w.met=true;addNote(w,'where','Sings at the Vaudeville Theater on Saturday nights.');
+  const w=S.women.jo;w.met=true;addNote(w,'where',AWAY.jo.where());
   runScene('jo',[
    {learn:["pickles","Eats pickles straight from the jar backstage. Hates champagne."],txt:"After the show, a wrong turn takes you backstage, where the singer from the second act is sitting on a costume trunk eating a pickle out of a jar. There's a bottle of champagne beside her, unopened. “Somebody sent it,” she says. “I hate champagne.”",opts:[
      {line:'wrong_turn_sorry',t:'“Wrong turn. Sorry.”',r:"“Everyone says that.” She offers you a pickle anyway."},
@@ -97,4 +97,27 @@ VIEWS.jo={
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. Jo pockets a striped one when she thinks you aren't looking. “It's for a friend,” she says. “She likes a stripe.”",
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Jo shouts loudest. She can hit the back wall of a theater, and she can certainly hit a jockey.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. The soprano takes a high note, and holds it, and holds it. Jo's lips have gone thin. “Flat,” she says. It wasn't. You both know it."
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.jo={
+ h:["“You've a face for the front row,” says Jo. “I've met the front row. They go home at eleven.”","“Look at you,” Jo says. “You could be on a poster. I'm on a poster. It's no way to know a person.”"],
+ c:["“You've good lines,” says Jo. “I know good lines. I just can't tell who's writing them.”","“I like you,” Jo says, looking for something in her bag. “I've liked people before. They were ever so sorry when they left.”"],
+ f:["“You're funny,” says Jo. “God help me, you're actually funny. That isn't the same as sticking about.”","“Two comics in one house,” says Jo. “Who sees to the stove? Think about it. I am.”"],
+ none:["“Get in line, love,” says Jo, not unkindly. “I don't know you from the tenor.”"]
+};
+AWAY.jo={where:()=>'Sings at the Vaudeville Theater on Saturday nights.',
+ learn:["thirty", "Thirty, and the theater thinks that's old. She's sharp about it."],
+ who:"“Jo Kessler,” she says. “I sing at the Vaudeville. I'm thirty, before you go trying to work it out. The manager can't, and he's got it in writing.”",
+ end:"“I'd better be seen somewhere else,” says Jo. “They'll want me to sing.”",
+ bye:"She tips an imaginary hat, and gets it exactly like yours.",
+ opts:[
+  {line:'away_not_working',t:'“Not singing today?”',r:"“Somebody else's turn,” says Jo. “Listen to that. He's murdering it. I'm having a lovely time.”"},
+  {line:'away_buy_pretzel',t:'“I’ll fetch you something to eat.”',r:"“Something with vinegar on it,” says Jo at once. “You're a prince.”"},
+  {line:'away_know_you',t:'“Don’t I know you from somewhere?”',r:"“No,” says Jo. “I've just got one of those faces. It's on a wall on Clark Street.”"}],
+ spots:{
+  "Independence Day":{see:'Sit near the band',first:"A tenor's working his way through something about the flag. At the next table a yellow-haired woman has her feet up on a chair and her eyes shut, and is quietly singing it better.",
+   again:"Jo's at a table by the band with her feet up and her eyes shut. She pushes out a chair for you with one foot, without opening them."},
+  Thanksgiving:{see:'Walk by the water',first:"It's too early, and too cold, and there's almost nobody in the park. A yellow-haired woman in a man's overcoat is feeding most of a pie to the ducks.",
+   again:"Jo's by the water in a man's overcoat, feeding a pie to the ducks. “The company had a dinner,” she says. “I lasted as far as the speeches.”"}}
 };

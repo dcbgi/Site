@@ -2,6 +2,13 @@
 
 Newest first.
 
+## Not merged yet
+
+- Clara also reads at the Public Library on Tuesday evenings, with things to talk about there.
+- You can give a woman something whenever you run into her, once you've met, not only on dates.
+- When she isn't ready to let you call, or to come out, she says what she likes about you so far and what she isn't sure of, in her own words.
+- On holidays some of the women are out, at the park or the beer garden. You can meet them there for the first time.
+
 ## King of the Court: short names, tubs, apartment or house (2026-12-28)
 
 - "What your home has" is now "My home". Button names are kept short, and each home of your own has an adjective, like Rustic cottage.

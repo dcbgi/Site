@@ -28,7 +28,7 @@ const I_TOPICS=[
    {line:'why_kentucky',tags:['asks'],note:['kentucky','Inherits her grandmother’s money at twenty-five, but only if she’s still unmarried. She wants a horse farm in Kentucky.'],t:'“Why Kentucky?”',r:"“Grass,” says Isabel. Then, after a while: “No neighbors.”"}]}
 ];
 function isabelMeet(){
-  const w=S.women.isabel;w.met=true;addNote(w,'where','Rides the bridle path in Lincoln Park on Sunday mornings.');
+  const w=S.women.isabel;w.met=true;addNote(w,'where',AWAY.isabel.where());
   runScene('isabel',[
    {learn:["ezekiel","Her horse is an enormous gray named Ezekiel. She watches how he reacts to people."],txt:"On the bridle path, a tall woman on an enormous gray horse stops directly in front of you. The horse sniffs your hat. The woman watches the horse, not you.",opts:[
      {line:'stand_still_and_let_the',t:'Stand still and let the horse decide.',r:"The horse blows gently on your face. Something in the woman relaxes."},
@@ -96,4 +96,27 @@ VIEWS.isabel={
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Isabel doesn't see any of them. “The chestnut's sore,” she says. “He shouldn't be running.” He comes in last. She's gone round to find his groom before you've turned your head.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. Isabel watches the dog, and after a while she watches the man who works the dog. “He's kind to it,” she says. She lets go of the armrest.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. It isn't her family's box. There isn't a door. Isabel's hands are flat on her knees all the same, and her eyes are on the way out."
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.isabel={
+ h:["“You're handsome,” says Isabel. A pause. “I'm not looking for that.”","She looks you over, as she would a colt. “Sound,” she says. “I don't know his temper yet.”"],
+ c:["“You talk well,” Isabel says. “I'd like to know what you're like when you don't.”","“I like your company,” she says. It has cost her something to say it. “I don't know yet if I'd like it every day.”"],
+ f:["“You're funny,” says Isabel, not smiling. After a moment: “It's a little loud. Sometimes.”","The corner of her mouth moves. “That's one thing,” she says. “I'm waiting to see if there's another.”"],
+ none:["“No,” says Isabel. She thinks about it. “I don't know you. Neither does he.”"]
+};
+AWAY.isabel={where:()=>'Rides the bridle path in Lincoln Park on Sunday mornings.',
+ learn:["ezekiel", "Her horse is an enormous gray named Ezekiel. She watches how he reacts to people."],
+ who:"“Isabel Crane,” she says. She puts her hand on the gray's neck. “Ezekiel.” He gets the warmer introduction. She watches to see what he makes of you.",
+ end:"Isabel gathers up the reins. She doesn't go yet.",
+ bye:"She touches her hat. The horse looks back once.",
+ opts:[
+  {line:'away_walk_quietly',t:'Walk alongside for a while. Don’t say anything.',r:"It's a quarter of a mile before either of you speaks. “Thank you,” says Isabel."},
+  {line:'away_holiday_noise',t:'“It’s quieter on this side.”',r:"“Yes,” says Isabel. She looks at you a second time."},
+  {line:'away_join_party',t:'“You’re missing all the fun.”',r:"She listens to it for a moment. “No,” says Isabel."}],
+ spots:{
+  "Decoration Day":{see:'Take the quiet path',first:"The drums have started, over by the road, and a tall woman's walking an enormous gray horse up and down behind the trees with her hand flat on his neck. She's talking to him. It's a longer speech than you'd have guessed.",
+   again:"There are drums over by the road. Isabel's walking Ezekiel behind the trees, where it's quieter. She nods you in alongside."},
+  Thanksgiving:{see:'Take the quiet path',first:"The bridle path's empty, with everyone in at dinner, and the leaves are down. A tall woman comes along it at a walk on an enormous gray horse, with her face turned up and her eyes shut.",
+   again:"The bridle path's empty but for Isabel, out on Ezekiel. “There are eleven people in our house,” she says. For her, that's a complaint."}}
 };

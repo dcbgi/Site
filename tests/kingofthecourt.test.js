@@ -411,6 +411,41 @@ describe("getting to know her", () => {
   });
 });
 
+describe("where each woman is", () => {
+  const src = read("systems", "calendar.js");
+  const { WHEREABOUTS: W, WHEN, HOL, spotAt } = new Function("S", `const WD=[],SEAS=[],BL=[];${src}; return {WHEREABOUTS, WHEN, HOL, spotAt};`)({ startYear: 1885, day: 0, blk: 0 });
+  const own = (id) => read("women", `${id}.js`), holidays = HOL.map(([, n]) => n);
+  test.each(Object.keys(W))("%s has her words for every place she goes, and for not being ready yet", (id) => {
+    const A = {}, N = {}, rows = W[id].slice(1);
+    const part = (own(id).match(new RegExp(`\\nNOT_YET\\.${id}=[\\s\\S]*$`)) || [""])[0];
+    new Function("AWAY", "NOT_YET", "season", part)(A, N, () => 0);
+    expect(["h", "c", "f", "none"].filter((k) => !(N[id][k] || []).length)).toEqual([]);
+    expect(Object.keys((A[id] || { spots: {} }).spots).sort()).toEqual(rows.map((r) => r.holiday || r.at).sort());
+    for (const r of rows) {
+      const P = A[id].spots[r.holiday || r.at];
+      expect([P.see, P.first, P.again || P.topics].every(Boolean)).toBe(true);
+      if (r.holiday) expect(holidays).toContain(r.holiday);
+    }
+  });
+  test("on every holiday some women are out, where it's open, and never in two places", () => {
+    HOL.forEach(([day, name], season) => {
+      const d = season * 7 + day, out = Object.keys(W).filter((id) => W[id].some((r) => r.holiday === name));
+      expect(out.length).toBeGreaterThan(1);
+      for (const id of out) for (let b = 0; b < 3; b++) { const at = spotAt(id, d, b); if (at) expect([id, at.holiday]).toEqual([id, name]); }
+      for (const id of out) expect([id, [0, 1, 2].some((b) => spotAt(id, d, b))]).toEqual([id, true]);
+    });
+  });
+  test("Clara can be found on a weekday evening, not only on Saturdays", () => {
+    expect([spotAt("clara", 1, 2).at, spotAt("clara", 5, 1).at, spotAt("clara", 6, 1)]).toEqual(["library", "park", undefined]);
+  });
+  test("you can give her something whenever you meet, once you know her", () => {
+    const repeats = ["greta", "nora", "clara", "eleanor", "vivienne"].map((id) => [id, new RegExp(`pickTopic\\('${id}',\\w+\\),giftStage\\('${id}'\\)`).test(own(id))]);
+    expect(repeats.filter(([, ok]) => !ok)).toEqual([]);
+    expect(read("women", "registry.js").match(/function repeatNew[\s\S]*?\n/)[0] + read("women", "registry.js")).toMatch(/giftStage\(id\)/);
+    expect(read("courting", "out-and-about.js")).toMatch(/met\?giftStage\(id\)/);
+  });
+});
+
 test("no two women feel the same about a line they share", () => {
   const same = [], ids = Object.keys(DATA.FEELINGS);
   ids.forEach((a, i) => ids.slice(i + 1).forEach((b) => {

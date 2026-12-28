@@ -28,7 +28,7 @@ const A_TOPICS=[
    {line:'ask_her_if_shes_all',tags:['asks'],note:['stares','People stare when we walk together. She watches how I handle it.'],t:'Ask her if she’s all right.',r:"“I've had worse. I'll have worse again. Walk.”"}]}
 ];
 function addieMeet(){
-  const w=S.women.addie;w.met=true;addNote(w,'where','Does her father’s banking on Monday and Wednesday mornings.');
+  const w=S.women.addie;w.met=true;addNote(w,'where',AWAY.addie.where());
   runScene('addie',[
    {learn:["ledger","Keeps the books for her father's catering business. Never wrong about a number."],txt:"At the bank, a young Black woman in a smart gray suit is politely, relentlessly explaining to a teller why he has added up her father's deposit wrong. She's right. He doesn't want her to be.",opts:[
      {line:'back_her_up_to_the',t:'Back her up to the teller.',chk:['ner',11],r:"The teller rechecks, sullen. She's right, of course."},
@@ -102,4 +102,27 @@ VIEWS.addie={
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. “I've costed it,” says Addie. “If each of them stayed home, they could buy the horse.”",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. Then a man comes out in burnt cork. Addie looks at her program until he's gone, and turns over one page, and then another. When the dog comes back she claps for it, once.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. “We did this one in the pantry,” Addie whispers. She's word perfect. In the pause before the last act she's still holding a note that no one else can hear."
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.addie={
+ h:["“You're good-looking. I've noted it,” says Addie. “It goes in the column with the weather. Pleasant. Can't be relied on.”","“You'd look very well in our parlor,” Addie says. “I'm trying to work out what you'd do when somebody on the street had something to say about it.”"],
+ c:["“You say good things,” says Addie. “I've a whole book of things men say. I'd like to see one hold up.”","“I like the way you talk to me,” she says. “It's cost you nothing so far. That's all I'm waiting on.”"],
+ f:["“You make me laugh and I resent it,” says Addie. “A man can joke his way right past a question. I've got questions.”","“That's very funny,” says Addie, who is trying not to show it. “Now say something you'd have to stand behind.”"],
+ none:["“On what grounds?” says Addie. She'd honestly like to know. “I've nothing in the ledger under your name.”"]
+};
+AWAY.addie={where:()=>'Does her father’s banking on Monday and Wednesday mornings.',
+ learn:["monroe", "Her father runs Monroe Catering, one of the finest in the city."],
+ who:"“Adelaide Monroe,” she says. “Addie. Monroe Catering. If there's a good dinner on Prairie Avenue tonight, it's ours.”",
+ end:"Addie closes her book on a finger. “Father'll be counting the spoons,” she says. “He counts them wrong.”",
+ bye:"“Good day,” says Addie. She's found her page again.",
+ opts:[
+  {line:'away_what_reading',t:'“What are you reading?”',r:"She turns the cover so you can see it. It has a diagram of a lung on it. “It's lighter than it looks,” says Addie."},
+  {line:'away_day_of_rest',t:'“I’d have thought you’d be working.”',r:"“I did the accounts at six,” says Addie. “I'm resting. Can't you tell?” She has a pencil behind each ear."},
+  {line:'away_walk_with_me',t:'“Walk with me as far as the lake.”',r:"She looks at the path, and at the people on it, and at you. “As far as the lake,” says Addie."}],
+ spots:{
+  "Decoration Day":{see:'Stop by the bandstand',first:"The old soldiers have marched by, and some of them are standing about in the sun with their medals on. A young Black woman in gray gets up from her bench to give an old sergeant her seat, and goes on reading standing up.",
+   again:"The old soldiers are resting in the shade. Addie's given one of them her bench. She's reading against a tree, and lifts one finger to say she's nearly at the end of the page."},
+  Christmas:{see:'Walk by the pond',first:"A young Black woman in a good gray coat's walking slowly around the pond with a book open in one glove, turning the pages with her teeth. She hasn't walked into anybody yet.",
+   again:"Addie's walking around the pond with a book open in one glove. She turns a page with her teeth and sees you see it. “My hands were cold,” says Addie."}}
 };

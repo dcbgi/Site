@@ -3,6 +3,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.jo={
  lines:{
+  /* out on a holiday */
+  away_not_working:[0,.1,.1,"At least he didn't ask her to"],
+  away_buy_pretzel:[.25,.1,0,"Food first. A man of sense"],
+  away_know_you:[-.1,-.15,.1,"From the poster, love"],
   asked_her:[0,.15,0,"The others only ask what she'll sing"],
   /* getting to know her, and what you say instead */
   where_shakespeare:[.25,.1,0,"He didn't say ‘for a singer’"],

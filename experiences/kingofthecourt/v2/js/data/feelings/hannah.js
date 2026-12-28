@@ -3,6 +3,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.hannah={
  lines:{
+  /* out on a holiday */
+  away_cold_enough:[0,.1,.1,"She takes it as a real question"],
+  away_strong_ice:[.25,.1,0,"He asked someone who knows"],
+  away_homesick:[.1,.15,0,"Yes. She'll say so once"],
   asked_her:[.1,.1,0,"One question, asked out loud"],
   /* getting to know her, and what you say instead */
   work_on_everyone:[.1,.1,.15,"It is a good look. He should ask about it"],

@@ -27,7 +27,7 @@ const H_TOPICS=[
    {line:'offer_to_carry_her_coal',here:1,t:'Offer to carry her coal sacks home.',chk:['mig',11],r:"She lets you carry one. She carries three."}]}
 ];
 function hannahMeet(){
-  const w=S.women.hannah;w.met=true;addNote(w,'where','Buys coal for her uncle at the coal yard, Tuesday and Thursday mornings.');
+  const w=S.women.hannah;w.met=true;addNote(w,'where',AWAY.hannah.where());
   runScene('hannah',[
    {learn:["strong","Strong as any dock man. Hoists coal sacks like pillows."],txt:"In the queue at the coal scale, a tall young woman with a farm girl's shoulders hoists a sack onto her back that the man in front of her couldn't manage.",opts:[
      {line:'need_a_hand',t:'“Need a hand?”',r:"She looks at you, at the sack, and back at you. “No.”"},
@@ -101,4 +101,27 @@ VIEWS.hannah={
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. Hannah finds you a rock. It takes both of you to lift. “This is a good one,” she says.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. A man comes on in a cowboy hat and twirls a rope. Hannah stands up. Everyone behind her shouts. She doesn't hear.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. Hannah's knees are against the rail. On the stage, someone has been stabbed and is singing about it. “She has a lot of breath,” Hannah whispers, “for somebody who is dead.”"
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.hannah={
+ h:["“You are good to look at,” Hannah says. “So is a horse with a bad leg. I look at the leg.”","“Yes, the face is good,” says Hannah. “I have not seen you carry anything.”"],
+ c:["“You talk nicely,” says Hannah. “In my village the one who talked nicely did not finish the roof.”","“I like how you say things to me,” she says. “Now I wait to see you do one.”"],
+ f:["“You are funny,” Hannah says, quite seriously. “I do not know what is under the funny. I will wait.”","“I laughed,” Hannah admits. “It is not the same as yes.”"],
+ none:["“I do not know you,” says Hannah. “I know the man who sells coal better, and I do not like him.”"]
+};
+AWAY.hannah={where:()=>'Buys coal for her uncle at the coal yard, Tuesday and Thursday mornings.',
+ learn:["english", "Her English is still coming. Hates it when people talk to her slowly."],
+ who:"“Hannah,” she says. “Lindqvist. My English is not finished. You can talk at the usual speed. I will tell you when I am lost.”",
+ end:"Hannah looks at the sun. “I have a pot on,” she says.",
+ bye:"She nods, once, and goes. She walks the way other people march.",
+ opts:[
+  {line:'away_cold_enough',t:'“Cold enough for you?”',r:"Hannah considers the air. “No,” she says. “This is October, at home.”"},
+  {line:'away_strong_ice',t:'Ask her whether that ice would hold.',r:"She stamps on the edge and listens to it. “Four men,” says Hannah. “Not five.” She's pleased you asked."},
+  {line:'away_homesick',t:'“You must miss home.”',r:"“Today, yes,” says Hannah. “Tomorrow I will have work.”"}],
+ spots:{
+  Thanksgiving:{see:'Walk by the water',first:"There's a skin of early ice along the edge of the pond. A tall young woman's crouching beside it, testing it with her fist. Everybody else in Chicago is at dinner.",
+   again:"Hannah's crouching by the pond, testing the first ice with her fist. “They are all eating a turkey,” she says. “We don't have this day.”"},
+  Christmas:{see:'Watch the skaters',first:"A tall young woman's crossing the pond in long, slow, easy strokes, with her hands behind her back. Grown men get out of her way.",
+   again:"Hannah comes across the pond in long, easy strokes, and stops exactly in front of you without seeming to try."}}
 };

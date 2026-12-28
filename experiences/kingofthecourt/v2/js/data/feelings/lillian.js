@@ -3,6 +3,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.lillian={
  lines:{
+  /* out on a holiday */
+  away_share_it:[.1,.1,.15,"He's sharing a joke, not making one. She thinks"],
+  away_sit_with_you:[.25,.25,0,"There were other places to sit"],
+  away_wheres_everyone:[-.15,-.1,0,"She'd been hoping it didn't show"],
   asked_her:[.15,.15,0,"You asked as if there were no wrong answer"],
   /* getting to know her, and what you say instead */
   like_about_plato:[.25,.1,0,"He didn't ask if she'd read it"],

@@ -3,6 +3,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.eleanor={
  lines:{
+  /* out on a holiday */
+  away_hiding:[.15,.15,.15,"WE. He said we"],
+  away_what_next:[.15,.1,.1,"She was hoping someone would ask"],
+  away_go_back:[-.15,0,0,"He sounds like the aunt"],
   asked_her:[0,.1,0,"Better than being told things"],
   /* getting to know her, and what you say instead */
   who_taught_chain:[.15,.15,0,"He assumed somebody could teach her, and that she'd learned"],

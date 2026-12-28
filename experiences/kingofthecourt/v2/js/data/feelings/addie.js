@@ -3,6 +3,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.addie={
  lines:{
+  /* out on a holiday */
+  away_what_reading:[.15,.1,0,"An ordinary question. She gets it less than you'd think"],
+  away_day_of_rest:[.1,0,.1,"She would have, too"],
+  away_walk_with_me:[.25,.15,0,"In front of everyone. He didn't look round first"],
   asked_her:[.25,.1,0,"You asked before deciding"],
   /* getting to know her, and what you say instead */
   how_break_mallet:[.1,.1,.15,"The correct follow-up question"],

@@ -3,6 +3,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.greta={
  lines:{
+  /* out on a holiday */
+  away_no_bread:[.1,0,.15,"She's been up since four. He may have the joke"],
+  away_carry_basket:[.15,.1,0,"Hands, before words"],
+  away_enjoy_yourself:[-.1,0,0,"She doesn't care to be supposed to"],
   asked_her:[.1,0,0,"A plain question. Good"],
   /* getting to know her, and what you say instead */
   who_fighting:[.15,.1,0,"You could see it was a fight"],

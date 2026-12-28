@@ -3,6 +3,22 @@
    Sizes and order: see feelings.js. */
 FEELINGS.clara={
  lines:{
+  /* out on a holiday, and at the library */
+  away_taking_notes:[.15,.1,0,"She is. It's a fair question"],
+  away_no_school:[0,0,.1,"Correct, if not new"],
+  away_all_alone:[-.25,-.1,0,"She came nine hundred miles on her own"],
+  lib_find_the_fault:[.25,.25,0,"He found it. She went looking for it herself for an hour"],
+  lib_what_did_you_see:[.25,.1,0,"He wanted to know what she thought"],
+  lib_he_must_know:[-.25,-.1,0,"Deference isn't a method"],
+  lib_whisper_joke:[.1,.1,.25,"In a library! She'll be thinking of it for days"],
+  lib_help_mark:[.25,.1,0,"Help, and no speech about it"],
+  lib_worst_one:[.25,.15,0,"She'd been wanting to tell somebody"],
+  lib_ink_on_chin:[.1,.1,.1,"Accurate, and kindly reported"],
+  lib_give_it_up_soon:[-.5,-.15,0,"There it is"],
+  lib_read_it_out:[.25,.25,0,"Nobody has ever read her gravel"],
+  lib_why_copy:[.25,.1,0,"The question she's been hoping nobody would ask, and hoping somebody would"],
+  lib_under_my_coat:[.1,.15,.25,"Larceny, in the cause of science"],
+  lib_sounds_dull:[-.25,0,0,"He'd be bored by the best thing in the building"],
   asked_her:[.15,0,0,"Curiosity is a point in anyone's favor"],
   /* getting to know her, and what you say instead */
   tell_him_here:[.25,0,.15,"She had it ready. She only needed asking"],

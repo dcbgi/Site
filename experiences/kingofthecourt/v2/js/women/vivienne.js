@@ -43,8 +43,8 @@ function vivMeet(){
 }
 function vivRepeat(){
   const pool=V_TOPICS.filter((t,i)=>i!==3||(liking('vivienne')>=TUNING.unlock.level8&&S.jobs.trade>0));
-  runScene('vivienne',[pickTopic('vivienne',pool),{txt:"The bell rings for the next act.",opts:[
-    {t:askLine('vivienne','“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card.”":"“Not yet.”"},
+  runScene('vivienne',[pickTopic('vivienne',pool),giftStage('vivienne'),{txt:"The bell rings for the next act.",opts:[
+    {t:askLine('vivienne','“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Leave your card.”":notSure('vivienne')},
     {line:'bow_and_go',t:'Bow and go.',r:"She inclines her head, exactly one inch."}]}],()=>afterCasual('vivienne'));
 }
 function vivDate(d){
@@ -97,4 +97,12 @@ VIEWS.vivienne={
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Every man her mother knows is in the clubhouse, and every one of them has seen you.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. The dog walks on its hind legs in a little dress, and everyone roars. Vivienne looks away. “They've put it in a dress,” she says.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. Vivienne looks down at her family's box, and the empty chair in it. “So that's what I look like,” she says."
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.vivienne={
+ h:["“You are very decorative,” says Vivienne. “I'm surrounded by decorative things. I'm not certain what else you are.”","“I've no objection to your face,” she says. “It's that I can't tell what it wants.”"],
+ c:["“You speak well,” says Vivienne. “Everyone who comes to our house speaks well. I listen for the place where it stops being true. I haven't found yours. I'm still listening.”","“I find I like what you say,” she says slowly. “I don't yet know why you say it to me.”"],
+ f:["“You amuse me,” says Vivienne. From her that's a great deal. “I'd like to know if you can also be quiet.”","“I nearly laughed just then,” she says. “I don't know you well enough to do it in public.”"],
+ none:["“I don't know what you are,” says Vivienne. It isn't unkind. She might be reading it off a label."]
 };

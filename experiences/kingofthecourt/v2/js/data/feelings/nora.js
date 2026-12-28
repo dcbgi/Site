@@ -5,6 +5,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.nora={
  lines:{
+  /* out on a holiday */
+  away_day_off:[.1,.1,.1,"Nobody asks. She's got a list"],
+  away_best_hat:[.15,.25,0,"It took her three evenings"],
+  away_big_family:[-.1,0,.1,"She'd as soon he hadn't counted"],
   asked_her:[.15,.1,0,"You want to know what she likes, not just how she looks"],
   /* getting to know her, and what you say instead */
   all_day_nobody:[.15,.15,0,"He wondered about her day"],

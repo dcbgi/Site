@@ -29,7 +29,7 @@ const C_TOPICS=[
    {line:'promise_shed_never_have_to',t:'Promise she’d never have to give up her work for you.',chk:['cha',12],r:"She looks away for a long time. “People promise that.” But she doesn't say she disbelieves you."}]}
 ];
 function claraMeet(){
-  const w=S.women.clara;w.met=true;addNote(w,'where','Hunts fossils on the Lincoln Park lakeshore, Saturday afternoons.');
+  const w=S.women.clara;w.met=true;addNote(w,'where',AWAY.clara.where());
   runScene('clara',[
    {learn:["fossils","Hunts fossils on the lakeshore. Doesn't care what it does to her dress."],txt:"Down by the water, a woman in a sensible gray dress is on her knees in the gravel, skirts muddied, peering at a rock through a magnifying glass.",opts:[
      {line:'lost_something',t:'“Lost something?”',r:"“Found something. Three hundred million years old.” She doesn't look up."},
@@ -46,8 +46,8 @@ function claraMeet(){
      {t:'Wish her good hunting and go.',r:"“Good afternoon.” She's already back on her knees."}]}
   ],()=>afterCasual('clara'));
 }
-function claraRepeat(){runScene('clara',[pickTopic('clara',C_TOPICS),{txt:"She closes her notebook. “Well?”",opts:[
-  {t:askLine('clara','“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Sunday afternoon. Mrs. Abernathy will be watching.”":"“Not yet. I'm still deciding about you.”"},
+function claraRepeat(){runScene('clara',[pickTopic('clara',C_TOPICS),giftStage('clara'),{txt:"She closes her notebook. “Well?”",opts:[
+  {t:askLine('clara','“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"“Sunday afternoon. Mrs. Abernathy will be watching.”":notSure('clara')},
   {t:'“Same time next Saturday?”',r:"“The rocks aren't going anywhere.”"}]}],()=>afterCasual('clara'))}
 function claraDate(d){
   const w=S.women.clara;
@@ -111,4 +111,46 @@ VIEWS.clara={
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Clara has worked out the odds on the back of her program. “They've arranged it so that everyone loses,” she says. “Does no one mind?”",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. Clara explains, quietly, how the mind reader does it. She's right. The man in front asks her to stop.",
  opera:"The opera house: two gallery seats, gilt and velvet far below you. Clara spends the overture studying the chandelier. “Gas and electric both,” she whispers. “They don't trust it yet.”"
+};
+
+/* She isn't ready to say yes (notSure). */
+NOT_YET.clara={
+ h:["“You're agreeable to look at,” says Clara, in the voice she'd use for a rock. “I'd be a poor scientist if I stopped there.”","“I find you handsome,” Clara says. “It's a nuisance. It keeps getting in the way of finding out what you think.”"],
+ c:["“You talk to me sensibly,” says Clara. “I'm not certain yet that you'd go on doing it once you'd got what you came for.”","“I like the way you ask things,” she says. “I'm still waiting to see whether you mind the answers.”"],
+ f:["“You're very funny,” says Clara. “I can't always tell when you've stopped. I'd like to be sure you take some things seriously.”","“I laugh a good deal around you,” Clara says, frowning. “It isn't evidence. I wish it were.”"],
+ none:["“I haven't enough to go on,” says Clara. “A name and an opinion about the weather. You must see that.”"]
+};
+const CLARA_LIBRARY=[
+ {txt:"The reading room's nearly empty. Clara slides a book across the table and puts her finger on a paragraph. “Read that,” she whispers, “and tell me what's wrong with it.”",opts:[
+   {line:'lib_find_the_fault',t:'Read it, and find the fault.',chk:['acu',12],r:"You put your finger on it. “YES,” says Clara, out loud. Somebody says shh."},
+   {line:'lib_what_did_you_see',tags:['asks'],note:['margins','Argues with books in the margins. She only does it to her own.'],t:'“What did you see in it?”',r:"She shows you. He's counted the same thing twice. “I'd have written it in the margin,” says Clara, “if it were mine. All of mine are covered.”"},
+   {line:'lib_he_must_know',t:'“I expect the author knows best.”',r:"“I expect he thinks so,” says Clara, and takes the book back."},
+   {line:'lib_whisper_joke',t:'Whisper: “It’s upside down.”',chk:['hum',11],r:"She looks. She actually looks. She has to put her forehead down on the table until she's stopped laughing."}]},
+ {txt:"Clara's got a stack of forty copybooks at her elbow and red ink on her chin. She doesn't know about the chin.",opts:[
+   {line:'lib_help_mark',t:'Take half the stack.',r:"She watches you do the first three before she'll look at her own. “You're too kind to them,” says Clara. She lets you go on."},
+   {line:'lib_worst_one',tags:['asks'],note:['pupils','Keeps the worst speller in the school after class. She says he’s the cleverest one she has.'],t:'“Which one’s the worst?”',r:"She has it on top. There isn't a word in it spelled right. “He's the cleverest child I've ever taught,” says Clara. “I keep him after school. He thinks that it's a punishment.”"},
+   {line:'lib_ink_on_chin',t:'Tell her about the ink.',r:"“Thank you,” says Clara. She rubs at it, and now it's on her cheek as well."},
+   {line:'lib_give_it_up_soon',t:'“You’ll be glad to give this up one day.”',r:"The pen stops. “Shall I,” says Clara."}]},
+ {txt:"“There's a geology they won't let me take out,” Clara whispers. “It's reference. I've been copying it. I'm up to the letter M.”",opts:[
+   {line:'lib_read_it_out',t:'Read it out to her while she writes.',r:"You do four pages, very low, with your heads close together over the lamp. It's all about gravel."},
+   {line:'lib_why_copy',tags:['asks'],note:['copying','Copying out a geology by hand, because the library won’t lend it. She means to write her own.'],t:'“What will you do when you get to Z?”',r:"“Write a better one,” says Clara. Then she looks as if she wished she hadn't said it, and then as if she didn't."},
+   {line:'lib_under_my_coat',t:'“I could get it out under my coat.”',chk:['ner',12],r:"She's tempted. You can see it. “It's nine pounds,” she says at last. “They'd notice.”"},
+   {line:'lib_sounds_dull',t:'“Isn’t there anything livelier?”',r:"“Than the age of the earth?” says Clara."}]}
+];
+AWAY.clara={where:()=>'Hunts fossils on the Lincoln Park lakeshore, Saturday afternoons.',
+ learn:["teacher", "Teaches at a school on Wells Street. Came west alone from New England."],
+ who:"“Clara Whitfield,” she says. “I teach at the Wells Street school. I came out from Massachusetts, on my own.” She waits, in case you'd like to say something about that.",
+ end:"Clara shuts her notebook. “Well?” she says.",
+ yes:"“Sunday afternoon,” says Clara. “Mrs. Abernathy will be watching. She always is.”",
+ bye:"“Good day,” says Clara. By the time you look back she's writing again.",
+ opts:[
+  {line:'away_taking_notes',t:'“Are you taking notes?”',r:"“Observations,” says Clara. “Crowds are very regular, if you watch them long enough. They'd be appalled to know.”"},
+  {line:'away_no_school',t:'“No school today.”',r:"“No,” she says. “Forty children, loose in the city. I think of it as an experiment.”"},
+  {line:'away_all_alone',t:'“You oughtn’t to be out here on your own.”',r:"“I've managed the walk from Wells Street,” says Clara."}],
+ spots:{
+  "Decoration Day":{see:'Stop by the bandstand',first:"A band's playing for the old soldiers, and the park smells of cut lilac. A young woman in spectacles sits very straight on a bench at the back, writing something in a small notebook.",
+   again:"The band's playing for the old soldiers. Clara's on a bench at the back with her notebook. She moves her bag so that you can sit."},
+  "Independence Day":{see:'Find a spot for the fireworks',first:"It's nearly dark, and the whole park is looking up. A young woman in spectacles is looking at her watch instead. “Eleven seconds between them,” she remarks, possibly to you.",
+   again:"It's nearly dark. Clara's timing the fireworks with her watch. “Eleven seconds,” she says, by way of good evening."},
+  library:{see:'Sit at the long table',first:"There's one lamp still lit at the long table in the reading room, and a young woman in spectacles behind a wall of books. She's reading two of them at once.",topics:CLARA_LIBRARY,note:'Reads at the Public Library on Tuesday evenings.'}}
 };

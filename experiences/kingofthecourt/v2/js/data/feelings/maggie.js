@@ -3,6 +3,10 @@
    Sizes and order: see feelings.js. */
 FEELINGS.maggie={
  lines:{
+  /* out on a holiday */
+  away_that_your_boy:[.15,.1,.1,"He noticed Tommy. It counts"],
+  away_keep_company:[.15,.25,0,"Asked, and not assumed"],
+  away_must_be_hard:[-.1,.1,0,"True. She'd got as far as noon without it"],
   asked_her:[.1,.15,0,"You asked about her, not about being a widow"],
   /* getting to know her, and what you say instead */
   learn_them_all:[.15,.1,0,"He asked after Gran, God rest her"],
