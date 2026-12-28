@@ -38,7 +38,7 @@ const TURNER_HOLIDAY={
     {n:'Harvest supper',c:TUNING.turner.priceConcert,blk:2,txt:'Long tables, roast goose, red cabbage, and strangers passing you dishes until you can’t eat any more.'}],
   'Christmas':[
     {n:'Toy drive',c:TUNING.turner.priceFree,blk:0,rep:'volunteered',txt:'You hand out tin soldiers, rag dolls and wooden horses until the crates are empty. One boy asks if he’s allowed to keep it.'},
-    {n:'Christmas tree',c:TUNING.turner.priceFree,blk:1,txt:'A fir tree up to the balcony, lit with a hundred candles, and two men beside it with wet sponges. Every child in the neighborhood gets an orange. Then they all sing “O Tannenbaum.”'},
+    {n:'Tree lighting',c:TUNING.turner.priceFree,blk:1,txt:'A fir tree up to the balcony, lit with a hundred candles, and two men beside it with wet sponges. Every child in the neighborhood gets an orange. Then they all sing “O Tannenbaum.”'},
     {n:'Christmas market',c:TUNING.turner.priceFree,blk:2,txt:'Stalls fill the hall with gingerbread, glass ornaments and carved toys. Somebody hands you a cup of hot spiced wine, and a fiddler plays by the door.'}]
 };
 const TURNER_FLOATING=[3,5,6];
