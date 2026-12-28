@@ -18,7 +18,7 @@ const HOMES={
  cottage:{n:'cottage flat',
    ad:['2BR','Living room','Eat-in kitchen','Closets','Private entrance','Stove heat','Water in yard','Outdoor privy'],
    at:'bridgeport',coal:1.5,week:2.3,here:'You live here now, in a cottage flat.',
-   furniture:{n:'a stove, a bedroom set, a kitchen table and four chairs',price:33.85},
+   furniture:{n:'a stove, a pine bed and bureau, a kitchen table and four chairs',price:22.85},
    waits:'The landlord is still waiting for his rent. He won’t wait past Sunday.',
    out:'Two Sundays without rent, and the landlord put your trunk on the street.'},
  apartment:{n:'apartment above the bakery',

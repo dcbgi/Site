@@ -44,8 +44,8 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
 
   Home        Coal, next to   Furniture on top of the last home's
               one room
-  Cottage     1.5 times       stove $14, ash bedroom set $17, table $1.25,
-                              4 chairs $1.60: $33.85
+  Cottage     1.5 times       stove $14, pine bed $3, pine bureau $3,
+                              table $1.25, 4 chairs $1.60: $22.85
   Apartment   2.5 times       oak parlor set $35, dining table $8,
                               6 chairs $3: $46
   House       3 times         oak bedroom set $23, sideboard $9, mirror $12: $44
@@ -53,7 +53,8 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
   Mansion     24 times        the top of the same list: $1,396
 
   Furniture is from the Mutual Furniture Co. price list (New York, 1887), at
-  its lowest prices except for the mansion. The stove is from Sears, 1897.
+  its lowest prices except for the mansion. The stove is from Sears, 1897,
+  and the pine bed and bureau from an 1886 article (designer, 2026-12-28).
   Coal: a four-room dwelling burned about 4 tons a year (Philadelphia, 1892);
   the mansion is from Glensheen in Duluth, 65-150 tons a year (from 1908).
   The apartment and house go by their seven rooms.
