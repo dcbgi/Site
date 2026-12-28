@@ -8,7 +8,7 @@ function heardOf(name,once){
   repAdd(TUNING.reputation[name]);logEvent('Reputation',name);
 }
 /* A week is over: you turned up for every shift you were expected for, and there was at least one.
-   S.kept counts the shifts kept; S.miss the ones missed. */
+   S.kept counts the shifts kept or made up; S.miss the ones missed. */
 function weekOfWork(){
   if(S.kept>0&&!Object.values(S.miss).some(n=>n>0))heardOf('fullWeek');
   S.kept=0;

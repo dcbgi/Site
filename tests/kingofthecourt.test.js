@@ -273,6 +273,20 @@ test("nothing stays in Current events for ever", () => {
   expect(src).toMatch("Number.isInteger(S.paper)&&stillNews(S.paper)");
 });
 
+test("an extra shift makes up for a missed one, before or after, but not once you're out", () => {
+  const src = read("systems", "jobs.js").match(/const isExtra=[\s\S]*?(?=\/\* A new step)/)[0];
+  const at = (day, more) => { const S = { day, worked: {}, miss: {}, word: {}, ...more }, C = calendar(day); return [S, new Function("S", "expected", `${src} return {isExtra,creditExtra,coveredByExtra};`)(S, C.expected)]; };
+  expect([1, 4, 6].map((d) => at(d)[1].isExtra("bartend"))).toEqual([true, true, true].map((_, i) => i !== 1 || HOLIDAYS.includes(4)));
+  expect([11, 13].map((d) => at(d)[1].isExtra("bartend"))).toEqual([false, true]);
+  expect([at(1)[1].isExtra("telegraph"), at(1, { worked: { telegraph: 1 } })[1].isExtra("telegraph")]).toEqual([false, true]);
+  let [S, G] = at(8); G.creditExtra("bartend", 1);
+  expect([G.coveredByExtra("bartend"), G.coveredByExtra("bartend"), S.kept]).toEqual([true, false, 1]);
+  [S, G] = at(13, { miss: { bartend: 1 }, word: { bartend: "warned" } }); G.creditExtra("bartend", 1);
+  expect([S.miss.bartend, S.word.bartend, S.extra]).toEqual([0, undefined, undefined]);
+  [S, G] = at(13, { miss: { bartend: 2 }, word: { bartend: "fired" } }); G.creditExtra("bartend", 1);
+  expect([S.miss.bartend, S.word.bartend]).toEqual([2, "fired"]);
+});
+
 test("each promotion forgives one more missed shift a season", () => {
   for (const [k, steps] of Object.entries(ladder())) expect([k, steps.map((s) => s.misses || 1)]).toEqual([k, [1, 2, 3].slice(0, steps.length)]);
   expect(fs.readFileSync(path.join(JS, "systems", "time.js"), "utf8")).toMatch("S.miss[k]>missesAllowed(k)?'fired'");

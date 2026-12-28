@@ -10,9 +10,24 @@ const jobTitle=k=>step(k).title;
 const missesAllowed=k=>step(k).misses||1;
 /* One more missed shift this season and you're out. */
 const lastChance=k=>S.miss[k]>=missesAllowed(k)&&S.word[k]!=='fired';
+/* EXTRA SHIFTS make up for missed ones, one for one, in the same week, before or after (designer).
+   Extra: you weren't expected that day, or you'd already worked a shift there, or you covered for another man.
+   S.extra counts the ones you have in hand. It's wiped on Monday, along with S.miss. */
+const isExtra=k=>!expected(k)||S.worked[k]===S.day;
+function creditExtra(k,n){
+  for(;n>0;n--){
+    if(S.miss[k]>0&&S.word[k]!=='fired'){S.miss[k]--;delete S.word[k];S.kept=(S.kept||0)+1}
+    else(S.extra=S.extra||{})[k]=(S.extra[k]||0)+1;
+  }
+}
+/* You didn't turn up. Is there an extra shift in hand to cover it? */
+function coveredByExtra(k){
+  if(!((S.extra||{})[k]>0))return false;
+  S.extra[k]--;S.kept=(S.kept||0)+1;return true;
+}
 /* A new step is new work: good shifts and perfect ones are counted afresh. */
 function setRung(k,n){(S.rung=S.rung||{})[k]=n;delete (S.good||{})[k];delete (S.perfect||{})[k]}
-function hire(k){delete S.left[k];delete S.word[k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete S.open[k];toast(`Hired: ${jobTitle(k)}. Expected: ${shiftOf(k).text}.`)}
+function hire(k){delete S.left[k];delete S.word[k];S.hired[k]=1;S.hiredOn[k]=S.day;S.miss[k]=0;delete (S.extra||{})[k];delete S.open[k];toast(`Hired: ${jobTitle(k)}. Expected: ${shiftOf(k).text}.`)}
 /* You only know a place is hiring if you read it in the paper's ads or asked there. Knowing holds
    for as long as that opening does (S.heardHiring: the job, and the opening's last day). */
 const learnHiring=k=>{if(S.open[k]>=S.day)(S.heardHiring=S.heardHiring||{})[k]=S.open[k]};
@@ -74,7 +89,7 @@ const canMindless=job=>((S.perfect||{})[job]||0)>=TUNING.jobs.mindlessAfter;
 function shiftOver(job,q,pay,gains,extra){
   const long=shiftOf(job).long;
   const more=shiftPay(extra*wage(job,.5));pay=cents(pay+more);
-  S.worked[job]=S.day;
+  creditExtra(job,(isExtra(job)?1:0)+(extra?1:0));S.worked[job]=S.day;
   S.shifts=(S.shiftsDay===S.day?S.shifts:0)+(extra?2:1);S.shiftsDay=S.day;if(job==='dock'||job==='smithy'){S.heavyDay=S.day;S.clean=Math.max(0,S.clean-30)}else S.clean=Math.max(0,S.clean-8);
   const weekly=WEEKLY.includes(job);
   if(weekly)S.owed[job]=cents((S.owed[job]||0)+pay);else earn(pay);S.jobs[job]=(S.jobs[job]||0)+1;for(const[k,v]of gains)gain(k,v);
