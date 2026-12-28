@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: short names, tubs, apartment or house (2026-12-28)
 
 - "What your home has" is now "My home". Button names are kept short, and each home of your own has an adjective, like Rustic cottage.
 - The apartment and the house each have their own draw: she'd rather live in the apartment, and her family would rather you owned the house.
