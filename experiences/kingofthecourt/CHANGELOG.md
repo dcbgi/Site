@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: homes, promotions, job games, families and reputation (2026-12-28)
 
 - Every change to `release` is now played in a real browser on GitHub: old saves, proposals, moving through every home, and eight whole lives (`tests/browser`). They replace the old playthrough script.
 - Promotions and homes count when you propose. Every position and home has labels for what it really is, and every family has its own feeling about each one. What she thinks you can offer comes from what your position pays and where you live. The ranked lists of jobs and the prestige score are gone.
