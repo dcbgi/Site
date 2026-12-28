@@ -14,15 +14,18 @@ module.exports = async (browser) => {
     const toMonday = async () => { closeOv(); do { rich(); if (S.rentDue) payRent(); S.blk = 3; sleep(); await tick(); closeOv(); } while (wd() !== 0 && !S.over); S.blk = 0; rich(); };
     const take = (h) => press(HOMES[h].at, HOMES[h].name, HOMES[h].buy ? "Buy it" : "Rent it");
     nextStart = 1885; begin("clerk"); closeOv(); rich();
-    // what you do at home leaves you on the home menu
+    // what you do at home leaves you on the home menu, except sleep, which closes it
     const stays = async () => {
       closeOv(); rich(); S.blk = 0; S.clean = 10; S.rentDue = 1; S.loan = { i: 0, due: S.day + 7, need: 9, done: 0 }; S.hook.gam = false; S.roster = [...ALLW];
-      for (const l of [owns(myHome()) ? "Make your payment" : "Pay the rent", myHome() === "boarding" ? "Wash up" : "Your own tub", "Read ", "Rest a while", "Ends the day"]) {
+      for (const l of [owns(myHome()) ? "Make your payment" : "Pay the rent", myHome() === "boarding" ? "Wash up" : "Your own tub", "Read ", "Rest a while"]) {
         openLoc(homeAt()); const b = acts().find((x) => x.innerText.startsWith(l) || x.innerText.includes(l));
         if (!b || b.disabled) { bad.push(`${myHome()}: no "${l}"`); continue; }
         b.click(); await tick();
         if (!ovOpen || document.querySelector("#ovc h2").innerText !== LOC[homeAt()].n) bad.push(`${myHome()}: "${l}" left the home menu`);
       }
+      openLoc(homeAt()); const bed = acts().find((x) => x.innerText.includes("Ends the day")), night = S.day;
+      if (!bed || bed.disabled) bad.push(`${myHome()}: no way to go to bed`);
+      else { bed.click(); await tick(); if (S.day !== night + 1) bad.push(`${myHome()}: sleep didn't end the day`); if (ovOpen && document.querySelector("#ovc h2").innerText === LOC[homeAt()].n) bad.push(`${myHome()}: the home menu was still up after sleep`); }
       S.loan = null; closeOv();
     };
     await stays();

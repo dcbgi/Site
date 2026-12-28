@@ -26,7 +26,7 @@ function actions(id){
   if(id===homeAt()){
     const home=(label,sub,needs,run)=>add(label,sub,needs,()=>{run();stayHome()});
     if(S.rentDue>0)home(owns(myHome())?'Make your payment':'Pay the rent',`${fmt(S.rentDue)} · no time taken`,{savings:S.rentDue},()=>{payRent();closeOv()});
-    home(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
+    add(b===3?'Sleep':'Go to bed early',`Ends the day. ${S.board?'Meals are included.':'Eats one day of food.'}`,{},()=>{sleep();closeOv()});
     for(const k of HOMES[myHome()].wash){const W=WASHING[k];
       home(W.label,W.sub(),W.needs(),()=>{S.clean=Math.min(100,S.clean+W.clean);if(W.blocks)advance(W.blocks);toast(W.says);closeOv()})}
     if(S.hook.laud)add('Sweat it out','A couple of days in bed without laudanum · no work, no visits',ITEMS.sweat_it_out,sweatItOut);

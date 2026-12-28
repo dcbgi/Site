@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- Going to sleep closes the home menu. Everything else at home still leaves it open.
+
 ## King of the Court: your life at the end, room and board (2026-12-28, live)
 
 - Room and board is $3.75 a week, down from $5.00: the room, a week of groceries and a little for the cooking (#43).
