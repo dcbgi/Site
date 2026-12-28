@@ -208,7 +208,7 @@ test("she's only ever asked at a dinner with her family, set for a later day", (
 
 test("every woman has her own words for being asked, for dinner, and for each reason to say no", () => {
   const js = (...f) => fs.readFileSync(path.join(JS, ...f), "utf8");
-  const { TRAITS, DINNERS, WAYS } = new Function(`const fmt=()=>'',outSlots=()=>[];${js("data", "women-traits.js")}${js("data", "women.js").match(/const WAYS=\{[\s\S]*?\n\};/)[0]}${js("courting", "family-dinner.js")}; return {TRAITS,DINNERS,WAYS};`)();
+  const { TRAITS, DINNERS, WAYS, FAMILY_VIEWS, HOME_LABELS } = new Function(`const fmt=()=>'',outSlots=()=>[];${js("data", "family-views.js")}${js("data", "women-traits.js")}${js("data", "women.js").match(/const WAYS=\{[\s\S]*?\n\};/)[0]}${js("courting", "family-dinner.js")}; return {TRAITS,DINNERS,WAYS,FAMILY_VIEWS,HOME_LABELS};`)();
   expect(Object.keys(DINNERS).sort()).toEqual(Object.keys(TRAITS).sort());
   for (const id in TRAITS) {
     const T = TRAITS[id], D = DINNERS[id], P = T.P;
@@ -217,7 +217,7 @@ test("every woman has her own words for being asked, for dinner, and for each re
     const reasons = ["heart", ...(givesUp ? ["life"] : []), ...(own ? ["own"] : []), "trust"].sort();
     expect([id, Object.keys(D.wait).sort()]).toEqual([id, reasons]);
     expect([id, Object.keys(D.no).sort()]).toEqual([id, reasons]);
-    const family = (WAYS[id] || {}).noFamily ? [] : ["work", ...(P.home === "boarding" ? [] : ["home"]), "name", "cold"].sort();
+    const family = (WAYS[id] || {}).noFamily ? [] : ["work", ...(HOME_LABELS.some((l) => FAMILY_VIEWS[id][l][0] < 0) ? ["home"] : []), "name", "cold"].sort();
     expect([id, Object.keys(D.family || {}).sort()]).toEqual([id, family]);
     for (const k of ["glad", "far", "sit", "again", "quiet"]) expect(D[k]).toBeTruthy();
   }
@@ -596,4 +596,31 @@ test("reputation can be earned, and a one-time thing only counts once", () => {
   S.kept = 6; S.miss = { dock: 1 }; G.weekOfWork(); expect(S.rep).toBe(5);  // one missed
   S.kept = 6; S.miss = { dock: 0 }; G.weekOfWork(); expect([S.rep, S.kept]).toEqual([5 + R.fullWeek, 0]);
   for (const k of ["promoted", "firstHomeBought", "fullWeek", "goodShow"]) expect(R[k]).toBeGreaterThan(0);
+});
+
+test("work and homes carry labels, and every family has a feeling and a reason for every label", () => {
+  const js = (...f) => fs.readFileSync(path.join(JS, ...f), "utf8");
+  const G = new Function(`${js("data", "families.js")}${js("data", "family-views.js")}${js("data", "homes.js")}${js("data", "women.js").match(/const WAYS=\{[\s\S]*?\n\};/)[0]}${js("systems", "what-people-see.js")}; return {FAMILY_SIZES,FAMILY_VIEWS,WORK_LABELS,HOME_LABELS,HOMES,OTHER_WORK,WAYS};`)();
+  const L = ladder(), all = [...G.WORK_LABELS, ...G.HOME_LABELS];
+  const worn = [...Object.values(L).flat(), ...Object.values(G.OTHER_WORK)];
+  for (const p of worn) expect([p.title, p.is.length > 0, p.is.filter((l) => !G.WORK_LABELS.includes(l))]).toEqual([p.title, true, []]);
+  for (const h of Object.values(G.HOMES)) expect([h.n, h.is.length > 0, h.is.filter((l) => !G.HOME_LABELS.includes(l))]).toEqual([h.n, true, []]);
+  expect([...new Set([...worn.flatMap((p) => p.is), "no_work"])].sort()).toEqual([...G.WORK_LABELS].sort());
+  // a promotion is always seen as a different sort of work
+  for (const steps of Object.values(L)) expect(new Set(steps.map((s) => s.is.join())).size).toBe(steps.length);
+  expect(Object.keys(G.FAMILY_VIEWS).sort()).toEqual(Object.keys(FAMILY_IDS()).filter((id) => !(G.WAYS[id] || {}).noFamily).sort());
+  for (const [id, V] of Object.entries(G.FAMILY_VIEWS)) {
+    expect([id, Object.keys(V).sort()]).toEqual([id, ["asks", ...all].sort()]);
+    expect([id, all.filter((l) => !(V[l][0] === 0 || G.FAMILY_SIZES.includes(Math.abs(V[l][0]))) || !V[l][1])]).toEqual([id, []]);
+    // no family is out of reach, and none is won by just anything
+    const sum = (is) => is.reduce((n, l) => n + V[l][0], 0), homes = Object.values(G.HOMES).map((h) => sum(h.is));
+    const ways = worn.flatMap((p) => homes.map((h) => sum(p.is) + h >= V.asks));
+    expect([id, ways.includes(true), ways.includes(false), homes.some((h) => V.no_work[0] + h >= V.asks)]).toEqual([id, true, true, false]);
+  }
+});
+const FAMILY_IDS = () => new Function(`${fs.readFileSync(path.join(JS, "data", "women-traits.js"), "utf8")}; return TRAITS;`)();
+
+test("the ranked lists of jobs and the prestige score are gone for good", () => {
+  const bad = files(JS).filter((f) => !f.endsWith("words.js")).filter((f) => /\bCAREERS\b|prestige\(|P\.rank|parentsMind|OUT_OF_FAVOR/.test(code(f)));
+  expect(bad).toEqual([]);
 });

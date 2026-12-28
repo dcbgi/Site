@@ -59,11 +59,10 @@ HOMES (agreed 2026-12-24; built 2026-12-27, except means and the business)
   the mansion is from Glensheen in Duluth, 65-150 tons a year (from 1908).
   The apartment and house go by their seven rooms.
 
-MEANS FROM HOME AND BUSINESS (agreed)
+MEANS FROM BUSINESS (agreed; home and position are built, 2026-12-28)
 - Means = what people can see or hear: where you work, what business you
-  own, where you live. Never your bank balance. Built today from your job
-  only; home and business are to be added once homes and ownership exist.
-- Each family weighs job, business and home by its own preferences.
+  own, where you live. Never your bank balance. Business is to be added once
+  you can own one.
 
 SKILL USES AGREED BUT NOT YET WIRED IN
 - Acumen die on checks in non-dangerous careers: v2 hires through

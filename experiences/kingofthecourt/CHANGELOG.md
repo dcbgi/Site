@@ -4,6 +4,7 @@ Newest first.
 
 ## Not merged yet
 
+- Promotions and homes count when you propose. Every position and home has labels for what it really is, and every family has its own feeling about each one. What she thinks you can offer comes from what your position pays and where you live. The ranked lists of jobs and the prestige score are gone.
 - Reputation can be earned: a promotion, the first home you buy, a week with every expected shift worked, and a good show at amateur night.
 - Promotions: two steps up at the docks, telegraph office, store and saloon, and one at the forge. The boss offers one when you turn up, once you've done enough good work, have the skill and haven't missed a shift that season. The work gets shorter and harder, pays more and can mean longer hours: dock bosses work through the winter, a first-class operator works days and a chief operator the late shift, a floorwalker works full days and a store manager Saturday evenings too, a head bartender works Wednesday to Saturday, and a saloon manager afternoons and evenings every day. Each promotion lets you miss one more shift in a season: one when hired, then two, then three. The next gets you fired. The docks and the forge get safer with each promotion. Leave the job and you start at the bottom again.
 - Dock laborers have two games of their own, one or the other at random: balancing lumber down a plank, and wheeling a barrow around whatever is in the way. You play both by sliding a thumb along one bar.

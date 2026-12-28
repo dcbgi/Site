@@ -30,11 +30,9 @@ SKILLS
   Odds or Reflexes apply at all?
 
 CAREERS AND STATUS
-- Prestige: review and edit. Today Respect is fixed per career and
-  Prestige = half Respect + half middle of earnings, −1 when out of favor.
-  Parents no longer use it, so right now it does nothing.
-- "In favor" by year: looked up each year, but it only fed Prestige, so it
-  currently changes nothing.
+- "In favor" by year: which work the public thinks poorly of in a given year is
+  in docs/year_reference.md. It never changed anything in the game; it could
+  now change how families feel about a label that year. Not decided.
 
 JOBS
 - The work-shift system: you can work a shift in every part of the day

@@ -13,7 +13,7 @@
      sit    sitting down at the table · again: the second time and after
      quiet  how the evening ends if you don't ask
      no     she says no, and why (same reasons as wait)
-     family her family says no, and why (see parentsMind) */
+     family her family says no, and why (see familyCheck) */
 const DINNERS={
  greta:{
   glad:"She stops walking. “You'd say that to Papa? To his face?” She's trying to look stern and it isn't working. “Then you'd better come and eat with us first. He says no to everything before supper.”",
@@ -188,8 +188,9 @@ function dinner(d,start){
       {t:noFamily(id)?'Ask her to marry you.':'Ask for her hand.',tags:['lasting'],fx:()=>{asked=true},r:''},
       {t:'Just enjoy the evening.',r:D.quiet}]}),
     ()=>asked?asking:null,
-    ()=>{if(!asked)return null;answer=decide(id);settleAnswer(id,answer);
-      return {txt:answerText(id,answer),opts:[{t:accepted(answer)?'Take her hand.':'Leave with your hat in your hands.',r:''}]}}
+    ()=>{if(!asked)return null;answer=decide(id);const said=answerText(id,answer);   // her reasons, before the answer changes anything
+      settleAnswer(id,answer);
+      return {txt:said,opts:[{t:accepted(answer)?'Take her hand.':'Leave with your hat in your hands.',r:''}]}}
   ],()=>{
     w.dined=true;
     if(accepted(answer))return vows(id);
@@ -204,6 +205,6 @@ function answerText(id,answer){
   if(answer==='yes')return RES[id][0];
   if(answer==='no')return D.no[inTheWay(id)];
   /* home: [while you're at the boarding house, once you've moved somewhere that still won't do] */
-  const said=D.family[parentsMind(id)],why=Array.isArray(said)?said[myHome()==='boarding'?0:1]:said;
+  const said=D.family[familyCheck(id).why],why=Array.isArray(said)?said[myHome()==='boarding'?0:1]:said;
   return answer==='veto'?`${why}<br><br>${RES[id][1]}`:`${why}<br><br>That's a no. ${WOMEN[id].first} takes your hand anyway. “Then we'll go without their blessing.”`;
 }

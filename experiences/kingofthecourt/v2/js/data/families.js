@@ -1,6 +1,6 @@
 /* WHAT HER FAMILY MAKES OF YOU: one entry per woman, for lines said in front of her family
    (fam on a choice) → [favor, why]. Bigger sizes than hers, because you rarely see them.
-   Favor runs 0–10 and decides whether they'll have you (parentsMind). Not shown to the player.
+   Favor runs 0–10 and decides whether they'll have you (familyCheck). Not shown to the player.
    A line that matters to both her and them has a row here and one in FEELINGS. */
 const FAMILY_SIZES=[.25,.5,.75,1];   // the only sizes, up or down
 const FAMILIES={

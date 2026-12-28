@@ -45,6 +45,10 @@ When a choice fails, the game says the line she'd care least about, and never a 
 - *Anything else* (showing up, outings, gifts, not being able to pay): a named row in `v2/js/data/outcomes.js`.
 - *What her family thinks:* the same as her lines, with `fam:'...'` on the choice and a table for each family in
   `v2/js/data/families.js`.
+- *What her family makes of your work and home:* each position (`v2/js/data/ladder.js`) and home
+  (`v2/js/data/homes.js`) has labels (`is`) for what it really is, and each family has a feeling about every
+  label in `v2/js/data/family-views.js`. `familyCheck` adds them up and answers `family_check_pass` or
+  `family_check_fail_work`. A new position or home only needs labels; never compare jobs with each other in code.
 - *Her own words* for the moments every woman has are in her file in `v2/js/women/`; the moments are listed
   in `courting/own-moments.js`.
 
@@ -101,6 +105,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | No amounts or old scoring outside the tables | `tests/kingofthecourt.test.js` |
 | Money and other needs are circumstance checks, never compared by hand; every need and item exists | `tests/kingofthecourt.test.js` |
 | Prices go through `todays`; encounters happen at places and jobs that exist | `tests/kingofthecourt.test.js` |
+| Every position and home has labels, and every family has a feeling and a reason for each | `tests/kingofthecourt.test.js` |
 | Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
 | Her hand is only asked for at a dinner with her family, on a later day; whoever says no has a reason in her own words | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |

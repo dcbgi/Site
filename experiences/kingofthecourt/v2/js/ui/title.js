@@ -13,7 +13,7 @@ function title(){
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);logEvent('Loaded','the saved game');closeOv();resumeAnswer()};
   Object.keys(CHARACTERS).forEach((k,i)=>{$('#n'+(i+1)).onclick=()=>begin(k)});
 }
-function begin(bg){S=newState(bg);S.startYear=nextStart;newYear();save();closeOv();toast(bg==='clerk'?`Spring ${S.startYear}. You have $25 saved and a room in a West Side boarding house.`:`Spring ${S.startYear}. You arrive in Chicago with $3 and 3 days of food. Rent is ${fmt(rentAmt())}, due every Sunday.`)}
+function begin(bg){S=newState(bg);S.startYear=nextStart;save();closeOv();toast(bg==='clerk'?`Spring ${S.startYear}. You have $25 saved and a room in a West Side boarding house.`:`Spring ${S.startYear}. You arrive in Chicago with $3 and 3 days of food. Rent is ${fmt(rentAmt())}, due every Sunday.`)}
 
 function weekly(){
   if(!S||S.over||ovOpen)return;

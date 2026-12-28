@@ -73,10 +73,7 @@ const TUNING={
   races:{tipReal:.5},                  // (draft) chance that a tip you overhear is real
   luck:{faroVoid:24, racesWin:26, tradeHalve:24},   // (draft) d20 + Nerve + Odds die
   gambling:{nerveGain:.15, habitPerGame:.05, breakAfter:3},   // (existing) per night at the tables; (designer) breakAfter: times in a row you walk past to end the habit
-  prestige:{
-    respectWeight:.5, earningsWeight:.5,   // (draft) Prestige = r×Respect + e×middle earnings
-    outOfFavor:-1                          // (draft)
-  },
+  means:{working:1, pay:1},               // (draft) the life you can offer: working + pay × √(a week's pay), + your home
   notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8, likesGap:7},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like. likesGap: days before the talk gets round to what she likes again
   /* What happens between you and a woman: see data/outcomes.js and data/feelings.js. */
   firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10
