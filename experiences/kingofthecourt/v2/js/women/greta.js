@@ -401,11 +401,20 @@ const G_TOPICS=[
      {line:'reply_miss',t:'“That you miss her.”',r:"She doesn't say anything for a moment. “She'd cry on the letter,” says Greta. “All right.”"},
      {line:'reply_me',t:'“Tell her about me.”',chk:['ner',10],r:"“I did that already,” she says. She goes scarlet."}]}}},
  {out:1,txt:"“Tell me something about your week,” she says. “And make it interesting.”",opts:[
-   {line:'tell_her_about_the_worst',t:'Tell her about the worst crate you ever lifted.',req:()=>S.jobs.dock>0,r:"She laughs at the right parts."},
-   {line:'tell_her_about_a_deal',t:'Tell her about a deal you won on the trading floor.',req:()=>S.jobs.trade>0,r:"“Mm. Gambling with a necktie on.”"},
-   {line:'tell_her_a_story_about',t:'Tell her a story about a faro table.',req:()=>S.gamN>0,r:"“Papa would throw you down the stairs.” She doesn't sound like she'd stop him."},
-   {line:'ask_about_her_week_instead',tags:['asks'],note:['cakeweek','Had a wedding cake go badly wrong. She tells it well.'],t:'Ask about her week instead.',r:"Twenty minutes on a disastrous wedding cake. You laugh until you cry."},
-   {line:'nothing_much_happened',t:'“Nothing much happened.”',r:"“Then make something up.”"}]}
+   {line:'tell_her_about_the_worst',to:'a',t:'Tell her about the worst crate you ever lifted.',req:()=>S.jobs.dock>0,r:"She laughs at the right parts."},
+   {line:'tell_her_about_a_deal',to:'a',t:'Tell her about a deal you won on the trading floor.',req:()=>S.jobs.trade>0,r:"“Mm. Gambling with a necktie on.”"},
+   {line:'tell_her_a_story_about',to:'a',t:'Tell her a story about a faro table.',req:()=>S.gamN>0,r:"“Papa would throw you down the stairs.” She doesn't sound like she'd stop him."},
+   {line:'ask_about_her_week_instead',to:'b',tags:['asks'],note:['cakeweek','Had a wedding cake go badly wrong. She tells it well.'],t:'Ask about her week instead.',r:"Twenty minutes on a disastrous wedding cake. You laugh until you cry."},
+   {line:'nothing_much_happened',to:'b',t:'“Nothing much happened.”',r:"“Then make something up.”"}],
+  tree:{
+   a:{txt:"“And then what?” says Greta. “You can't stop there. Papa stops there. It drives Mama up the wall.”",opts:[
+     {line:'andthen_truth',t:'Tell her how it really ended.',r:"“That's not very good,” she says. “But it's true. I like true.”"},
+     {line:'andthen_bigger',t:'Make the ending bigger.',chk:['hum',10],r:"“No,” says Greta, laughing. “No! Nobody has a horse that size.”"},
+     {line:'andthen_nothing',t:'“And then I went to bed.”',r:"“I like that ending best of all,” she says, with feeling."}]},
+   b:{txt:"“The best thing in my week took one minute,” says Greta. “The rolls came out all the same size. Forty-eight. I called Fritz to look. He ate one, so then it was forty-seven.”",opts:[
+     {line:'rolls_wish',t:'“I’d like to have seen that.”',r:"“Come at five some morning,” she says. “In the morning. You'd have to mean it.”"},
+     {line:'rolls_fritz',t:'“Was his the same size as well?”',r:"She thinks. “His was a little bigger,” says Greta. “He looked at them all first. He's not stupid.”"},
+     {line:'rolls_small',t:'“That was the best thing?”',r:"“It was very good,” she says stiffly."}]}}}
 ];
 /* A topic is set where you usually meet her. It can also come up on an outing
    only if it's marked `out`: 1 if the opening works anywhere, or a string with

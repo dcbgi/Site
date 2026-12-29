@@ -464,17 +464,22 @@ describe("getting to know her", () => {
     expect(all.filter(([, asks, notes]) => asks !== 1 || notes !== 1)).toEqual([]);
   });
   test("Nora's moments out have one each", () => {
-    expect(moments(read("women", "nora.js").match(/const NORA_THERE=\{[\s\S]*?\n\};/)[0]).filter(([, asks]) => asks !== 1)).toEqual([]);
+    expect(moments(read("women", "nora.js").match(/THERE\.nora=\{[\s\S]*?\n\};/)[0]).filter(([, asks]) => asks !== 1)).toEqual([]);
   });
 });
 
 /* A subject is a tree: what you say picks the branch, branches split again, and all of them come back around. */
-describe("longer talks", () => {
-  const src = read("women", "greta.js"), G = src.match(/const G_TOPICS=\[[\s\S]*?\n\];/)[0], jokes = block(read("women", "jokes.js"), "greta");
-  const topics = new Function(`${G}; return G_TOPICS.concat({${jokes.replace(/,\s*$/, "")}}.greta);`)().filter((t) => t.tree);
+describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`).includes(`THERE.${id}={`)))("longer talks: %s", (id) => {
+  /* her own file, run by itself: only what it says, none of the game around it */
+  const load = (season) => {
+    const src = read("women", `${id}.js`), G = src.match(/const (\w_TOPICS)=\[/)[1], tables = Object.fromEntries(["HEARTS", "SENT_AWAY", "VIEWS", "NOT_YET", "AWAY", "THERE", "HOLIDAY_FAMILY", "PROP", "RES", "VOW", "MEMO", "ADAY", "SPOTS"].map((k) => [k, {}]));
+    const topics = new Function(...Object.keys(tables), "season", `${src}; return ${G}.concat({${block(read("women", "jokes.js"), id).replace(/,\s*$/, "")}}.${id});`)(...Object.values(tables), () => season);
+    return { topics, there: tables.THERE[id] };
+  };
+  const { topics: every, there } = load(0), topics = every.filter((t) => t.tree);
   const paths = (t, m, seen = []) => m.opts.flatMap((o) => o.to ? (seen.includes(o.to) ? ["loop"] : paths(t, t.tree[o.to], [...seen, o.to])) : [seen]);
   test("every answer leads to a branch that exists, every branch can be reached, and none goes in circles", () => {
-    expect(topics.length).toBeGreaterThan(15);
+    expect(topics.length).toBeGreaterThan(12);
     for (const t of topics) {
       const all = [t, ...Object.values(t.tree)], to = new Set(all.flatMap((m) => m.opts.map((o) => o.to)).filter(Boolean));
       expect([t.txt, [...to].sort()]).toEqual([t.txt, Object.keys(t.tree).sort()]);
@@ -483,18 +488,15 @@ describe("longer talks", () => {
   });
   test("what you say matters: every subject splits, and most split again before coming back around", () => {
     const splits = (m) => new Set(m.opts.map((o) => o.to)).size > 1;
-    expect(topics.filter((t) => !splits(t)).map((t) => t.txt)).toEqual([]);
+    expect(every.filter((t) => !t.tree || !splits(t)).map((t) => t.txt)).toEqual([]);
     const deep = topics.filter((t) => t.tree.z);
-    expect(deep.length).toBeGreaterThan(10);
+    expect(deep.length).toBeGreaterThan(7);
     for (const t of deep) expect([t.txt, splits(t.tree.a), splits(t.tree.b), new Set(paths(t, t).map((p) => p.length)).size > 1, paths(t, t).every((p) => p[p.length - 1] === "z")]).toEqual([t.txt, true, true, true, true]);
   });
   test("every place has at least three things happen there, each with one question", () => {
-    const THERE = {};
-    new Function("THERE", "season", src.match(/THERE\.greta=\{[\s\S]*?\n\};/)[0])(THERE, () => 0);
-    expect(Object.keys(THERE.greta).sort()).toEqual([...allVenues].sort());
-    for (const [v, ms] of Object.entries(THERE.greta)) for (const s of [0, 3]) {
-      const S = {}; new Function("THERE", "season", src.match(/THERE\.greta=\{[\s\S]*?\n\};/)[0])(S, () => s);
-      expect([v, s, S.greta[v].filter((m) => !m.when || m.when()).length >= 2]).toEqual([v, s, true]);
+    expect(Object.keys(there).sort()).toEqual([...allVenues].sort());
+    for (const s of [0, 3]) for (const [v, ms] of Object.entries(load(s).there)) {
+      expect([v, s, ms.filter((m) => !m.when || m.when()).length >= 2]).toEqual([v, s, true]);
       expect([v, ms.length >= 3, ms.every((m) => m.opts.filter((o) => (o.tags || []).includes("asks") && o.note).length === 1)]).toEqual([v, true, true]);
     }
   });

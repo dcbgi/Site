@@ -35,17 +35,35 @@ const JOKES={
      {line:'prove_no',t:'“I’ll leave it to you.”',r:"“That's what Papa says too,” she says, and takes it back."}]}}}],
  nora:[
   {txt:"A dowager sweeps out without buying. Nora waits until the door shuts. “Six pairs tried on. Six! I should charge her rent.”",opts:[
-    {line:'glove_hour',t:'“Start a tab: one glove-hour, four cents.”',chk:['hum',10],r:"She bites her lip so she won't laugh in front of the floorwalker."},
-    {line:'dowager_walk',t:'Do the dowager’s walk, nose in the air.',chk:['hum',13],r:"Nora has to duck behind the counter."},
-    {line:'rich_people',t:'“Rich people.”',r:"“Rich people,” she agrees darkly."},
-    {line:'didnt_fit',t:'“Maybe they didn’t fit.”',r:"“Oh, they fit. They always fit.”"},
-    {line:'most_tried',tags:['asks'],note:['thirtyone','Remembers every customer who wasted her afternoon, and what they bought.'],t:'“What’s the most anyone ever tried on?”',r:"“Thirty-one pair. She bought a handkerchief.” She remembers the handkerchief, too. It had a blue edge."}]},
+    {line:'glove_hour',to:'a',t:'“Start a tab: one glove-hour, four cents.”',chk:['hum',10],r:"She bites her lip so she won't laugh in front of the floorwalker."},
+    {line:'dowager_walk',to:'a',t:'Do the dowager’s walk, nose in the air.',chk:['hum',13],r:"Nora has to duck behind the counter."},
+    {line:'rich_people',to:'b',t:'“Rich people.”',r:"“Rich people,” she agrees darkly."},
+    {line:'didnt_fit',to:'b',t:'“Maybe they didn’t fit.”',r:"“Oh, they fit. They always fit.”"},
+    {line:'most_tried',to:'a',tags:['asks'],note:['thirtyone','Remembers every customer who wasted her afternoon, and what they bought.'],t:'“What’s the most anyone ever tried on?”',r:"“Thirty-one pair. She bought a handkerchief.” She remembers the handkerchief, too. It had a blue edge."}],
+  tree:{
+   a:{txt:"“She'll be back Thursday,” says Nora. “She's always back Thursday. She likes the chair by the radiator. I think it's the only warm one she's got.”",opts:[
+     {line:'radiator_house',t:'“In a house that size?”',r:"“She's selling the pictures,” says Nora, very low. “You can see it in her gloves. They've been mended by somebody who isn't paid to.”"},
+     {line:'radiator_kind',t:'“And you let her sit.”',r:"“I show her gloves,” she says. “It's not my fault if it takes an hour.”"},
+     {line:'radiator_rent',t:'“Then we should double the rent.”',r:"“Triple it on Thursdays,” says Nora. Her shoulders are going again."}]},
+   b:{txt:"Nora starts putting six pairs back in six boxes. “I had her hand in mine for half an hour,” she says. “I bet she couldn't tell you what color my hair is.”",opts:[
+     {line:'sixboxes_red',t:'“Red. Like a new penny.”',chk:['cha',10],r:"She goes on putting the lids on. She's put the wrong lid on two of them."},
+     {line:'sixboxes_do',t:'Do three of the boxes yourself.',r:"“Those are eights,” says Nora. “Those are eights as well. Give it here.” She's smiling, though."},
+     {line:'sixboxes_job',t:'“That’s the job.”',r:"“It is,” she says. She shuts the last box rather hard."}]}}},
   {txt:"“Tell me something funny. Quick. The floorwalker's in a mood and I'll die of it.”",opts:[
-    {line:'alderman_goat',t:'Tell her the one about the alderman and the goat.',chk:['hum',12],r:"She laughs out loud, then coughs to cover it."},
-    {line:'mustache',t:'“The floorwalker’s mustache. That’s the joke.”',chk:['hum',10],r:"“Stop. Stop it. He'll hear.”"},
-    {line:'not_joker',t:'“I’m not much of a joker.”',r:"“Well, learn.”"},
-    {line:'no_ending',t:'Tell her a long story with no ending.',r:"“...And?” “That's it.” “Ah.”"},
-    {line:'mood_about',tags:['asks'],note:['nosit','The shopgirls aren’t allowed to sit, even with nobody in the store. She minds the rule more than the standing.'],t:'“What’s he in a mood about?”',r:"“I sat down,” says Nora. “There's a rule.”"}]}],
+    {line:'alderman_goat',to:'a',t:'Tell her the one about the alderman and the goat.',chk:['hum',12],r:"She laughs out loud, then coughs to cover it."},
+    {line:'mustache',to:'a',t:'“The floorwalker’s mustache. That’s the joke.”',chk:['hum',10],r:"“Stop. Stop it. He'll hear.”"},
+    {line:'not_joker',to:'b',t:'“I’m not much of a joker.”',r:"“Well, learn.”"},
+    {line:'no_ending',to:'b',t:'Tell her a long story with no ending.',r:"“...And?” “That's it.” “Ah.”"},
+    {line:'mood_about',to:'b',tags:['asks'],note:['nosit','The shopgirls aren’t allowed to sit, even with nobody in the store. She minds the rule more than the standing.'],t:'“What’s he in a mood about?”',r:"“I sat down,” says Nora. “There's a rule.”"}],
+  tree:{
+   a:{txt:"The floorwalker turns his head. Nora is instantly deep in conversation about kid leather. “And do they stretch, sir?” she asks YOU.",opts:[
+     {line:'stretch_wear',t:'“Only if you laugh in them.”',chk:['hum',11],r:"A small terrible sound comes out of her nose. She has to pretend to sneeze."},
+     {line:'stretch_play',t:'“I’ll need to see them in brown.”',r:"“Certainly, sir,” she says. She brings out all eleven drawers. The floorwalker nods and walks on."},
+     {line:'stretch_lost',t:'“What?”',r:"“Kid leather,” says Nora, through her smile. “Look at the gloves. LOOK at them.”"}]},
+   b:{txt:"“Right,” says Nora. “I'll do it, then. What did the hat say to the hatstand?”",opts:[
+     {line:'hatstand_what',t:'“What?”',r:"She opens her mouth and stops. “I've forgotten,” she says. She laughs so much that you do too."},
+     {line:'hatstand_guess',t:'“‘You stay here. I’ll go on ahead.’”',r:"“You KNEW it,” says Nora. “You said you couldn't tell jokes!”"},
+     {line:'hatstand_dont',t:'“Is this a long one?”',r:"“It is now,” she says."}]}}}],
  clara:[
   {out:1,when:w=>hasNote(w,'debate'),txt:"Clara holds up a fossil. “Three hundred million years old. Older than the professor's opinions, if only just.”",opts:[
     {line:'and_its_still_more_open',t:'“And it’s still more open-minded than he is.”',chk:['hum',11],r:"She laughs before she can stop herself. “Don't encourage me.”"},

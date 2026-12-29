@@ -4,6 +4,13 @@
 FEELINGS.greta={
  lines:{
   /* what happens where you go, and what comes next on a subject */
+  andthen_truth:[.25,.1,0,"He didn't dress it up"],
+  andthen_bigger:[0,.15,.5,"She didn't believe one word"],
+  andthen_nothing:[.1,.15,.25,"She's up at four"],
+  rolls_wish:[.25,.15,0,"She'd save him one"],
+  rolls_fritz:[.1,.1,.25,"That's Fritz"],
+  rolls_small:[-.15,-.1,0,"It was, though"],
+  /* what happens where you go, and what comes next on a subject */
   dough_try:[.25,.15,.1,"He wanted to put his hands in it"],
   dough_how_long:[.25,.1,0,"Nobody asks how she learned"],
   dough_watch:[.1,.15,0,"She knew he was watching"],
