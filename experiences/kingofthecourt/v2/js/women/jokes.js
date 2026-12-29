@@ -96,17 +96,35 @@ const JOKES={
      {line:'grippe_soft',t:'“You like her.”',r:"“I'm used to her,” says Clara. “It's not the same. It's very nearly the same.”"}]}}}],
  eleanor:[
   {when:()=>season()!==3,txt:"Eleanor's bicycle chain has come off again. She glares at it. “It's sabotage. Papa paid it to do this.”",opts:[
-    {line:'then_its_the_best_employee',t:'“Then it’s the best employee he has.”',chk:['hum',11],r:"She laughs and throws a glove at you."},
-    {line:'interrogate_the_bicycle',t:'Interrogate the bicycle.',chk:['hum',13],r:"“Who sent you?” She's laughing too hard to help."},
-    {line:'fix_the_chain',t:'Fix the chain.',r:"“Hm. Useful.”"},
-    {line:'maybe_walking_is_safer',t:'“Maybe walking is safer.”',r:"“Maybe you are.”"},
-    {line:'papa_really',tags:['asks'],note:['melted','Her father would have the bicycle melted down if he knew. After a speech.'],t:'“Would he really mind it that much?”',r:"“He'd have it melted down,” she says. “After a speech.”"}]},
+    {line:'then_its_the_best_employee',to:'a',t:'“Then it’s the best employee he has.”',chk:['hum',11],r:"She laughs and throws a glove at you."},
+    {line:'interrogate_the_bicycle',to:'a',t:'Interrogate the bicycle.',chk:['hum',13],r:"“Who sent you?” She's laughing too hard to help."},
+    {line:'fix_the_chain',to:'b',t:'Fix the chain.',r:"“Hm. Useful.”"},
+    {line:'maybe_walking_is_safer',to:'b',t:'“Maybe walking is safer.”',r:"“Maybe you are.”"},
+    {line:'papa_really',to:'b',tags:['asks'],note:['melted','Her father would have the bicycle melted down if he knew. After a speech.'],t:'“Would he really mind it that much?”',r:"“He'd have it melted down,” she says. “After a speech.”"}],
+  tree:{
+   a:{txt:"“He's got spies everywhere,” says Eleanor darkly. She turns up her collar. “That pigeon was here yesterday.”",opts:[
+     {line:'pigeon_salute',t:'Salute the pigeon.',chk:['hum',10],r:"It flies off at once. “He's gone to REPORT,” she says. She has to put the bicycle down."},
+     {line:'pigeon_bribe',t:'“I’ll see if he takes bread.”',r:"He does. So do his forty friends. You have to leave rather quickly."},
+     {line:'pigeon_real',t:'“Does he really have you followed?”',r:"“He's far too busy,” says Eleanor. She turns her collar down again."}]},
+   b:{txt:"Eleanor gives the saddle a pat. “I've got four scars from her,” she says. “This one's a gate. This one's a bishop.”",opts:[
+     {line:'scars_bishop',t:'“A bishop?”',r:"“He was very nice about it,” she says. “He'd gone right over the hedge.”"},
+     {line:'scars_mine',t:'Show her one of yours.',r:"“OH, that's a good one,” says Eleanor enviously. She wants to know everything about it."},
+     {line:'scars_careful',t:'“You’ll break your neck.”',r:"“I might,” she says. “I might be hit by a piano, too.”"}]}}},
   {out:1,txt:"“Mother says a lady never runs. I said a lady never misses the streetcar, either.”",opts:[
-    {line:'a_lady_never_runs_she',t:'“A lady never runs. She arrives early, out of breath.”',chk:['hum',11],r:"“Exactly. Thank you.”"},
-    {line:'we_should_race_to_the',t:'“We should race to the next one.”',chk:['hum',12],r:"She's already gone. You lose."},
-    {line:'your_mother_has_a_point',t:'“Your mother has a point.”',r:"“Whose side are you on?”"},
-    {line:'smile',t:'Smile.',r:"She smiles back."},
-    {line:'else_never',tags:['asks'],note:['ladynever','Keeps a list of what a lady never does, and is working through it.'],t:'“What else does a lady never do?”',r:"“Whistle. Sweat. Ask what it cost.” She whistles."}]}],
+    {line:'a_lady_never_runs_she',to:'a',t:'“A lady never runs. She arrives early, out of breath.”',chk:['hum',11],r:"“Exactly. Thank you.”"},
+    {line:'we_should_race_to_the',to:'a',t:'“We should race to the next one.”',chk:['hum',12],r:"She's already gone. You lose."},
+    {line:'your_mother_has_a_point',to:'b',t:'“Your mother has a point.”',r:"“Whose side are you on?”"},
+    {line:'smile',to:'b',t:'Smile.',r:"She smiles back."},
+    {line:'else_never',to:'a',tags:['asks'],note:['ladynever','Keeps a list of what a lady never does, and is working through it.'],t:'“What else does a lady never do?”',r:"“Whistle. Sweat. Ask what it cost.” She whistles."}],
+  tree:{
+   a:{txt:"“A lady never asks a man how much he weighs,” Eleanor recites. “A lady never eats a peach where she can be seen. How much do you weigh?”",opts:[
+     {line:'weigh_tell',t:'Tell her.',r:"She looks you up and down. “I could LIFT that,” she says. She can. It surprises you both."},
+     {line:'weigh_peach',t:'“More than a peach.”',chk:['hum',11],r:"“That's all I need to know,” says Eleanor. “I'll have you where I can't be seen.”"},
+     {line:'weigh_lady',t:'“A lady never asks.”',r:"“I've just SAID that,” she says. “Do keep up.”"}]},
+   b:{txt:"“She wasn't always like that,” says Eleanor. “There's a picture of her on a swing. She's got her mouth wide open. I keep looking at it.”",opts:[
+     {line:'swing_ask',t:'“Ask her about it.”',r:"“I never have,” she says. “I've asked the picture.” She's thinking about it. “I could ask her.”"},
+     {line:'swing_buy',t:'“Hang one in the garden. Don’t say anything.”',chk:['acu',11],r:"Eleanor's whole face goes soft. “And just see,” she says. “And just SEE. Oh, I do like you.”"},
+     {line:'swing_grown',t:'“We all have to get off it sometime.”',r:"“WHY?” says Eleanor."}]}}}],
  vivienne:[
   {out:1,no:["park", "ice", "dawn", "lecture", "dance", "dig", "races", "show"],txt:"In the seats below, a gentleman has fallen asleep and is snoring through the soprano's aria.",opts:[
     {line:'hes_the_only_honest_critic',t:'“He’s the only honest critic in the house.”',chk:['hum',12],r:"The corner of her mouth moves. For her, that's a roar."},
