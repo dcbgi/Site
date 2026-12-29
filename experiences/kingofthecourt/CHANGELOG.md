@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: Greta's longer talks, one New life (2026-12-29, live)
 
 - Greta's talks are longer. What you say decides where a subject goes: it branches, branches again, and comes back around to the same ending.
 - More happens at each place you take her, and an outing doesn't always begin the same way.
