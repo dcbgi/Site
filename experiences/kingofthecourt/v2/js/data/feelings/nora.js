@@ -98,7 +98,7 @@ FEELINGS.nora={
   proud_you_will:[.15,.15,0,"He never doubted it"],
   proud_late:[.25,.1,0,"She'd never have brought it up herself"],
   key_give:[.25,.5,0,"She'd thought of an answer"],
-  key_eight:[.15,.1,.25,"He understood it without being told"],
+  key_eight:[.15,.1,.25,"He asked, and she could make a joke of it"],
   glad_both:[.25,.15,0,"Nobody had told her that was allowed"],
   glad_dance:[.15,.25,.1,"She'd wanted somebody to walk in with"],
   glad_no_harm:[.15,.1,0,"She meant it"],

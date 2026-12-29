@@ -2,6 +2,10 @@
 
 Newest first.
 
+## King of the Court: Nora's flow (2026-12-29, live)
+
+- Nora's talks flow better, the same way as Greta's: each subject leads on from the one before, and an outing has something happen, then talk, then something else before it ends. Answers that didn't fit what came before are fixed.
+
 ## King of the Court: longer talks with everyone, Greta's flow, kisses (2026-12-29, live)
 
 - No two moments repeat: over ice cream, Nora has her own exchange instead of the one from the show.

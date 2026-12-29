@@ -88,7 +88,7 @@ talking longer isn't an easier way to win her. Every woman has them. No two bran
 
 **From one subject to the next.** Every subject says what it's `about`, and so does a branch that ends up somewhere
 else. The next subject shares one of those words if it can, and she gets to it in her own words (`FLOW`, in her
-file). Only Greta has a `FLOW` so far; without one, subjects still come in any order.
+file). Greta and Nora have a `FLOW` so far; without one, subjects still come in any order.
 
 **Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
 (`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names

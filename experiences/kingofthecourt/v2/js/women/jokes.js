@@ -34,14 +34,14 @@ const JOKES={
      {line:'prove_stuck',t:'Knead it, and get it stuck to both hands.',r:"She has to scrape you off with a knife. It takes a while. Neither of you is in a hurry."},
      {line:'prove_no',t:'“I’ll leave it to you.”',r:"“That's what Papa says too,” she says, and takes it back."}]}}}],
  nora:[
-  {txt:"A dowager sweeps out without buying. Nora waits until the door shuts. “Six pairs tried on. Six! I should charge her rent.”",opts:[
+  {about:['store','money'],txt:"A dowager sweeps out without buying. Nora waits until the door shuts. “Six pairs tried on. Six! I should charge her rent.”",opts:[
     {line:'glove_hour',to:'a',t:'“Start a tab: one glove-hour, four cents.”',chk:['hum',10],r:"She bites her lip so she won't laugh in front of the floorwalker."},
     {line:'dowager_walk',to:'a',t:'Do the dowager’s walk, nose in the air.',chk:['hum',13],r:"Nora has to duck behind the counter."},
     {line:'rich_people',to:'b',t:'“Rich people.”',r:"“Rich people,” she agrees darkly."},
     {line:'didnt_fit',to:'b',t:'“Maybe they didn’t fit.”',r:"“Oh, they fit. They always fit.”"},
     {line:'most_tried',to:'a',tags:['asks'],note:['thirtyone','Remembers every customer who wasted her afternoon, and what they bought.'],t:'“What’s the most anyone ever tried on?”',r:"“Thirty-one pair. She bought a handkerchief.” She remembers the handkerchief, too. It had a blue edge."}],
   tree:{
-   a:{txt:"“She'll be back Thursday,” says Nora. “She's always back Thursday. She likes the chair by the radiator. I think it's the only warm one she's got.”",opts:[
+   a:{txt:"“Today's will be back Thursday,” says Nora. “She's always back Thursday. She likes the chair by the radiator. I think it's the only warm one she's got.”",opts:[
      {line:'radiator_house',t:'“In a house that size?”',r:"“She's selling the pictures,” says Nora, very low. “You can see it in her gloves. They've been mended by somebody who isn't paid to.”"},
      {line:'radiator_kind',t:'“And you let her sit.”',r:"“I show her gloves,” she says. “It's not my fault if it takes an hour.”"},
      {line:'radiator_rent',t:'“Then we should double the rent.”',r:"“Triple it on Thursdays,” says Nora. Her shoulders are going again."}]},
@@ -49,12 +49,12 @@ const JOKES={
      {line:'sixboxes_red',t:'“Red. Like a new penny.”',chk:['cha',10],r:"She goes on putting the lids on. She's put the wrong lid on two of them."},
      {line:'sixboxes_do',t:'Do three of the boxes yourself.',r:"“Those are eights,” says Nora. “Those are eights as well. Give it here.” She's smiling, though."},
      {line:'sixboxes_job',t:'“That’s the job.”',r:"“It is,” she says. She shuts the last box rather hard."}]}}},
-  {txt:"“Tell me something funny. Quick. The floorwalker's in a mood and I'll die of it.”",opts:[
+  {about:['store'],txt:"“Tell me something funny. Quick. The floorwalker's in a mood and I'll die of it.”",opts:[
     {line:'alderman_goat',to:'a',t:'Tell her the one about the alderman and the goat.',chk:['hum',12],r:"She laughs out loud, then coughs to cover it."},
     {line:'mustache',to:'a',t:'“The floorwalker’s mustache. That’s the joke.”',chk:['hum',10],r:"“Stop. Stop it. He'll hear.”"},
     {line:'not_joker',to:'b',t:'“I’m not much of a joker.”',r:"“Well, learn.”"},
     {line:'no_ending',to:'b',t:'Tell her a long story with no ending.',r:"“...And?” “That's it.” “Ah.”"},
-    {line:'mood_about',to:'b',tags:['asks'],note:['nosit','The shopgirls aren’t allowed to sit, even with nobody in the store. She minds the rule more than the standing.'],t:'“What’s he in a mood about?”',r:"“I sat down,” says Nora. “There's a rule.”"}],
+    {line:'mood_about',to:'a',tags:['asks'],note:['nosit','The shopgirls aren’t allowed to sit, even with nobody in the store. She minds the rule more than the standing.'],t:'“What’s he in a mood about?”',r:"“I sat down,” says Nora. “There's a rule.”"}],
   tree:{
    a:{txt:"The floorwalker turns his head. Nora is instantly deep in conversation about kid leather. “And do they stretch, sir?” she asks YOU.",opts:[
      {line:'stretch_wear',t:'“Only if you laugh in them.”',chk:['hum',11],r:"A small terrible sound comes out of her nose. She has to pretend to sneeze."},

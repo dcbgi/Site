@@ -50,10 +50,10 @@ function outingTalk(id,venue,first,{gone,between=()=>null}={}){
   const [begin,later]=atThePlace(id,venue,first,gone),[one]=subject(id,venue),[two]=subject(id,venue);
   return FLOW[id]?[begin,one,between,two,later]:[begin,later,between,one,two];
 }
-/* first: how it begins the first time you go there. After that it can begin any way at all.
+/* first: how it begins the first time you go there, if there's one. After that it can begin any way at all.
    gone: true if you've already left. */
 function atThePlace(id,venue,first,gone=()=>false){
-  const w=S.women[id],all=THERE[id][venue],open=!hasNote(w,first.learn[0])?()=>first:()=>pickTopic(id,[first,...all.filter(m=>!m.late)]);
+  const w=S.women[id],all=THERE[id][venue],open=first&&!hasNote(w,first.learn[0])?()=>first:()=>pickTopic(id,[...(first?[first]:[]),...all.filter(m=>!m.late)]);
   return [()=>shareOf(open()),()=>gone()?null:shareOf(pickTopic(id,all.filter(m=>!m.early)))];
 }
 /* What you've got going for you with her, best first: only what's worth remarking on. */

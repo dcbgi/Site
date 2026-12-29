@@ -8,7 +8,7 @@ const MEMORY={
    {line:'your_sisters_you_mean',t:'“Your sisters, you mean?”',r:"“Sisters.” She looks at you flatly. “I have brothers.”"},
    {line:'which_boys',t:'“Which boys?”',r:"“Which boys.” She shakes her head."},
    {line:'children_will_be_children',t:'“Children will be children.”',r:"“Mm.”"}]})],
- nora:[MEM('hat',{id:'nora',out:"“I walked past the store's front window twice today,” Nora says, and sighs.",txt:"Nora glances at the front window display and away again, too quickly.",opts:[
+ nora:[MEM('hat',{id:'nora',about:['dream'],out:"“I walked past the store's front window twice today,” Nora says, and sighs.",txt:"Nora glances at the front window display and away again, too quickly.",opts:[
    {line:'remember_hat',t:'“Still saving for the feathered hat?”',right:1,r:"“Two dollars to go.” She's pleased you noticed."},
    {line:'remember_gloves',t:'“Still saving for those gloves?”',r:"“I SELL gloves.” She rolls her eyes."},
    {line:'see_something',t:'“See something you like?”',r:"“I told you already.” A little cooler."},
