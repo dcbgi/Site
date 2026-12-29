@@ -825,3 +825,10 @@ test("a kiss always works if she likes you enough; if not it's Nerve, and her li
   expect(kiss(l - 1, H.warmly)).toEqual({ chk: ["ner", dc, Math.round(l - 1)] });
   expect(kiss(l - 1, H.cooled)).toEqual({ chk: ["ner", dc, 0] });
 });
+
+test("every woman waits for you as long as she would, not all the same", () => {
+  const { TRAITS } = new Function(`const hasNote=()=>false,S={};${read("data", "women-traits.js")}; return { TRAITS }`)(), waits = Object.values(TRAITS).map((t) => t.waits);
+  expect(waits.filter((n) => !(n >= 14))).toEqual([]);
+  expect(new Set(waits).size).toBe(waits.length);
+  expect(read("systems", "time.js")).toContain("TRAITS[id].waits");
+});

@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- How long a woman waits for you before she says yes to somebody else is her own now. It depends on how much she wants to marry. She never leaves while you have a date planned.
+
 ## King of the Court: Nora's flow (2026-12-29, live)
 
 - Nora's talks flow better, the same way as Greta's: each subject leads on from the one before, and an outing has something happen, then talk, then something else before it ends. Answers that didn't fit what came before are fixed.
