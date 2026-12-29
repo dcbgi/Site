@@ -251,17 +251,35 @@ const JOKES={
      {line:'hoopfactory_most',t:'“Most girls would be glad of it.”',r:"“I WAS glad,” says Lillian. “I'm glad about everything. It's just such a lot to be glad about.”"}]}}}],
  addie:[
   {txt:"Addie closes the ledger. “The teller swears the bank's books balance. Which means someone, somewhere, is lying very carefully.”",opts:[
-    {line:'should_i_confess_now_or',t:'“Should I confess now or wait for the audit?”',chk:['hum',11],r:"“Now. It saves me paper.”"},
-    {line:'my_books_balance_too_i',t:'“My books balance too. I don’t have any.”',chk:['hum',12],r:"She laughs, properly, which she rarely does at the bank."},
-    {line:'that_sounds_serious',t:'“That sounds serious.”',r:"“It usually is.”"},
-    {line:'maybe_theyre_just_honest',t:'“Maybe they’re just honest.”',r:"“Have you met bankers?”"},
-    {line:'ever_wrong',tags:['asks'],note:['march','Has made one mistake in the books. It was in March. She doesn’t discuss March.'],t:'“Do you ever get it wrong?”',r:"“Once. In March.” She squares the papers. “I don't discuss March.”"}]},
+    {line:'should_i_confess_now_or',to:'a',t:'“Should I confess now or wait for the audit?”',chk:['hum',11],r:"“Now. It saves me paper.”"},
+    {line:'my_books_balance_too_i',to:'a',t:'“My books balance too. I don’t have any.”',chk:['hum',12],r:"She laughs, properly, which she rarely does at the bank."},
+    {line:'that_sounds_serious',to:'b',t:'“That sounds serious.”',r:"“It usually is.”"},
+    {line:'maybe_theyre_just_honest',to:'b',t:'“Maybe they’re just honest.”',r:"“Have you met bankers?”"},
+    {line:'ever_wrong',to:'b',tags:['asks'],note:['march','Has made one mistake in the books. It was in March. She doesn’t discuss March.'],t:'“Do you ever get it wrong?”',r:"“Once. In March.” She squares the papers. “I don't discuss March.”"}],
+  tree:{
+   a:{txt:"“I found eleven cents once,” she says. “In somebody else's bank. It took me a month. I walked in and put it on the counter. The manager said, ‘What's this?’ I said, ‘It's what's wrong with you.’”",opts:[
+     {line:'elevencents_he',t:'“What did he do?”',r:"“He offered me a job,” says Addie. “Then he looked up.”"},
+     {line:'elevencents_keep',t:'“You gave it BACK?”',r:"“It wasn't mine,” she says. “I'd have had to look at it.”"},
+     {line:'elevencents_wrong',t:'“Find what’s wrong with me.”',r:"She looks you up and down over the top of the ledger. “It'll take longer than a month,” says Addie. She doesn't seem to mind."}]},
+   b:{txt:"“I like it when it comes out,” says Addie. “You go down, and you go across, and there's the same number waiting in the corner. It's the only thing I know of that's as good as its word.”",opts:[
+     {line:'samenumber_only',t:'“The only thing?”',chk:['cha',10],r:"She runs her finger along the edge of the ledger. “I'm reviewing that,” she says."},
+     {line:'samenumber_not',t:'“And when it doesn’t come out?”',r:"“Then it's my fault, and I can find it,” says Addie. “That's restful, too.”"},
+     {line:'samenumber_dull',t:'“It sounds a bit dry.”',r:"“It's ink,” she says. “It has to be.”"}]}}},
   {out:1,when:w=>w.called,txt:"“Mother has decided you're too thin. She's planning to correct it.”",opts:[
-    {line:'tell_her_i_surrender_in',t:'“Tell her I surrender in advance.”',chk:['hum',10],r:"“She'll accept nothing less.”"},
-    {line:'ill_start_training_today',t:'“I’ll start training today.”',chk:['hum',12],r:"“Good. It's three courses and a pie.”"},
-    {line:'thats_kind_of_her',t:'“That’s kind of her.”',r:"“It is. It's also a threat.”"},
-    {line:'i_eat_plenty',t:'“I eat plenty.”',r:"“Mother will be the judge of that.”"},
-    {line:'best_dish',tags:['asks'],note:['infront','The right answer to “What’s your favorite?” in her mother’s kitchen is whatever’s in front of you.'],t:'“What’s the best thing she makes?”',r:"“Whatever's in front of you,” says Addie. “Any other answer and you'll get it twice.”"}]}],
+    {line:'tell_her_i_surrender_in',to:'a',t:'“Tell her I surrender in advance.”',chk:['hum',10],r:"“She'll accept nothing less.”"},
+    {line:'ill_start_training_today',to:'a',t:'“I’ll start training today.”',chk:['hum',12],r:"“Good. It's three courses and a pie.”"},
+    {line:'thats_kind_of_her',to:'b',t:'“That’s kind of her.”',r:"“It is. It's also a threat.”"},
+    {line:'i_eat_plenty',to:'b',t:'“I eat plenty.”',r:"“Mother will be the judge of that.”"},
+    {line:'best_dish',to:'a',tags:['asks'],note:['infront','The right answer to “What’s your favorite?” in her mother’s kitchen is whatever’s in front of you.'],t:'“What’s the best thing she makes?”',r:"“Whatever's in front of you,” says Addie. “Any other answer and you'll get it twice.”"}],
+  tree:{
+   a:{txt:"“You should know that there's a system,” says Addie. “If you leave some, you didn't like it. If you finish, you want more. There's a moment in between. No one's ever found it.”",opts:[
+     {line:'inbetween_fork',t:'“What if I drop the fork?”',r:"“She has another one,” she says. “She has it in her apron. She's seen that done.”"},
+     {line:'inbetween_happy',t:'“Then I’ll have to finish.”',r:"“You'll be there till Tuesday,” says Addie. She looks as though that wouldn't be the worst thing to have about the house."},
+     {line:'inbetween_you',t:'“How do YOU get out of it?”',r:"“I do her taxes,” she says."}]},
+   b:{txt:"“She did it all through the bad winter,” says Addie. “There was a line at the back door. Father said, ‘We can't afford it.’ She said, ‘Then put it under Advertising.’” She nods. “It's still there. I carry it forward.”",opts:[
+     {line:'advertising_right',t:'“She was right. It’s a good advertisement.”',r:"“It's the best we ever had,” she says. “Half of the South Side would walk through a wall for that woman.”"},
+     {line:'advertising_forward',t:'“What does it come to?”',r:"“I've never added it up,” says Addie. You look at her. She looks right back. “I have NOT,” she says. “It's the one thing.”"},
+     {line:'advertising_cost',t:'“That’s no way to run a business.”',r:"“You should have seen the line,” she says."}]}}}],
  jo:[
   {txt:"Jo, still in stage paint: “The juggler dropped a club on the trombonist. Best laugh of the night, and it wasn't even in the act.”",opts:[
     {line:'keep_it_in_charge_extra',t:'“Keep it in. Charge extra.”',chk:['hum',11],r:"“That's what I said! The trombonist disagreed.”"},
