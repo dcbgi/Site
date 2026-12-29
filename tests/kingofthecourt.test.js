@@ -802,14 +802,11 @@ test("the ranked lists of jobs and the prestige score are gone for good", () => 
   expect(bad).toEqual([]);
 });
 
-test("a kiss depends on how the date went, and on courtship and liking", () => {
+test("a kiss always works if she likes you enough; if not it's Nerve, and her liking helps on a good date", () => {
   const T = new Function(`${read("data", "tuning.js")}; return TUNING;`)(), src = read("courting", "shared-stages.js");
-  const kiss = (w, liking, sofar) => new Function("S", "TUNING", "liking", `${src}; return kissAnswer;`)({ women: { x: w } }, T, () => liking)("x", sofar);
-  const { courtship: c, liking: l, dc, sure } = T.kiss, H = T.howItWent, fond = { court: c };
-  expect(kiss(fond, l, H.warmly)).toEqual({ yes: true });
-  expect(kiss({ court: 0, kissed: 1 }, 0, H.warmly)).toEqual({ yes: true });
-  expect(kiss(fond, l - 0.1, H.warmly)).toEqual({ chk: ["ner", dc, 0] }); // both are needed
-  expect(kiss({ court: c - 0.1 }, l, H.warmly)).toEqual({ chk: ["ner", dc, 0] });
-  expect(kiss(fond, l, H.pleasant)).toEqual({ chk: ["ner", dc, sure] });
-  for (const w of [fond, { court: 10, kissed: 5 }]) expect(kiss(w, 10, H.polite)).toEqual({ no: true });
+  const kiss = (liking, sofar) => new Function("TUNING", "liking", `${src}; return kissAnswer;`)(T, () => liking)("x", sofar);
+  const { liking: l, dc } = T.kiss, H = T.howItWent;
+  for (const went of [H.delighted, H.pleasant, H.cooled]) expect(kiss(l, went)).toEqual({ yes: true });
+  expect(kiss(l - 1, H.warmly)).toEqual({ chk: ["ner", dc, Math.round(l - 1)] });
+  expect(kiss(l - 1, H.cooled)).toEqual({ chk: ["ner", dc, 0] });
 });

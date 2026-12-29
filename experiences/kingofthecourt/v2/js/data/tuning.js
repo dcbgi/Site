@@ -82,7 +82,7 @@ const TUNING={
   news:{daysKept:7},                                       // (draft) then it drops out of Current events
   liking:{attraction:.6, courtship:.4},   // (designer) her overall view of you, 0–10
   unlock:{refuse:1, call:2, level5:3, level6:3.5, level8:5, level10:6},   // (designer) liking needed; refuse = below this she won't see you again
-  kiss:{courtship:2, liking:3.5, dc:12, sure:4},           // (designer) the rules, (draft) the numbers: both needed for her to be sure of you; sure: added to your roll if she is
+  kiss:{liking:5, dc:12},                                  // (designer) the rules, (draft) the numbers: with this much liking a kiss always works; dc: the Nerve roll below that
   talk:{share:.25},                                        // (draft) what each moment of a longer talk counts for
   howItWent:{delighted:1, warmly:.5, pleasant:.1, polite:-.05, cooled:-.5},     // (draft) all she felt in one conversation, added up
   heart:{looksWeight:.5, remarks:{looks:6, charm:1.5, funny:1.5}},                                          // (draft) your looks count this much when she says what she likes about you
