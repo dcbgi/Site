@@ -220,17 +220,35 @@ const JOKES={
      {line:'hisname_pirate',t:'“They’d hide under it, if he’s a pirate.”',r:"“That'd do,” she says. “I'd settle for that.”"}]}}}],
  lillian:[
   {out:1,no:["park", "dawn", "lecture", "dance", "dig", "races", "show", "opera"],txt:"Lillian drops her spoon. Her laugh honks across the parlor. Every head turns. She goes scarlet.",opts:[
-    {line:'honk_back_gravely_like_a',t:'Honk back, gravely, like a reply.',chk:['hum',12],r:"She honks again, helplessly. So does a man at the next table."},
-    {line:'ive_heard_geese_with_less',t:'“I’ve heard geese with less style.”',chk:['hum',13],r:"“That's... almost a compliment.” She's laughing now."},
-    {line:'pick_up_her_spoon',t:'Pick up her spoon.',r:"“Thank you,” she whispers."},
-    {line:'pretend_nothing_happened_2',t:'Pretend nothing happened.',r:"She's grateful. And a little disappointed."},
-    {line:'always_stare',tags:['asks'],note:['stare','Is used to being stared at. Would like to be used to it.'],t:'“Do they always stare?”',r:"“They stopped once,” says Lillian. “I'd gone home.”"}]},
+    {line:'honk_back_gravely_like_a',to:'a',t:'Honk back, gravely, like a reply.',chk:['hum',12],r:"She honks again, helplessly. So does a man at the next table."},
+    {line:'ive_heard_geese_with_less',to:'a',t:'“I’ve heard geese with less style.”',chk:['hum',13],r:"“That's... almost a compliment.” She's laughing now."},
+    {line:'pick_up_her_spoon',to:'b',t:'Pick up her spoon.',r:"“Thank you,” she whispers."},
+    {line:'pretend_nothing_happened_2',to:'b',t:'Pretend nothing happened.',r:"She's grateful. And a little disappointed."},
+    {line:'always_stare',to:'a',tags:['asks'],note:['stare','Is used to being stared at. Would like to be used to it.'],t:'“Do they always stare?”',r:"“They stopped once,” says Lillian. “I'd gone home.”"}],
+  tree:{
+   a:{txt:"The waiter brings another spoon, on a tray, with a napkin over it. She takes it with enormous care. It goes straight down the front of her dress.",opts:[
+     {line:'secondspoon_bell',t:'“Shall I ring for a third?”',r:"“They've stopped bringing them singly,” says Lillian. She's right. He's coming with a bunch."},
+     {line:'secondspoon_yours',t:'Give her yours, and drink your ice from the glass.',r:"It goes up your nose. She's watching you with her chin in her hands. She's forgotten there's anyone else in the room."},
+     {line:'secondspoon_careful',t:'“Slowly, now.”',r:"“I WAS slow,” she says. “It was a slow one.”"}]},
+   b:{txt:"“It's always when it's quiet,” says Lillian, low. “If there was a fire, and people screaming, I'd be perfect. I'd be so GRACEFUL. It's only ever when there's a hush.”",opts:[
+     {line:'onlyhush_break',t:'Knock over the sugar, loudly.',chk:['ner',10],r:"It goes everywhere. Nobody's looking at Lillian. She's looking at you, over all that sugar, as if the sun had come up in it."},
+     {line:'onlyhush_fire',t:'“I’ll see if I can start one.”',r:"“There's a candle by the door,” she says. She's given it some thought. “And that lady's all net.”"},
+     {line:'onlyhush_never',t:'“Nobody noticed.”',r:"“There's a man writing it down,” says Lillian. There is."}]}}},
   {out:1,txt:"“Papa wants me to marry a man who owns a railroad. I said I'd settle for one who owns a nice hat.”",opts:[
-    {line:'tip_your_hat_your_only',t:'Tip your hat. Your only hat.',chk:['hum',11],r:"“It is a nice hat,” she says, honking."},
-    {line:'railroads_are_overrated_hats_are',t:'“Railroads are overrated. Hats are forever.”',chk:['hum',12],r:"“That's going on a sampler.”"},
-    {line:'your_father_wants_the_best',t:'“Your father wants the best for you.”',r:"“He wants the biggest for me. It's different.”"},
-    {line:'a_railroads_more_useful',t:'“A railroad’s more useful.”',r:"“Not to wear.”"},
-    {line:'papa_mean_it',tags:['asks'],note:['supper','Her father gives orders all day and forgets them by supper. He’s soft on her.'],t:'“Does he mean it?”',r:"“Papa means everything until supper,” she says fondly."}]}],
+    {line:'tip_your_hat_your_only',to:'a',t:'Tip your hat. Your only hat.',chk:['hum',11],r:"“It is a nice hat,” she says, honking."},
+    {line:'railroads_are_overrated_hats_are',to:'a',t:'“Railroads are overrated. Hats are forever.”',chk:['hum',12],r:"“That's going on a sampler.”"},
+    {line:'your_father_wants_the_best',to:'b',t:'“Your father wants the best for you.”',r:"“He wants the biggest for me. It's different.”"},
+    {line:'a_railroads_more_useful',to:'b',t:'“A railroad’s more useful.”',r:"“Not to wear.”"},
+    {line:'papa_mean_it',to:'b',tags:['asks'],note:['supper','Her father gives orders all day and forgets them by supper. He’s soft on her.'],t:'“Does he mean it?”',r:"“Papa means everything until supper,” she says fondly."}],
+  tree:{
+   a:{txt:"“He'd one to dinner,” says Lillian. “A railroad. It was only a short one, it goes to Peoria. He talked about ballast. I said, ‘What's your cost per ton-mile?’ He said that he'd have to ask.”",opts:[
+     {line:'tonmile_ask',t:'“What SHOULD it be?”',r:"“Under a cent,” she says at once. “He's paying one and a quarter. He's being ROBBED.” She frowns. “I did feel fond of him, for a minute. It was like seeing someone with his shoelace undone.”"},
+     {line:'tonmile_hat',t:'“How was his hat?”',r:"“It was BROWN,” says Lillian. That was that, then."},
+     {line:'tonmile_short',t:'“Peoria’s a nice town.”',r:"“That's where it STOPS,” she says."}]},
+   b:{txt:"“He asked me what I wanted, once,” says Lillian. “Papa. I was ten. I said a hoop. He got me a hoop FACTORY.” She smiles, but it slides a little. “I only wanted to go along the street with it.”",opts:[
+     {line:'hoopfactory_get',t:'Find her a hoop.',r:"There's a boy who'll part with his for a nickel. She holds up her skirts, and away it goes, and away she goes after it, down the whole of Wabash Avenue. She comes back with it over her shoulder."},
+     {line:'hoopfactory_still',t:'“Have you still got the factory?”',r:"“It does eight percent,” she says."},
+     {line:'hoopfactory_most',t:'“Most girls would be glad of it.”',r:"“I WAS glad,” says Lillian. “I'm glad about everything. It's just such a lot to be glad about.”"}]}}}],
  addie:[
   {txt:"Addie closes the ledger. “The teller swears the bank's books balance. Which means someone, somewhere, is lying very carefully.”",opts:[
     {line:'should_i_confess_now_or',t:'“Should I confess now or wait for the audit?”',chk:['hum',11],r:"“Now. It saves me paper.”"},
