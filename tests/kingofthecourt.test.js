@@ -455,7 +455,7 @@ describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
    brings up something you already learned (women/memory.js) have nothing new to ask. */
 describe("getting to know her", () => {
   // A subject's branches (a:{txt:...) belong to the subject: it asks once, at the top.
-  const moments = (src) => src.split(/(?=(?<!\w:\{)\btxt:)/).slice(1).filter((m) => m.includes("opts:[")).map((m) => [m.slice(0, 60), (m.match(/tags:\['asks'\]/g) || []).length, (m.match(/\bnote:\[/g) || []).length]);
+  const moments = (src) => src.split(/(?=(?<!\w:\{(?:about:\[[^\]]*\],)?)\btxt:)/).slice(1).filter((m) => m.includes("opts:[")).map((m) => [m.slice(0, 60), (m.match(/tags:\['asks'\]/g) || []).length, (m.match(/\bnote:\[/g) || []).length]);
   test.each(Object.keys(DATA.FEELINGS))("every topic %s brings up has exactly one", (id) => {
     const topics = read("women", `${id}.js`).match(/_TOPICS=\[[\s\S]*?\n\];/)[0];
     expect(topics).not.toMatch(/learn:\[/);
@@ -472,11 +472,11 @@ describe("getting to know her", () => {
 describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`).includes(`THERE.${id}={`)))("longer talks: %s", (id) => {
   /* her own file, run by itself: only what it says, none of the game around it */
   const load = (season) => {
-    const src = read("women", `${id}.js`), G = src.match(/const (\w_TOPICS)=\[/)[1], tables = Object.fromEntries(["HEARTS", "SENT_AWAY", "VIEWS", "NOT_YET", "AWAY", "THERE", "HOLIDAY_FAMILY", "PROP", "RES", "VOW", "MEMO", "ADAY", "SPOTS"].map((k) => [k, {}]));
+    const src = read("women", `${id}.js`), G = src.match(/const (\w_TOPICS)=\[/)[1], tables = Object.fromEntries(["FLOW", "HEARTS", "SENT_AWAY", "VIEWS", "NOT_YET", "AWAY", "THERE", "HOLIDAY_FAMILY", "PROP", "RES", "VOW", "MEMO", "ADAY", "SPOTS"].map((k) => [k, {}]));
     const topics = new Function(...Object.keys(tables), "season", `${src}; return ${G}.concat({${block(read("women", "jokes.js"), id).replace(/,\s*$/, "")}}.${id});`)(...Object.values(tables), () => season);
-    return { topics, there: tables.THERE[id] };
+    return { topics, there: tables.THERE[id], flow: tables.FLOW[id] };
   };
-  const { topics: every, there } = load(0), topics = every.filter((t) => t.tree);
+  const { topics: every, there, flow } = load(0), topics = every.filter((t) => t.tree);
   const paths = (t, m, seen = []) => m.opts.flatMap((o) => o.to ? (seen.includes(o.to) ? ["loop"] : paths(t, t.tree[o.to], [...seen, o.to])) : [seen]);
   test("every answer leads to a branch that exists, every branch can be reached, and none goes in circles", () => {
     expect(topics.length).toBeGreaterThan(12);
@@ -492,6 +492,21 @@ describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`
     const deep = topics.filter((t) => t.tree.z);
     expect(deep.length).toBeGreaterThan(7);
     for (const t of deep) expect([t.txt, splits(t.tree.a), splits(t.tree.b), new Set(paths(t, t).map((p) => p.length)).size > 1, paths(t, t).every((p) => p[p.length - 1] === "z")]).toEqual([t.txt, true, true, true, true]);
+  });
+  if (flow) test("one subject leads to the next: each says what it's about, and she has words to get to it", () => {
+    const words = Object.keys(flow.links), all = every.flatMap((t) => [t, ...Object.values(t.tree || {})]).concat(Object.values(there).flat(), Object.values(flow.points));
+    expect(every.filter((t) => !(t.about || []).length).map((t) => t.txt)).toEqual([]);
+    expect(all.flatMap((m) => m.about || []).filter((a) => !words.includes(a))).toEqual([]);
+    for (const w of words) expect([w, every.concat(Object.values(flow.points)).filter((t) => (t.about || []).includes(w)).length > 1]).toEqual([w, true]);
+    expect(Object.keys(flow.points).sort()).toEqual([...read("courting", "gifts.js").matchAll(/\{key:'(\w+)'/g)].map((m) => m[1]).sort());
+    expect([flow.pauses.here.length > 1, flow.pauses.out.length > 1]).toEqual([true, true]);
+    for (const s of [0, 3]) for (const [v, ms] of Object.entries(load(s).there)) expect([v, ms.filter((m) => !m.early && (!m.when || m.when())).length > 1]).toEqual([v, true]);
+  });
+  test("no two branches are the same", () => {
+    const said = every.flatMap((t) => [t, ...Object.values(t.tree || {})]).concat(Object.values(there).flat());
+    const twice = (xs) => xs.filter((x, i) => xs.indexOf(x) !== i);
+    expect(twice(said.map((m) => m.txt))).toEqual([]);
+    expect(twice(said.map((m) => m.opts.map((o) => o.line || o.t).join()))).toEqual([]);
   });
   test("every place has at least three things happen there, each with one question", () => {
     expect(Object.keys(there).sort()).toEqual([...allVenues].sort());
@@ -530,7 +545,7 @@ describe("where each woman is", () => {
     expect([spotAt("clara", 1, 2).at, spotAt("clara", 5, 1).at, spotAt("clara", 6, 1)]).toEqual(["library", "park", undefined]);
   });
   test("you can give her something whenever you meet, once you know her", () => {
-    const repeats = ["greta", "nora", "clara", "eleanor", "vivienne"].map((id) => [id, new RegExp(`(?:pickTopic\\('${id}',\\w+\\)|subject\\('${id}'\\)),giftStage\\('${id}'\\)`).test(own(id))]);
+    const repeats = ["greta", "nora", "clara", "eleanor", "vivienne"].map((id) => [id, new RegExp(`(?:pickTopic\\('${id}',\\w+\\)|(?:subject|usualTalk)\\('${id}'\\)),giftStage\\('${id}'\\)`).test(own(id))]);
     expect(repeats.filter(([, ok]) => !ok)).toEqual([]);
     expect(read("women", "registry.js").match(/function repeatNew[\s\S]*?\n/)[0] + read("women", "registry.js")).toMatch(/giftStage\(id\)/);
     expect(read("courting", "out-and-about.js")).toMatch(/met\?giftStage\(id\)/);

@@ -40,6 +40,6 @@ function genericOut(id,venue){
                   :{line:'gen_stay',t:'Stay till the very end.',r:'Neither of you wants it to end.'}]};
   return [
    opening,   // her own way of starting an outing, if she has one
-   ...(THERE[id]?[...atThePlace(id,venue,first,gone),...subject(id,venue),...subject(id,venue)]:[first,()=>pickTopic(id,TOPICS[id](),venue)]),
-   giftStage(id),()=>heartScene(id),partStage(id)];
+   ...(THERE[id]?outingTalk(id,venue,first,{gone}):[first,()=>pickTopic(id,TOPICS[id](),venue)]),
+   giftStage(id),heartStage(id,venue),partStage(id)];
 }

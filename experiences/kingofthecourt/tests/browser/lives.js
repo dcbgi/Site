@@ -17,7 +17,7 @@ const play=async({goal,days,skill,money})=>{
  window.mgFight=done=>{const won=Math.floor(Math.random()*4);done({won,shift:0,quit:false})};
  for(const a of ACTS)a.mg=done=>done(Math.random());
  /* know what's on offer in a conversation */
- let cur=null;const rs=runScene;window.runScene=(id,st,end,o)=>rs(id,st.map(s=>()=>{const x=typeof s==='function'?s():s;if(x)cur={id,st:x};return x}),end,o);
+ let cur=null;const rs=runScene;window.runScene=(id,st,end,o)=>rs(id,st.map(s=>(...now)=>{const x=typeof s==='function'?s(...now):s;if(x)cur={id,st:x};return x}),end,o);
  const rich=()=>S.money+S.bank;
  const check=()=>{const t=$('#ovc').innerText;if(badText())bug('bad text',t);if(S.money<-.001||S.bank<-.001)bug('money below zero',S.money+' '+S.bank);
   for(const k of ['money','bank','health','clean','food','coal','rep'])if(typeof S[k]!=='number'||!isFinite(S[k]))bug('bad number',k+' '+S[k]);

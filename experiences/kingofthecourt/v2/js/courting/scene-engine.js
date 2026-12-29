@@ -25,13 +25,13 @@ function runScene(id,plan,onEnd,{quiet=false,start=0}={}){
   logEvent('Talk',`with ${WOMEN[id].name}`);
   const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start,asked=false;
   const isQuiet=()=>typeof quiet==='function'?quiet():quiet;
-  let i=0;
+  let i=0;const before={about:[],any:false,said:[]};   // what's gone before (own-moments.js)
   const step=()=>{
-    while(i<stages.length){const st=typeof stages[i]==='function'?stages[i](total):stages[i];if(st){show(st);return}i++}
+    while(i<stages.length){const st=typeof stages[i]==='function'?stages[i](total,before):stages[i];if(st){show(st);return}i++}
     finish();
   };
   let cur=null;
-  const show=st=>{cur=st;
+  const show=st=>{cur=st;before.about=st.about||[];before.any=true;
     const opts=(st.opts||[]).filter(o=>(!o.req||o.req())&&can(o.needs)&&!(asked&&hasTag(o,'asks')));
     const pen=Math.max(0,age()-25);
     openOv(`<div class="scene-layout">${portrait(id)}<div><p class="ui-muted">${w.named?WOMEN[id].name:"A stranger"}</p><p class="ui-story">${st.txt}</p></div></div>
@@ -67,7 +67,7 @@ function runScene(id,plan,onEnd,{quiet=false,start=0}={}){
     const r=typeof use.r==='function'?use.r(w):use.r;
     const felt=answered(id,use,cur.share);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
     /* What you said leads to a branch of the same subject. */
-    const branch=use.to&&cur.tree[use.to];if(branch)stages.splice(i+1,0,{...branch,tree:cur.tree,share:cur.share});
+    const branch=use.to&&cur.tree[use.to];if(branch)stages.splice(i+1,0,{about:cur.about,...branch,tree:cur.tree,share:cur.share});
     if(isQuiet()&&!r&&!html){i++;return step()}
     openOv(`<div class="scene-layout">${portrait(id)}<div>${html}${r?`<p class="scene-reaction">${r}</p>`:''}</div></div><div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{i++;step()};

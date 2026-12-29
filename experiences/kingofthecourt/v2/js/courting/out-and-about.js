@@ -17,7 +17,7 @@ function awayTalk(id,key){
   const topics=met?[...(P.topics||[]),...TOPICS[id]()]:P.topics||conversationPoints(id);
   runScene(id,[
     met&&!P.again?null:{txt:met?P.again:P.first,opts:A.opts},
-    ()=>pickTopic(id,topics,at),
+    (sofar,before)=>nextSubject(id,topics,at,before),
     met?giftStage(id):null,
     {...(met?{}:{learn:A.learn}),txt:met?A.end:A.who,opts:[
       {t:askLine(id,A.ask||'“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?A.yes||ASKN[id]:notSure(id)},

@@ -4,6 +4,8 @@ Newest first.
 
 ## Not merged yet
 
+- No two moments repeat: over ice cream, Nora has her own exchange instead of the one from the show.
+- Greta's talks flow better: each subject leads on from the one before, and an outing has something happen, then talk, then something else before it ends. Answers that didn't fit what came before are fixed.
 - Stealing a kiss depends on how much she likes you. If she likes you enough, it always works. Below that it's your Nerve, and on a date that went well her liking is added to the roll.
 - All eleven women now have longer, branching talks like Greta's, each about her own life, and more can happen at every place you take them.
 

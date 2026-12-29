@@ -396,11 +396,6 @@ const noraDress=(v,grand,w=S.women.nora)=>({learn:["dress","Owns one good dress,
      {line:'color_suits',t:'“That color suits you.”',r:"“It's called ashes of roses.”"},
      {line:'dress_last_time',t:'“Isn’t that the dress from last time?”',req:()=>w.dates>0,r:"Her face falls, then hardens. “It is.”"},
      {line:'every_head',t:`“Every head here just turned — and not for ${v.rival}.”`,chk:['cha',12],r:`She laughs and swats your arm, but she stands a little taller all ${v.eve?'night':'afternoon'}.`}]});
-const noraGossip=where=>({txt:where,opts:[
-     {line:'laugh_along',t:'Laugh along.',r:"“I knew you were wicked.”"},
-     {line:'how_know',tags:['asks'],t:'“How do you know all that?”',note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"“The society pages, silly. Every single day.”"},
-     {line:'beneath_you',t:'“Gossip is beneath you.”',r:"“Is it.” Flat."},
-     {line:'add_scandal',t:'Add a scandal you read in the morning paper.',chk:['acu',12],r:"Her mouth falls open. “No! The Ashfords?”"}]});
 /* How it starts. The first time, it's always the dress. */
 const noraStart=(v,venue)=>{
   const w=S.women.nora,dress=v.rival&&noraDress(v,venue==='show');
@@ -424,7 +419,11 @@ const noraStart=(v,venue)=>{
 };
 /* What happens there. */
 THERE.nora={
- show:[noraGossip("At the intermission, she whispers gossip about the family in the box above you."),
+ show:[{txt:"At the intermission, she whispers gossip about the family in the box above you.",opts:[
+     {line:'laugh_along',t:'Laugh along.',r:"“I knew you were wicked.”"},
+     {line:'how_know',tags:['asks'],t:'“How do you know all that?”',note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],r:"“The society pages, silly. Every single day.”"},
+     {line:'beneath_you',t:'“Gossip is beneath you.”',r:"“Is it.” Flat."},
+     {line:'add_scandal',t:'Add a scandal you read in the morning paper.',chk:['acu',12],r:"Her mouth falls open. “No! The Ashfords?”"}]},
   {txt:"A woman in spangles walks out, says nothing at all, and two thousand people go quiet. Nora grips your sleeve. “How does she DO that?”",opts:[
     {line:'you_do_that',t:'“You do it at the glove counter.”',r:"She turns all the way around in her seat to look at you. “Do I?”"},
     {line:'big_feathers',t:'“I think it’s the feathers.”',chk:['hum',11],r:"“It is NOT the feathers.” A pause. “It's partly the feathers.”"},
@@ -435,7 +434,11 @@ THERE.nora={
     {line:'bill_clap',t:'Clap as well.',r:"The girl comes back out and bows, straight at the two of you. “There,” says Nora. “She'll sleep now.”"},
     {line:'bill_not_good',t:'“She wasn’t very good.”',r:"“She was terrified,” she says. “And she went on. You try it.”"},
     {line:'bill_know',tags:['asks'],note:['borrowedshoes','Can tell borrowed shoes when she sees them.'],t:'“Do you know her?”',r:"“No,” says Nora. “I know the shoes. They're borrowed. She's stuffed the toes.”"}]}],
- ice:[noraGossip("Over strawberry ice, she whispers about a society family two tables over."),
+ ice:[{txt:"Over strawberry ice, she whispers about a society family two tables over.",opts:[
+     {line:'ice_family_look',t:'Turn around to look.',r:"“Not NOW,” she hisses. She waits until they've stopped staring. “Now.”"},
+     {line:'ice_family_having',t:'“What are they having?”',r:"“Vanilla,” says Nora. “With all that money.”"},
+     {line:'ice_family_laugh',t:'“Let’s give them something to whisper about.”',chk:['hum',11],r:"She puts her head back and laughs, beautifully, at nothing at all. The mother looks over first."},
+     {line:'ice_family_order',tags:['asks'],note:['oneofeach','Would order one of everything on the board, and finish it.'],t:'“What would you order, if you were them?”',r:"“One of each,” she says at once. “And I'd finish them.”"}]},
   {txt:"Nora eats her ice in tiny spoonfuls, making it last. “When I was small we'd one dish between six,” she says, and then looks as if she'd like the words back.",opts:[
     {line:'second_dish',t:'“Then you’ve five more coming to you.”',r:"She puts the spoon down for a second. “That's the nicest thing anyone's said to me over ice cream.”"},
     {line:'race_melt',t:'“I’ll race you. Slowest wins.”',chk:['hum',10],r:"It takes forty minutes. Yours is soup. She is unbearable about it."},

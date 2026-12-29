@@ -3,7 +3,7 @@
    whether a joke lands, and how she takes it, is in her own voice. */
 const JOKES={
  greta:[
-  {txt:"A loaf comes out of the oven black on one side. Greta stares at it. “Don't. Say. Anything.”",opts:[
+  {about:['bread'],txt:"A loaf comes out of the oven black on one side. Greta stares at it. “Don't. Say. Anything.”",opts:[
     {line:'ill_take_that_one_i',to:'a',t:'“I’ll take that one. I like a loaf with character.”',chk:['hum',10],r:"She snorts so hard she has to put the peel down."},
     {line:'solemnly_remove_your_hat_for',to:'b',t:'Solemnly remove your hat for it.',chk:['hum',13],r:"“Ja, ja. A moment of silence.” She's biting her cheek."},
     {line:'say_nothing_as_ordered',to:'a',t:'Say nothing, as ordered.',r:"“Good. You learn.”"},
@@ -18,7 +18,7 @@ const JOKES={
      {line:'hide_coat',t:'Hide it under your coat.',chk:['ner',10],r:"Heinrich looks around, sniffs, and goes back up. The loaf is still hot. You don't make a sound until the door shuts."},
      {line:'hide_mine',t:'“It’s mine. I ordered it like that.”',r:"Heinrich looks at you for a long time. He goes back up. “He thinks you're an idiot,” says Greta. She's thrilled."},
      {line:'hide_tell',t:'“Just tell him.”',r:"She does. Heinrich shrugs. “I burned two yesterday,” he says. Greta is speechless."}]}}},
-  {txt:"“Fritz says you look like a man who's never kneaded anything in his life.”",opts:[
+  {about:['brothers'],txt:"“Fritz says you look like a man who's never kneaded anything in his life.”",opts:[
     {line:'tell_fritz_i_knead_plenty',to:'a',t:'“Tell Fritz I knead plenty. Mostly sleep.”',chk:['hum',11],r:"A groan, then a laugh she tries to swallow."},
     {line:'flex_an_arm_at_fritz',to:'a',t:'Flex an arm at Fritz through the window.',chk:['hum',13],r:"Fritz flexes back. Greta laughs at both of you."},
     {line:'hes_right',to:'b',t:'“He’s right.”',r:"“At least you're honest.”"},

@@ -8,9 +8,10 @@
    NOT_YET    she isn't ready to let you call, or to come out: what she likes about you so
               far (h, c, f, as above) and what she isn't sure of. none: nothing yet.
    AWAY       meeting her anywhere but her usual place (courting/out-and-about.js).
-   THERE      what happens at each place you take her, by venue. late: not how it begins.
-   VIEWS      how she takes an outing she has no scenes of her own for, by venue. */
-const HEARTS={},SENT_AWAY={},VIEWS={},NOT_YET={},AWAY={},THERE={};
+   THERE      what happens at each place you take her, by venue. late: not how it begins. early: only how it begins.
+   VIEWS      how she takes an outing she has no scenes of her own for, by venue.
+   FLOW       how her talk gets from one subject to the next (below). */
+const FLOW={},HEARTS={},SENT_AWAY={},VIEWS={},NOT_YET={},AWAY={},THERE={};
 /* A LONGER TALK (designer, 2026-12-29). A subject is a tree: each answer can lead to a branch
    (to, in the topic's own tree), and that branch splits again, until they all come back
    around. So a talk is short or long depending on what you say, and always ends the same way.
@@ -18,12 +19,42 @@ const HEARTS={},SENT_AWAY={},VIEWS={},NOT_YET={},AWAY={},THERE={};
    Each of these moments counts for TUNING.talk.share of what she feels, so talking longer
    isn't an easier way to win her. */
 const shareOf=m=>m&&{...m,share:TUNING.talk.share};
-const subject=(id,venue)=>[()=>shareOf(pickTopic(id,TOPICS[id](),venue))];
+const subject=(id,venue)=>[(sofar,before)=>shareOf(nextSubject(id,TOPICS[id](),venue,before))];
+/* HOW A TALK FLOWS. Every subject, branch and moment says what it's about (about: a list of
+   words). The next subject is one that shares a word with what you were just talking about,
+   if she has one left, and she gets to it with a few words of her own (FLOW, in her file):
+     links   by word: said when the next subject shares it, so it has to follow from anything
+             about that and lead into anything about that
+     pauses  here and out: when it doesn't, so a change of subject reads as one
+     points  how she comes to each subject about what she likes (POINTS, courting/gifts.js)
+   before is what has gone before in this talk (runScene): about, any (has anything been said
+   yet) and said (the links and pauses already used). */
+const isAbout=(t,about)=>(t.about||[]).some(a=>about.includes(a));
+function leadInto(id,t,before,venue){
+  const F=FLOW[id];if(!F||!t||t.leads||!before.any)return t;
+  const word=(t.about||[]).find(a=>before.about.includes(a)),all=word?F.links[word]:F.pauses[venue?'out':'here'],fresh=all.filter(x=>!before.said.includes(x)),from=fresh.length?fresh:all;
+  const lead=from[Math.floor(rnd()*from.length)];before.said.push(lead);
+  return {...t,txt:`${lead} ${t.txt}`};
+}
+const nextSubject=(id,list,venue,before)=>leadInto(id,pickTopic(id,list,venue,FLOW[id]?before.about:[]),before,venue);
+const heartStage=(id,venue)=>(sofar,before)=>leadInto(id,heartScene(id),before,venue);
+/* At her usual place: something going on there first, and then talk. */
+function usualTalk(id){
+  if(!FLOW[id])return [...subject(id),...subject(id)];
+  const some=ok=>(sofar,before)=>shareOf(nextSubject(id,TOPICS[id]().filter(ok),undefined,before));
+  return [some(t=>t.out!==1),some(t=>t.out===1)];
+}
+/* An outing: something happens, you talk, and something else happens before it's over.
+   between: a scene of her own that comes up in the middle. */
+function outingTalk(id,venue,first,{gone,between=()=>null}={}){
+  const [begin,later]=atThePlace(id,venue,first,gone),[one]=subject(id,venue),[two]=subject(id,venue);
+  return FLOW[id]?[begin,one,between,two,later]:[begin,later,between,one,two];
+}
 /* first: how it begins the first time you go there. After that it can begin any way at all.
    gone: true if you've already left. */
 function atThePlace(id,venue,first,gone=()=>false){
   const w=S.women[id],all=THERE[id][venue],open=!hasNote(w,first.learn[0])?()=>first:()=>pickTopic(id,[first,...all.filter(m=>!m.late)]);
-  return [()=>shareOf(open()),()=>gone()?null:shareOf(pickTopic(id,all))];
+  return [()=>shareOf(open()),()=>gone()?null:shareOf(pickTopic(id,all.filter(m=>!m.early)))];
 }
 /* What you've got going for you with her, best first: only what's worth remarking on. */
 function goingForYou(id){

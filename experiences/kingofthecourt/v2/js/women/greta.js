@@ -23,7 +23,7 @@ function gretaMeet(){
   ],()=>afterCasual('greta'));
 }
 const G_TOPICS=[
- {txt:"She's kneading dough with both fists. “Back again. Either you love rye or you've got no sense.”",opts:[
+ {about:['bread'],txt:"She's kneading dough with both fists. “Back again. Either you love rye or you've got no sense.”",opts:[
    {line:'both',to:'a',t:'“Both.”',r:"“Honest, at least.”"},
    {line:'its_the_best_bread_in',to:'b',t:'“It’s the best bread in Chicago.”',r:"“Mm. Flattery doesn't get you a discount.”"},
    {line:'im_surveying_the_citys_bakeries',to:'a',t:'“I’m surveying the city’s bakeries. You’re winning.”',chk:['hum',11],r:"“Winning! Write that on a sign for me.”"},
@@ -38,7 +38,7 @@ const G_TOPICS=[
      {line:'counter_true',t:'“I meant it.”',r:"“Hm,” she says. She looks up. “All right.”"},
      {line:'counter_nothing',t:'“You don’t have to do anything with them.”',r:"Her shoulders come down. “Good,” says Greta. “I'm busy.”"},
      {line:'counter_loaf',t:'“Wrap them up with the bread.”',chk:['hum',10],r:"“That's a cent extra,” she says."}]}}},
- {txt:"Fritz is sulking on a flour sack in the corner, little Karl beside him. Greta rolls her eyes. “Papa caught him stealing sugar. Again.”",opts:[
+ {about:['brothers'],txt:"Fritz is sulking on a flour sack in the corner, little Karl beside him. Greta rolls her eyes. “Papa caught him stealing sugar. Again.”",opts:[
    {line:'sit_down_next_to_fritz',to:'a',tags:['asks'],note:['brothers','Two little brothers, Fritz and Karl. She’s half sister, half mother to them.'],t:'Sit down next to Fritz and ask him about it.',r:"Fritz tells you the whole tragic saga. Greta watches you over the counter, arms folded, almost smiling."},
    {line:'make_fritz_laugh_until_he',to:'a',t:'Make Fritz laugh until he forgets he’s sulking.',chk:['hum',11],r:"Fritz is howling. Greta throws a dishrag at both of you."},
    {line:'hell_grow_out_of_it',to:'b',t:'“He’ll grow out of it.”',r:"“He'd better. Sugar costs money.”"},
@@ -52,7 +52,7 @@ const G_TOPICS=[
      {line:'sugar_told_papa',t:'“Does your father know that?”',r:"“Not yet,” she says. “I'm waiting for him to calm down.”"},
      {line:'sugar_girl',t:'“A girl?”',r:"“Her name is Lotte,” says Greta. “He'd die if he knew I knew.”"},
      {line:'sugar_still',t:'“It’s still stealing.”',r:"“I know what it is,” she says. She isn't as sure as she sounds."}]}}},
- {txt:"She's arguing with a flour supplier. “Three cents more a sack? Since when?”",opts:[
+ {about:['bread'],txt:"She's arguing with a flour supplier. “Three cents more a sack? Since when?”",opts:[
    {line:'back_her_up_the_lady',to:'a',t:'Back her up: “The lady asked you a question.”',r:"The supplier grumbles off. “I had him,” she says. “But — thank you.”"},
    {line:'mention_that_wheat_futures_fell',to:'a',t:'Mention that wheat futures fell on the Board of Trade this week.',chk:['acu',12],r:"The supplier goes pale. Greta stares at you. “How did you know that?”"},
    {line:'stay_out_of_it',to:'a',t:'Stay out of it.',r:"She wins anyway. She always does."},
@@ -67,7 +67,7 @@ const G_TOPICS=[
      {line:'book_look',t:'Read it properly.',chk:['acu',10],r:"You see it before she shows you. “That's most of the coal,” you say. “Yes,” says Greta. “That's most of the coal.”"},
      {line:'book_sorry',t:'“I didn’t realize.”',r:"“No,” she says. “People don't.” She isn't angry any more."},
      {line:'book_neat',t:'“That’s very neat writing.”',r:"“That's not what I'm showing you,” says Greta."}]}}},
- {txt:"A whole tray of rolls has come out black. She's glaring at it like it insulted her mother.",opts:[
+ {about:['bread'],txt:"A whole tray of rolls has come out black. She's glaring at it like it insulted her mother.",opts:[
    {line:'ill_take_the_burnt_ones',to:'a',t:'“I’ll take the burnt ones. Waste not.”',r:"“...You'd eat those?” She bags them up, oddly touched."},
    {line:'it_happens_to_everyone',to:'a',t:'“It happens to everyone.”',r:"“Not to me.” But her shoulders drop a little."},
    {line:'they_dont_look_so_bad',to:'b',t:'“They don’t look so bad.”',r:"“They're charcoal. Don't lie to me.”"},
@@ -82,7 +82,7 @@ const G_TOPICS=[
      {line:'adding_help',t:'“Show me the sum.”',chk:['acu',12],r:"You find six dollars somebody owes her. She stares at it. “He told me he'd paid,” says Greta."},
      {line:'adding_worry',t:'“Is it bad?”',r:"“It's tight,” she says. “It's always tight at the end of the month.” She looks better for having said it."},
      {line:'adding_stop',t:'“Don’t add near the oven.”',r:"“That,” says Greta, “is good advice.” She writes it on the wall."}]}}},
- {out:"She's humming under her breath. Some old German song.",txt:"She's humming under her breath while she shapes loaves. Some old German song.",opts:[
+ {out:"She's humming under her breath. Some old German song.",about:['home'],txt:"She's humming under her breath while she shapes loaves. Some old German song.",opts:[
    {line:'hum_along_badly',to:'b',t:'Hum along, badly.',r:"She winces, then grins. “Terrible. Keep going.”"},
    {line:'whats_the_song',to:'a',tags:['asks'],note:['sings','Sings with the German singing society on Sundays.'],t:'“What’s the song?”',r:"“Ach, an old one. I sing with the society on Sundays.” She goes a little pink."},
    {line:'name_the_song',to:'a',t:'Name the song.',chk:['acu',12],r:"She stops short. “You know it?” For a moment she looks at you completely differently."},
@@ -96,7 +96,7 @@ const G_TOPICS=[
      {line:'yoursong_sing',t:'Sing her something from home.',chk:['ner',11],r:"It's short, and you forget the middle. She hums the part you've lost. She'd got it already."},
      {line:'yoursong_bad',t:'“I’ve been told not to.”',r:"“By who?” she says. “They were right, I'm sure. But by who?”"},
      {line:'yoursong_listen',t:'“I’d rather hear you.”',r:"“That's what people say when they can't sing,” says Greta. She does another verse, though."}]}}},
- {out:"She unwraps a heel of bread from her bag and hands it to you. “Caraway rye. New recipe. Honest opinion.”",txt:"She slides a heel of bread across the counter. “Caraway rye. New recipe. Honest opinion.”",opts:[
+ {out:"She unwraps a heel of bread from her bag and hands it to you. “Caraway rye. New recipe. Honest opinion.”",about:['bread'],txt:"She slides a heel of bread across the counter. “Caraway rye. New recipe. Honest opinion.”",opts:[
    {line:'delicious',to:'b',t:'“Delicious.”',r:"“That's not an opinion, that's a word.”"},
    {line:'good_but_it_could_use',to:'a',t:'“Good — but it could use more salt.”',r:"She tastes it. Frowns. “...You're right. Damn.”"},
    {line:'better_than_your_fathers',to:'a',t:'“Better than your father’s.”',chk:['ner',12],r:"She glances over her shoulder, then grins like a thief. “Don't you dare say that louder.”"},
@@ -111,7 +111,7 @@ const G_TOPICS=[
      {line:'caraway_try',t:'Take another bite and think about it.',chk:['acu',11],r:"“Rye. Caraway. Something sweet at the end,” you say. “Molasses,” says Greta. “A spoon.” She unfolds her arms."},
      {line:'caraway_hungry',t:'“What’s wrong with it is that it’s gone.”',r:"She looks at your empty hand. “That's not an opinion either,” she says. She gives you another piece."},
      {line:'caraway_honest',t:'“I can’t tell. I just like it.”',r:"“That's honest,” says Greta. “It's no help. But it's honest.”"}]}}},
- {out:1,txt:"“Karl asked me today what a mortgage is,” says Greta. “He's eight.”",opts:[
+ {out:1,about:['brothers'],txt:"“Karl asked me today what a mortgage is,” says Greta. “He's eight.”",opts:[
    {line:'mortgage_told',to:'a',t:'“What did you tell him?”',r:"“That the bank lends you a house and you spend your life giving it back,” she says. “He said that sounded stupid.”"},
    {line:'mortgage_explain',to:'b',t:'Explain how one works.',chk:['acu',11],r:"She asks three questions, and they're all good ones. “I'll tell him,” she says. It wasn't Karl who wanted to know."},
    {line:'mortgage_play',to:'a',t:'“Eight-year-olds should be playing.”',r:"“He plays,” she says. “He asks things while he plays.”"},
@@ -121,7 +121,7 @@ const G_TOPICS=[
      {line:'karl_what_driver',to:'a2',t:'“What did the driver say?”',r:"“That it's a rope under the street,” she says. “Karl didn't believe him. I didn't either.”"},
      {line:'karl_like_you',to:'a2',t:'“He sounds like you.”',r:"“He's cleverer than me,” she says. She doesn't sound sorry about it."},
      {line:'karl_tiring',to:'z',t:'“That must get tiring.”',r:"“It does,” says Greta. “I'd miss it, though.”"}]},
-   b:{txt:"“Papa goes to the bank himself, every month, in his good coat,” says Greta. “He doesn't trust the mail with it.”",opts:[
+   b:{about:['papa'],txt:"“Papa goes to the bank himself, every month, in his good coat,” says Greta. “He doesn't trust the mail with it.”",opts:[
      {line:'bank_polite',to:'z',t:'“I’d go myself too.”',r:"“He says a man should see who he's paying,” she says."},
      {line:'bank_nearly',to:'b2',t:'“Four years isn’t so long.”',r:"“That's what I tell him,” says Greta. “He says it's forty-eight more trips.”"},
      {line:'bank_ahead',to:'b2',t:'“Could you pay it off sooner?”',chk:['acu',10],r:"“If we sold more cakes,” she says. “I've worked it out. It'd be three years.”"}]},
@@ -129,14 +129,14 @@ const G_TOPICS=[
      {line:'lamp_break',to:'z',t:'“Did he get it back together?”',r:"“Yes,” she says. “It works better. I didn't tell him that until he'd swept up.”"},
      {line:'lamp_buy',to:'z',t:'“Give him something he’s allowed to break.”',r:"She thinks. “There's an old clock upstairs,” she says. “That's a good idea.”"},
      {line:'lamp_you',to:'z',t:'“I’d have been furious.”',r:"“I was,” says Greta. “For about a minute.”"}]},
-   b2:{txt:"“When it's paid he wants to shut the shop for a day,” says Greta. “He's never shut for anything he didn't have to.”",opts:[
+   b2:{about:['papa'],txt:"“When it's paid he wants to shut the shop for a day,” says Greta. “He's never shut for anything he didn't have to.”",opts:[
      {line:'last_party',to:'z',t:'“Have a party.”',r:"“For the whole street,” she says. “I'd have to do the baking, so it wouldn't be much of a day off.”"},
      {line:'last_after',to:'z',t:'“And the day after?”',r:"“Open at six,” says Greta. “Like always.” She looks a little sorry about it."}]},
-   z:{txt:"“What about you?” says Greta. “What did you want to know, when you were eight?”",opts:[
+   z:{about:['you'],txt:"“Karl will want to know something else tomorrow,” says Greta. “What did you want to know, when you were eight?”",opts:[
      {line:'nine_everything',t:'“Where the trains went.”',r:"“So you got on one,” she says. “And now you're here.”"},
      {line:'nine_supper',t:'“When supper was.”',r:"“Karl asks that too,” says Greta."},
      {line:'nine_forget',t:'“I don’t remember.”',r:"“You do,” she says. “You'll think of it later.”"}]}}},
- {out:1,txt:"“A customer told me I should smile more,” says Greta. “I told him bread doesn't.”",opts:[
+ {out:1,about:['bread'],txt:"“A customer told me I should smile more,” says Greta. “I told him bread doesn't.”",opts:[
    {line:'smile_good',to:'a',t:'“What did he say to that?”',r:"“He bought the bread,” she says."},
    {line:'smile_dont',to:'a',t:'“I like it when you mean it.”',r:"She thinks that over. “That's all right, then,” she says."},
    {line:'smile_right',to:'b',t:'“He might have a point.”',r:"“He might have to buy his bread somewhere else,” says Greta."},
@@ -150,17 +150,17 @@ const G_TOPICS=[
      {line:'shelf_names',to:'b2',t:'“Ask them.”',r:"“In the morning rush?” she says. Then she thinks. “I could ask one a day.”"},
      {line:'shelf_tired',to:'b2',t:'“They’re half asleep at that hour.”',r:"“So am I,” says Greta. “I still say good morning.”"},
      {line:'shelf_quit',to:'z',t:'“You don’t need them to like you.”',r:"“No,” she says. “It'd be nice, though.”"}]},
-   a2:{txt:"“Papa smiles at everybody,” says Greta. “He's sold less than I have every week this year. I keep a list.”",opts:[
+   a2:{about:['papa','bread'],txt:"“Papa smiles at everybody,” says Greta. “He's sold less than I have every week this year. I keep a list.”",opts:[
      {line:'sour_worst',to:'z',t:'“Does he know about the list?”',r:"“He knows,” she says. “He says I must be adding wrong.”"},
      {line:'sour_pickle',to:'z',t:'“So frown more.”',chk:['hum',11],r:"She gives you her worst face. It's very good. “That's four loaves,” she says."}]},
    b2:{txt:"“There's one lady,” says Greta. “Mrs. Obermeyer. She asks how my hands are. Every time.”",opts:[
      {line:'kind_who',to:'z',t:'“What do you tell her?”',r:"“‘Fine,’” she says. “But I like that she asks.”"},
      {line:'kind_enough',to:'z',t:'“How are your hands?”',r:"She looks down at them, and then at you. “Sore,” says Greta. “Thank you.”"}]},
-   z:{txt:"“Do people tell you what to do with your face?” asks Greta.",opts:[
+   z:{about:['you'],txt:"“Does anybody tell you to smile?” asks Greta.",opts:[
      {line:'face_shave',t:'“Only my mother.”',r:"“Mothers are allowed,” she says."},
      {line:'face_you_could',t:'“You could.”',chk:['ner',11],r:"She looks for a while. “It's all right as it is,” says Greta. She looks away first."},
      {line:'face_never',t:'“I’d like to see them try.”',r:"“Hm,” she says. “That's what I should have said.”"}]}}},
- {out:1,txt:"“Papa is trying to grow a beard,” says Greta. “We've all agreed not to say anything.”",opts:[
+ {out:1,about:['papa'],txt:"“Papa is trying to grow a beard,” says Greta. “We've all agreed not to say anything.”",opts:[
    {line:'beard_how_bad',to:'a',t:'“How bad is it?”',r:"“Karl asked if he was ill,” she says."},
    {line:'beard_should_i',to:'a',t:'“Should I try one?”',r:"She looks at your face for longer than she needs to. “No,” she says."},
    {line:'beard_leave',to:'b',t:'“Let the man have his beard.”',r:"“You haven't seen it,” says Greta."},
@@ -174,7 +174,7 @@ const G_TOPICS=[
      {line:'fifty_party',to:'b2',t:'“Do something for his birthday.”',r:"“He'll say he doesn't want anything,” she says. “He'll mean it until he sees the cake.”"},
      {line:'fifty_young',to:'z',t:'“Fifty’s not old.”',r:"“It is if you've carried flour for thirty-five years of it,” says Greta."},
      {line:'fifty_slow',to:'b2',t:'“Is he slowing down?”',r:"“He sits on the stairs now, halfway,” she says. “He says he's thinking.”"}]},
-   a2:{txt:"“Fritz and Karl have a bet,” says Greta. “Karl says he'll shave it off by Sunday. Fritz says it'll fall off.”",opts:[
+   a2:{about:['brothers'],txt:"“Fritz and Karl have a bet,” says Greta. “Karl says he'll shave it off by Sunday. Fritz says it'll fall off.”",opts:[
      {line:'bet_when',to:'z',t:'“Put me down for Saturday.”',r:"“What are you betting?” she says. “They only take buttons.”"},
      {line:'bet_fair',to:'z',t:'“What did you bet?”',r:"“I'm holding the buttons,” says Greta. “I can't bet. It wouldn't be fair.”"}]},
    b2:{txt:"“I do the heavy trays now,” says Greta. “I move them before he gets up, so he thinks they were light.”",opts:[
@@ -184,9 +184,9 @@ const G_TOPICS=[
      {line:'papa_secret',t:'“Told me what?”',r:"“Good,” she says."},
      {line:'papa_beard_fine',t:'“I’ll say it’s a fine beard.”',r:"“He'll never shave it off,” says Greta. “Don't you dare.”"},
      {line:'papa_lucky',t:'“He’s lucky to have you.”',r:"“He knows,” she says. “He'd never say so.” She's gone a bit pink."}]}}},
- {out:1,txt:"“If you had a whole day and nobody needed you,” says Greta, “what would you do?”",opts:[
+ {out:1,about:['you','away'],txt:"“If you had a whole day and nobody needed you,” says Greta, “what would you do?”",opts:[
    {line:'wholeday_sleep',to:'a',t:'“Sleep.”',r:"“Good answer,” she says."},
-   {line:'wholeday_this',to:'b',t:'“This, more or less.”',r:"“You could do worse,” she says. She looks pleased."},
+   {line:'wholeday_this',to:'a',t:'“This, more or less.”',r:"“You could do worse,” she says. She looks pleased."},
    {line:'wholeday_work',to:'a',t:'“Work. I’d get bored.”',r:"“You'd say that until you had one,” says Greta."},
    {line:'wholeday_you',to:'b',tags:['asks'],note:['train','Would like to take a train somewhere, just to go.'],t:'“What would you do?”',r:"“Take a train,” she says. “Any train. I've never been on one that was going somewhere I didn't have to be.”"}],
   tree:{
@@ -198,7 +198,7 @@ const G_TOPICS=[
      {line:'train_where',to:'b2',t:'“Which one did you like?”',r:"“Denver,” she says. “I don't know anything about it. I liked how it sounded.”"},
      {line:'train_alone',to:'b2',t:'“Would you go by yourself?”',r:"“I thought so,” says Greta. “Then I thought, who would I tell about it?”"},
      {line:'train_expensive',to:'z',t:'“It costs a lot, for a name.”',r:"“I only read it,” she says. “Reading's free.”"}]},
-   a2:{txt:"“I sat on that step the whole afternoon,” says Greta. “You'd be surprised how much goes past. I'm always at the back.”",opts:[
+   a2:{txt:"“I sat on the front step the whole afternoon,” says Greta. “You'd be surprised how much goes past. I'm always at the back.”",opts:[
      {line:'step_again',to:'z',t:'“You should do it more often.”',r:"“When?” she says. But she looks as if she'd like to."},
      {line:'step_boring',to:'z',t:'“What went past?”',r:"“Two weddings and a goat,” says Greta. “The goat was with one of the weddings.”"}]},
    b2:{txt:"“I'd want to see mountains,” says Greta. “Karl has a picture of one. It doesn't look real.”",opts:[
@@ -208,7 +208,7 @@ const G_TOPICS=[
      {line:'day_some_day',t:'“Some day, though.”',r:"“Some day,” she says. She says it like something she's put on a list."},
      {line:'day_today_good',t:'“Today’s not bad.”',r:"“No,” says Greta. “It isn't.”"},
      {line:'day_back_to_work',t:'“Back to work, then.”',r:"“Always,” she says."}]}}},
- {out:1,txt:"“Fritz got into a fight,” says Greta. “He won't say what about. He came home with one shoe.”",opts:[
+ {out:1,about:['brothers'],txt:"“Fritz got into a fight,” says Greta. “He won't say what about. He came home with one shoe.”",opts:[
    {line:'fight_other_shoe',to:'a',t:'“Where’s the other shoe?”',r:"“On the roof of the school,” she says. “So I know that much.”"},
    {line:'fight_talk_to_him',to:'a',t:'“I could talk to him.”',r:"She thinks about it. “He might tell you,” she says. “He won't tell me. I'd do something about it.”"},
    {line:'fight_boys',to:'b',t:'“Boys fight.”',r:"“They can do it with both shoes on,” says Greta. “Shoes are two dollars.”"},
@@ -216,33 +216,33 @@ const G_TOPICS=[
   tree:{
    a:{txt:"“I told him to come and get me next time,” says Greta. “He said that would make it worse.”",opts:[
      {line:'fritz_would',to:'z',t:'“It might, at his age.”',r:"“I know,” she says. “I hate that he's right.”"},
-     {line:'fritz_tough',to:'a2',t:'“He’ll be all right. He’s your brother.”',r:"“That's what worries me,” says Greta. But she stops frowning."},
+     {line:'fritz_tough',to:'z',t:'“He’ll be all right. He’s your brother.”',r:"“That's what worries me,” says Greta. But she stops frowning."},
      {line:'fritz_get_shoe',to:'a2',t:'“Let’s get the shoe back.”',r:"“Off a roof?” She thinks about it. “The janitor has a ladder.”"}]},
-   b:{txt:"“He was three when she died,” says Greta. “He says he remembers her. I don't think he does. I think he remembers me telling him.”",opts:[
+   b:{about:['home','brothers'],txt:"“He was three when she died,” says Greta. “He says he remembers her. I don't think he does. I think he remembers me telling him.”",opts:[
      {line:'mama_him',to:'b2',t:'“That’s nearly the same thing.”',r:"“Is it?” she says. She'd like it to be."},
      {line:'mama_you',to:'b2',t:'“How old were you?”',r:"“Thirteen,” says Greta. “Old enough to run the oven.”"},
      {line:'mama_school',to:'z',t:'“You could speak to his teacher.”',r:"“I did,” she says. “She told me boys are boys.”"}]},
    a2:{txt:"“It was a good shoe,” says Greta. “Karl gets them next. If there's still two of them.”",opts:[
      {line:'shoe_dark',to:'z',t:'“We could go tonight, when it’s dark.”',chk:['ner',11],r:"“Like thieves,” she says. She's delighted. “For our own shoe.”"},
      {line:'shoe_ask',to:'z',t:'“I’ll ask the janitor in the morning.”',r:"“You'd do that?” says Greta. “Before work?”"}]},
-   b2:{txt:"“I try to tell them small things,” says Greta. “That she burned the milk. That she couldn't whistle. So that she's a person.”",opts:[
+   b2:{about:['home','brothers'],txt:"“I try to tell them small things,” says Greta. “That she burned the milk. That she couldn't whistle. So that she's a person.”",opts:[
      {line:'remember_tell',to:'z',t:'“That’s a good thing to do.”',r:"“I'm running out of them,” she says. “I tell some of them twice.”"},
      {line:'remember_smell',to:'z',t:'“Tell me one.”',r:"She thinks. “She put salt in her coffee,” says Greta. “By mistake, once. She liked it. She did it ever after.”"}]},
-   z:{txt:"“Did you fight?” asks Greta. “When you were his age?”",opts:[
+   z:{about:['you'],txt:"“Did you fight?” asks Greta. “When you were his age?”",opts:[
      {line:'fought_lost',t:'“I lost, mostly.”',r:"“Fritz too,” she says. “He won't admit it.”"},
      {line:'fought_for',t:'“Only when somebody deserved it.”',r:"“That's what he says,” says Greta."},
      {line:'fought_ran',t:'“I could run faster than I could fight.”',r:"“That's sense,” she says. “I'll tell him.”"}]}}},
- {out:1,txt:"“You've got ink on your chin,” says Greta. “It's been there the whole time.”",opts:[
+ {out:1,about:['you'],txt:"“You've got ink on your chin,” says Greta. “It's been there the whole time.”",opts:[
    {line:'ink_why_now',to:'a',t:'“Why didn’t you say so before?”',r:"“I was enjoying it,” she says."},
    {line:'ink_leave_it',to:'a',t:'“I’ll leave it, then.”',r:"“Do,” says Greta. She keeps looking at it."},
-   {line:'ink_embarrassed',to:'b',t:'Scrub at it with your sleeve.',r:"It gets worse. She takes your sleeve away and does it herself."},
+   {line:'ink_embarrassed',to:'a',t:'Scrub at it with your sleeve.',r:"It gets worse. She takes your sleeve away and does it herself."},
    {line:'ink_notice',to:'b',tags:['asks'],note:['notices','Notices everything. She learned it watching the counter.'],t:'“Do you notice everything?”',r:"“It's the counter,” she says. “You learn to see who's about to leave without paying.”"}],
   tree:{
    a:{txt:"“You looked like you'd been working,” says Greta. “It suited you, a bit.”",opts:[
      {line:'ink_put_it_back',to:'z',t:'“I’ll put it back, then.”',chk:['hum',10],r:"“On the other side,” she says. “So it matches.”"},
      {line:'ink_was_working',to:'a2',t:'“I had been working.”',r:"“I could tell,” she says. “I like that better than a clean collar.”"},
      {line:'ink_only_a_bit',to:'z',t:'“Only a bit?”',r:"“Don't push it,” says Greta."}]},
-   b:{txt:"“There's a thing I do,” says Greta. “When somebody comes in, I guess what they'll buy before they say it.”",opts:[
+   b:{about:['bread'],txt:"“There's a thing I do,” says Greta. “When somebody comes in, I guess what they'll buy before they say it.”",opts:[
      {line:'spot_guess',to:'b2',t:'“How often are you right?”',r:"“Nine in ten,” she says. “The tenth one always buys rolls.”"},
      {line:'spot_me',to:'b2',t:'“What did you guess for me?”',chk:['cha',10],r:"“That you'd ask for something we don't have,” says Greta. “I was wrong. I don't like being wrong.”"},
      {line:'spot_thief',to:'z',t:'“And the ones who don’t pay?”',r:"“They look at the door first,” she says."}]},
@@ -252,11 +252,11 @@ const G_TOPICS=[
    b2:{txt:"“Tell me what you'd guess about me,” says Greta. “If you'd just walked in. Be honest.”",opts:[
      {line:'wrong_right',to:'z',t:'“That you run the place.”',r:"“Papa runs the place,” she says. She can't stop smiling. “But go on.”"},
      {line:'wrong_ask',to:'z',t:'“That I’d better not waste your time.”',r:"“That's a good guess,” says Greta. “Most people don't make it.”"}]},
-   z:{txt:"She looks at your chin once more, to be sure. “It's gone,” says Greta. “I'll miss it.”",opts:[
+   z:{txt:"She rubs at your chin with her thumb, to be sure. “It's gone,” says Greta. “I'll miss it.”",opts:[
      {line:'chin_more_ink',t:'“There’s more where that came from.”',r:"“I'm sure there is,” she says."},
      {line:'chin_thanks',t:'“Thank you for telling me.”',r:"“Eventually,” says Greta."},
      {line:'chin_you_flour',t:'“You’ve got flour on yours.”',r:"“I've always got flour on mine,” she says. She checks anyway."}]}}},
- {out:1,txt:"“Papa and Herr Vogel aren't speaking,” says Greta. “It's about a chair.”",opts:[
+ {out:1,about:['papa'],txt:"“Papa and Herr Vogel aren't speaking,” says Greta. “It's about a chair.”",opts:[
    {line:'chair_whose',to:'a',t:'“Whose chair was it?”',r:"“That's what they're not speaking about,” she says."},
    {line:'chair_talk',to:'b',t:'“Somebody should make them talk.”',r:"“I've put them next to each other at the society on Sunday,” says Greta. “We'll see.”"},
    {line:'chair_silly',to:'a',t:'“Over a chair?”',r:"“It's a good chair,” she says, a little stiffly."},
@@ -273,14 +273,14 @@ const G_TOPICS=[
    a2:{txt:"“It creaked,” says Greta. “That's the thing. Papa complained about that chair every night for ten years. Now it was the best chair in Chicago.”",opts:[
      {line:'wagon_where',to:'z',t:'“Could you find out who bought it?”',r:"“The wagon man might know,” she says. “I could ask on Thursday.” She's working out the way there."},
      {line:'wagon_make',to:'z',t:'“Find another one that creaks.”',r:"She laughs. “He'd know,” she says. “It has to creak in the right place.”"}]},
-   b2:{txt:"“Vogel looked after us, the first year,” says Greta. “He had a cousin with a room. Seven of us were in it.”",opts:[
+   b2:{about:['home','papa'],txt:"“Vogel looked after us, the first year,” says Greta. “He had a cousin with a room. Seven of us were in it.”",opts:[
      {line:'boat_sick',to:'z',t:'“That’s a lot to owe someone.”',r:"“Papa's never forgotten it,” she says. “That's why it's so stupid about the chair.”"},
      {line:'boat_you',to:'z',t:'“What do you remember of it?”',r:"“Everybody's feet,” says Greta. “I slept under the table. I thought it was wonderful.”"}]},
-   z:{txt:"“Have you ever not spoken to somebody?” says Greta. “For a long time?”",opts:[
+   z:{about:['you'],txt:"“Have you ever not spoken to somebody?” says Greta. “For a long time?”",opts:[
      {line:'silent_yes',t:'“Once. I was wrong, too.”',r:"“Did you tell them?” she says. She thinks about it for longer than you'd expect."},
      {line:'silent_cant',t:'“I can’t keep it up.”',r:"“Me neither,” says Greta. “I always need to tell them why.”"},
      {line:'silent_no',t:'“I just walk away.”',r:"“That's worse,” she says."}]}}},
- {out:1,txt:"“I had a man in on Tuesday who wanted a job,” says Greta. “He'd never baked. He said he learned fast.”",opts:[
+ {out:1,about:['bread'],txt:"“I had a man in on Tuesday who wanted a job,” says Greta. “He'd never baked. He said he learned fast.”",opts:[
    {line:'newman_did_he',to:'a',t:'“Did he?”',r:"“No,” she says. “But he kept trying, so he's coming back on Monday.”"},
    {line:'newman_good',to:'a',t:'“It was good of you to let him try.”',r:"“I needed the sacks moved,” says Greta. That's not all of it, and you both know it."},
    {line:'newman_careful',to:'b',t:'“You can’t hire everybody who asks.”',r:"“I hired one,” she says."},
@@ -300,11 +300,11 @@ const G_TOPICS=[
    b2:{txt:"“I liked it,” says Greta. She sounds surprised. “Deciding. I didn't have to ask anyone.”",opts:[
      {line:'own_yes',to:'z',t:'“You’re good at it.”',r:"“You've not seen how he bakes yet,” she says. She's pleased, though."},
      {line:'own_say',to:'z',t:'“You could get used to that.”',r:"“I could,” says Greta. She looks as if she's already begun."}]},
-   z:{txt:"“Who gave you your first job?” asks Greta.",opts:[
+   z:{about:['you'],txt:"“Who gave you your first job?” asks Greta.",opts:[
      {line:'firstjob_father',t:'“My father. He paid me in apples.”',r:"“That's more than I got,” she says."},
      {line:'firstjob_chance',t:'“Somebody who didn’t have to.”',r:"She nods slowly. “Did you thank them?” says Greta."},
      {line:'firstjob_myself',t:'“Nobody gave it to me. I took it.”',r:"“Somebody opened the door, though,” she says."}]}}},
- {out:1,txt:"“Tell me something you're bad at,” says Greta. “Everybody tells me what they're good at.”",opts:[
+ {out:1,about:['you'],txt:"“Tell me something you're bad at,” says Greta. “Everybody tells me what they're good at.”",opts:[
    {line:'badat_singing',to:'a',t:'“Singing. I was asked to leave a choir.”',chk:['hum',10],r:"“They asked you?” She's enjoying this. “Nicely?”"},
    {line:'badat_saving',to:'b',t:'“Saving money.”',r:"“That's fixed easily enough,” she says. “You stop buying things.”"},
    {line:'badat_nothing',to:'b',t:'“Nothing comes to mind.”',r:"“Modesty,” says Greta. “There's one.”"},
@@ -328,7 +328,7 @@ const G_TOPICS=[
      {line:'better_same',t:'“I’m bad at plenty.”',r:"“I know,” she says. “It's a relief.”"},
      {line:'better_want',t:'“What do you think I want?”',r:"“Bread,” says Greta. Then, more quietly: “I haven't made up my mind.”"},
      {line:'better_teach',t:'“You could teach me a few things.”',r:"“I'd be strict,” she says."}]}}},
- {out:1,txt:"“They want to put a second bakery on our street,” says Greta. “A big one, with a sign.”",opts:[
+ {out:1,about:['bread'],txt:"“They want to put a second bakery on our street,” says Greta. “A big one, with a sign.”",opts:[
    {line:'rivalbakery_better',to:'a',t:'“Yours is better.”',r:"“It is,” she says. “But theirs will be a cent cheaper.”"},
    {line:'rivalbakery_plan',to:'b',t:'“What could you do that they can’t?”',chk:['acu',12],r:"You go through it together. She stops at delivering before breakfast. “They won't get up for that,” she says slowly."},
    {line:'rivalbakery_worry',to:'a',t:'“It might not happen.”',r:"“It might not,” says Greta. She doesn't sound as if that helps."},
@@ -352,7 +352,7 @@ const G_TOPICS=[
      {line:'better_tell_me',t:'“Next time, tell me on Monday.”',r:"“All right,” she says. “I will.”"},
      {line:'better_glad',t:'“Good.”',r:"“Good,” says Greta. She takes a big breath, as if she'd put something down."},
      {line:'better_you_did_it',t:'“You worked it out yourself.”',r:"“I did,” she says. “But I did it out loud. It's different.”"}]}}},
- {out:1,txt:"“You don't talk about your family much,” says Greta.",opts:[
+ {out:1,about:['you','home'],txt:"“You don't talk about your family much,” says Greta.",opts:[
    {line:'yourfamily_far',to:'a',t:'“They’re a long way off.”',r:"“So write to them,” she says. “It's two cents.”"},
    {line:'yourfamily_story',to:'a',t:'Tell her one good story about them.',chk:['cha',11],r:"She laughs, and then she wants to know what happened to everybody in it."},
    {line:'yourfamily_nothing',to:'b',t:'“There’s not much to tell.”',r:"“There's always something,” says Greta. She lets it go."},
@@ -362,21 +362,21 @@ const G_TOPICS=[
      {line:'visit_too_loud',to:'z',t:'“They’d say it’s too loud.”',r:"“It is,” says Greta. “You stop hearing it.”"},
      {line:'visit_feed_them',to:'a2',t:'“They’d like it if you fed them.”',r:"“Everybody would,” she says. She's already deciding what to make."},
      {line:'visit_never_asked',to:'a2',t:'“I’ve never asked them.”',r:"“You could,” says Greta. She doesn't say it twice."}]},
-   b:{txt:"“When they're all asleep I sit in the kitchen,” says Greta. “Ten minutes. I don't do anything. Then I go up.”",opts:[
+   b:{about:['home'],txt:"“When mine are all asleep I sit in the kitchen,” says Greta. “Ten minutes. I don't do anything. Then I go up.”",opts:[
      {line:'house_quiet',to:'b2',t:'“That sounds nice.”',r:"“It's the best part of the day,” she says. “I've never told them. They'd come and sit with me.”"},
      {line:'house_miss',to:'b2',t:'“It’s too quiet where I am.”',r:"“Is it?” says Greta. She looks at you differently. “You could borrow Karl.”"},
      {line:'house_mine',to:'z',t:'“You should ask them for some help.”',r:"“I do,” she says. “Then I do it again after them.”"}]},
    a2:{txt:"“I'd do the goose,” says Greta. “With the red cabbage. And dumplings. Does your mother like dumplings?”",opts:[
      {line:'menu_all',to:'z',t:'“She’d want to know how you make them.”',r:"“I'd show her,” she says. “I don't show just anybody.”"},
      {line:'menu_simple',to:'z',t:'“She’d be happy with bread and soup.”',r:"“Then she'll get bread and soup,” says Greta. “And then the goose.”"}]},
-   b2:{txt:"“What do you do in the evenings?” says Greta. “When you go home, and there's nobody there?”",opts:[
+   b2:{about:['you'],txt:"“What do you do in the evenings?” says Greta. “When you go home, and there's nobody there?”",opts:[
      {line:'night_sleep',to:'z',t:'“Eat. Sleep. Not much.”',r:"“That's not good for a person,” she says, frowning."},
      {line:'night_talk',to:'z',t:'“Think about what I’ll tell you next time.”',chk:['ner',11],r:"Greta looks at her hands. “So do I,” she says. “A bit.”"}]},
-   z:{txt:"“You should write to them,” says Greta. “I'd want to know, if it was one of mine.”",opts:[
+   z:{txt:"“You should write to your family,” says Greta. “I'd want to know, if it was one of mine.”",opts:[
      {line:'write_tonight',t:'“I’ll do it tonight.”',r:"“Good,” she says. “I'll ask you.” She will, too."},
      {line:'write_what',t:'“What would I say?”',r:"“That you're eating,” says Greta. “It's all they want to know.”"},
      {line:'write_about_you',t:'“I’ll tell them about you.”',chk:['cha',10],r:"“What will you say?” she says, much too quickly."}]}}},
- {out:1,txt:"“I got a letter from my cousin in Milwaukee,” says Greta. “She's married a man with a brewery.”",opts:[
+ {out:1,about:['home','away'],txt:"“I got a letter from my cousin in Milwaukee,” says Greta. “She's married a man with a brewery.”",opts:[
    {line:'cousin_good_for_her',to:'a',t:'“Good for her.”',r:"“She spells brewery wrong,” says Greta. “Twice. But yes.”"},
    {line:'cousin_free_beer',to:'a',t:'“When are we visiting?”',chk:['hum',10],r:"“I thought you'd say that,” she says. She's already looked up the train."},
    {line:'cousin_jealous',to:'b',t:'“Are you jealous?”',r:"“Of a brewery?” She takes a second too long. “No.”"},
@@ -400,18 +400,18 @@ const G_TOPICS=[
      {line:'reply_bread',t:'“That the bread’s better here.”',r:"“She knows,” she says. “I'll say it anyway.”"},
      {line:'reply_miss',t:'“That you miss her.”',r:"She doesn't say anything for a moment. “She'd cry on the letter,” says Greta. “All right.”"},
      {line:'reply_me',t:'“Tell her about me.”',chk:['ner',10],r:"“I did that already,” she says. She goes scarlet."}]}}},
- {out:1,txt:"“Tell me something about your week,” she says. “And make it interesting.”",opts:[
+ {out:1,about:['you'],txt:"“Tell me something about your week,” she says. “And make it interesting.”",opts:[
    {line:'tell_her_about_the_worst',to:'a',t:'Tell her about the worst crate you ever lifted.',req:()=>S.jobs.dock>0,r:"She laughs at the right parts."},
    {line:'tell_her_about_a_deal',to:'a',t:'Tell her about a deal you won on the trading floor.',req:()=>S.jobs.trade>0,r:"“Mm. Gambling with a necktie on.”"},
    {line:'tell_her_a_story_about',to:'a',t:'Tell her a story about a faro table.',req:()=>S.gamN>0,r:"“Papa would throw you down the stairs.” She doesn't sound like she'd stop him."},
    {line:'ask_about_her_week_instead',to:'b',tags:['asks'],note:['cakeweek','Had a wedding cake go badly wrong. She tells it well.'],t:'Ask about her week instead.',r:"Twenty minutes on a disastrous wedding cake. You laugh until you cry."},
    {line:'nothing_much_happened',to:'b',t:'“Nothing much happened.”',r:"“Then make something up.”"}],
   tree:{
-   a:{txt:"“And then what?” says Greta. “You can't stop there. Papa stops there. It drives Mama up the wall.”",opts:[
+   a:{txt:"“And then what?” says Greta. “You can't stop there. Papa stops there. It drives me up the wall.”",opts:[
      {line:'andthen_truth',t:'Tell her how it really ended.',r:"“That's not very good,” she says. “But it's true. I like true.”"},
      {line:'andthen_bigger',t:'Make the ending bigger.',chk:['hum',10],r:"“No,” says Greta, laughing. “No! Nobody has a horse that size.”"},
      {line:'andthen_nothing',t:'“And then I went to bed.”',r:"“I like that ending best of all,” she says, with feeling."}]},
-   b:{txt:"“The best thing in my week took one minute,” says Greta. “The rolls came out all the same size. Forty-eight. I called Fritz to look. He ate one, so then it was forty-seven.”",opts:[
+   b:{about:['bread'],txt:"“The best thing in my week took one minute,” says Greta. “The rolls came out all the same size. Forty-eight. I called Fritz to look. He ate one, so then it was forty-seven.”",opts:[
      {line:'rolls_wish',t:'“I’d like to have seen that.”',r:"“Come at five some morning,” she says. “In the morning. You'd have to mean it.”"},
      {line:'rolls_fritz',t:'“Was his the same size as well?”',r:"She thinks. “His was a little bigger,” says Greta. “He looked at them all first. He's not stupid.”"},
      {line:'rolls_small',t:'“That was the best thing?”',r:"“It was very good,” she says stiffly."}]}}}
@@ -419,21 +419,22 @@ const G_TOPICS=[
 /* A topic is set where you usually meet her. It can also come up on an outing
    only if it's marked `out`: 1 if the opening works anywhere, or a string with
    the opening to use instead. `no` lists outings it doesn't fit; options marked
-   `here` only make sense at the usual place. No fitting topic: the stage is skipped. */
-function pickTopic(id,list,venue){
+   `here` only make sense at the usual place. about: what you were just talking about, so
+   one that follows on comes first (own-moments.js). No fitting topic: the stage is skipped. */
+function pickTopic(id,list,venue,about=[]){
   S.seen=S.seen||{};const w=S.women[id],key=t=>t.txt.slice(0,60);
   const ok=list.filter(t=>(!t.when||t.when(w))&&(!venue||(t.out&&!(t.no||[]).includes(venue))));
   if(!ok.length)return null;
   let seen=S.seen[id]||[],free=ok.filter(t=>!seen.includes(key(t)));
   if(!free.length){const ks=ok.map(key);seen=seen.filter(k=>!ks.includes(k));free=ok}
-  const t=free[Math.floor(Math.random()*free.length)];S.seen[id]=[...seen,key(t)];
+  const near=free.filter(t=>isAbout(t,about)),from=near.length?near:free,t=from[Math.floor(Math.random()*from.length)];S.seen[id]=[...seen,key(t)];
   return venue?{...t,txt:typeof t.out==='string'?t.out:t.txt,opts:t.opts.filter(o=>!o.here)}:t;
 }
 /* Once you've called at her home, asking again means asking her out. */
 const askLine=(id,t)=>S.women[id].called?'“Will you come out with me?”':t;
 const askReply=w=>w.canAsk?'“Yes. When?”':notSure(idOf(w));
 function gretaRepeat(){
-  runScene('greta',[...subject('greta'),...subject('greta'),giftStage('greta'),{txt:"“Papa's in the back. So — what are you after?”",opts:[
+  runScene('greta',[...usualTalk('greta'),giftStage('greta'),{txt:"Somebody has come in behind you. “Papa's in the back. So — what are you after?”",opts:[
      {t:askLine('greta','“Might I call on you this Sunday?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?"She wipes her hands. “Sunday afternoon. Don't be late. Papa hates late.”":notSure('greta')},
      {line:'just_the_rye',t:'“Just the rye.”',r:"“Just the rye.” She almost sounds disappointed."}]}
   ],()=>afterCasual('greta'));
@@ -494,21 +495,21 @@ function gretaOut(venue){
   const w=S.women.greta,ev=venue==='dance',win=season()===3;
   const st=[];
   if(ev&&!hasNote(w,'sleepy'))st.push({learn:["sleepy", "Sleepy by evening. She’s up at four in the morning."],txt:"Turner Hall is loud and bright. Greta stifles a yawn behind her hand — she's been up since four.",opts:sleepyOpts("“They're all long. Dance with me before I fall asleep standing.”")});
-  st.push(...atThePlace('greta',venue,ev?
+  const start=ev?
    {learn:["dance", "Loves to dance, polkas especially."],txt:"The band strikes up a polka. “Can you dance, or do you just stand there looking handsome?”",opts:[
      {line:'sweep_her_onto_the_floor',t:'Sweep her onto the floor.',chk:['mig',11],r:"You spin her until she's breathless and laughing. “Again!”"},
      {line:'teach_me',t:'“Teach me.”',r:"She does, mercilessly. Your feet will never recover."},
      {line:'i_just_stand_here_looking',t:'“I just stand here looking handsome.”',r:"“Half right.” She drags you out anyway."},
-     {line:'id_rather_sit_this_one',t:'“I’d rather sit this one out.”',r:"“Then I'll dance with Fritz.” She does."},
+     {line:'id_rather_sit_this_one',t:'“I’d rather sit this one out.”',r:"“Then I'll dance with Fritz.” She does, and then she comes back to you."},
      {line:'polka_who_taught',tags:['asks'],note:['papadances','Her father taught her to dance.'],t:'“Who taught you?”',r:"“Papa,” says Greta. “You wouldn't think so to look at him.”"}]}
    :{learn:["compete","Competitive. She’ll race you for anything."],txt:win?"Lincoln Park pond is frozen solid. Greta laces her skates. “Race you across. Loser buys the cocoa.”":"In Lincoln Park, she spots an oak across the lawn. “Race you to that tree. Loser carries the basket.”",opts:[
      {line:'run_all_out',t:'Run all out.',chk:['mig',11],r:"You win by a nose. She's furious and delighted. “Rematch. Next week.”"},
      {line:'race_honestly_and_lose',t:'Race honestly, and lose.',r:"She wins and crows about it for ten minutes."},
      {line:'start_early',t:'Start early.',chk:['ner',12],r:"“CHEAT!” She's laughing too hard to catch you."},
-     {line:'in_this_collar_no',t:'“In this collar? No.”',r:"“Coward.” She runs anyway, alone."},
-     {line:'race_always_win',tags:['asks'],note:['winning','Doesn’t mind losing, she says. It just doesn’t happen much.'],t:'“Do you always have to win?”',r:"“No,” she says. “I just always do.”"}]}));
-  st.push(()=>{
-    if(!hasNote(w,'bakery'))return {txt:"She's quiet for a moment. “Papa says the bakery goes to Fritz. Of course it does.”",opts:[
+     {line:'in_this_collar_no',t:'“In this collar? No.”',r:"“Coward.” She runs anyway, alone, and comes back out of breath."},
+     {line:'race_always_win',tags:['asks'],note:['winning','Doesn’t mind losing, she says. It just doesn’t happen much.'],t:'“Do you always have to win?”',r:"“No,” she says. “I just always do.”"}]};
+  const between=()=>{
+    if(!hasNote(w,'bakery'))return {about:['bread'],txt:"She's quiet for a moment. “Papa says the bakery goes to Fritz. Of course it does.”",opts:[
       {line:'then_build_your_own',t:'“Then build your own.”',note:['bakery','Wants a bakery of her own. The family one goes to her brother.'],r:"She looks at you a long time. “You say that like it's easy.” But she's smiling."},
       {line:'what_would_you_call_yours',t:'“What would you call yours?”',note:['bakery','Wants a bakery of her own. The family one goes to her brother.'],r:"“Hoffmann's. No — Greta's.” She laughs at herself."},
       {line:'fritz_is_family_hell_treat',t:'“Fritz is family. He’ll treat you right.”',r:"“That's not the point.”"},
@@ -518,8 +519,8 @@ function gretaOut(venue){
       {line:'what_did_you_love_about',t:'“What did you love about it?”',tags:['lasting'],fx:w=>{S.flags.gOpera=1},r:w=>likes(w,'level8')?"“The swan. The music. All of it.” Then, embarrassed: “Don't tell Papa.”":"She changes the subject. Not yet."},
       {line:'tease_her_about_it',t:'Tease her about it.',r:"Her face shuts like a door."}]};
     return null;
-  });
-  st.push(...subject('greta',venue),...subject('greta',venue),giftStage('greta'),()=>heartScene('greta'),partStage('greta'));
+  };
+  st.push(...outingTalk('greta',venue,start,{between}),giftStage('greta'),heartStage('greta',venue),partStage('greta'));
   return st;
 }
 
@@ -535,10 +536,31 @@ HEARTS.greta={
  f:{note:"Likes that I make her laugh when she’s tired.",txt:"“I laughed on the stairs last night,” Greta says, as if reporting a crime. “At a thing you said. Papa thought I was ill.”"},
  answers:{more:"“Don't be greedy,” says Greta.",back:"You tell her, in order, like a list. “Hm,” she says at each one. Her ears are scarlet.",head:"“Now?” says Greta. “NOW he says.”",shrug:"“Good,” she says. “Don't let it go to your head.”"}
 };
+/* How she gets from one subject to the next. bread: the bakery and her work. brothers, papa,
+   home: her family. you: you. away: getting out for once. */
+FLOW.greta={
+ links:{
+  bread:["She can't leave the bakery alone for long.","She's still thinking about the bakery."],
+  brothers:["She shakes her head over her brothers.","She's still thinking about the boys."],
+  papa:["She's still thinking about her father.","She shakes her head over her father."],
+  home:["She's quiet for a bit.","She thinks about that for a while."],
+  you:["She looks at you for a moment.","She tilts her head and looks at you."],
+  away:["She's still thinking about going somewhere."]},
+ pauses:{
+  here:["She wipes down the counter while she thinks.","She puts a tray in the oven and comes back.","She brushes the flour off her hands."],
+  out:["You don't say anything for a minute. It's comfortable.","Greta looks over at you.","She lets a minute go by."]},
+ points:{
+  books:{about:['you'],txt:"“What do you do when you can't sleep?” asks Greta. “Some people read.” You get to talking about books."},
+  clothes:{about:['you'],txt:"Greta finds some flour on her sleeve and brushes at it. You get to talking about clothes, and what people wear in this town."},
+  food:{about:['bread'],txt:"“I bake all day, and I still think about supper,” says Greta. You get to talking about food."},
+  home:{about:['home','you'],txt:"“What's it like, where you live?” asks Greta. You get to talking about home."},
+  evenings:{about:['you'],txt:"“Some people are only going out when I go to bed,” says Greta. You get to talking about evenings out."},
+  parks:{about:['away'],txt:"“I don't get outdoors enough,” says Greta. You get to talking about the city’s parks."}}
+};
 /* What happens at each place she might go with you. */
 THERE.greta={
  park:[
-  {txt:"A boy is selling rolls from a basket by the gate. Greta buys one, breaks it open and smells it.",opts:[
+  {about:['bread'],early:1,txt:"A boy is selling rolls from a basket by the gate. Greta buys one, breaks it open and smells it.",opts:[
     {line:'roll_any_good',t:'“Is it any good?”',r:"“Yesterday's,” she says. “He's charging today's price.”"},
     {line:'roll_day_off',t:'“You’re off today. Let it be a roll.”',r:"“It's my trade,” she says. “I don't take it off with the apron.”"},
     {line:'roll_too_much_yeast',t:'Try a piece, and say what’s wrong with it.',chk:['acu',11],r:"“Too much yeast,” you say. She stops chewing. “Yes,” says Greta. “That's exactly it.”"},
@@ -553,7 +575,7 @@ THERE.greta={
     {line:'bench_tired',t:'“Tired?”',r:"“A bit,” she says. “I don't mind it here.”"},
     {line:'bench_walk_on',t:'“Shall we keep walking?”',r:"“In a minute,” she says. She'd only just sat down."},
     {line:'bench_free_day',tags:['asks'],note:['sundays','Sleeps until seven on Sundays. Then it’s church and the singing society.'],t:'“What do you usually do with your Sunday?”',r:"“Sleep until seven,” she says. “Then church. Then the society. This is better.”"}]},
-  {when:()=>season()!==3,txt:"A family has a blanket on the grass. The father is trying to sleep, and three children are climbing on him.",opts:[
+  {when:()=>season()!==3,about:['brothers'],txt:"A family has a blanket on the grass. The father is trying to sleep, and three children are climbing on him.",opts:[
     {line:'blanket_poor_man',t:'“That poor man.”',r:"“He's fine,” says Greta. “Look at him. He's not even trying to stop them.”"},
     {line:'blanket_throw_ball',t:'Their ball rolls over to you. Throw it back.',r:"The smallest one misses it, so you throw it again. Greta waits. She isn't in any hurry."},
     {line:'blanket_too_loud',t:'“I couldn’t live with that noise.”',r:"“You get used to it,” she says. “I did.”"},
@@ -595,18 +617,18 @@ THERE.greta={
     {line:'scoops_you_have_it',t:'“You have the last one.”',r:"“You're sure?” She waits, to be polite, for about a second."},
     {line:'scoops_beat_you',t:'Start on the last one while she’s counting.',chk:['ner',10],r:"“Hey!” She gets most of it back."},
     {line:'scoops_flavor',tags:['asks'],note:['cherries','Would put less sugar in most things, and real fruit.'],t:'“What would you have made it?”',r:"“Less sugar,” she says at once. “And real cherries. These have been in a jar since Easter.”"}]},
-  {txt:"The prices are written on a board over the counter. Greta reads it twice. “Twenty cents,” she says. “For ice.”",opts:[
+  {about:['bread'],early:1,txt:"The prices are written on a board over the counter. Greta reads it twice. “Twenty cents,” she says. “For ice.”",opts:[
     {line:'prices_my_treat',t:'“It’s my treat.”',r:"“It's still twenty cents,” she says. But she sits down."},
     {line:'prices_what_cost',t:'Work out what it costs them to make.',chk:['acu',12],r:"You get to four cents. She checks your sum on a napkin. “Four and a half,” she says. “You forgot the ice.”"},
     {line:'prices_dont_look',t:'“Don’t think about the price.”',r:"“I can't not,” she says."},
     {line:'prices_bakery',tags:['asks'],note:['cakeprice','Thinks her father charges too little for the cakes.'],t:'“What does the bakery charge for a cake?”',r:"“Thirty cents,” she says. “It takes me two hours. Papa won't put it up.”"}]},
-  {txt:"A little boy at the next table has dropped his ice on the floor. His mother says he can't have another.",opts:[
+  {about:['brothers'],txt:"A little boy at the next table has dropped his ice on the floor. His mother says he can't have another.",opts:[
     {line:'dropped_buy',t:'Buy him another one.',r:"His mother thanks you. Greta doesn't say anything, but she moves her chair a little closer."},
     {line:'dropped_lesson',t:'“He’ll hold on to the next one.”',r:"“That's what Papa would say,” says Greta. She isn't sure which side she's on."},
     {line:'dropped_give_yours',t:'Give him the rest of yours.',r:"He takes it before his mother can stop him. “That was quick,” says Greta. “Fritz would like you.”"},
     {line:'dropped_boys',tags:['asks'],note:['birthdays','Takes her brothers for ice cream on their birthdays.'],t:'“Do your brothers get to come here?”',r:"“On birthdays,” she says. “They start asking in March.”"}]}],
  dawn:[
-  {txt:"The sun comes up over the lake. Greta watches it with her hands in her sleeves. “I'm always indoors for this,” she says.",opts:[
+  {about:['bread'],early:1,txt:"The sun comes up over the lake. Greta watches it with her hands in her sleeves. “I'm always indoors for this,” she says.",opts:[
     {line:'sunrise_better',t:'“Is it better than the oven?”',r:"“It's colder,” she says. She doesn't look away from it."},
     {line:'sunrise_watch',t:'Watch it with her.',r:"Neither of you says anything until it's all the way up. “Well,” says Greta. “Now I've seen it.”"},
     {line:'sunrise_beautiful',t:'“It’s not the only thing worth looking at.”',r:"“Look at the sun,” says Greta. “You'll miss it.”"},
@@ -616,7 +638,7 @@ THERE.greta={
     {line:'boats_hard_work',t:'“I wouldn’t want their job.”',r:"“They'd say that about mine,” she says."},
     {line:'boats_buy_fish',t:'Go and ask what they caught.',r:"You come back with two whitefish in newspaper. “That's supper,” says Greta. “Well done.”"},
     {line:'boats_mind_early',tags:['asks'],note:['quiet','Likes the early mornings. It’s the only time she has to herself.'],t:'“Do you ever mind it? Getting up at four?”',r:"“In January,” she says. “The rest of the year it's quiet, and it's mine.”"}]},
-  {txt:"She has brought breakfast in a cloth: two rolls, still warm. She gives you the bigger one.",opts:[
+  {about:['bread'],txt:"She has brought breakfast in a cloth: two rolls, still warm. She gives you the bigger one.",opts:[
     {line:'breakfast_swap',t:'Swap them, so she has the bigger one.',r:"“I gave you that one on purpose,” she says. She eats it, though."},
     {line:'breakfast_when',t:'“You baked before you came?”',r:"“I couldn't sleep past four,” she says. “I might as well be useful.”"},
     {line:'breakfast_eat',t:'Eat it in three bites.',r:"“You didn't taste that,” says Greta. She's smiling."},
@@ -627,7 +649,7 @@ THERE.greta={
     {line:'nod_quiz',t:'“What did he just say?”',chk:['hum',10],r:"“Electricity,” she says. “It was electricity last time I was awake.”"},
     {line:'nod_important',t:'“This part’s important.”',r:"“Then you listen to it,” says Greta."},
     {line:'nod_school',tags:['asks'],note:['school','Left school at thirteen to work in the bakery. Liked arithmetic.'],t:'“Did you like school?”',r:"“I liked arithmetic,” she says. “I left at thirteen. Papa needed me.”"}]},
-  {txt:"The lecturer says that one day machines will make all our bread. Greta is suddenly wide awake.",opts:[
+  {about:['bread'],txt:"The lecturer says that one day machines will make all our bread. Greta is suddenly wide awake.",opts:[
     {line:'machine_argue',t:'“Tell him.”',r:"She puts up her hand. “Who tastes it?” she asks. The lecturer doesn't have an answer."},
     {line:'machine_buy',t:'“You could buy one of those machines.”',r:"She opens her mouth to say no. Then she thinks about it. “How much are they?”"},
     {line:'machine_right',t:'“He’s probably right.”',r:"“He's never kneaded anything in his life,” she says."},

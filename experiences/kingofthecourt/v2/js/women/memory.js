@@ -3,7 +3,7 @@
    The right memory is marked right:1 and only offered once you've heard it. The player has to actually remember. */
 const MEM=(key,o)=>({when:w=>hasNote(w,key),...o,opts:o.opts.map(x=>x.right?{...x,req:()=>hasNote(S.women[o.id],key)}:x)});
 const MEMORY={
- greta:[MEM('brothers',{id:'greta',out:"Greta sighs. “The boys have been at the sugar again.”",txt:"Greta sighs at the sugar bin. “The boys have been at it again.”",opts:[
+ greta:[MEM('brothers',{id:'greta',about:['brothers'],out:"Greta sighs. “The boys have been at the sugar again.”",txt:"Greta sighs at the sugar bin. “The boys have been at it again.”",opts:[
    {line:'fritz_and_karl_again',t:'“Fritz and Karl? Again?”',right:1,r:"“Who else.” She almost smiles. “You remember their names.”"},
    {line:'your_sisters_you_mean',t:'“Your sisters, you mean?”',r:"“Sisters.” She looks at you flatly. “I have brothers.”"},
    {line:'which_boys',t:'“Which boys?”',r:"“Which boys.” She shakes her head."},
