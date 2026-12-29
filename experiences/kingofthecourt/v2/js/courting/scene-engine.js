@@ -13,13 +13,15 @@ function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()
    fam is the same for her family (FAMILIES).
    A choice can depend on how things stand (kinds of need are in NEEDS):
      needs: only offered if you meet them; choosing it pays whatever they cost
+     to:    the branch of the subject this answer leads to (a topic's tree, courting/own-moments.js)
      shows: something about you comes out, like your savings. enough or short says how it goes. */
 const shown=o=>{while(o.shows)o={...o,shows:null,...(can(o.shows)?o.enough:o.short)};return o};
 const hasTag=(o,t)=>(o.tags||[]).includes(t);
 /* start: what she already felt before a word was said (you couldn't pay, say).
    quiet: no "How it went" at the end (a proposal's answer speaks for itself), or a
    function that says so as things stand. */
-function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
+function runScene(id,plan,onEnd,{quiet=false,start=0}={}){
+  const stages=[...plan];   // a subject adds its branches as you go
   logEvent('Talk',`with ${WOMEN[id].name}`);
   const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start,asked=false;
   const isQuiet=()=>typeof quiet==='function'?quiet():quiet;
@@ -63,7 +65,9 @@ function runScene(id,stages,onEnd,{quiet=false,start=0}={}){
     use=shown(use);if(hasTag(use,'asks'))asked=true;
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
     const r=typeof use.r==='function'?use.r(w):use.r;
-    const felt=answered(id,use);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
+    const felt=answered(id,use,cur.share);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
+    /* What you said leads to a branch of the same subject. */
+    const branch=use.to&&cur.tree[use.to];if(branch)stages.splice(i+1,0,{...branch,tree:cur.tree,share:cur.share});
     if(isQuiet()&&!r&&!html){i++;return step()}
     openOv(`<div class="scene-layout">${portrait(id)}<div>${html}${r?`<p class="scene-reaction">${r}</p>`:''}</div></div><div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{i++;step()};

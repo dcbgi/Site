@@ -4,17 +4,35 @@
 const JOKES={
  greta:[
   {txt:"A loaf comes out of the oven black on one side. Greta stares at it. “Don't. Say. Anything.”",opts:[
-    {line:'ill_take_that_one_i',t:'“I’ll take that one. I like a loaf with character.”',chk:['hum',10],r:"She snorts so hard she has to put the peel down."},
-    {line:'solemnly_remove_your_hat_for',t:'Solemnly remove your hat for it.',chk:['hum',13],r:"“Ja, ja. A moment of silence.” She's biting her cheek."},
-    {line:'say_nothing_as_ordered',t:'Say nothing, as ordered.',r:"“Good. You learn.”"},
-    {line:'your_father_wont_be_happy',t:'“Your father won’t be happy.”',r:"“Thank you. I hadn't thought of that.”"},
-    {line:'papa_burn',tags:['asks'],note:['papaburns','Her father burns bread too. She’s the only one who calls it burnt.'],t:'“Does your father ever burn one?”',r:"“Every week. He calls it rustic.”"}]},
+    {line:'ill_take_that_one_i',to:'a',t:'“I’ll take that one. I like a loaf with character.”',chk:['hum',10],r:"She snorts so hard she has to put the peel down."},
+    {line:'solemnly_remove_your_hat_for',to:'b',t:'Solemnly remove your hat for it.',chk:['hum',13],r:"“Ja, ja. A moment of silence.” She's biting her cheek."},
+    {line:'say_nothing_as_ordered',to:'a',t:'Say nothing, as ordered.',r:"“Good. You learn.”"},
+    {line:'your_father_wont_be_happy',to:'b',t:'“Your father won’t be happy.”',r:"“Thank you. I hadn't thought of that.”"},
+    {line:'papa_burn',to:'a',tags:['asks'],note:['papaburns','Her father burns bread too. She’s the only one who calls it burnt.'],t:'“Does your father ever burn one?”',r:"“Every week. He calls it rustic.”"}],
+  tree:{
+   a:{txt:"She cuts off the black side and holds up what's left. It's about half a loaf. “There's nothing wrong with this,” she says.",opts:[
+     {line:'halfloaf_share',t:'“Got any butter?”',r:"She has. You eat it standing up, the two of you, and it's very good."},
+     {line:'halfloaf_half_price',t:'“Half price?”',r:"“Full price,” says Greta. “It's twice as much trouble.”"},
+     {line:'halfloaf_boys',t:'“The boys will eat it.”',r:"“The boys would eat the black half,” she says."}]},
+   b:{txt:"Heavy steps come down the stairs. Greta looks at the loaf, and at you, and holds it out. “Quick,” she says.",opts:[
+     {line:'hide_coat',t:'Hide it under your coat.',chk:['ner',10],r:"Heinrich looks around, sniffs, and goes back up. The loaf is still hot. You don't make a sound until the door shuts."},
+     {line:'hide_mine',t:'“It’s mine. I ordered it like that.”',r:"Heinrich looks at you for a long time. He goes back up. “He thinks you're an idiot,” says Greta. She's thrilled."},
+     {line:'hide_tell',t:'“Just tell him.”',r:"She does. Heinrich shrugs. “I burned two yesterday,” he says. Greta is speechless."}]}}},
   {txt:"“Fritz says you look like a man who's never kneaded anything in his life.”",opts:[
-    {line:'tell_fritz_i_knead_plenty',t:'“Tell Fritz I knead plenty. Mostly sleep.”',chk:['hum',11],r:"A groan, then a laugh she tries to swallow."},
-    {line:'flex_an_arm_at_fritz',t:'Flex an arm at Fritz through the window.',chk:['hum',13],r:"Fritz flexes back. Greta laughs at both of you."},
-    {line:'hes_right',t:'“He’s right.”',r:"“At least you're honest.”"},
-    {line:'fritz_should_mind_his_manners',t:'“Fritz should mind his manners.”',r:"“Fritz has no manners. That's why I like him.”"},
-    {line:'fritz_what_else',tags:['asks'],note:['fritzsees','Fritz tells her everything he sees. She listens to more of it than she lets on.'],t:'“What else does Fritz say about me?”',r:"“That you look at the bread less than you should.” She goes back to counting rolls, a little too fast."}]}],
+    {line:'tell_fritz_i_knead_plenty',to:'a',t:'“Tell Fritz I knead plenty. Mostly sleep.”',chk:['hum',11],r:"A groan, then a laugh she tries to swallow."},
+    {line:'flex_an_arm_at_fritz',to:'a',t:'Flex an arm at Fritz through the window.',chk:['hum',13],r:"Fritz flexes back. Greta laughs at both of you."},
+    {line:'hes_right',to:'b',t:'“He’s right.”',r:"“At least you're honest.”"},
+    {line:'fritz_should_mind_his_manners',to:'b',t:'“Fritz should mind his manners.”',r:"“Fritz has no manners. That's why I like him.”"},
+    {line:'fritz_what_else',to:'a',tags:['asks'],note:['fritzsees','Fritz tells her everything he sees. She listens to more of it than she lets on.'],t:'“What else does Fritz say about me?”',r:"“That you look at the bread less than you should.” She goes back to counting rolls, a little too fast."}],
+  tree:{
+   a:{txt:"“He's decided he likes you,” says Greta. “He only insults people he likes. He's very polite to the pastor.”",opts:[
+     {line:'fritz_honored',t:'“Then I’m honored.”',r:"“You should be,” she says. “He called the last one ‘sir.’”"},
+     {line:'fritz_and_you',t:'“Is that how you do it too?”',chk:['ner',10],r:"“I don't know what you mean,” says Greta. She's rude to you twice in the next minute."},
+     {line:'fritz_like_him_too',t:'“I like him too.”',r:"“Don't tell him,” she says. She's glad, though."}]},
+   b:{txt:"Greta drops a lump of dough on the counter in front of you. “Prove him wrong, then,” she says.",opts:[
+     {line:'prove_knead',t:'Knead it.',r:"Fritz comes to watch. After a minute he goes away again, disappointed. “Not bad,” says Greta."},
+     {line:'prove_stuck',t:'Knead it, and get it stuck to both hands.',r:"She has to scrape you off with a knife. It takes a while. Neither of you is in a hurry."},
+     {line:'prove_no',t:'“I’ll leave it to you.”',r:"“That's what Papa says too,” she says, and takes it back."}]}}}],
  nora:[
   {txt:"A dowager sweeps out without buying. Nora waits until the door shuts. “Six pairs tried on. Six! I should charge her rent.”",opts:[
     {line:'glove_hour',t:'“Start a tab: one glove-hour, four cents.”',chk:['hum',10],r:"She bites her lip so she won't laugh in front of the floorwalker."},

@@ -31,14 +31,15 @@ const outSlots=()=>Object.entries(VENUES).map(([v,x])=>({days:x.days,blks:x.blks
 function genericOut(id,venue){
   const V=VENUES[venue],how=howSheFinds(id,'outings',venue),opening=SCENES[id].opening&&SCENES[id].opening(V);
   const note={loved:'Loved',hated:'Didn’t care for',neutral:'Didn’t mind'}[how];
-  return [
-   opening,   // her own way of starting an outing, if she has one
-   {learn:['v_'+venue,`${note} ${V.l}.`],txt:VIEWS[id][venue],opts:[
+  let left=false;const gone=()=>left;   // you went home early
+  const first={learn:['v_'+venue,`${note} ${V.l}.`],txt:VIEWS[id][venue],opts:[
      {line:'gen_sure',t:'Make sure she’s having a good time.',r:how==='loved'?'She is.':'She appreciates the effort, at least.'},
      {line:'gen_about_her',t:'Make the whole outing about her.',chk:['cha',12],r:'For a while she forgets where she is.'},
      {line:'gen_about_me',t:'Talk about yourself.',r:'She listens. Mostly.'},
-     how==='hated'?{line:'gen_leave',t:'Suggest you leave early.',r:'“Oh, thank heavens.” You talk on the way home instead.'}
-                  :{line:'gen_stay',t:'Stay till the very end.',r:'Neither of you wants it to end.'}]},
-   ()=>pickTopic(id,TOPICS[id](),venue),
+     how==='hated'?{line:'gen_leave',t:'Suggest you leave early.',tags:['passing'],fx:()=>{left=true},r:'“Oh, thank heavens.” You talk on the way home instead.'}
+                  :{line:'gen_stay',t:'Stay till the very end.',r:'Neither of you wants it to end.'}]};
+  return [
+   opening,   // her own way of starting an outing, if she has one
+   ...(THERE[id]?[...atThePlace(id,venue,first,gone),...subject(id,venue),...subject(id,venue)]:[first,()=>pickTopic(id,TOPICS[id](),venue)]),
    giftStage(id),()=>heartScene(id),partStage(id)];
 }

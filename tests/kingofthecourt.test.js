@@ -454,7 +454,8 @@ describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
 /* One choice in every moment gets to know her; the rest carry the talk along. Moments where she
    brings up something you already learned (women/memory.js) have nothing new to ask. */
 describe("getting to know her", () => {
-  const moments = (src) => src.split(/(?=\btxt:)/).slice(1).filter((m) => m.includes("opts:[")).map((m) => [m.slice(0, 60), (m.match(/tags:\['asks'\]/g) || []).length, (m.match(/\bnote:\[/g) || []).length]);
+  // A subject's branches (a:{txt:...) belong to the subject: it asks once, at the top.
+  const moments = (src) => src.split(/(?=(?<!\w:\{)\btxt:)/).slice(1).filter((m) => m.includes("opts:[")).map((m) => [m.slice(0, 60), (m.match(/tags:\['asks'\]/g) || []).length, (m.match(/\bnote:\[/g) || []).length]);
   test.each(Object.keys(DATA.FEELINGS))("every topic %s brings up has exactly one", (id) => {
     const topics = read("women", `${id}.js`).match(/_TOPICS=\[[\s\S]*?\n\];/)[0];
     expect(topics).not.toMatch(/learn:\[/);
@@ -464,6 +465,38 @@ describe("getting to know her", () => {
   });
   test("Nora's moments out have one each", () => {
     expect(moments(read("women", "nora.js").match(/const NORA_THERE=\{[\s\S]*?\n\};/)[0]).filter(([, asks]) => asks !== 1)).toEqual([]);
+  });
+});
+
+/* A subject is a tree: what you say picks the branch, branches split again, and all of them come back around. */
+describe("longer talks", () => {
+  const src = read("women", "greta.js"), G = src.match(/const G_TOPICS=\[[\s\S]*?\n\];/)[0], jokes = block(read("women", "jokes.js"), "greta");
+  const topics = new Function(`${G}; return G_TOPICS.concat({${jokes.replace(/,\s*$/, "")}}.greta);`)().filter((t) => t.tree);
+  const paths = (t, m, seen = []) => m.opts.flatMap((o) => o.to ? (seen.includes(o.to) ? ["loop"] : paths(t, t.tree[o.to], [...seen, o.to])) : [seen]);
+  test("every answer leads to a branch that exists, every branch can be reached, and none goes in circles", () => {
+    expect(topics.length).toBeGreaterThan(15);
+    for (const t of topics) {
+      const all = [t, ...Object.values(t.tree)], to = new Set(all.flatMap((m) => m.opts.map((o) => o.to)).filter(Boolean));
+      expect([t.txt, [...to].sort()]).toEqual([t.txt, Object.keys(t.tree).sort()]);
+      expect(paths(t, t)).not.toContain("loop");
+    }
+  });
+  test("what you say matters: every subject splits, and most split again before coming back around", () => {
+    const splits = (m) => new Set(m.opts.map((o) => o.to)).size > 1;
+    expect(topics.filter((t) => !splits(t)).map((t) => t.txt)).toEqual([]);
+    const deep = topics.filter((t) => t.tree.z);
+    expect(deep.length).toBeGreaterThan(10);
+    for (const t of deep) expect([t.txt, splits(t.tree.a), splits(t.tree.b), new Set(paths(t, t).map((p) => p.length)).size > 1, paths(t, t).every((p) => p[p.length - 1] === "z")]).toEqual([t.txt, true, true, true, true]);
+  });
+  test("every place has at least three things happen there, each with one question", () => {
+    const THERE = {};
+    new Function("THERE", "season", src.match(/THERE\.greta=\{[\s\S]*?\n\};/)[0])(THERE, () => 0);
+    expect(Object.keys(THERE.greta).sort()).toEqual([...allVenues].sort());
+    for (const [v, ms] of Object.entries(THERE.greta)) for (const s of [0, 3]) {
+      const S = {}; new Function("THERE", "season", src.match(/THERE\.greta=\{[\s\S]*?\n\};/)[0])(S, () => s);
+      expect([v, s, S.greta[v].filter((m) => !m.when || m.when()).length >= 2]).toEqual([v, s, true]);
+      expect([v, ms.length >= 3, ms.every((m) => m.opts.filter((o) => (o.tags || []).includes("asks") && o.note).length === 1)]).toEqual([v, true, true]);
+    }
   });
 });
 
@@ -495,7 +528,7 @@ describe("where each woman is", () => {
     expect([spotAt("clara", 1, 2).at, spotAt("clara", 5, 1).at, spotAt("clara", 6, 1)]).toEqual(["library", "park", undefined]);
   });
   test("you can give her something whenever you meet, once you know her", () => {
-    const repeats = ["greta", "nora", "clara", "eleanor", "vivienne"].map((id) => [id, new RegExp(`pickTopic\\('${id}',\\w+\\),giftStage\\('${id}'\\)`).test(own(id))]);
+    const repeats = ["greta", "nora", "clara", "eleanor", "vivienne"].map((id) => [id, new RegExp(`(?:pickTopic\\('${id}',\\w+\\)|subject\\('${id}'\\)),giftStage\\('${id}'\\)`).test(own(id))]);
     expect(repeats.filter(([, ok]) => !ok)).toEqual([]);
     expect(read("women", "registry.js").match(/function repeatNew[\s\S]*?\n/)[0] + read("women", "registry.js")).toMatch(/giftStage\(id\)/);
     expect(read("courting", "out-and-about.js")).toMatch(/met\?giftStage\(id\)/);

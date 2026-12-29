@@ -4,6 +4,8 @@ Newest first.
 
 ## Not merged yet
 
+- Greta's talks are longer. What you say decides where a subject goes: it branches, branches again, and comes back around to the same ending.
+- More happens at each place you take her, and an outing doesn't always begin the same way.
 - One New life button, and every life is random: starting money from $3 to $50, the more the rarer, and +2 in any skill but Odds. The laborer and the clerk are gone, and nothing needs unlocking. A new life opens with how you came by the money.
 
 ## King of the Court: home menu, Turner Hall holidays, extra shifts (2026-12-28, live)

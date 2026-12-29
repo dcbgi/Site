@@ -8,8 +8,23 @@
    NOT_YET    she isn't ready to let you call, or to come out: what she likes about you so
               far (h, c, f, as above) and what she isn't sure of. none: nothing yet.
    AWAY       meeting her anywhere but her usual place (courting/out-and-about.js).
+   THERE      what happens at each place you take her, by venue. late: not how it begins.
    VIEWS      how she takes an outing she has no scenes of her own for, by venue. */
-const HEARTS={},SENT_AWAY={},VIEWS={},NOT_YET={},AWAY={};
+const HEARTS={},SENT_AWAY={},VIEWS={},NOT_YET={},AWAY={},THERE={};
+/* A LONGER TALK (designer, 2026-12-29). A subject is a tree: each answer can lead to a branch
+   (to, in the topic's own tree), and that branch splits again, until they all come back
+   around. So a talk is short or long depending on what you say, and always ends the same way.
+   A place has more than one thing happen there (THERE), so it isn't the same outing twice.
+   Each of these moments counts for TUNING.talk.share of what she feels, so talking longer
+   isn't an easier way to win her. */
+const shareOf=m=>m&&{...m,share:TUNING.talk.share};
+const subject=(id,venue)=>[()=>shareOf(pickTopic(id,TOPICS[id](),venue))];
+/* first: how it begins the first time you go there. After that it can begin any way at all.
+   gone: true if you've already left. */
+function atThePlace(id,venue,first,gone=()=>false){
+  const w=S.women[id],all=THERE[id][venue],open=!hasNote(w,first.learn[0])?()=>first:()=>pickTopic(id,[first,...all.filter(m=>!m.late)]);
+  return [()=>shareOf(open()),()=>gone()?null:shareOf(pickTopic(id,all))];
+}
 /* What you've got going for you with her, best first: only what's worth remarking on. */
 function goingForYou(id){
   const W=TRAITS[id].w,w=S.women[id],T=TUNING.heart,has={h:handsome(id),c:w.charm||0,f:w.funny||0};

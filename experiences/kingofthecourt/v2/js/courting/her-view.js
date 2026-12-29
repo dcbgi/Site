@@ -36,5 +36,6 @@ function outcome(id,name){const o=OUTCOMES[name];logEvent('Outcome',`${WOMEN[id]
 const favor=(id,n)=>{const w=S.women[id];w.fam=clamp10(w.fam+n)};
 /* What her family makes of a line said in front of them (fam: its id in FAMILIES). */
 const familyFeels=(id,o)=>o.fam?FAMILIES[id][o.fam][0]:0;
-/* What you said, and how she takes it: her own row for that line. Returns the total. */
-const answered=(id,o)=>feelingSum(feel(id,feelingAbout(id,o)));
+/* What you said, and how she takes it: her own row for that line. share: how much the moment
+   counts, when it's part of a longer talk. Returns the total. */
+const answered=(id,o,share=1)=>{const f=feelingAbout(id,o);return feelingSum(feel(id,{court:f.court*share,charm:f.charm*share,funny:f.funny*share}))};

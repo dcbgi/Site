@@ -80,6 +80,12 @@ it happens in.
 **Conversations.** What she says answers what was just asked or is happening in front of you both. Never add
 a line to the end of another answer. If she has something to tell, give it a topic with its own question.
 
+**Longer talks.** A subject is a tree. Each answer can lead to a branch (`to`, in the topic's own `tree`), branches
+split again, and they all come back around, so a talk is short or long depending on what you say and always
+ends the same way. A branch has to follow from every answer that leads to it. Each place has several things that can
+happen there (`THERE`, in her file). Each moment of a longer talk counts for `TUNING.talk.share` of its row, so
+talking longer isn't an easier way to win her. Greta has hers; a woman without them still has the short talks.
+
 **Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
 (`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
 for every woman.
@@ -114,6 +120,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every position and home has labels, and every family has a feeling and a reason for each | `tests/kingofthecourt.test.js` |
 | Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
 | Her hand is only asked for at a dinner with her family, on a later day; whoever says no has a reason in her own words | `tests/kingofthecourt.test.js` |
+| Every answer in a longer talk leads somewhere, subjects split and come back around, and every place has at least three things happen | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
 | Every place she goes has her words for it; some women are out on every holiday | `tests/kingofthecourt.test.js` |
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
