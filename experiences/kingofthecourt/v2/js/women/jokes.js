@@ -69,7 +69,7 @@ const JOKES={
     {line:'and_its_still_more_open',to:'a',t:'“And it’s still more open-minded than he is.”',chk:['hum',11],r:"She laughs before she can stop herself. “Don't encourage me.”"},
     {line:'ask_the_fossil_for_its',to:'a',t:'Ask the fossil for its opinion, very seriously.',chk:['hum',13],r:"She holds it to your ear. “It says you're ridiculous.”"},
     {line:'what_is_it_exactly',to:'b',tags:['asks'],note:['crinoids','Can talk about crinoids for ten minutes without a breath. It makes her happy.'],t:'“What is it, exactly?”',r:"Ten minutes on crinoids follow. She's happy."},
-    {line:'rocks_dont_interest_me_much',to:'b',t:'“Rocks don’t interest me much.”',r:"She puts it away carefully. Rather too carefully."}],
+    {line:'rocks_dont_interest_me_much',to:'b',t:'“Rocks don’t interest me much.”',r:"“Don't they,” says Clara. She looks down at it, and not at you."}],
   tree:{
    a:{txt:"“I ought to post it to him,” says Clara. “With a note. ‘From a colleague.’”",opts:[
      {line:'post_sign',t:'“‘Retired.’”',chk:['hum',11],r:"That finishes her. She has to hold on to the railing. “‘Retired,’” says Clara weakly."},
@@ -148,7 +148,7 @@ const JOKES={
     {line:'thats_a_good_match_for',to:'b',t:'“That’s a good match for you.”',r:"She looks at you as if you'd brought a beetle."},
     {line:'how_many_nephews',to:'a',tags:['asks'],note:['nine','Stopped counting the men her mother invites at nine. One brought a contract.'],t:'“How many of them have there been?”',r:"“I stopped at nine. One of them brought a contract.”"}],
   tree:{
-   a:{txt:"“One of them got out,” says Vivienne. “On Sunday, during the ham. It walked the length of the table. Nobody said a word. We all watched it go by.”",opts:[
+   a:{txt:"“One of the beetles got out,” says Vivienne. “On Sunday, during the ham. It walked the length of the table. Nobody said a word. We all watched it go by.”",opts:[
      {line:'hambeetle_route',t:'“Which way was it going?”',r:"“Toward the door,” she says. “I've never wished anyone so well.”"},
      {line:'hambeetle_pass',t:'“Did anyone pass it the mustard?”',chk:['hum',12],r:"She hadn't been expecting that. She has to turn right round and look at the wall."},
      {line:'hambeetle_you',t:'“What did you do?”',r:"“I moved my glass,” says Vivienne. “To let it through. He saw me do it. He's proposed.”"}]},
@@ -168,7 +168,7 @@ const JOKES={
      {line:'grandlook_try',t:'Give her your own best look.',chk:['hum',10],r:"She inspects it from both sides. “You look like someone who's lost his key,” she says."},
      {line:'grandlook_save',t:'“You should save it for the men from City Hall.”',r:"“I'll send them a photograph,” says Hannah."},
      {line:'grandlook_like',t:'“I like it. It’s a lot of truth in one go.”',r:"She doesn't know what to do with that. She does the look at the ground for a while."}]},
-   b:{txt:"“Why do they want it?” says Hannah. She really wants to know. “I'm carrying seventy pounds. What's there to smile at? Is the sack funny?”",opts:[
+   b:{txt:"“A smile. Why do they want it?” says Hannah. She really wants to know. “I'm carrying seventy pounds. What's there to smile at? Is the sack funny?”",opts:[
      {line:'sackfunny_is',t:'Look closely at the sack.',r:"“It's got a hole in it,” you say. She looks round. There's a line of coal all the way back to Archer Avenue, and four boys following. NOW she's laughing."},
      {line:'sackfunny_no',t:'“No. He just wanted something from you.”',r:"“Then he can pay for it,” she says. “It's a nickel. For you it's free.” It's quick, and it's a very good one."},
      {line:'sackfunny_mean',t:'“I’m sure he meant well.”',r:"“Then he can carry the sack,” says Hannah."}]}}},
@@ -276,7 +276,7 @@ const JOKES={
      {line:'inbetween_fork',t:'“What if I drop the fork?”',r:"“She has another one,” she says. “She has it in her apron. She's seen that done.”"},
      {line:'inbetween_happy',t:'“Then I’ll have to finish.”',r:"“You'll be there till Tuesday,” says Addie. She looks as though that wouldn't be the worst thing to have about the house."},
      {line:'inbetween_you',t:'“How do YOU get out of it?”',r:"“I do her taxes,” she says."}]},
-   b:{txt:"“She did it all through the bad winter,” says Addie. “There was a line at the back door. Father said, ‘We can't afford it.’ She said, ‘Then put it under Advertising.’” She nods. “It's still there. I carry it forward.”",opts:[
+   b:{txt:"“She fed people all through the bad winter,” says Addie. “There was a line at the back door. Father said, ‘We can't afford it.’ She said, ‘Then put it under Advertising.’” She nods. “It's still there. I carry it forward.”",opts:[
      {line:'advertising_right',t:'“She was right. It’s a good advertisement.”',r:"“It's the best we ever had,” she says. “Half of the South Side would walk through a wall for that woman.”"},
      {line:'advertising_forward',t:'“What does it come to?”',r:"“I've never added it up,” says Addie. You look at her. She looks right back. “I have NOT,” she says. “It's the one thing.”"},
      {line:'advertising_cost',t:'“That’s no way to run a business.”',r:"“You should have seen the line,” she says."}]}}}],
@@ -303,17 +303,17 @@ const JOKES={
     {line:'adequates_not_bad',to:'b',t:'“Adequate’s not bad.”',r:"“Don't talk to me.”"},
     {line:'keep_notices',to:'b',tags:['asks'],note:['notices','Keeps every bad notice. Sends the good ones away to someone.'],t:'“Do you keep them? The notices?”',r:"“Every bad one,” says Jo. “The good ones I post to somebody.”"}],
   tree:{
-   a:{txt:"“I met him, you know,” says Jo. “At a party. He's about this high. He'd got gravy on his tie. I said, ‘How was your supper?’ He said, ‘Very good.’ I said, ‘I thought that it looked ADEQUATE on you.’”",opts:[
+   a:{txt:"“I met him, you know, that critic,” says Jo. “At a party. He's about this high. He'd got gravy on his tie. I said, ‘How was your supper?’ He said, ‘Very good.’ I said, ‘I thought that it looked ADEQUATE on you.’”",opts:[
      {line:'onhistie_what',t:'“What did he say?”',r:"“He laughed,” she says. She's disgusted. “He laughed till he choked. He bought me a beer. I had a rotten time hating him after that.”"},
      {line:'onhistie_next',t:'“What did he write the next time?”',r:"Jo looks at the ceiling. “‘Miss Kessler,’” she recites, “‘was more than adequate.’” She holds it as long as she can. “I sent him a TIE,” she says."},
      {line:'onhistie_right',t:'“Was he right, that night?”',chk:['ner',11],r:"It goes very quiet. “Yes,” says Jo. “I had a cold, and I coasted. He was the only one who saw it.” She rubs her nose. “You're a cool customer. Asking me that.”"}]},
-   b:{txt:"“I know it by heart,” says Jo. “It's nine lines long. The seals got twelve. ‘Miss Kessler, a seasoned performer.’ SEASONED. I'm a ham.”",opts:[
+   b:{txt:"“I know this one by heart,” says Jo. “It's nine lines long. The seals got twelve. ‘Miss Kessler, a seasoned performer.’ SEASONED. I'm a ham.”",opts:[
      {line:'seasoned_ham',t:'“You’re a smoked ham, at the very least.”',chk:['hum',11],r:"“With a CLOVE in me,” says Jo. She's doubled up. She has to hold on to the rail. “Oh, God. You're a terrible man. Put your arm there, I'll fall.”"},
      {line:'seasoned_write',t:'“What would you have put?”',r:"That stops her. “‘She was there,’” she says finally. “‘You could tell that she was really there.’ That'd do me. I'd not need twelve lines.”"},
      {line:'seasoned_mean',t:'“I’m sure he meant it as a compliment.”',r:"“They always do,” says Jo. “You can feel it going in.”"}]}}}],
  isabel:[
   {txt:"Isabel's horse lips at your hat. “He likes you. That's not a compliment. He also likes the trash heap.”",opts:[
-    {line:'then_im_in_good_company',to:'a',t:'“Then I’m in good company.”',chk:['hum',11],r:"A short laugh, the first you've heard from her."},
+    {line:'then_im_in_good_company',to:'a',t:'“Then I’m in good company.”',chk:['hum',11],r:"A short laugh. It seems to surprise her."},
     {line:'offer_the_horse_your_hat',to:'a',t:'Offer the horse your hat, formally.',chk:['hum',13],r:"The horse accepts. Isabel laughs out loud and has to retrieve it."},
     {line:'pat_the_horse',to:'b',t:'Pat the horse.',r:"“He bites. Not today, apparently.”"},
     {line:'step_back_nervously',to:'b',t:'Step back nervously.',r:"“He can smell that, you know.”"},

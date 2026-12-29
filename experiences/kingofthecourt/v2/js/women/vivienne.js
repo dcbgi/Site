@@ -10,7 +10,7 @@ const V_TOPICS=[
      {line:'roses_tell',t:'“Someone should tell her.”',r:"“Would you want to be told?” she asks. She's very interested in the answer."},
      {line:'roses_sorry',t:'“You feel for her.”',chk:['cha',11],r:"“I know what it is to be clapped for the wrong thing,” says Vivienne. She turns her face back to the stage."},
      {line:'roses_throw',t:'“I’ll throw a turnip.”',r:"“Do,” she says. “It would be the first honest thing that's ever come out of a box.”"}]},
-   b:{txt:"“I used to like it,” says Vivienne. “When I was very small I'd lie on the floor of the box, where nobody could see me, and listen to it come up through the boards.”",opts:[
+   b:{txt:"“I used to like the opera,” says Vivienne. “When I was very small I'd lie on the floor of the box, where nobody could see me, and listen to it come up through the boards.”",opts:[
      {line:'floor_best',t:'“It’d still sound better from there.”',r:"She looks at the floor. She looks at her dress. “It would,” she says, with real regret."},
      {line:'floor_what',t:'“What did it sound like?”',r:"“Like something enormous being sad in another room,” says Vivienne. “I thought it was wonderful. I wasn't sad at all.”"},
      {line:'floor_grown',t:'“Children do odd things.”',r:"“Yes,” she says. “They're soon stopped.”"}]}}},
@@ -35,7 +35,7 @@ const V_TOPICS=[
    {line:'poetrys_for_schoolgirls',to:'b',t:'“Poetry’s for schoolgirls.”',r:"“Then I'm a schoolgirl.” Ice."},
    {line:'say_nothing_let_her_read',to:'a',t:'Say nothing. Let her read.',r:"After a while she opens it, and tilts it so you can see the page too."}],
   tree:{
-   a:{txt:"There's a flower between two of the pages. It's pressed so flat that you can see the print through it. Vivienne turns that page rather quickly.",opts:[
+   a:{txt:"The book's open between you. There's a flower between two of the pages. It's pressed so flat that you can see the print through it. Vivienne turns that page rather quickly.",opts:[
      {line:'pressed_who',t:'“From someone?”',r:"“From a gutter,” she says. “On Clark Street. I got out of the carriage for it. I'm the only person who has ever given me one that wasn't from a shop.”"},
      {line:'pressed_line',t:'Read the line it’s resting on.',r:"You read it under your breath. She's watching your mouth. “Yes,” says Vivienne. “It's that one.”"},
      {line:'pressed_past',t:'Pretend not to have seen it.',r:"She knows that you did. She turns back to the page, after a while, and leaves it open."}]},
@@ -56,7 +56,7 @@ const V_TOPICS=[
    b:{txt:"The voices in the corridor drop. Somebody laughs, a bit too heartily. “That's how one can tell,” says Vivienne, to no one in particular.",opts:[
      {line:'drop_stay',t:'Move your chair a little nearer to hers.',r:"It's an inch, at most. She doesn't look round. She breathes out."},
      {line:'drop_talk',t:'“Tell me about the second act.”',r:"She tells you all about it, very clearly, until the corridor's empty. “Thank you,” she says then. “It's a dreadful second act.”"},
-     {line:'drop_ask',t:'“Tell what?”',r:"“Nothing,” says Vivienne.."}]}}},
+     {line:'drop_ask',t:'“Tell what?”',r:"“Nothing,” says Vivienne."}]}}},
  {out:1,txt:"“I went into a shop on Tuesday,” says Vivienne. “By myself. I bought a bun.”",opts:[
    {line:'bun_how',to:'a',t:'“How was it?”',r:"“It had a currant in it,” she says. “Only one. I felt I'd been singled out.”"},
    {line:'bun_first',to:'b',tags:['asks'],note:['bun','Had never bought anything by herself in a shop until this year. It was a bun.'],t:'“Was that the first time?”',r:"“I am twenty-three,” says Vivienne. She waits to see what you'll do with that."},
@@ -79,7 +79,7 @@ const V_TOPICS=[
      {line:'blinds_step',to:'z',t:'“Next time we’ll find you a step.”',chk:['cha',12],r:"“We,” says Vivienne. She says it very lightly, and looks at something else."}]},
    z:{txt:"“I expect you do that sort of thing every day,” she says.",opts:[
      {line:'everyday_never',t:'“Never that well.”',r:"“You're kind,” says Vivienne. Then: “I'm getting used to it.”"},
-     {line:'everyday_buns',t:'“Most days. I’ve never once been called ‘poor dear.’”',r:"“You'd have to pay with a dollar,” she says."},
+     {line:'everyday_buns',t:'“Most days. I’ve never once enjoyed it that much.”',r:"“You'd have to wait twenty-three years for it,” she says."},
      {line:'everyday_yes',t:'“I do. I’d stopped noticing.”',r:"“Don't,” says Vivienne. She's quite serious. “Don't stop.”"}]}}},
  {out:1,txt:"“I'm being painted,” says Vivienne. “I've been sitting still for eleven days. He says I have a gift for it.”",opts:[
    {line:'painted_like',to:'a',t:'“Is it like you?”',r:"“It's like my mother's idea of me,” she says. “It's an excellent likeness of that.”"},
@@ -91,7 +91,7 @@ const V_TOPICS=[
      {line:'shutbook_open',to:'a2',t:'“Open it.”',r:"“I did,” says Vivienne. “When he went out. It's about drains.”"},
      {line:'shutbook_change',to:'a2',t:'“Swap it for one of yours.”',chk:['acu',11],r:"She's very still. “Nobody'd know,” she says. “It would just be there. Shut.” You can see her choosing it."},
      {line:'shutbook_paint',to:'z',t:'“He’s only thinking of the picture.”',r:"“Yes,” says Vivienne. “So is everyone.”"}]},
-   b:{txt:"“It's to go in the hall,” she says. “So that people who come to dinner can compare. My mother says it will save time.”",opts:[
+   b:{txt:"“The picture's to go in the hall,” she says. “So that people who come to dinner can compare. My mother says it will save time.”",opts:[
      {line:'hall_save',to:'b2',t:'“Save time?”',r:"“If they don't care for it they needn't stay for the soup,” says Vivienne. It isn't entirely a joke."},
      {line:'hall_hate',to:'b2',t:'“I’m sorry.”',r:"She had something clever ready. She doesn't use it. “Thank you,” she says."},
      {line:'hall_pretty',to:'z',t:'“It’ll do you justice.”',r:"“I'm not on trial,” says Vivienne. “Or perhaps I am.”"}]},
@@ -99,8 +99,8 @@ const V_TOPICS=[
      {line:'myhand_look',to:'z',t:'“Then that’s the part I’ll look at.”',chk:['cha',12],r:"She looks down at the hand. She has her glove off. She doesn't put it back on for some time."},
      {line:'myhand_more',to:'z',t:'“Move something else tomorrow.”',r:"“An eyebrow,” she says. “If I work up to it.”"}]},
    b2:{txt:"“I asked if he'd paint me laughing,” says Vivienne. “He said that he'd need to see it first. I couldn't do it. I sat there, and I couldn't think of one thing.”",opts:[
-     {line:'laughing_beetle',to:'z',t:'“Not even the beetles?”',chk:['hum',12],r:"It gets out before she can stop it. It's rather a loud laugh. She puts her fingers to her mouth. “There,” says Vivienne. “And he isn't here.”"},
-     {line:'laughing_seen',to:'z',t:'“I’ve seen it. It’s worth the wait.”',r:"“Have you?” she says. She'd like to ask when. She remembers when."}]},
+     {line:'laughing_beetle',to:'z',t:'“Not even him, falling in the paint?”',chk:['hum',12],r:"It gets out before she can stop it. It's rather a loud laugh. She puts her fingers to her mouth. “There,” says Vivienne. “And he isn't here.”"},
+     {line:'laughing_seen',to:'z',t:'“I’ve seen it. It’s worth the wait.”',r:"“Have you?” she says. She'd like to ask when. She doesn't."}]},
    z:{txt:"“Three more days,” says Vivienne. “And then they'll have one of me that never needs to be fed.”",opts:[
      {line:'threedays_free',t:'“Then you can go out, and it can stay in.”',r:"She stops where she is. “I wonder if they'd notice,” she says. She's thinking about it a great deal more than she's letting you see."},
      {line:'threedays_feed',t:'“I’d still sooner have dinner with this one.”',r:"“She doesn't talk as much,” says Vivienne. “I'm told that's an advantage.”"},
@@ -135,18 +135,18 @@ const V_TOPICS=[
    {line:'toast_hungry',to:'a',tags:['asks'],note:['hungry','Is always hungry. She’s been taught to leave half of everything.'],t:'“Were you hungry?”',r:"“I'm always hungry,” she says. “One leaves half. I've never seen what happens to the half.”"},
    {line:'toast_burn',to:'b',t:'“You might have burned the house down.”',r:"“I did think of it,” says Vivienne. It's very hard to tell if she's joking."}],
   tree:{
-   a:{txt:"“It was warm,” she says. “It's the only warm room in the house. There's a chair, with a cushion somebody has sat on. I stayed until it got light.”",opts:[
+   a:{txt:"“It was warm down there,” she says. “It's the only warm room in the house. There's a chair, with a cushion somebody has sat on. I stayed until it got light.”",opts:[
      {line:'warmroom_back',to:'a2',t:'“Will you go back?”',r:"“I've been back,” says Vivienne. “I'm on my third loaf.”"},
      {line:'warmroom_alone',to:'a2',t:'“Did anyone find you?”',r:"“The kitchen maid,” she says. “She didn't scream. She said, ‘You want to hold it farther off, miss.’ And she showed me.”"},
      {line:'warmroom_place',to:'z',t:'“That can’t have been comfortable for the servants.”',r:"“No,” says Vivienne slowly. “I don't suppose it was.” She hadn't thought of it."}]},
-   b:{txt:"“There's a list on the wall,” she says. “Who has their egg how. I've eaten it soft for twenty years, because it says so. I don't believe anyone ever asked me.”",opts:[
+   b:{txt:"“There's a list on the kitchen wall,” she says. “Who has their egg how. I've eaten it soft for twenty years, because it says so. I don't believe anyone ever asked me.”",opts:[
      {line:'myegg_how',to:'b2',t:'“How do you like it?”',r:"Vivienne opens her mouth, and closes it again. “I haven't the faintest idea,” she says."},
      {line:'myegg_change',to:'b2',t:'“Change the list.”',r:"“I had a pencil,” says Vivienne. “I stood there with it for quite some time.”"},
      {line:'myegg_only',to:'z',t:'“It’s only an egg.”',r:"“It's only been twenty years,” she says."}]},
-   a2:{txt:"“She's called Annie,” says Vivienne. “She's nineteen. She has been bringing up my coal since she was twelve. I said ‘Good morning, Annie.’ She dropped the scuttle.”",opts:[
+   a2:{txt:"“The kitchen maid's called Annie,” says Vivienne. “She's nineteen. She has been bringing up my coal since she was twelve. I said ‘Good morning, Annie.’ She dropped the scuttle.”",opts:[
      {line:'annie_again',to:'z',t:'“Say it again tomorrow.”',r:"“I have,” she says. “She's down to a wobble.”"},
      {line:'annie_seven',to:'z',t:'“Seven years.”',r:"“Yes,” says Vivienne. That's all. She doesn't make anything of it, and she doesn't excuse herself."}]},
-   b2:{txt:"“I'm going to find out,” she says. “I'm going to have it a different way every morning until I know. I've told them it's for my complexion.”",opts:[
+   b2:{txt:"“I'm going to find out how I like it,” she says. “I'm going to have it a different way every morning until I know. I've told them it's for my complexion.”",opts:[
      {line:'findegg_fried',to:'z',t:'“Start with fried. On toast.”',r:"“I can make the toast,” says Vivienne. She says it the way that somebody else might say they'd a yacht."},
      {line:'findegg_tell',to:'z',t:'“Tell me when you know.”',r:"It's days before you hear. She says it to you in passing, without any explanation at all: “Scrambled.”"}]},
    z:{txt:"“You won't repeat this,” says Vivienne. “It would do for me entirely. ‘Miss Ashford has been seen with a loaf.’”",opts:[
@@ -159,7 +159,7 @@ const V_TOPICS=[
    {line:'badly_feel',to:'a',tags:['asks'],note:['elbows','Plays the piano with her elbows when the house is empty.'],t:'“How does it feel?”',r:"She considers. “Like taking off a shoe,” she says."},
    {line:'badly_waste',to:'b',t:'“That’s a waste of a fine piano.”',r:"“It's a Steinway,” says Vivienne. “It's had a very dull life.”"}],
   tree:{
-   a:{txt:"“There's one wrong note,” she says. “In the slow part. I hit it by mistake when I was fourteen. It was so much sadder than the right one. I've played it properly ever since, and I hear the other every time.”",opts:[
+   a:{txt:"“There's one wrong note,” she says. “In the slow part of the ‘Moonlight.’ I hit it by mistake when I was fourteen. It was so much sadder than the right one. I've played it properly ever since, and I hear the other every time.”",opts:[
      {line:'wrongnote_play',to:'a2',t:'“Play the wrong one.”',r:"“Before company?” says Vivienne. She has turned quite pale at the thought. She looks as if she'd love to."},
      {line:'wrongnote_hum',to:'a2',t:'“Hum it to me. Both ways.”',r:"She looks round first. She hums it, very low, one way and then the other. She's right. It isn't close."},
      {line:'wrongnote_right',to:'z',t:'“It’s written the way it’s written.”',r:"“So I've always been told,” she says."}]},
@@ -183,7 +183,7 @@ const V_TOPICS=[
    {line:'spoons_pretty',to:'a',t:'“It’s a lovely name.”',r:"“They're lovely spoons,” she says."},
    {line:'spoons_short',to:'b',t:'“Does anyone call you anything else?”',r:"“‘Miss Ashford,’” says Vivienne. “‘Dear.’ ‘You there,’ once, from behind. I rather liked that.”"}],
   tree:{
-   a:{txt:"“There were twelve of them,” she says. “One's missing. I threw it in the lake when I was seven. They dismissed a footman for it. I've never known how to put that right.”",opts:[
+   a:{txt:"“There were twelve spoons,” she says. “One's missing. I threw it in the lake when I was seven. They dismissed a footman for it. I've never known how to put that right.”",opts:[
      {line:'footman_find',to:'a2',t:'“Do you know his name?”',r:"“Thomas Reed,” says Vivienne at once. She's had it ready for sixteen years."},
      {line:'footman_seven',to:'a2',t:'“You were seven.”',r:"“I was old enough to know who'd be blamed,” she says. “That's why I kept quiet.”"},
      {line:'footman_spoon',to:'z',t:'“It was only a spoon.”',r:"“It was his place,” says Vivienne. She says it very gently."}]},
@@ -194,7 +194,7 @@ const V_TOPICS=[
    a2:{txt:"“I had a man look for him last year,” says Vivienne. “He's got a hardware store in Joliet. He's got five children. I wrote to him. I've had it in my desk for ten months.”",opts:[
      {line:'joliet_post',to:'z',t:'“Give it to me. I’ll post it.”',r:"She has it with her. She's had it with her every day. She holds on to one end of it for a moment after you've taken the other."},
      {line:'joliet_say',to:'z',t:'“What does it say?”',r:"“That it was me,” says Vivienne. “It's a very short letter. It took me all of March.”"}]},
-   b2:{txt:"“They say you grow into them,” says Vivienne. “I've been waiting. I keep thinking she'll arrive, and I'll be able to go and do something else.”",opts:[
+   b2:{txt:"“They say one grows into a name,” says Vivienne. “I've been waiting. I keep thinking she'll arrive, and I'll be able to go and do something else.”",opts:[
      {line:'arrive_what',to:'z',t:'“What would you go and do?”',r:"“I'd be a person who's always a bit late,” she says. “With ink on her. People would say, ‘Oh, don't wait for her.’”"},
      {line:'arrive_her',to:'z',t:'“I like the one who’s been waiting.”',chk:['cha',12],r:"It's a moment before she can answer. “She'll be so surprised,” says Vivienne."}]},
    z:{txt:"“I've never told anybody about the spoons,” she says. “It's supposed to be after an aunt.”",opts:[
@@ -212,7 +212,7 @@ const V_TOPICS=[
      {line:'hardtrue_soup',to:'a2',t:'“‘The soup was cold.’”',r:"“I've used that,” says Vivienne. “Four times.”"},
      {line:'hardtrue_sad',to:'z',t:'“That’s a bit sad.”',r:"“Do you think so?” she says coolly. “I thought that it was bookkeeping.”"}]},
    b:{txt:"“I keep them in the piano,” she says. “Under the lid. I've six years of them in there. It's changed the sound a little. Nobody's mentioned it.”",opts:[
-     {line:'inpiano_hear',to:'b2',t:'“So that’s what I heard.”',r:"She looks at you quickly. You hadn't meant it as anything but a joke. She's decided to take it as something else. “I hope so,” says Vivienne."},
+     {line:'inpiano_hear',to:'b2',t:'“So you play them.”',r:"She looks at you quickly. You'd only meant it as a joke. She's decided to take it as something else. “I hope so,” says Vivienne."},
      {line:'inpiano_find',to:'b2',t:'“What if somebody finds them?”',r:"“Then they'll know what the cab horse was wearing,” she says. “And they'll know the rest of it.”"},
      {line:'inpiano_book',to:'z',t:'“You should publish them.”',r:"“Then they'd have to be charming,” says Vivienne."}]},
    a2:{txt:"“You've turned up in a few,” says Vivienne. She says it as if she were remarking on the weather.",opts:[
@@ -223,7 +223,7 @@ const V_TOPICS=[
      {line:'february_now',to:'z',t:'“Are you now?”',chk:['cha',11],r:"She looks as if you'd asked her for something out of the piano. “I'll let you know,” she says. She's thinking, though. She's gone back to look."}]},
    z:{txt:"“There,” says Vivienne. “Now I know which one it is.”",opts:[
      {line:'which_tell',t:'“Which?”',r:"“It wouldn't be mine if I told you,” she says. “It's a nice one. It has you in it.”"},
-     {line:'which_ladder',t:'“Was it the ladder again?”',r:"“You're not always the ladder,” says Vivienne."},
+     {line:'which_ladder',t:'“And it’s true?”',r:"“It has to be,” says Vivienne. “That's the only rule. There are days when I don't believe it either.”"},
      {line:'which_start',t:'“I think I’ll start one.”',r:"“Do,” she says. “Don't show me.” She waits. “You may show me one.”"}]}}},
  {out:1,txt:"“My mother has given me a list of subjects,” says Vivienne. “For conversation. I'm not to go beyond the weather, Switzerland and hats.”",opts:[
    {line:'subj_swiss',to:'a',t:'“How’s Switzerland?”',chk:['hum',10],r:"“High,” she says. “I'm told that it's very clean.”"},
@@ -239,7 +239,7 @@ const V_TOPICS=[
      {line:'offlist_wish',to:'b2',t:'“What do you want?”',r:"“An afternoon,” she says. It's out before she's shut her mouth. “With nothing at the end of it.”"},
      {line:'offlist_hate',to:'b2',t:'“What can’t you stand?”',r:"“Swans,” says Vivienne. “They've got away with it for far too long.”"},
      {line:'offlist_marry',to:'z',t:'“Why haven’t you married?”',r:"“Ah,” she says. “That one IS on the list. It's just on everybody else's.”"}]},
-   a2:{txt:"“If I'd to choose three,” says Vivienne. “For myself. I've thought about it. Bread, and what people are like when they think they're alone, and the sea.”",opts:[
+   a2:{txt:"“If I'd to choose three subjects,” says Vivienne. “For myself. I've thought about it. Bread, and what people are like when they think they're alone, and the sea.”",opts:[
      {line:'three_bread',to:'z',t:'“Start with bread.”',r:"She's got a good deal to say about bread. She's been wrong about it until this year, and it's made her humble."},
      {line:'three_alone',to:'z',t:'“What are you like when you’re alone?”',r:"“Taller,” she says. She laughs a little. “And I talk. You'd be astonished.”"}]},
    b2:{txt:"“That was three whole sentences,” says Vivienne. “None of them about hats. Do I look any different?”",opts:[
@@ -247,8 +247,8 @@ const V_TOPICS=[
      {line:'different_hair',to:'z',t:'“Your hair’s gone green.”',r:"“Has it?” says Vivienne calmly. “My mother will say that it's the sentences.”"}]},
    z:{txt:"“I'll have to go back to it on Thursday,” she says. “There's a dinner. If you should hear someone say ‘Lausanne’ in a dreadful voice, that will be me.”",opts:[
      {line:'lausanne_think',t:'“I’ll think of you at the soup.”',r:"“Think of me at the fish,” says Vivienne. “The fish is when it's worst.”"},
-     {line:'lausanne_swans',t:'“Try them on swans.”',r:"“Before the PUDDING?” she says. She's going to. You can see that she's going to."},
-     {line:'lausanne_bread',t:'“Tell them how to make toast.”',r:"“They'd have to be told what it was,” says Vivienne."}]}}}
+     {line:'lausanne_swans',t:'“Talk about something that isn’t on it.”',r:"“Before the PUDDING?” she says. She's going to. You can see that she's going to."},
+     {line:'lausanne_bread',t:'“Ask them what they had for breakfast.”',r:"“They'd have to ring and find out,” says Vivienne."}]}}}
 ];
 function vivGate(){return S.clothes>=2||S.flags.vivIntro}
 function vivMeet(){
@@ -389,7 +389,7 @@ THERE.vivienne={
     {line:'perfect_worth',tags:['asks'],note:['shell','Likes things better if nobody’s ever admired them.'],t:'“You could have it set as a brooch.”',r:"“No,” she says, rather quickly. “No. Let's not do that to it.”"}]},
   {txt:"There's mud on her cheek, and both of her cuffs are done for. A man goes past with a dog and says, “Mornin', girlie.” Vivienne watches him go, thunderstruck.",opts:[
     {line:'girlie_bow',t:'“Morning, girlie.”',chk:['hum',11],r:"She throws mud at you. She actually throws it, overarm. She's every bit as surprised about it as you are."},
-    {line:'girlie_mind',t:'“Shall I have a word with him?”',r:"“Don't you dare,” says Vivienne. “It's the nicest thing that's happened to me since the bun.”"},
+    {line:'girlie_mind',t:'“Shall I have a word with him?”',r:"“Don't you dare,” says Vivienne. “It's the nicest thing that's happened to me all year.”"},
     {line:'girlie_know',tags:['asks'],note:['girlie','Was called ‘girlie’ by a man with a dog, and loved it.'],t:'“He didn’t know who you were.”',r:"“No,” she says. She touches the mud on her face. “He didn't, did he? He just thought it was morning.”"}]},
   {late:1,txt:"“Look,” says Vivienne. She holds her hands out in front of her. They're scratched, and blue, and black round the nails. She turns them over. “They look as if they belonged to somebody.”",opts:[
     {line:'belonged_warm',t:'Take them in yours till they’re warm.',r:"It takes a good while. They were warm some time ago. Neither of you brings it up."},

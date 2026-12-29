@@ -65,7 +65,7 @@ FEELINGS.lillian={
   toocrowded_cake:[.1,.15,.5,"It was under a bowl, in her wardrobe"],
   hatticket_cheap:[.1,.25,.5,"It was a bargain, whichever he meant"],
   hatticket_who:[.1,.15,.5,"He'd got as far as the ‘eleven’"],
-  hatticket_feel:[.25,.15,.25,"It was the best thing she'd ever said, and she could tell him"],
+  hatticket_feel:[.25,.15,.25,"She hadn't, had she? It was still a surprise"],
   hatticket_always:[-.15,-.1,.15,"She'd noticed it as well"],
   athird_nights:[.25,.15,.25,"No one had ever asked about the nights"],
   athird_mine:[.15,.25,.5,"It happened to OTHER people"],

@@ -58,7 +58,7 @@ FEELINGS.addie={
   elevenspoons_more:[-.1,-.1,.25,"She'd thought she'd been clear about that"],
   byaccident_leave:[.25,.25,.25,"It was the politest slap she'd ever written"],
   byaccident_hand:[.5,.25,0,"He'd offered, and he'd let her say no to half of it"],
-  learnedcount_march:[.1,.25,.5,"Who'd TOLD him about March?"],
+  learnedcount_march:[.1,.25,.5,"He'd have been no use with the spoons at all"],
   learnedcount_you:[.25,.5,0,"She hadn't added it up herself"],
   shortpeople_look:[.25,.25,.25,"She had a second pair of eyes on it"],
   shortpeople_were:[.1,.25,.5,"He'd be able to tell by the draft"],

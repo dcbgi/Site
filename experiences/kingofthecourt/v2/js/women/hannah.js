@@ -13,7 +13,7 @@ const H_TOPICS=[
    b:{txt:"“So,” says Hannah. “I've lost it. Now I have to ask HIM how many.” The coal man looks very happy about it.",opts:[
      {line:'lostit_count',t:'“I had twenty-two.”',chk:['acu',10],r:"She stares at you. “You were COUNTING?” she says. You were. It's twenty-two."},
      {line:'lostit_sorry',t:'“Sorry. I’ll carry one to make up.”',r:"She gives you two. “One's for the talking,” says Hannah."},
-     {line:'lostit_lars',t:'“How will Lars know?”',r:"“Lars weighs it,” she says. “In his hand. He's never wrong.”"}]}}},
+     {line:'lostit_lars',t:'“Who’d know, if it was one short?”',r:"“Uncle Lars weighs it,” she says. “In his hand. He's never wrong.”"}]}}},
  {txt:"She squints at the coal man. “That varmint is cheating on the weight, I reckon.”",opts:[
    {line:'laugh',to:'b',t:'Laugh.',r:"Her face goes red. “Is this not how Americans say it?”"},
    {line:'you_reckon_right',to:'a',t:'“You reckon right.”',r:"She looks delighted, like a student who got the answer."},
@@ -38,7 +38,7 @@ const H_TOPICS=[
      {line:'octbread_hit',t:'“You could shingle a house with it.”',r:"She's about to be offended. Then you can see that she's working out how many you'd need. “Four hundred,” she says."},
      {line:'octbread_make',t:'“Could we make it here?”',r:"“We?” says Hannah. She's got the hole measured between her finger and thumb already. “You need a very hot oven. And somebody to lift me up to the roof.”"},
      {line:'octbread_stale',t:'“So it’s stale.”',r:"“It's READY,” she says."}]},
-   b:{txt:"She presses the rest of it flat between her hands. It stays flat. “You see?” says Hannah. “It doesn't fight.”",opts:[
+   b:{txt:"She presses the rest of her roll flat between her hands. It stays flat. “You see?” says Hannah. “It doesn't fight.”",opts:[
      {line:'nofight_birds',t:'“Give it to the ducks.”',r:"You do. One of them goes under. “It's too heavy for him,” she says, with grim satisfaction. He comes up again."},
      {line:'nofight_buy',t:'Come back with a rye loaf from the German’s.',r:"She knocks on it. She closes her eyes. “You're a good man,” says Hannah, to you or the loaf."},
      {line:'nofight_eat',t:'“You still finished it.”',r:"“It was paid for,” she says."}]}}},
@@ -90,7 +90,7 @@ const H_TOPICS=[
    b2:{txt:"“The men at the lumber yard say, ‘Who is it for?’” says Hannah. “Always. I say it's for me. Then they look behind me, for him.”",opts:[
      {line:'lookbehind_mad',to:'z',t:'“What do you tell them?”',r:"“I say that he is very small,” she says."},
      {line:'lookbehind_you',to:'z',t:'“They should look at the drawing.”',r:"“Yes!” says Hannah. She hits the door with her hand. “It is a GOOD drawing. Why do they not look at the drawing?”"}]},
-   z:{txt:"“It must stand upright,” she says. “If it lies down it will forget what it is.” She has a look round the yard for where.",opts:[
+   z:{txt:"“A door must stand upright,” she says. “If it lies down it will forget what it is.” She has a look round for where.",opts:[
      {line:'upright_help',t:'Find it a dry place, and prop it square.',r:"She checks it with a string and a stone. She looks up. “It is square,” says Hannah. She doesn't often sound surprised."},
      {line:'upright_handle',t:'“It wants a handle.”',r:"“I have the handle,” she says. It's been in her pocket. It's brass. She lets you hold it."},
      {line:'upright_visit',t:'“I’ll come by and knock.”',r:"“I will say ‘come in,’” says Hannah. “And you will come in, and be outside.”"}]}}},
@@ -128,7 +128,7 @@ const H_TOPICS=[
      {line:'smoke_see',to:'a2',t:'“Show me again. Slower.”',r:"She does it again. She takes your hand, and makes it be the smoke. It goes up her sleeve. “And out,” says Hannah. She's a little out of breath."},
      {line:'smoke_who',to:'a2',t:'“He’d have liked you to see it.”',r:"“I thought that!” she says. “His name is inside. J. Holm, 1861. I said hello to him.”"},
      {line:'smoke_just',to:'z',t:'“It’s a stove.”',r:"“It is a box that eats wood and doesn't kill you,” says Hannah. “You make one.”"}]},
-   b:{txt:"She takes the last piece out of her pocket. It's iron, as long as a finger, with a small hook. “He is important,” says Hannah. “I can feel it. He looks at me.”",opts:[
+   b:{txt:"She has one piece of the stove over, and nowhere to put it. She takes it out of her pocket. It's iron, as long as a finger, with a small hook. “He is important,” says Hannah. “I can feel it. He looks at me.”",opts:[
      {line:'hookpiece_guess',to:'b2',t:'Take it, and turn it over.',chk:['acu',11],r:"There's one side that's shiny. “Here,” you say. “This is where it’s been rubbing.” She grabs your wrist. “The DAMPER,” says Hannah."},
      {line:'hookpiece_ask',to:'b2',t:'“Have you asked him?”',r:"“He says nothing,” she says. “He's Swedish.”"},
      {line:'hookpiece_spare',to:'z',t:'“Maybe it’s a spare.”',r:"“Nobody makes a spare,” says Hannah. She puts it back in her pocket, and buttons the pocket."}]},
@@ -164,7 +164,7 @@ const H_TOPICS=[
      {line:'nobeans_yes',to:'z',t:'“They’d be lucky to have you.”',r:"“They'd have better fences,” says Hannah. She's looking west, past the gasworks."}]},
    z:{txt:"“Tell me true,” she says. “If you came over a hill, and there's a woman with a spoon, and a pistol. What do you do?”",opts:[
      {line:'overhill_hat',t:'“Take my hat off, and ask what’s for supper.”',r:"Hannah nods, slowly. “Then you'd live,” she says."},
-     {line:'overhill_wood',t:'“See if she needs any wood chopping.”',r:"“With her ARM like that,” says Hannah. She's looking at you very warmly."},
+     {line:'overhill_wood',t:'“See if she needs any wood chopping.”',r:"“Yes,” says Hannah. “With a pistol AND a spoon, she can't carry it.” She's looking at you very warmly."},
      {line:'overhill_run',t:'“Go back over the hill.”',r:"“They do that also,” she says. “They're not in the next volume.”"}]}}},
  {out:1,txt:"“My sister has had a baby,” says Hannah. “In September. I found it out today. It has already teeth.”",opts:[
    {line:'babyteeth_name',to:'a',t:'“Boy or girl?”',r:"“A girl. Hanna,” she says. “Without the last H. My sister says that it's cheaper.”"},
@@ -174,9 +174,9 @@ const H_TOPICS=[
   tree:{
    a:{txt:"“I'm going to make her something,” she says. “Not a dress. She'll have dresses. I thought, a stool. So she can reach.”",opts:[
      {line:'babystool_reach',to:'a2',t:'“Reach what?”',r:"“Everything,” says Hannah. “It's all put too high.”"},
-     {line:'babystool_help',to:'a2',t:'“I can get you a good bit of oak.”',r:"“From the docks?” she says. She has to turn round and look at a wall for a moment. “That'd be very good.”"},
+     {line:'babystool_help',to:'a2',t:'“I’ll find you a good bit of oak.”',r:"“Oak?” she says. She has to turn round and look at a wall for a moment. “That'd be very good.”"},
      {line:'babystool_small',to:'z',t:'“She won’t be able to stand for a year.”',r:"“It'll take a year to get there,” says Hannah."}]},
-   b:{txt:"“We had one bed, for four,” says Hannah. “I had the outside. My sister put her cold feet on me. Every night for eleven years. I said, ‘One day I'll have my own bed.’” She has. She's told you so. She's not smiling.",opts:[
+   b:{txt:"“We had one bed, for four,” says Hannah. “I had the outside. My sister put her cold feet on me. Every night for eleven years. I said, ‘One day I'll have my own bed.’” She has one now. She's not smiling.",opts:[
      {line:'coldfeet_miss',to:'b2',t:'“And now nobody’s got cold feet.”',r:"“No,” she says. “I lie on the outside.”"},
      {line:'coldfeet_brick',to:'b2',t:'“You could put a cold brick in.”',chk:['hum',11],r:"It takes her a second. Then it's the bark, and then she's wiping her eyes. “I will,” says Hannah. “I'll call it Kerstin.”"},
      {line:'coldfeet_bed',to:'z',t:'“At least you sleep better.”',r:"“Do I?” says Hannah."}]},
@@ -185,8 +185,8 @@ const H_TOPICS=[
      {line:'lasth_you',to:'z',t:'“That’s a lovely thing to do.”',chk:['cha',10],r:"“It's one letter,” she says gruffly. But she carries it about with her all day, that you said so."}]},
    b2:{txt:"“I'll write tonight,” says Hannah. “It'll be summer when she gets it. So I have to think what's true in the summer. It's difficult to write to a different time of the year.”",opts:[
      {line:'summerletter_what',to:'z',t:'“What will be true in summer?”',r:"She looks at you. She looks for longer than she'd meant to. “I'm not certain,” says Hannah. “Some things, I think.”"},
-     {line:'summerletter_stove',to:'z',t:'“The stove will be back together.”',r:"“‘The stove is in one piece,’” she says, as if she were writing it. “‘There is one part over.’”"}]},
-   z:{txt:"Hannah's got the letter in her hand still. It's been folded so often that it's coming apart. She smooths it on her knee. “She's drawn the foot,” she says. “Look. It's this big.”",opts:[
+     {line:'summerletter_stove',to:'z',t:'“It’ll be warm.”',r:"“‘It is warm,’” she says, as if she were writing it. “‘I have complained about it already.’”"}]},
+   z:{txt:"Hannah's got the letter in her hand still. It's been folded so often that it's coming apart. She smooths it on her knee. “She's drawn the baby's foot,” she says. “Look. It's this big.”",opts:[
      {line:'babyfoot_look',t:'Put your thumb beside it.',r:"It's just the size. You both look at it. “It'll have grown now,” says Hannah. But she leaves your thumb where it is."},
      {line:'babyfoot_boots',t:'“She’ll need boots.”',r:"“She'll need GOOD boots,” she says. “I know a man on the way to the post.”"},
      {line:'babyfoot_cold',t:'“Is it cold?”',r:"“It's my sister's,” says Hannah. “It's ice.”"}]}}},
@@ -210,7 +210,7 @@ const H_TOPICS=[
    b2:{txt:"“He's coming to look at it, the builder,” says Hannah. “Mr. Dunne. He builds for half of the city. He heard about the window. I think he's going to laugh.”",opts:[
      {line:'mrdunne_let',to:'z',t:'“Let him try to push it over.”',r:"She gets a slow, wide, terrible smile. “Yes,” says Hannah. “I'll say, ‘Please. Push.’”"},
      {line:'mrdunne_there',to:'z',t:'“Do you want me there?”',r:"“Yes,” she says at once. Then: “Not to talk. To stand. Beside the pig.”"}]},
-   z:{txt:"“Come and see him,” says Hannah. “In the evening. It's then he looks out.”",opts:[
+   z:{txt:"“Come and see the pig,” says Hannah. “In the evening. It's then he looks out.”",opts:[
      {line:'pigevening_go',t:'Go with her.',r:"He's there, with his chin on the sill. The sun's on his face. None of the three of you says anything for a long time."},
      {line:'pigevening_curtains',t:'“He’ll be wanting curtains.”',r:"“He'd EAT them,” she says."},
      {line:'pigevening_proud',t:'“It’s a good house, Hannah.”',r:"“Ja,” says Hannah. It's hardly any sound at all. “It is.”"}]}}},
@@ -224,7 +224,7 @@ const H_TOPICS=[
      {line:'counted_sweet',to:'a2',t:'“That was good of you.”',r:"“I like to count,” says Hannah. She's embarrassed. “It was no trouble.”"},
      {line:'counted_us',to:'a2',t:'“One, two, three.”',chk:['ner',10],r:"She looks up and down the street. She takes hold of you. You go once round the lamppost, counting. “Good,” says Hannah. “You also don't step on me.”"},
      {line:'counted_funny',to:'z',t:'“You must have been a sight.”',r:"“Yes,” she says. “People looked.” She's stopped telling it."}]},
-   b:{txt:"“My mother said, ‘Bend,’” says Hannah. “When I was fourteen. ‘Bend a little, Hannah, they'll never look so high.’ I tried it. I got a bad neck.”",opts:[
+   b:{txt:"“It's always about how tall I am,” says Hannah. “My mother said, ‘Bend.’ When I was fourteen. ‘Bend a little, Hannah, they'll never look so high.’ I tried it. I got a bad neck.”",opts:[
      {line:'mothersaid_stand',to:'b2',t:'“I like looking up.”',chk:['cha',10],r:"She stops walking. She's straightened, right up to the top of herself, and you hadn't known that there was more. “Do you?” she says."},
      {line:'mothersaid_shelf',to:'b2',t:'“They’ll need something off a shelf one day.”',r:"“They DO,” says Hannah. “All the time! And then it's, ‘Where's Hannah?’”"},
      {line:'mothersaid_kind',to:'z',t:'“She meant it kindly.”',r:"“Yes,” she says. “It was a kind bad neck.”"}]},
@@ -234,7 +234,7 @@ const H_TOPICS=[
    b2:{txt:"“In the church at home I had to sit at the back,” she says. “So they could see. I've never seen a wedding. I've seen a great many hats.”",opts:[
      {line:'churchback_front',to:'z',t:'“Sit at the front here.”',chk:['cha',11],r:"“And who'll sit behind me?” says Hannah. “I will,” you say. She thinks it over. “You wouldn't see anything.” You say that you'd see enough."},
      {line:'churchback_hats',to:'z',t:'“Were they good hats?”',r:"“One had a whole duck,” she says. “It was the only wedding that I enjoyed.”"}]},
-   z:{txt:"“I like it, now,” says Hannah. “To be long. I can see over the coal queue. I saw you come today, from Archer Avenue. You were this small.”",opts:[
+   z:{txt:"“I like it now, to be so tall,” says Hannah. “I can see over the coal queue. I saw you come today, from Archer Avenue. You were this small.”",opts:[
      {line:'thissmall_wave',t:'“You could have waved.”',r:"“I did,” she says. “I hit a man.”"},
      {line:'thissmall_bigger',t:'“Did I get bigger?”',r:"“You got the right size,” says Hannah. “It was just there.” She points to where."},
      {line:'thissmall_watch',t:'“You watched me the whole way?”',r:"“There was nothing else on the street,” she says. There'd been a parade."}]}}},
@@ -244,7 +244,7 @@ const H_TOPICS=[
    {line:'crooked_angry',to:'b',tags:['asks'],note:['level','Can’t forgive a tool, or a man, that doesn’t tell the truth.'],t:'“What makes you so angry about it?”',r:"“Because it's the one thing it does!” says Hannah. “It has one work. To tell you what's true.”"},
    {line:'crooked_cheap',to:'a',t:'“How much was it?”',r:"“Thirty cents,” she says. “It isn't about thirty cents.” She thinks. “It's a little about thirty cents.”"}],
   tree:{
-   a:{txt:"The man in the shop says it was straight when he sold it. Hannah sets it down on his counter. She gets out a glass, fills it with water from his jug, and puts it next to it. She doesn't say anything. She just waits.",opts:[
+   a:{txt:"You go in with her. The man in the shop says it was straight when he sold it. Hannah sets it down on his counter. She gets out a glass, fills it with water from his jug, and puts it next to it. She doesn't say anything. She just waits.",opts:[
      {line:'waterglass_wait',to:'a2',t:'Wait with her.',r:"It gets very quiet in there. The water's flat. The level isn't. Three people have come to look. He opens the till."},
      {line:'waterglass_thirsty',to:'a2',t:'“Is anyone going to drink that?”',r:"The three people laugh. The man goes scarlet. He gives her a new one, and she makes him stand there while she tries it with the glass."},
      {line:'waterglass_shout',to:'z',t:'“Give the lady her money!”',r:"He gives it. Hannah takes up her glass of water. “I was not finished,” she says to you, outside."}]},
@@ -253,12 +253,12 @@ const H_TOPICS=[
      {line:'levelhead_yes',to:'b2',t:'“I could have told you that without one.”',r:"She takes a moment to be certain that it's a nice thing. “Thank you,” she says. “I try to be.”"},
      {line:'levelhead_cat',to:'z',t:'“Poor cat.”',r:"“He didn't mind,” says Hannah. “He was a very flat cat.”"}]},
    a2:{txt:"“You know what I'll do with the bad one?” says Hannah. She's bought it back off him, for a nickel. “I'll hang it on the wall. So I remember to try things before I believe them.”",opts:[
-     {line:'badone_me',to:'z',t:'“Did you try me?”',r:"“Yes,” she says. “The first day. You said that the scale was four pounds light.” She pats your arm. “It was four pounds.”"},
+     {line:'badone_me',to:'z',t:'“Did you try me?”',r:"“Yes,” she says. “Since the first day.” She pats your arm. “So far, straight.”"},
      {line:'badone_wall',to:'z',t:'“You’ll never get it to hang straight.”',chk:['hum',12],r:"There's a very long silence. Then you hear it start. She has to sit down on the edge of a horse trough."}]},
    b2:{txt:"“People aren't like that,” says Hannah. “You can't put a thing on them. They're straight for a year, and then it's rain, and they go.” She sounds as if she knew one.",opts:[
      {line:'rainwarp_who',to:'z',t:'“Who was it?”',r:"“A friend,” she says. “She said that she'd come on the boat with me. I stood there with two tickets.” She shrugs. “I had a lot of room.”"},
      {line:'rainwarp_oak',to:'z',t:'“Not the oak ones.”',r:"Hannah looks at you sideways. “No,” she says. “Not oak. Oak only gets harder.”"}]},
-   z:{txt:"She puts the new one down on the wall between you. You both bend over to look. The bubble goes one way, and the other, and stops.",opts:[
+   z:{txt:"She gets a straight one in the end. She puts it down on the wall between you. You both bend over to look. The bubble goes one way, and the other, and stops.",opts:[
      {line:'bubble_mid',t:'“Dead center.”',r:"“Yes,” says Hannah. Your heads are nearly touching. It's gone on being level for some time, and neither of you has got up."},
      {line:'bubble_wall',t:'“It’s a good wall.”',r:"“It's a VERY good wall,” she says. “I'd like to meet him.”"},
      {line:'bubble_carry',t:'Carry it home for her.',r:"She lets you. She walks on the outside, and she keeps looking to see that you've got it flat."}]}}}
@@ -367,7 +367,7 @@ THERE.hannah={
     {line:'lakesaw_how',tags:['asks'],note:['icecut','Used to cut ice from the lake with a saw.'],t:'“How thick was it?”',r:"She shows you, up from the floor. It's higher than the table. She tells you how it sings, just before it goes. The strawberry's melted all over her cuff."},
     {line:'lakesaw_both',t:'“I’d have thought of it.”',r:"“You'd have fallen in,” says Hannah."}]},
   {late:1,txt:"Hannah has finished. She's looking at the price on the card, and her lips are moving. “For the money for two of these,” she says, “I can buy forty nails.” She looks up. “It was worth nineteen of them.”",opts:[
-    {line:'fortynails_other',t:'“What about the twentieth?”',r:"“That's for the chair,” she says."},
+    {line:'fortynails_other',t:'“What about the twentieth?”',r:"“That one was too cold,” she says."},
     {line:'fortynails_both',t:'Put a paper of nails on the table.',r:"You'd got them on the way. She doesn't say thank you. She opens it, and picks one out, and looks at the point. “These are GOOD nails,” says Hannah, and she can't look at you."},
     {line:'fortynails_do',tags:['asks'],note:['nails','Counts what things cost in nails.'],t:'“Do you count everything in nails?”',r:"“Since last year,” she says. “It was in sacks of coal before. It's going up.”"}]}],
  dawn:[

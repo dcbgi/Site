@@ -5,7 +5,7 @@ const M_TOPICS=[
    {line:'mock_the_superstition',to:'b',t:'Mock the superstition.',r:"“Laugh all you like. I'll be at your funeral, smug.”"},
    {line:'name_three_more_superstitions_she',to:'a',t:'Name three more superstitions she hasn’t heard of.',chk:['acu',11],r:"She's appalled and fascinated. “Birds in the house? Oh, God help us.”"},
    {line:'im_sure_its_fine',to:'b',t:'“I’m sure it’s fine.”',r:"“That's what they all say, right before.”"},
-   {line:'learn_them_all',to:'b',tags:['asks'],note:['superstition','Wildly superstitious. She got the lot from her gran, who lived to ninety.'],t:'“Where did you learn them all?”',r:"“My gran. She'd a cure for everything, and she died at ninety of nothing at all.”"}],
+   {line:'learn_them_all',to:'b',tags:['asks'],note:['superstition','Wildly superstitious. She got the lot from her gran, who lived to ninety.'],t:'“Where did you learn that?”',r:"“My gran. She'd a cure for everything, and she died at ninety of nothing at all.”"}],
   tree:{
    a:{txt:"The man wants his hat back. Maggie's got it behind her. “He can have it when he's turned round three times,” she says to you. “Tell him. He'll take it better from a man.”",opts:[
      {line:'turnthree_tell',t:'Tell him.',r:"He does it. He gets the hat, and a clap from the next table. “There,” says Maggie. “That's him good till spring.”"},
@@ -35,7 +35,7 @@ const M_TOPICS=[
    {line:'pretend_you_didnt_see',to:'b',t:'Pretend you didn’t see.',r:"She notices you pretending."},
    {line:'want_to_leave',to:'b',t:'“Want to leave?”',r:"“Yes. No. Dance with me so I don't have to look at him.”"}],
   tree:{
-   a:{txt:"“He's very polite, always,” says Maggie. “That's what I can't stand. He asks after Tommy. By name.” She hasn't taken her eyes off the door.",opts:[
+   a:{txt:"“It's him I owe the money to,” says Maggie. “He's very polite, always. That's what I can't stand. He asks after Tommy. By name.” She hasn't taken her eyes off the door.",opts:[
      {line:'byname_stand',t:'Stand so that she can’t see the door.',r:"She has to look at your shirt front instead. It takes a while, but her shoulders come down."},
      {line:'byname_owe',t:'“You didn’t borrow it. You don’t have to be sorry.”',r:"“That's a thing I know in the daytime,” she says. She nods. “Say it again, some night.”"},
      {line:'byname_hat',t:'“That’s a terrible hat, for a man with money.”',chk:['hum',11],r:"It gets a laugh out of her, too loud and a bit cracked. “It IS,” says Maggie. “God, it is. Thank you.”"}]},
@@ -53,7 +53,7 @@ const M_TOPICS=[
      {line:'righthose_stew',t:'“What’s for stew?”',r:"“The big one,” she says. “And a prayer.”"},
      {line:'righthose_worry',t:'“Is he handsome, this fireman?”',r:"“He's sixty,” says Maggie. “He's a mustache you could hang washing on.” She's watching you. “Were you worried?”"},
      {line:'righthose_eat',t:'“I’d still come to dinner.”',r:"She puts a hand on your forehead to see if you're well."}]},
-   b:{txt:"“Mam tried,” says Maggie. “She stood behind me for a year. She'd say, ‘Now, what did we forget?’ It was generally the food.”",opts:[
+   b:{txt:"“Mam tried to teach me,” says Maggie. “She stood behind me for a year. She'd say, ‘Now, what did we forget?’ It was generally the food.”",opts:[
      {line:'forgetfood_like',t:'“What do you like doing?”',r:"That stops her. “Mending,” she says. “Shoes. I'm very good at shoes. Nobody has ever asked me, they're all too busy with the fire.”"},
      {line:'forgetfood_team',t:'“Cook together. I’ll watch the pot.”',r:"“And what'll I do?” she says. “Talk,” you say. “Oh, now,” says Maggie. “NOW we're at something.”"},
      {line:'forgetfood_patience',t:'“You have to pay attention, that’s all.”',r:"“Who said that?” says Maggie, looking round for him."}]}}},
@@ -63,11 +63,11 @@ const M_TOPICS=[
    {line:'match_her_with_a_dark',to:'a',t:'Match her with a dark joke of your own.',chk:['hum',12],r:"She stares, then cackles. “Oh, you're terrible. Again.”"},
    {line:'what_was_he_like',to:'b',tags:['asks'],note:['grief','Jokes about being a widow. Misses him every day and is furious with him every day.'],t:'“What was he like?”',r:"She thinks. “Charming. Useless. I miss him every day and I'm furious with him every day.”"}],
   tree:{
-   a:{txt:"“They count them,” she says. “I swear to you. Like I was a horse. One of them asked was I ‘sound.’ I said I was, and I'd a kick.”",opts:[
+   a:{txt:"“They count my teeth,” she says. “I swear to you. Like I was a horse. One of them asked was I ‘sound.’ I said I was, and I'd a kick.”",opts:[
      {line:'sound_kick',t:'“I’ll stay by the head, then.”',r:"“You're the first that's had the sense,” says Maggie. She tosses it for you."},
      {line:'sound_who',t:'“Who says a thing like that?”',r:"“A man with three teeth,” she says. “I counted back.”"},
-     {line:'sound_you',t:'“I’d never have asked.”',r:"“No,” says Maggie. She thinks about it. “You asked did I want to dance.”"}]},
-   b:{txt:"“It goes quiet when I say it,” says Maggie. “You'll have noticed. I've started leaving a gap for it.” She leaves one now. It's you who's meant to go into it.",opts:[
+     {line:'sound_you',t:'“I’d never have asked.”',r:"“No,” says Maggie. She thinks about it. “I don't believe you would.”"}]},
+   b:{txt:"“It goes quiet when I say I'm a widow,” says Maggie. “You'll have noticed. I've started leaving a gap for it.” She leaves one now. It's you who's meant to go into it.",opts:[
      {line:'leavegap_dance',t:'“Do you want to dance?”',r:"“I thought you'd get lost in there,” she says. She's halfway to the floor."},
      {line:'leavegap_ask',t:'“What do people usually put in it?”',r:"“Their hat,” says Maggie. “They take it off, and they look inside it, as if it'd be written down.”"},
      {line:'leavegap_sorry',t:'“I never know what to say.”',r:"“Nor do I,” she says, quite kindly. “I say ‘teeth.’”"}]}}},
@@ -77,7 +77,7 @@ const M_TOPICS=[
    {line:'widowtable_cried',to:'b',t:'“What made you cry?”',r:"“He was looking at her as if there'd be time,” she says."},
    {line:'widowtable_next',to:'a',t:'“You’ll be next.”',r:"“That's what they say to you at weddings,” says Maggie. “I say it back to them at funerals.”"}],
   tree:{
-   a:{txt:"“Mrs. Flaherty has buried three,” she says. “Three! I said, ‘Do you not get tired of it?’ She said, ‘I do. The next one can bury me.’”",opts:[
+   a:{txt:"“I sat by Mrs. Flaherty,” she says. “She's buried three! I said, ‘Do you not get tired of it?’ She said, ‘I do. The next one can bury me.’”",opts:[
      {line:'threehusbands_which',to:'a2',t:'“Which one did she like best?”',r:"“The second,” says Maggie. “He'd a wooden leg. She always knew where he was.”"},
      {line:'threehusbands_brave',to:'a2',t:'“She kept trying.”',r:"“She did,” she says slowly. “I'd been laughing at her. I never thought of it that way round.”"},
      {line:'threehusbands_luck',to:'z',t:'“I’d stay out of her way.”',r:"“You would not,” says Maggie. “She'd have you by Easter.”"}]},
@@ -93,11 +93,11 @@ const M_TOPICS=[
      {line:'drainedlake_know',to:'z',t:'“I believe you were.”',r:"That's all you say. She nods a few times. “Nobody asks that,” says Maggie. “They ask what he was like.”"}]},
    z:{txt:"“I caught the flowers, by the way,” she says. “I wasn't even trying. They hit me in the ear.”",opts:[
      {line:'hitinear_where',t:'“Where are they now?”',r:"“Tommy ate one,” says Maggie. “The rest are in the good jug.”"},
-     {line:'hitinear_aim',t:'“Somebody was aiming.”',r:"“Mrs. Flaherty was behind me,” she says. “I'd say she ducked.”"},
+     {line:'hitinear_aim',t:'“Somebody was aiming.”',r:"“There was a widow of seventy behind me,” she says. “I'd say she ducked.”"},
      {line:'hitinear_sign',t:'“That’s a sign. You know signs.”',chk:['ner',10],r:"“I do,” says Maggie. She looks at you, and touches the nearest bit of wood. “Don't be saying it out loud.”"}]}}},
  {out:1,txt:"“Tommy asked me where his da is,” says Maggie. “I said heaven. He asked was it far. I said it was. He said, ‘Farther than Joliet?’”",opts:[
    {line:'joliet2_far',to:'a',t:'“What did you say?”',r:"“I said it's about the same, but there's no train,” she says."},
-   {line:'joliet2_remember',to:'b',tags:['asks'],note:['nodog','Tommy says he remembers his father. He’s made up a dog.'],t:'“Does he remember him?”',r:"“He was two,” says Maggie. “He says he does. He says he was a big man with a dog.” She waits. “We never had a dog.”"},
+   {line:'joliet2_remember',to:'b',tags:['asks'],note:['nodog','Tommy says he remembers his father. He’s made up a dog.'],t:'“Does he remember him?”',r:"“He was two,” says Maggie. “He says he does.” She waits. “He says a great many things.”"},
    {line:'joliet2_hard',to:'b',t:'“That’s a hard question from a small man.”',r:"“He asks it with his mouth full,” she says. “I think that's how I get through it.”"},
    {line:'joliet2_laugh',to:'a',t:'“Everything’s farther than Joliet.”',chk:['hum',10],r:"“That's what HE said!” says Maggie. “The two of you should run for office.”"}],
   tree:{
@@ -105,7 +105,7 @@ const M_TOPICS=[
      {line:'onesock_leave',to:'a2',t:'“Is it still by the door?”',r:"“It is,” says Maggie. “Mam moved it to sweep, and I shouted at her. Over a sock.”"},
      {line:'onesock_spoon',to:'a2',t:'“He’s right about the spoon.”',r:"“He says you'd want one,” she says. “For the clouds.” She's laughing with her hand pressed to her chest."},
      {line:'onesock_tell',to:'z',t:'“You ought to tell him the truth.”',r:"“Did I say I hadn't?” says Maggie. She's quite pleasant about it."}]},
-   b:{txt:"“I've let him have the dog,” she says. “I even gave it a name. Biscuit. God forgive me. Now I've to remember what color it was.”",opts:[
+   b:{txt:"“He says his da was a big man with a dog,” she says. “We never had a dog. I've let him have it. I even gave it a name. Biscuit. God forgive me. Now I've to remember what color it was.”",opts:[
      {line:'biscuit_color',to:'b2',t:'“Brown. With one white foot.”',chk:['cha',11],r:"She looks at you. “That's right,” says Maggie. “He was.” And that's settled, then, for good."},
      {line:'biscuit_good',to:'b2',t:'“Sounds like a good dog.”',r:"“He was a TERROR,” she says. “He'd have the chop off your plate.”"},
      {line:'biscuit_lie',to:'z',t:'“Isn’t that a lie?”',r:"“It is,” says Maggie. “I've told him worse. I told him his da was good with money.”"}]},
@@ -125,7 +125,7 @@ const M_TOPICS=[
    {line:'gatevoice_does',to:'b',tags:['asks'],note:['choir','Was asked to leave the church choir. It hasn’t stopped her singing.'],t:'“Does it stop you?”',r:"“It never stopped me doing anything,” she says. “It stops other people.”"},
    {line:'gatevoice_bad',to:'b',t:'“It can’t be that bad.”',r:"“You're a sweet man,” says Maggie, with pity."}],
   tree:{
-   a:{txt:"She gives you all of ‘The Rising of the Moon.’ A cab horse sits down. When she's finished there's a hush, and somebody up on a third floor shuts a window, gently. “Well?” says Maggie.",opts:[
+   a:{txt:"She shows you. You get all of ‘The Rising of the Moon.’ A cab horse sits down. When she's finished there's a hush, and somebody up on a third floor shuts a window, gently. “Well?” says Maggie.",opts:[
      {line:'risingmoon_again',to:'a2',t:'“Is there another verse?”',chk:['ner',10],r:"“There's FIVE,” she says. She stares at you. “You never want it.” You do want it. She has to look the other way before she can start."},
      {line:'risingmoon_horse',to:'a2',t:'“I think you’ve killed that horse.”',r:"“He's praying,” says Maggie."},
      {line:'risingmoon_nice',to:'z',t:'“Very nice.”',r:"“Oh, you LIAR,” she says. But she's a bit let down. She'd thought you'd have a better one."}]},
@@ -146,22 +146,22 @@ const M_TOPICS=[
  {out:1,txt:"“Mam says I'm to be careful of you,” says Maggie. “I said, ‘What's he done?’ She said, ‘Nothing. That's what I don't like.’”",opts:[
    {line:'careful_do',to:'a',t:'“What would she like me to do?”',r:"“Something small,” she says. “So she could be right, and get it over with.”"},
    {line:'careful_right',to:'b',t:'“She’s looking out for you.”',r:"“She's been looking out so long her eyes are bad,” says Maggie. But she's not annoyed with you for it."},
-   {line:'careful_you',to:'b',tags:['asks'],note:['alist','Had a list of what she wanted in a husband. The last one had everything on it.'],t:'“Are you being careful?”',r:"“I'm always careful,” she says. “I was careful last time. I'd a list.”"},
+   {line:'careful_you',to:'b',tags:['asks'],note:['alist','Had a list of what she wanted in a husband. The last one had everything on it.'],t:'“Are you being careful?”',r:"“I'm always careful,” she says. “I was careful last time, too.”"},
    {line:'careful_rude',to:'a',t:'“She doesn’t like anybody.”',r:"“She likes Father Quinn,” says Maggie. “And there was a coal man, once, in 1869.”"}],
   tree:{
-   a:{txt:"“She did it with my da,” says Maggie. “She made him wait four years. He came every Sunday, and she'd say, ‘You again.’ She still says it. To the photograph.”",opts:[
+   a:{txt:"“She was the same with my da,” says Maggie. “She made him wait four years. He came every Sunday, and she'd say, ‘You again.’ She still says it. To the photograph.”",opts:[
      {line:'youagain_say',to:'a2',t:'“That’s a love story.”',r:"“It is!” she says. “I'd never have called it one. I thought she was dusting.”"},
      {line:'youagain_four',to:'a2',t:'“How’d he stand it?”',r:"“He told me he liked the walk,” says Maggie."},
      {line:'youagain_wait',to:'z',t:'“Four years is a bit much.”',r:"“Is it?” she says. She says it lightly. She's looking at you, though."}]},
-   b:{txt:"“‘Good-looking,’” says Maggie, counting on her fingers. “‘Makes me laugh. Good dancer. Wants children.’ He'd every one of them. I forgot to write down ‘comes home.’”",opts:[
+   b:{txt:"“I'd a list, the last time,” says Maggie. She counts it on her fingers. “‘Good-looking. Makes me laugh. Good dancer. Wants children.’ He'd every one of them. I forgot to write down ‘comes home.’”",opts:[
      {line:'forgottolist_add',to:'b2',t:'“What’s on it now?”',r:"She shows you one finger. She looks at it a while. “Just the one,” she says."},
      {line:'forgottolist_dance',to:'b2',t:'“I’m a terrible dancer.”',r:"“You are,” says Maggie. “I was very relieved.”"},
      {line:'forgottolist_blame',to:'z',t:'“You should have seen it coming.”',r:"“I should,” she says. “Mam did. She's never said so. She's very good about not saying so, about twice a week.”"}]},
-   a2:{txt:"“She said a thing last night,” says Maggie. “She was at the sink. She said, ‘He looked at the boy before he looked at you.’ And she went on with the pots.”",opts:[
+   a2:{txt:"“She said a thing last night,” says Maggie. “She was at the sink. She said, ‘He asks after the boy before he asks after you.’ And she went on with the pots.”",opts:[
      {line:'lookedatboy_mean',to:'z',t:'“Is that good?”',r:"“From Mam?” she says. “That's bells and a procession.”"},
-     {line:'lookedatboy_rock',to:'z',t:'“He had a rock. It was only polite.”',r:"She looks away down the street. “That's what I told her,” says Maggie. Her voice isn't quite right."}]},
+     {line:'lookedatboy_rock',to:'z',t:'“It was only polite.”',r:"She looks away down the street. “That's what I told her,” says Maggie. Her voice isn't quite right."}]},
    b2:{txt:"“The trouble is, I still like charming,” she says. “I see it come in the door and I'm all over smiles. I know where it goes. I've seen the back of it. And still.”",opts:[
-     {line:'likecharming_me',to:'z',t:'“What am I?”',r:"She takes her time over it. “You're the one who asked about the ham,” says Maggie."},
+     {line:'likecharming_me',to:'z',t:'“What am I?”',r:"She takes her time over it. “You're the one Mam can't find anything wrong with,” says Maggie. “It's driving the both of us mad.”"},
      {line:'likecharming_both',to:'z',t:'“You’re allowed to like it.”',r:"“As long as it's not driving,” she says. She's pleased with that. She says it over to herself, to keep it."}]},
    z:{txt:"“She'll be at the window when I get back,” says Maggie. “She'll say, ‘Well?’ What'll I tell her?”",opts:[
      {line:'tellmam_terrible',t:'“Tell her I was terrible.”',r:"“She'd be DELIGHTED,” says Maggie. “She'd have you to tea.”"},
@@ -187,10 +187,10 @@ const M_TOPICS=[
    b2:{txt:"“I got up, that's all,” says Maggie. “In February. I didn't want to, and I got up, and I put his boots on him. I did that twenty-eight times, and then it was March.”",opts:[
      {line:'twentyeight_hard',to:'z',t:'“That’s the bravest thing I’ve heard all year.”',r:"“It's BOOTS,” she says. Her chin's going. She lets it. “They're very small, you know. You'd not think there'd be so many hooks.”"},
      {line:'twentyeight_send',to:'z',t:'“Put that in the letter.”',r:"“She'd be on the next train,” says Maggie. Then you see her face change. “She'd be on the next train,” she says again."}]},
-   z:{txt:"“I'll write to her tonight,” says Maggie. “What'll I say? And don't tell me ‘grand.’”",opts:[
+   z:{txt:"“I'll write to my sister tonight,” says Maggie. “What'll I say? And don't tell me ‘grand.’ I always say ‘grand.’”",opts:[
      {line:'writeher_mid',t:'“Say you’re middling.”',r:"“MIDDLING!” she says. “She'll faint off the piano stool.” She likes it, though. She tries it again. “I'm middling.”"},
-     {line:'writeher_coat',t:'“Ask her about the coat.”',r:"Maggie doesn't say anything, but she squeezes your arm so hard that you feel it on Monday."},
-     {line:'writeher_me',t:'“Say you’ve met a man with an ordinary chin.”',r:"“I might,” says Maggie. “I'd put it on page four. She'll think I've buried it.”"}]}}},
+     {line:'writeher_coat',t:'“Say you miss her.”',r:"Maggie doesn't say anything, but she squeezes your arm so hard that you feel it on Monday."},
+     {line:'writeher_me',t:'“Say you’ve met a man.”',r:"“I might,” says Maggie. “I'd put it on page four. She'll think I've buried it.”"}]}}},
  {out:1,txt:"“I've a confession,” says Maggie. “I threw salt over my shoulder this morning, and I hit the priest.”",opts:[
    {line:'saltpriest_said',to:'a',t:'“What did he say?”',r:"“‘Bless you, Margaret,’” she says. “Through his teeth.”"},
    {line:'saltpriest_luck',to:'a',t:'“That must be double luck.”',chk:['hum',9],r:"“That's what I SAID to him,” says Maggie."},
@@ -205,15 +205,15 @@ const M_TOPICS=[
      {line:'nowarning_know',to:'b2',t:'“There wasn’t any sign.”',r:"“No,” she says. “There was not. You'd think that there'd be a knock.”"},
      {line:'nowarning_so',to:'b2',t:'“So now you watch for everything.”',chk:['acu',11],r:"She looks up at you. “Is that what I'm doing?” says Maggie. She thinks about it. “God. I'm on sentry.”"},
      {line:'nowarning_fate',to:'z',t:'“These things happen.”',r:"“They do,” she says. She's gone polite. “They happen all over.”"}]},
-   a2:{txt:"“Gran's was a potato,” says Maggie. “In the left pocket, for the rheumatism. She'd the same one for forty years. When she died we didn't know which to bury.”",opts:[
+   a2:{txt:"“Gran kept a potato on her,” says Maggie. “In the left pocket, for the rheumatism. She'd the same one for forty years. When she died we didn't know which to bury.”",opts:[
      {line:'granpotato_both',to:'z',t:'“I hope you buried them both.”',r:"“Side by side,” she says. “He'd gone very hard. She'd have wanted it.”"},
      {line:'granpotato_miss',to:'z',t:'“You miss her.”',r:"“I do,” says Maggie. “She'd have liked you. She'd have given you a potato.” You gather that there's no higher honor."}]},
-   b2:{txt:"“You can't keep it up, though,” she says. “Can you? You'd never put your foot down. You'd stand there in the hall with your salt, and he'd grow up and go out past you.”",opts:[
+   b2:{txt:"“You can't be watching for it all your life, though,” she says. “Can you? You'd never put your foot down. You'd stand there in the hall with your salt, and he'd grow up and go out past you.”",opts:[
      {line:'onsentry_relief',to:'z',t:'“Let somebody else take a watch.”',chk:['ner',12],r:"She breathes out. It seems to go on for a long time. “Who'd have it?” says Maggie. You tell her who."},
      {line:'onsentry_foot',to:'z',t:'“Put your foot down now.”',r:"There's a crack in the sidewalk right in front of her. She looks at it. She looks at you. She steps on it, with her eyes shut. Nothing falls. “Well!” says Maggie."}]},
    z:{txt:"A black cat comes out of an alley. It looks at Maggie. Maggie looks at it. “Don't you dare,” she tells it.",opts:[
      {line:'blackcat_stop',t:'Go and shoo it round the other way.',r:"It takes you three minutes, and it scratches you. It crosses behind you both, in the end. “My hero,” says Maggie, and she hardly jokes at all."},
-     {line:'blackcat_name',t:'“That’s only Biscuit’s friend.”',r:"The cat goes straight across in front of you. Maggie hasn't even noticed. She's laughing too hard."},
+     {line:'blackcat_name',t:'“He’s only late for Mass.”',r:"The cat goes straight across in front of you. Maggie hasn't even noticed. She's laughing too hard."},
      {line:'blackcat_step',t:'“We’ll go through together. Half the luck each.”',r:"“Is that how it works?” she says. She takes your hand to do it. She keeps it, in case there's another cat."}]}}},
  {out:1,txt:"“I bought new shoes,” says Maggie. She sticks one out for you to see. “They're red. I've not worn them out of the house. I've worn them in the kitchen, with the blind down.”",opts:[
    {line:'redshoes_out',to:'a',t:'“You’ve got them on now.”',r:"“I have,” she says. She looks down, as if they'd followed her. “Isn't that a thing.”"},
@@ -225,7 +225,7 @@ const M_TOPICS=[
      {line:'theypinch_dance',to:'a2',t:'“There’s nowhere you could decently wear them YET.”',chk:['ner',10],r:"You hold out your arm. There's a man playing a barrel organ by the bridge. The shoes know what to do about it."},
      {line:'theypinch_worth',to:'a2',t:'“What did you have for dinner that week?”',r:"“Potatoes,” says Maggie. “Then potatoes. On the Friday we'd a change, and had them cold.” She's not sorry."},
      {line:'theypinch_waste',to:'z',t:'“That’s a lot, for shoes.”',r:"“It is,” she says. She puts her foot back under her skirt."}]},
-   b:{txt:"“They let you out slowly,” says Maggie. “First year it's black. Then it's gray, and a bit of mauve, if you're good. There's a CHART. I asked what comes after mauve, and she said, ‘Nothing, dear.’”",opts:[
+   b:{txt:"“They let you out of mourning slowly,” says Maggie. “First year it's black. Then it's gray, and a bit of mauve, if you're good. There's a CHART. I asked what comes after mauve, and she said, ‘Nothing, dear.’”",opts:[
      {line:'aftermauve_red',to:'b2',t:'“Red comes after mauve.”',r:"“That's what I thought,” she says. She's got very bright. “I thought, if I hold it up to the light. It's only mauve that's cheered up.”"},
      {line:'aftermauve_chart',to:'b2',t:'“Who made the chart?”',r:"“Some man,” says Maggie. “His wife died, and he'd a week of black gloves, and then he was married.”"},
      {line:'aftermauve_rules',to:'z',t:'“It’s only respect.”',r:"“I respected him at the top of my voice for six years,” she says."}]},
@@ -235,7 +235,7 @@ const M_TOPICS=[
    b2:{txt:"“I'm not finished,” says Maggie. “That's all that it is. They look at me as if I'd had mine. I'm twenty-seven! I've had the soup.”",opts:[
      {line:'hadthesoup_main',to:'z',t:'“What comes next?”',chk:['cha',11],r:"“Something with gravy,” she says. She looks at you sideways, from the hat down. She doesn't say another word about it."},
      {line:'hadthesoup_not',to:'z',t:'“No. You’re not finished.”',r:"She looks as though she'd like to have that in writing. “I'm not, am I?” says Maggie."}]},
-   z:{txt:"“I'll walk home in them,” she says. “Right down the middle. Past her window.”",opts:[
+   z:{txt:"“I'll walk home in them,” she says. “Right down the middle. Past Mrs. Brophy's window. She's been counting my two years for me.”",opts:[
      {line:'pastwindow_come',t:'“I’ll walk on the other side, so she sees them.”',r:"The curtain moves. “Good evening, Mrs. Brophy!” sings out Maggie. She lifts her skirt a full inch."},
      {line:'pastwindow_wave',t:'“I hope she’s got her glasses on.”',r:"“She'll want them,” says Maggie. “She'll have to write to Rome.”"},
      {line:'pastwindow_carry',t:'“And when they pinch?”',r:"“You'll have to carry me,” she says. She means it for a joke. You don't take it as one, at all."}]}}},
@@ -249,7 +249,7 @@ const M_TOPICS=[
      {line:'cuptea_now',to:'a2',t:'“Sit down. I’ll get you one.”',r:"There's a stall. It's terrible tea. She drinks it right to the bottom, and looks into the cup. “So that's what's down there,” says Maggie."},
      {line:'cuptea_dust',to:'a2',t:'“Has it got a name?”',r:"“Gerald,” she says. “Tommy says good night to him.”"},
      {line:'cuptea_busy',to:'z',t:'“You take on too much.”',r:"“I do,” says Maggie. “Which of them would you give back?”"}]},
-   b:{txt:"“First I'd not get up,” she says. “I'd lie there and listen to somebody else getting up. That's the best bit. Hearing the stove, and it's not you.”",opts:[
+   b:{txt:"“If I'd a whole day, first I'd not get up,” she says. “I'd lie there and listen to somebody else getting up. That's the best bit. Hearing the stove, and it's not you.”",opts:[
      {line:'someoneelse_stove',to:'b2',t:'“I get up at five. I’m good with a stove.”',chk:['ner',11],r:"She doesn't look at you. She's gone pink right to her collar. “Are you?” says Maggie. “Well. That's very handy.”"},
      {line:'someoneelse_who',to:'b2',t:'“Who’d be getting up?”',r:"“It doesn't say,” she says. “I never saw his face. He'd heavy feet. He was trying to be quiet.”"},
      {line:'someoneelse_lazy',to:'z',t:'“Your mother would have a word to say.”',r:"“She'd have several,” says Maggie. “She'd come in to say them. She'd sit on my feet.”"}]},
@@ -257,7 +257,7 @@ const M_TOPICS=[
      {line:'whatshape_good',to:'z',t:'“It’s a good shape.”',r:"“Go on out of that!” says Maggie. She's hit you with her bag. She's delighted. “You know what I mean.”"},
      {line:'whatshape_hold',to:'z',t:'“Hand me something.”',r:"You're only talking. But she thinks, and she says, “The coal. You could have the coal.” After that she walks as if you'd really taken it."}]},
    b2:{txt:"“And then I'd have an egg,” says Maggie. “A whole one. With nobody's fingers in it. And I'd read the paper, till I'd got to the end of what was wrong with everybody.”",opts:[
-     {line:'wholeegg_end',to:'z',t:'“And by noon?”',r:"“By noon I'd be missing him so badly I'd be standing at the gate,” she says. “I'm not a fool. I know how it comes out.”"},
+     {line:'wholeegg_end',to:'z',t:'“And by noon?”',r:"“By noon I'd be missing Tommy so badly I'd be standing at the gate,” she says. “I'm not a fool. I know how it comes out.”"},
      {line:'wholeegg_two',to:'z',t:'“I’ll see that no one touches the egg.”',r:"“You'd have to be armed,” says Maggie."}]},
    z:{txt:"“Look at that,” says Maggie. “We've been standing here doing nothing for ten whole minutes.”",opts:[
      {line:'tenminutes_bored',t:'“Lord, I’m bored.”',r:"“So am I!” she says. “Oh, isn't it GRAND!”"},
@@ -382,7 +382,7 @@ THERE.maggie={
     {line:'cramp_look',t:'Look at Maggie instead.',chk:['ner',10],r:"Her mouth is a little open. She looks about sixteen. She turns round and catches you at it. She doesn't say one funny thing."},
     {line:'cramp_how',tags:['asks'],note:['askedmam','Her husband lost his nerve, and proposed to her mother.'],t:'“How did yours do it?”',r:"“He lost his nerve and asked Mam,” she says. “She said, ‘You'd better ask Margaret.’ He said, ‘I'm working up to it.’”"}]},
   {late:1,txt:"Maggie has got strawberry on her nose. She doesn't know. She's telling you about the rent, very seriously, and it's still there.",opts:[
-    {line:'noseberry_same',t:'Put some on yours, and go on listening.',r:"She gets as far as “four dollars.” She stops. She puts up a finger to her own. “How long?” says Maggie. “Since the coal,” you say."},
+    {line:'noseberry_same',t:'Put some on yours, and go on listening.',r:"She gets as far as “four dollars.” She stops. She puts up a finger to her own. “How long?” says Maggie. “Since the first spoon,” you say."},
     {line:'noseberry_wipe',t:'Reach over and wipe it off.',r:"She goes on for another three words before she loses hold of it. “What was I saying?” she says. Neither of you knows."},
     {line:'noseberry_rent',tags:['asks'],note:['rentbook','Knows to the penny what everything costs, and does the sums out loud.'],t:'Let her finish about the rent.',r:"You let her get right to the end. You ask her two questions. THEN you tell her. She looks at you as if you'd given her something."}]}],
  dawn:[
@@ -439,7 +439,7 @@ THERE.maggie={
     {line:'onlyfield_sorry',tags:['asks'],note:['onlyafield','Went back to the racetrack. It’s only a field.'],t:'“I shouldn’t have brought you.”',r:"“You shouldn't,” she says. “But I'm glad I've been.” She walks a bit. “Don't do it again.”"}]}],
  opera:[
   {txt:"“He's telling her he'll be back,” whispers Maggie. She's sitting forward, with her elbows on the rail. “Don't you believe him. Look at his EYES. He has his bag packed.”",opts:[
-    {line:'bagpacked_tell',t:'“Should somebody tell her?”',r:"“You can't,” she says. “They have to find out. You can stand by with the ham.”"},
+    {line:'bagpacked_tell',t:'“Should somebody tell her?”',r:"“You can't,” she says. “They have to find out. You can stand by with a handkerchief.”"},
     {line:'bagpacked_right',tags:['asks'],note:['fromuphere','Can spot a wrong one a mile off, if he’s somebody else’s.'],t:'“You can always tell?”',r:"“From the outside,” says Maggie. “From up here, I'm a genius.”"},
     {line:'bagpacked_wait',t:'“Maybe he means it.”',r:"“Oh, he MEANS it,” she says. “They always mean it.”"}]},
   {txt:"A lady in front turns round, and looks at Maggie's dress. It's a good look. It takes in the cuffs. She turns back. Maggie's looking at her program, and there's nothing on that page.",opts:[

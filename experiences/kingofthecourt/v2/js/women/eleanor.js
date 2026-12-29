@@ -16,10 +16,10 @@ const E_TOPICS=[
      {line:'collars_sense',t:'“You’d need to plan, going that far.”',r:"“That's what HE thought,” she says."}]}}},
  {when:w=>season()!==3,txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
    {line:'help_her_get_it_back',to:'a',t:'Help her get it back on.',chk:['mig',10],r:"It goes on with a clank. She high-fives you with a greasy hand."},
-   {line:'take_it_from_her_and',to:'b',t:'Take it from her and fix it yourself.',r:"“I was doing that.” She takes it back."},
-   {line:'hand_her_your_handkerchief',to:'a',t:'Hand her your handkerchief.',r:"She ruins it cheerfully."},
-   {line:'youre_getting_grease_everywhere',to:'b',t:'“You’re getting grease everywhere.”',r:"“That's what it's for.”"},
-   {line:'who_taught_chain',to:'a',tags:['asks'],note:['handy','Not afraid of grease. Taught herself to fix the bicycle by taking it apart.'],t:'“Who taught you to do that?”',r:"“Nobody. I took it apart to see how it went, and then I had to get home.”"}],
+   {line:'take_it_from_her_and',to:'b',t:'Take it from her and fix it yourself.',r:"“I was doing that.” She takes it back, and gets it on herself."},
+   {line:'hand_her_your_handkerchief',to:'a',t:'Hand her your handkerchief.',r:"She gets the chain on, and ruins the handkerchief cheerfully."},
+   {line:'youre_getting_grease_everywhere',to:'b',t:'“You’re getting grease everywhere.”',r:"“That's what it's for,” she says, and gets it on."},
+   {line:'who_taught_chain',to:'a',tags:['asks'],note:['handy','Not afraid of grease. Taught herself to fix the bicycle by taking it apart.'],t:'“Who taught you to do that?”',r:"“Nobody. I took it apart to see how it went, and then I had to get home.” The chain goes on with a clank."}],
   tree:{
    a:{txt:"Eleanor spins the pedal and listens to it, with her head on one side. “Hear that? She's happy,” she says. There's a black stripe right across her nose.",opts:[
      {line:'stripe_tell',t:'“You’ve got a stripe.”',r:"“Is it a good one?” says Eleanor. She looks at herself in the bell. She leaves it on."},
@@ -66,7 +66,7 @@ const E_TOPICS=[
    {line:'never_heard_of_her',to:'a',t:'“Never heard of her.”',r:"“You will.”"},
    {line:'how_friends',to:'b',tags:['asks'],note:['vivienne','Knows Vivienne Ashford of Prairie Avenue. They were sent out of the same dancing class.'],t:'“How did you two get to be friends?”',r:"“We were both sent out of the same dancing class. I was laughing. She wasn't.”"}],
   tree:{
-   a:{txt:"“She's the only person I know who can be rude with just her eyebrows,” says Eleanor. “I've tried it. Mother asked if I'd got something in my eye.”",opts:[
+   a:{txt:"“Vivienne's the only person I know who can be rude with just her eyebrows,” says Eleanor. “I've tried it. Mother asked if I'd got something in my eye.”",opts:[
      {line:'eyebrows_show',t:'“Show me.”',r:"It's terrible. It uses her whole face. “Was that rude?” she says. You tell her you were cut to the quick."},
      {line:'eyebrows_no',t:'“You haven’t got it in you.”',r:"“I HAVEN'T,” says Eleanor. “I've tried and tried. I just end up liking them.”"},
      {line:'eyebrows_friend',t:'“You’re fond of her.”',r:"“I'd fight a bear for her,” she says. “She'd tell me I was holding it wrong.”"}]},
@@ -98,13 +98,13 @@ const E_TOPICS=[
      {line:'goodtree_room',t:'“Is there room for two?”',r:"“If you don't mind the sash,” she says."},
      {line:'goodtree_hat',t:'“I’ll wear a hat. So Mr. Henderson won’t feel odd.”',r:"“He'd never know!” says Eleanor. “We'd know, though.”"},
      {line:'goodtree_ladder',t:'“I’ll bring a ladder.”',r:"“You could leave it there,” she says. She's thinking about it hard."}]}}},
- {out:1,txt:"“We've a great-aunt nobody mentions,” says Eleanor. “Great-Aunt Hester. There's a gap on the wall where she used to be. I've been asking the cook.”",opts:[
+ {out:1,txt:"“We've a great-aunt nobody mentions,” says Eleanor. “Great-Aunt Hester. There's a gap on the wall where her picture used to be. It's in the attic, behind the bath. I've been asking the cook.”",opts:[
    {line:'hester_do',to:'a',t:'“What did she do?”',r:"“She went to Egypt,” she says. “With a GEOLOGIST. She wasn't even married to him.”"},
    {line:'hester_alive',to:'b',t:'“Is she still alive?”',r:"“That's just it!” says Eleanor. “I think she MUST be. They stop talking when I come in.”"},
    {line:'hester_you',to:'a',t:'“You take after her.”',r:"“That's what the cook said,” she says. “She said it as if she'd burned something.”"},
-   {line:'hester_picture',to:'b',tags:['asks'],note:['hester','Has a great-aunt Hester who went to Egypt. The family won’t speak of her.'],t:'“Where’s the picture now?”',r:"“In the attic, behind the bath,” says Eleanor. “I've been up. She's got my chin. She looks as if someone had just told her not to.”"}],
+   {line:'hester_picture',to:'b',tags:['asks'],note:['hester','Has a great-aunt Hester who went to Egypt. The family won’t speak of her.'],t:'“What’s she like, in the picture?”',r:"“She's got my chin,” says Eleanor. “I've been up to look. She looks as if someone had just told her not to go to Egypt.”"}],
   tree:{
-   a:{txt:"“She sent a stuffed crocodile home at Christmas,” she says. “Father was nine. He CRIED when they threw it out. The cook remembers it. Father!”",opts:[
+   a:{txt:"“Hester sent a stuffed crocodile home from Egypt,” she says. “Father was nine. He CRIED when they threw it out. The cook remembers it. Father!”",opts:[
      {line:'croc_father',to:'a2',t:'“So he wasn’t always against everything.”',chk:['cha',10],r:"Eleanor hadn't thought of that. You watch her think of it. “No,” she says. “I suppose he had a crocodile once.”"},
      {line:'croc_name',to:'a2',t:'“What was it called?”',r:"“Gladstone,” says Eleanor. She has to hold on to you."},
      {line:'croc_right',to:'z',t:'“I’d have thrown it out.”',r:"“You would NOT,” she says, shocked."}]},
@@ -172,11 +172,11 @@ const E_TOPICS=[
      {line:'trains_test',t:'“I’ll test you.”',r:"“Will you be strict?” says Eleanor. “Be strict. No one ever is.”"}]}}},
  {out:1,txt:"“What are you afraid of?” says Eleanor. “Not spiders. A real one. I'll do it if you will.”",opts:[
    {line:'afraid_go_home',to:'a',t:'“Having to go home with nothing.”',r:"She doesn't make a joke. “No,” says Eleanor. “That's a real one. All right.”"},
-   {line:'afraid_you_first',to:'a',tags:['asks'],note:['greenchair','Is afraid of ending up like her mother, in the same chair for thirty years.'],t:'“You first.”',r:"“The green chair,” she says at once. “In the parlor. Mother sat down in it when she was twenty-two. She's still in it.”"},
+   {line:'afraid_you_first',to:'a',tags:['asks'],note:['greenchair','Is afraid of ending up like her mother, in the same chair for thirty years.'],t:'“You first.”',r:"“A chair,” she says at once. “Don't laugh. It's a real one.”"},
    {line:'afraid_spiders',to:'b',t:'“It’s spiders, actually.”',r:"“Oh, no!” says Eleanor. “I've put my foot in it. How big?”"},
    {line:'afraid_nothing',to:'b',t:'“Nothing.”',r:"“That's what the banker said,” she says, disappointed. “Then a moth got in.”"}],
   tree:{
-   a:{txt:"“I sat in it once, to see,” says Eleanor. “The green chair. It's terribly comfortable. That's what's so awful. You could just stay.”",opts:[
+   a:{txt:"“Mine's the green chair in the parlor,” says Eleanor. “Mother sat down in it when she was twenty-two, and she's still in it. I tried it once, to see. It's terribly comfortable. That's what's so awful. You could just stay.”",opts:[
      {line:'comfy_up',to:'a2',t:'“But you got up.”',r:"“I jumped up,” she says. “I knocked over a fern.” She looks a bit better."},
      {line:'comfy_burn',to:'a2',t:'“Burn the chair.”',r:"“She'd get another one,” says Eleanor. “It isn't the CHAIR.” But she'd like to burn it."},
      {line:'comfy_nice',to:'z',t:'“There are worse things than a comfortable chair.”',r:"“That's what it SAYS,” says Eleanor. “That's exactly what it says to you.”"}]},
@@ -198,7 +198,7 @@ const E_TOPICS=[
    {line:'list_top',to:'a',t:'“What’s at the top?”',r:"“‘Eat something from a cart with my hands,’” she reads. “Mother says you die.”"},
    {line:'list_any',to:'a',t:'“Shut your eyes and point.”',r:"She does it. She opens one eye. “‘Eat something from a cart,’” she says. “It's FATE.” She may have looked."},
    {line:'list_hard',to:'b',tags:['asks'],note:['nevlist','Keeps a list of things she’s never done. The hardest is saying no at dinner.'],t:'“What’s the hardest one?”',r:"“This one,” says Eleanor. She puts her finger on it. It says ‘Say no at dinner.’"},
-   {line:'list_long',to:'b',t:'“How long is it?”',r:"“A hundred and six,” she says. “I did two last week, but I thought of nine.”"}],
+   {line:'list_long',to:'b',t:'“How long is it?”',r:"“A hundred and six,” she says. “I did two last week, but I thought of nine. The worst one's ‘Say no at dinner.’”"}],
   tree:{
    a:{txt:"There's a man on the corner with a cart. He sells you two potatoes, hot out of the coals, in newspaper. Eleanor holds hers up in both hands. “How do you START?” she says.",opts:[
      {line:'potato_show',to:'a2',t:'Show her.',r:"She gets it on her chin, her cuffs and the newspaper. “Why does nobody TELL you?” says Eleanor. She means about potatoes."},
@@ -228,7 +228,7 @@ const E_TOPICS=[
      {line:'reward_find',to:'a2',t:'“I could find you a cat.”',chk:['hum',10],r:"Eleanor claps both hands over her mouth. “With a guilty face,” she says, through her fingers."},
      {line:'reward_how_much',to:'a2',t:'“How much is the reward?”',r:"“Five dollars,” says Eleanor. “I did think about it.”"},
      {line:'reward_stop',to:'z',t:'“This has gone too far.”',r:"“It went too far on TUESDAY,” she says. She's stopped laughing."}]},
-   b:{txt:"“It isn't the shouting,” says Eleanor. “She won't shout. She'll say, ‘Never mind, dear,’ and go and lie down. I'd so much rather be shouted at.”",opts:[
+   b:{txt:"“It isn't the shouting I'm afraid of,” says Eleanor. “Mother won't shout. She'll say, ‘Never mind, dear,’ and go and lie down. I'd so much rather be shouted at.”",opts:[
      {line:'nevermind_hard',to:'b2',t:'“That’s worse.”',r:"“It's MUCH worse,” she says. “I didn't think anyone knew that.”"},
      {line:'nevermind_love',to:'b2',t:'“Did she love that vase?”',r:"Eleanor has to think. “It came from her mother,” she says. She sits down on the nearest step. “Oh, dear.”"},
      {line:'nevermind_easy',to:'z',t:'“Then you’ve got nothing to worry about.”',r:"“You've never seen her lie down,” says Eleanor."}]},
@@ -243,29 +243,29 @@ const E_TOPICS=[
      {line:'notawful_cat',t:'“I blame the cat.”',r:"“So do I,” says Eleanor gratefully."},
      {line:'notawful_after',t:'“Everybody finds out afterward.”',r:"“Do they?” she says. “Father says he knew beforehand.”"}]}}},
  {out:1,txt:"“The banker's son came again,” says Eleanor. “Percy. I was all ready to be horrid. And he was NICE. It's put me out completely.”",opts:[
-   {line:'percy_how',to:'a',t:'“How nice?”',r:"“He asked if I'd mind terribly pretending to have a headache,” she says. “He wanted to go home.”"},
+   {line:'percy_how',to:'a',t:'“How nice?”',r:"“He didn't want to be there EITHER,” she says. “He told me so. Over the soup.”"},
    {line:'percy_worry',to:'b',t:'“Should I worry?”',r:"“About PERCY?” says Eleanor. She looks at you very closely. “Are you worrying? Oh, do a bit more.”"},
-   {line:'percy_wants',to:'b',tags:['asks'],note:['percy','The banker’s son is called Percy. He doesn’t want to marry her either. He wants bees.'],t:'“What does he want, if it isn’t you?”',r:"“Bees,” she says. “He wants to keep bees. His father won't have it. He told me all about their knees.”"},
-   {line:'percy_good',to:'a',t:'“Maybe he’s the one, then.”',r:"“Don't,” says Eleanor. She really means it."}],
+   {line:'percy_wants',to:'b',tags:['asks'],note:['percy','The banker’s son is called Percy. He doesn’t want to marry her either. He wants bees.'],t:'“What does he want, if it isn’t you?”',r:"“Nobody had ever asked him,” she says. “I did. He went pink to the ears.”"},
+   {line:'percy_good',to:'a',t:'“Maybe he’s the one, then.”',r:"“Don't,” says Eleanor. She really means it. “He wants it even less than I do.”"}],
   tree:{
-   a:{txt:"“So we had it at the same time,” she says. “The headache. We had to go and lie down in different rooms. I heard him go out of the window.”",opts:[
+   a:{txt:"“He asked if I'd pretend to have a headache, so that he could go home,” she says. “So we had one each. We had to go and lie down in different rooms. I heard him go out of the window.”",opts:[
      {line:'headache_race',to:'a2',t:'“Who got out first?”',r:"“We met on the TRELLIS,” says Eleanor. She can hardly speak."},
      {line:'headache_mother',to:'a2',t:'“What did your mother say?”',r:"“That we've so much in common,” she says. She stares into the distance. “She's ordered a cake.”"},
-     {line:'headache_truth',to:'z',t:'“You could both just tell them.”',r:"“You keep SAYING that,” says Eleanor."}]},
-   b:{txt:"“I've been so rude about them all,” she says. “Eleven of them. I burned their cards. And I never asked a single one what he wanted. What if they were all Percys?”",opts:[
+     {line:'headache_truth',to:'z',t:'“You could both just tell them.”',r:"“Just TELL them,” says Eleanor. “You've never met them.”"}]},
+   b:{txt:"“He wants to keep BEES,” she says. “His father won't have it. And I've been so rude about them all. Eleven of them. I never asked a single one what he wanted. What if they were all Percys?”",opts:[
      {line:'percys_ask',to:'b2',t:'“Ask the next one.”',r:"“I SHALL,” says Eleanor. “Before the soup. ‘What is it you'd really like?’ I'll frighten the life out of him.”"},
      {line:'percys_some',to:'b2',t:'“They weren’t all Percys.”',r:"“One of them sold my own umbrella to me,” she says. “No. You're right. That wasn't a Percy.”"},
      {line:'percys_done',to:'z',t:'“It’s too late now.”',r:"“I suppose so,” says Eleanor. She's quite cast down."}]},
    a2:{txt:"“He's written to me,” says Eleanor. “We're going to be a terrible couple. He's going to spill things. By May they'll be BEGGING us not to.”",opts:[
      {line:'terrible_spill',to:'z',t:'“What are you going to do?”',r:"“Talk about my operation,” she says. “I haven't had one. I'm going to have it during the pudding.”"},
      {line:'terrible_me',to:'z',t:'“And after May?”',chk:['ner',10],r:"She'd been going to say something quite different. “After May I'll be free on Saturdays,” says Eleanor."}]},
-   b2:{txt:"“I'm going to help him get his bees,” she says. “I've thought it all out. Somebody ought to get what they want, in that house, even if it's insects.”",opts:[
+   b2:{txt:"“I'm going to help Percy get his bees,” she says. “I've thought it all out. Somebody ought to get what they want, in that house, even if it's insects.”",opts:[
      {line:'getbees_you',to:'z',t:'“And what you want?”',r:"“I'm working up to it,” says Eleanor. “I'm starting with bees.”"},
      {line:'getbees_help',to:'z',t:'“How do you hide a beehive?”',r:"“In the CONSERVATORY,” she says. “They'll never notice. It's full of people already.”"}]},
    z:{txt:"“Do you know, I think that's the first time I ever liked one,” says Eleanor. “When I found out he didn't want me. Isn't that odd?”",opts:[
      {line:'liked_not_odd',t:'“It’s not odd. He’d stopped trying to sell you something.”',r:"“THAT'S what it is,” she says. “You're so clever. It's like finding out a shop's a house.”"},
      {line:'liked_trouble',t:'“Then I’m in trouble.”',chk:['cha',11],r:"It takes a moment. Then she goes crimson from the collar up. “You're DIFFERENT,” says Eleanor."},
-     {line:'liked_bees',t:'“Get him the bees.”',r:"“I'm getting him the BEES,” she says."}]}}}
+     {line:'liked_bees',t:'“I like Percy.”',r:"“So do I,” says Eleanor. “It's such a relief.”"}]}}}
 ];
 function eleanorMeet(){
   const w=S.women.eleanor;w.met=true;addNote(w,'where',AWAY.eleanor.where());
@@ -428,7 +428,7 @@ THERE.eleanor={
     {line:'tooth_nice',t:'“Very nice. Terrible breath.”',chk:['hum',10],r:"“Poor lamb,” she says. She puts the tooth in her glove, where it'll be warm."},
     {line:'tooth_wear',t:'Make her a necklace of it, with your bootlace.',r:"She wears it outside her collar, all the way home. A lady in a carriage looks at it. Eleanor growls at her."},
     {line:'tooth_stone',tags:['asks'],note:['tooth','Wants to know if the animals she finds were nice.'],t:'“It’s a pebble.”',r:"“He might HEAR you,” says Eleanor."}]},
-  {late:1,txt:"The tide's got her other shoe. You both watch it go. It's floating rather well. “It's off to CANADA,” says Eleanor.",opts:[
+  {late:1,txt:"The lake's got one of her shoes. You both watch it go. It's floating rather well. “It's off to CANADA,” says Eleanor.",opts:[
     {line:'shoe_wave',t:'Wave to it.',r:"“Write to us!” she calls. You stay till it's out of sight. It seems only right."},
     {line:'shoe_carry',t:'“You’d better get on my back.”',r:"She's heavier than she looks, and she steers with her knees. She sings the whole way up the beach."},
     {line:'shoe_one',tags:['asks'],note:['losesshoes','Has lost so many shoes that she’s stopped explaining.'],t:'“How are you going to explain that at home?”',r:"“I've stopped explaining shoes,” she says. “I just come in very fast.”"}]}],

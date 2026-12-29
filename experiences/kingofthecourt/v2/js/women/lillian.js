@@ -22,7 +22,7 @@ const L_TOPICS=[
    {line:'youre_fast_at_that',to:'a',t:'“You’re fast at that.”',r:"She looks at you like no one has ever said that to her."}],
   tree:{
    a:{txt:"She smooths the paper out again. She can't help it. “It doesn't come out,” says Lillian. “There's nine dollars that's just — walked off. I've been after it since breakfast.”",opts:[
-     {line:'ninedollars_look',t:'Look at it with her.',chk:['acu',11],r:"You find it together, down at the bottom, pretending to be a seven. “THERE you are!” she says to it.."},
+     {line:'ninedollars_look',t:'Look at it with her.',chk:['acu',11],r:"You find it together, down at the bottom, pretending to be a seven. “THERE you are!” she says to it."},
      {line:'ninedollars_shut',t:'Stand so nobody else can see.',r:"She looks up at your back, and then down. She does the whole column in the time it takes you to breathe in. “Got him,” says Lillian."},
      {line:'ninedollars_let',t:'“It’s only nine dollars.”',r:"“It's not the NINE DOLLARS,” she says. “It's where it THINKS it's going.”"}]},
    b:{txt:"“It's nothing,” says Lillian. The scrap's in her fist. Her lips are still moving. She's got to forty-four thousand.",opts:[
@@ -44,7 +44,7 @@ const L_TOPICS=[
      {line:'onesecond_like',t:'“That’s the second I like.”',r:"“Which?” she says. “The extra one.” She has to look inside her bag for something, for quite some time."},
      {line:'onesecond_so',t:'“Then stop sooner.”',r:"“Yes,” says Lillian. “I'll just stop sooner.” She sits on her hand."}]}}},
  {out:1,no:["dawn", "dig"],txt:"Something you say makes her laugh, a loud honk, and she claps both hands over her mouth, scarlet.",opts:[
-   {line:'laugh_at_the_laugh',to:'b',t:'Laugh at the laugh.',r:"She doesn't laugh again that day."},
+   {line:'laugh_at_the_laugh',to:'b',t:'Laugh at the laugh.',r:"She stops at once."},
    {line:'thats_the_best_laugh_in',to:'a',t:'“That’s the best laugh in Chicago.”',r:"“It's a dreadful laugh.” She's beaming."},
    {line:'pretend_nothing_happened',to:'b',t:'Pretend nothing happened.',r:"She's grateful, a little."},
    {line:'honk_back',to:'a',t:'Honk back.',chk:['ner',11],r:"Now everyone is staring at both of you. She's delighted."},
@@ -54,7 +54,7 @@ const L_TOPICS=[
      {line:'grandomaha_dogs',t:'“I thought I heard a dog.”',r:"She's off again. There IS a dog. It's across the street, and it's joining in."},
      {line:'grandomaha_her',t:'“She’d be glad it’s still going.”',chk:['cha',11],r:"Lillian's hand had started up toward her mouth. It gets as far as her chin. She puts it down in her lap, and holds it there with the other one."},
      {line:'grandomaha_mother',t:'“What does your mother’s sound like?”',r:"“Exactly the same,” she says. “She has it in the cupboard under the stairs. I've heard the brooms fall over.”"}]},
-   b:{txt:"Lillian's got it back under control. She looks very neat. “That's better,” she says. She doesn't sound better..",opts:[
+   b:{txt:"Lillian's got it back under control. She looks very neat. “That's better,” she says. She doesn't sound better.",opts:[
      {line:'pianoshut_open',t:'“I’m sorry. I liked it the other way.”',r:"She looks at you through her eyelashes, to be sure. A very small honk gets out. It's just to see what you'd do."},
      {line:'pianoshut_tale',t:'Tell her the one about the bishop and the goat.',chk:['hum',12],r:"She holds out till the goat. She really tries. She's got her whole glove in her mouth. Then it gets to the font."},
      {line:'pianoshut_yes',t:'“Much more ladylike.”',r:"“Thank you,” says Lillian. She doesn't make another sound all afternoon."}]}}},
@@ -75,8 +75,8 @@ const L_TOPICS=[
  {out:1,txt:"“I gave a tea,” says Lillian. “Mother sent forty cards. I had on the pink.” She's smiling very hard. “There was such a lot of cake left over.”",opts:[
    {line:'fortycards_came',to:'a',t:'“How many came?”',r:"“Two,” she says. “One of them thought we were the Fields.”"},
    {line:'fortycards_cake',to:'b',t:'“What kind of cake?”',r:"“Three kinds!” says Lillian. Her face comes right up. “I chose them. There was a lemon one.”"},
-   {line:'fortycards_fools',to:'a',t:'“Then thirty-eight people are fools.”',chk:['hum',10],r:"“That's ninety-five percent,” she says. She thinks it over. “It does seem high.”"},
-   {line:'fortycards_try',to:'b',tags:['asks'],note:['thetea','Gave a tea for forty people. Two came.'],t:'“Maybe the cards went astray.”',r:"“All thirty-eight?” says Lillian. She'd like to believe it. She's too good at sums."}],
+   {line:'fortycards_fools',to:'a',t:'“Then the ones who didn’t come are fools.”',chk:['hum',10],r:"“That's ninety-five percent of them,” she says. She thinks it over. “It does seem high.”"},
+   {line:'fortycards_try',to:'b',tags:['asks'],note:['thetea','Gave a tea for forty people. Two came.'],t:'“Maybe the cards went astray.”',r:"“Thirty-eight of them?” says Lillian. She'd like to believe it. She's too good at sums."}],
   tree:{
    a:{txt:"“Mother stood at the window,” she says. “From three until six. She kept saying it was the traffic. She'd had her hair done.” She isn't smiling now. “I didn't mind for me.”",opts:[
      {line:'traffic_mother',to:'a2',t:'“Nobody ever asks about your mother.”',r:"“No,” says Lillian. “They don't, do they? She used to do the accounts in a shed. She was so FUNNY. She doesn't do it here.”"},
@@ -95,18 +95,18 @@ const L_TOPICS=[
    z:{txt:"“I'll tell you the worst thing,” says Lillian. “I'd practiced what to say when it got too crowded.”",opts:[
      {line:'toocrowded_say',t:'“Tell me. I’ll crowd you.”',r:"You stand a little nearer. She's forgotten every word of it."},
      {line:'toocrowded_day',t:'“You’ll need it one day.”',r:"“Do you think so?” she says. She's looking at you to see if you're being kind. You're not. You do think so."},
-     {line:'toocrowded_cake',t:'“There’s none of the lemon left, I suppose.”',r:"“There's a BIT,” says Lillian. “I told you a lie.”"}]}}},
+     {line:'toocrowded_cake',t:'“There’s none of the cake left, I suppose.”',r:"“There's a BIT,” says Lillian. “I was saving it for somebody who'd come.”"}]}}},
  {out:1,txt:"“I walked all the way down State Street with a price ticket on my hat,” says Lillian. “Eleven dollars. Four people told me. They were all so NICE about it.”",opts:[
    {line:'hatticket_cheap',to:'a',t:'“You’re worth more than that.”',r:"“The hat was,” she says. “It was marked down from fifteen.” She'd have stopped there, if you weren't laughing. So she honks as well."},
    {line:'hatticket_who',to:'b',t:'“Who were the four?”',r:"“Three ladies, and a horse,” says Lillian. “He ate it. I think it was meant well.”"},
-   {line:'hatticket_feel',to:'b',tags:['asks'],note:['valued','Walked down State Street with the price ticket on her hat.'],t:'“What did you do?”',r:"“I said I was having it valued,” she says. She's amazed at herself, all over again. “I SAID that. To Mrs. Armour!”"},
+   {line:'hatticket_feel',to:'b',tags:['asks'],note:['valued','Walked down State Street with the price ticket on her hat.'],t:'“What did you do?”',r:"“I said I was having it valued,” she says. She's amazed at herself, all over again. “I SAID that. Out loud!”"},
    {line:'hatticket_always',to:'a',t:'“These things always happen to you.”',r:"“They do,” says Lillian. “I keep a sort of list.”"}],
   tree:{
    a:{txt:"“I went back and I worked it out,” she says. “I've been embarrassed for about a third of my life. That's counting nights.” She has a think. “I don't seem to die of it.”",opts:[
      {line:'athird_nights',to:'a2',t:'“What happens at night?”',r:"“I go over it again,” says Lillian. “In case I missed any.”"},
      {line:'athird_mine',to:'a2',t:'“I once waved for a full minute at a man who was waving at somebody else.”',chk:['hum',10],r:"She takes hold of your arm. “What did you DO?” she says. “I went and got on his train.” She can't get her breath."},
      {line:'athird_try',to:'z',t:'“You shouldn’t care so much what they think.”',r:"“I know,” says Lillian. “I'm embarrassed about that, too.”"}]},
-   b:{txt:"“And Mrs. Armour LAUGHED,” says Lillian. “Not at me. It was a real one. She's got a sort of whistle in it. I never knew! She put up her hand, just like I do.”",opts:[
+   b:{txt:"“I told Mrs. Armour I was having the hat valued,” says Lillian, “and she LAUGHED. Not at me. It was a real one. She's got a sort of whistle in it. I never knew! She put up her hand, just like I do.”",opts:[
      {line:'armourwhistle_all',to:'b2',t:'“Maybe they’re all hiding one.”',chk:['cha',11],r:"Lillian's mouth opens slowly. She's seeing the whole of Prairie Avenue, with its hand up. “Oh,” she says. “Oh, the poor things.”"},
      {line:'armourwhistle_do',to:'b2',t:'“Do the whistle.”',r:"She does it. It's a kettle, and then it's a goose, and then it's a kettle and a goose."},
      {line:'armourwhistle_friend',to:'z',t:'“You could be useful friends.”',r:"“Useful,” says Lillian. She turns it over. “That's what Mother said.”"}]},
@@ -116,7 +116,7 @@ const L_TOPICS=[
    b2:{txt:"“I said, ‘I think your laugh's lovely,’” she says. “It was out before I'd looked at it. She went pink. She's sixty! She said that nobody had ever told her so.”",opts:[
      {line:'sixtypink_good',to:'z',t:'“You’ve made her year.”',r:"“Have I?” says Lillian. She's never thought of herself as someone who could."},
      {line:'sixtypink_you',to:'z',t:'“I know another one like that.”',chk:['ner',11],r:"She waits for you to say who. It takes far longer than it should. Then up go both hands. You take them down again."}]},
-   z:{txt:"“I've left the ticket on,” says Lillian. She shows you. It's tucked under the ribbon. “It's in case I ever have to say it again.”",opts:[
+   z:{txt:"“I've left the ticket on,” says Lillian. She shows you. It's tucked under the ribbon. “It's to remind me that I didn't die of it.”",opts:[
      {line:'leftticket_good',t:'“Don’t you ever take it off.”',r:"“I shan't,” she says. She tips the hat at you. She's never had the nerve for that hat before."},
      {line:'leftticket_offer',t:'“I’ll give you twelve.”',r:"“SOLD,” says Lillian. It comes out like a man in a yard. She doesn't even cover her mouth."},
      {line:'leftticket_mother',t:'“What will your mother say?”',r:"“She'll say eleven was too much,” she says. “She'd have got them down to nine.”"}]}}},
@@ -143,7 +143,7 @@ const L_TOPICS=[
    z:{txt:"“I'm to come into the Fields' ballroom, on Friday,” says Lillian. “There's a staircase. There are thirty-one steps, and everybody looks. I've been to count them.”",opts:[
      {line:'ballroomstair_bottom',t:'“I’ll be thinking of you on every one.”',r:"“Think hard at nineteen,” she says. “It's got a loose rod.”"},
      {line:'ballroomstair_well',t:'“When you get to the bottom, say ‘WELL!’”',r:"“They'd DIE,” breathes Lillian. She's gone bright pink with the wickedness of it. You wouldn't bet against it."},
-     {line:'ballroomstair_potato',t:'“Think of a potato.”',r:"“With BUTTER,” she says, and all at once she isn't frightened any more."}]}}},
+     {line:'ballroomstair_potato',t:'“Think of your supper.”',r:"“Potatoes,” she says. “With BUTTER.” And all at once she isn't frightened any more."}]}}},
  {out:1,txt:"“I made fourteen dollars this morning,” says Lillian. “By accident. I only said that wheat looked tired. Papa's friend took his hat and RAN.”",opts:[
    {line:'wheattired_how',to:'a',t:'“How did you know?”',r:"“It'd gone up for nine days on no news,” she says. “It was just hoping.” She covers her mouth. “Sorry.”"},
    {line:'wheattired_sorry',to:'b',tags:['asks'],note:['wheat','Can tell which way prices are going, and says sorry for it.'],t:'“What are you sorry for?”',r:"“It's not very pretty,” says Lillian. “Knowing things.”"},
@@ -154,19 +154,19 @@ const L_TOPICS=[
      {line:'numberstalk_what',to:'a2',t:'“What are they worried about today?”',r:"“Rain, in Kansas,” says Lillian. “And there's a man called Hutchinson, and he's lying to somebody.” She's got her glove off, she's doing it on her fingers. She's forgotten you're there. She's lovely."},
      {line:'numberstalk_not',to:'a2',t:'“No. It’s what a good trader would give his arm for.”',r:"“An ARM?” she says. “What's he getting for it?” It takes her a moment. The honk comes all the way from her boots."},
      {line:'numberstalk_odd',to:'z',t:'“It’s a bit unusual, for a girl.”',r:"“Yes,” says Lillian. “So they tell me. It's mostly girls who tell me.”"}]},
-   b:{txt:"“Mother says that men don't like it,” she says. “They like to explain. So when Mr. Leiter told me what a freight rate was, I said, ‘GOODNESS.’ It took him an hour. He'd got it wrong.”",opts:[
+   b:{txt:"“Mother says that men don't like it when I know things,” she says. “They like to explain. So when Mr. Leiter told me what a freight rate was, I said, ‘GOODNESS.’ It took him an hour. He'd got it wrong.”",opts:[
      {line:'goodness_him',to:'b2',t:'“How wrong?”',r:"“Four cents a hundredweight,” says Lillian. “I lay awake. He's going to lose his HOUSE.”"},
      {line:'goodness_me',to:'b2',t:'“Explain it to me. I don’t know.”',chk:['acu',9],r:"She checks your face for a trick. There isn't one. She explains it with a bread roll and six peas. It's the clearest thing you ever heard. “So THERE,” she finishes, to the roll."},
      {line:'goodness_men',to:'z',t:'“Most men do like that.”',r:"“Goodness,” says Lillian."}]},
    a2:{txt:"“I'd like to have a desk,” says Lillian. “Not a little one, with a drawer for ribbon. A big ugly one with ink on. And there'd be a man at the door, who says, ‘Miss Shaw's busy.’”",opts:[
      {line:'uglydesk_busy',to:'z',t:'“‘Miss Shaw’s busy.’”',r:"You say it with your arms folded, to a pigeon. She hugs herself. “Say it again,” she says. “Say it as if he'd come about LARD.”"},
      {line:'uglydesk_get',to:'z',t:'“Get the desk.”',r:"“Where'd I put it?” she says. You can see that it isn't a no. She's measuring something, between her hands."}]},
-   b2:{txt:"“I'm going to tell him,” says Lillian. “I'll write him a letter. I'll say I heard it from Papa. I can't let him lose a house just because I said ‘goodness.’”",opts:[
+   b2:{txt:"“I'm going to tell Mr. Leiter,” says Lillian. “I'll write him a letter. I'll say I heard it from Papa. I can't let him lose a house just because I said ‘goodness.’”",opts:[
      {line:'tellleiter_own',to:'z',t:'“Say you heard it from you.”',chk:['ner',10],r:"She goes quite pale. She gets out her pencil. She crosses out two words, and puts in one. “‘I think,’” she reads. “It looks so BARE.”"},
      {line:'tellleiter_kind',to:'z',t:'“You’re a kind person.”',r:"“I'm soft,” she says. “Papa says so. He says it as if he'd got a pain.” She posts it, though."}]},
    z:{txt:"“Mother's going to ask what we talked about,” says Lillian. “What did we talk about?”",opts:[
      {line:'talkedabout_hats',t:'“Hats.”',r:"“Hats,” she says. “They're up nine cents.” You've gone ten yards before either of you can walk straight."},
-     {line:'talkedabout_truth',t:'“Wheat, lard and Mr. Leiter.”',r:"“She'll have the DOCTOR,” says Lillian. But you can see that she's thinking of saying it."},
+     {line:'talkedabout_truth',t:'“Wheat.”',r:"“She'll have the DOCTOR,” says Lillian. But you can see that she's thinking of saying it."},
      {line:'talkedabout_you',t:'“You. It was the best talk I’ve had all week.”',r:"She thinks you must have left something off the end. You haven't. “Mine, too,” says Lillian."}]}}},
  {out:1,txt:"Lillian's reading something under the edge of her muff. She looks up. “It's improving,” she says. It's got a pirate on the front.",opts:[
    {line:'muffpirate_him',to:'a',t:'“Is HE improving?”',r:"“Not so far,” she says. “I've got as far as page ninety. He's getting worse and worse.” She couldn't be happier."},
@@ -195,21 +195,21 @@ const L_TOPICS=[
  {out:1,txt:"“I've fallen out with my hair,” says Lillian. There's a great deal of it, and it's going several ways. “It takes the maid two hours. By eleven it's got OUT.”",opts:[
    {line:'fallenhair_like',to:'a',t:'“I like it out.”',r:"She puts up a hand to it. “You can't,” she says. “It looks like something that's come off a sofa.”"},
    {line:'fallenhair_wants',to:'a',t:'“Where does it want to go?”',chk:['hum',10],r:"“Up,” says Lillian. “I think that it's hoping to be a tree.”"},
-   {line:'fallenhair_two',to:'b',tags:['asks'],note:['states','Says the states and their principal exports while her hair’s being done.'],t:'“Two HOURS? What do you do?”',r:"“I say the states,” she says. “With their principal exports. Bridget thinks I'm praying.”"},
+   {line:'fallenhair_two',to:'b',tags:['asks'],note:['states','Says the states and their principal exports while her hair’s being done.'],t:'“Two HOURS? What do you do?”',r:"“I say things over to myself,” she says. “Bridget thinks I'm praying.”"},
    {line:'fallenhair_pin',to:'b',t:'“There’s a pin coming loose.”',r:"“There's always a pin coming loose,” says Lillian. She looks for it. That's the end of the rest of them."}],
   tree:{
    a:{txt:"“When I was little it was in two plaits,” she says. “Mrs. Kolar did them on the step. She did all of us, nine of us, in a row. She smelled of onions. It took a minute, and it stayed in until SUNDAY.”",opts:[
      {line:'twoplaits_now',to:'a2',t:'“Do it like that now.”',chk:['ner',10],r:"She turns round to a shop window, and does it. Two plaits, very quick, tied with string from your pocket. She looks fifteen, and as if she might hit someone. “There I am,” says Lillian."},
      {line:'twoplaits_nine',to:'a2',t:'“Who were the nine?”',r:"She knows every name. She knows who married whom, and who's got a shop. “They'll have forgotten me,” she says. “I moved to where you need a card.”"},
      {line:'twoplaits_lady',to:'z',t:'“You couldn’t wear it like that now.”',r:"“No,” says Lillian. “I couldn't.” She puts back a pin."}]},
-   b:{txt:"“Missouri,” says Lillian. “Mules, and lead. I always feel sorry for Missouri. It's like the presents that I get.”",opts:[
+   b:{txt:"“When it's being done I say the states, and what they export,” says Lillian. “Missouri. Mules, and lead. I always feel sorry for Missouri. It's like the presents that I get.”",opts:[
      {line:'missourimules_mule',to:'b2',t:'“I’d like a mule.”',r:"“Would you?” she says. “They're a hundred and forty.” She waits. “I could get you one for a hundred and ten.”"},
      {line:'missourimules_present',to:'z',t:'“What do they give you?”',r:"“Fans,” says Lillian. “I've got sixty-one. I'm never HOT.”"},
      {line:'missourimules_illinois',to:'b2',t:'“What does Illinois export?”',r:"“Us,” she says promptly. “Pork. Papa and me.” She's going to cover her mouth. She doesn't."}]},
    a2:{txt:"“Do you know what I miss?” says Lillian. “Being told off. Mrs. Kolar used to shout, ‘Lilka! Off the WALL!’ And now it's, ‘Perhaps not, Miss Shaw.’ It's a whole house of ‘Perhaps not, Miss Shaw.’”",opts:[
      {line:'lilkawall_call',to:'z',t:'“Lilka! Off the wall!”',r:"She actually jumps. She looks at you with her eyes filling. “Nobody's called me that,” she says. She gets up on the wall, straight away, so that you'll have to do it again."},
      {line:'lilkawall_back',to:'z',t:'“She’s still there, isn’t she? Mrs. Kolar?”',r:"“Forty-Fifth and Loomis,” says Lillian. “It's twenty minutes.” She seems to hear it. “It's only twenty MINUTES,” she says."}]},
-   b2:{txt:"“I gave the last fan to Bridget,” she says. “She does all her courting with it. She's got a young man from the fire brigade, just from doing this.” She shows you ‘this.’ She's hit herself in the eye.",opts:[
+   b2:{txt:"“People give me fans,” she says. “I gave the last one to Bridget. She does all her courting with it. She's got a young man from the fire brigade, just from doing this.” She shows you ‘this.’ She's hit herself in the eye.",opts:[
      {line:'fanineye_see',to:'z',t:'“Let me look.”',r:"You look. It takes rather a while to be sure. “Is it still there?” says Lillian. She doesn't mean the eye any more."},
      {line:'fanineye_try',to:'z',t:'“It worked. I’m courted.”',r:"“It's a very old signal,” she says, with streaming dignity. “It means ‘help.’”"}]},
    z:{txt:"She's given up on the pins. She hands them to you, one after another. There are thirty-four. “I feel like a building site,” says Lillian.",opts:[
@@ -227,8 +227,8 @@ const L_TOPICS=[
      {line:'underarm_right',to:'a2',t:'“He knew where to go.”',r:"Lillian looks at the place under her arm. “Yes,” she says. “He did, didn't he?”"},
      {line:'underarm_sorry',to:'z',t:'“You must have been mortified.”',r:"“I was,” she says. “I'd forgotten.” She's remembered now."}]},
    b:{txt:"“They wanted to beat it out of him,” says Lillian. “At the stable. I said no. I said it in the big voice. I didn't know that I'd GOT a big voice. They all stood up.”",opts:[
-     {line:'bigvoice_hear',to:'b2',t:'“I’d like to have heard that.”',r:"“You'd have stood up,” she says. She's scared of it still, a little.."},
-     {line:'bigvoice_use',to:'b2',t:'“Who else needs to hear it?”',chk:['acu',10],r:"There's a long pause. You can see them going past, one by one. She stops at one in particular. “There's a man who comes about the lily,” says Lillian."},
+     {line:'bigvoice_hear',to:'b2',t:'“I’d like to have heard that.”',r:"“You'd have stood up,” she says. She's scared of it still, a little."},
+     {line:'bigvoice_use',to:'b2',t:'“Who else needs to hear it?”',chk:['acu',10],r:"There's a long pause. You can see them going past, one by one. She stops at one in particular. “Mother,” says Lillian."},
      {line:'bigvoice_calm',to:'z',t:'“You mustn’t get worked up.”',r:"“No,” she says. She says it in the small one."}]},
    a2:{txt:"“I've been taking the small one out,” says Lillian. “Edith Potter. We go by the alleys. She doesn't say much. Yesterday she said, ‘That's a nice bin.’ I think that we might be friends.”",opts:[
      {line:'nicebin_was',to:'z',t:'“Was it a nice bin?”',r:"“It was a LOVELY bin,” she says. “It'd got a cat on it.” She's so happy that she has to stop walking."},
@@ -262,7 +262,7 @@ const L_TOPICS=[
      {line:'nocatalog_what',to:'z',t:'“What was he wearing?”',r:"“An awful hat,” she says. She looks up. She looks at your hat. “Oh, my goodness,” says Lillian."}]},
    z:{txt:"“I shouldn't talk about hogs,” says Lillian. “I'd got right through to Thursday without one.”",opts:[
      {line:'nohogs_miss',t:'“I missed them.”',r:"“Did you REALLY?” she says. Out it all comes. There's been a week of it."},
-     {line:'nohogs_choice',t:'“You said I was Choice.”',r:"“I did,” says Lillian into her collar. “I'd put you at six dollars. It's never been done.”"},
+     {line:'nohogs_choice',t:'“What would I fetch?”',r:"“I'd put you at six dollars,” says Lillian into her collar. “It's never been done.”"},
      {line:'nohogs_mother',t:'“I won’t tell your mother.”',r:"“She used to be able to lift one,” says Lillian. “I wish you'd known her THEN.”"}]}}}
 ];
 function lillianMeet(){
@@ -363,7 +363,7 @@ THERE.lillian={
     {line:'wrongplace_tell',t:'“You should tell him.”',r:"She does. He's an old man called Gino. He listens with his hands in his apron, and then he goes away and gets his wife. They won't let Lillian pay again, ever."},
     {line:'wrongplace_off',tags:['asks'],note:['ginocart','Can’t sit in a shop without working out what it makes.'],t:'“Do you ever stop?”',r:"“I tried to, at Lent,” says Lillian. “I got as far as the candles.”"}]},
   {late:1,txt:"They're putting the chairs up. Lillian's finger is going round the inside of the dish. She sees you looking. She doesn't stop. “I'm not even going to say sorry,” she says, amazed.",opts:[
-    {line:'fingerdish_too',t:'Do yours.',r:"It squeaks. Hers squeaks lower. You get most of the way through ‘Yankee Doodle’ before Gino takes them off you."},
+    {line:'fingerdish_too',t:'Do yours.',r:"It squeaks. Hers squeaks lower. You get most of the way through ‘Yankee Doodle’ before the old man who runs the place takes them off you."},
     {line:'fingerdish_good',t:'“You haven’t said it all afternoon.”',r:"She goes back through it. You see her looking. “I haven't,” says Lillian. “I haven't, have I? Not ONCE!”"},
     {line:'fingerdish_nose',tags:['asks'],note:['nosorry','Got through a whole afternoon without saying sorry.'],t:'“You’ve got some on your chin.”',r:"“Where?” she says. She's put up her face for you to see to it. She has got her eyes shut. She's thinking about something, and it isn't sandwiches."}]}],
  dawn:[
@@ -443,7 +443,7 @@ THERE.lillian={
   {late:1,txt:"Everybody's gone but the cleaners. Lillian's got the program out on her knee, and she's altering the end of it in pencil. “She's not dead,” she says. “She's only fainted. And he's got a brother with a boat.”",opts:[
     {line:'brotherboat_then',t:'“Then what?”',r:"“They go to Omaha,” says Lillian. “They've a hat shop. She does the books.” She looks up. She's got pencil on her nose. “Is that a good ending?”"},
     {line:'brotherboat_same',t:'“That’s how I’d have it.”',r:"She writes the whole thing out neatly, folds it, and leaves it on the conductor's stand. “In case he'd like it for Thursday,” she says."},
-    {line:'brotherboat_hum',tags:['asks'],note:['happyend','Changes the end of every opera in pencil, so that nobody dies.'],t:'Hum the tune, and offer her your arm.',r:"You go down the great staircase like that, with nobody there. There are forty steps.. She hasn't thought of a lily, or a potato, or of anything at all."}]}]
+    {line:'brotherboat_hum',tags:['asks'],note:['happyend','Changes the end of every opera in pencil, so that nobody dies.'],t:'Hum the tune, and offer her your arm.',r:"You go down the great staircase like that, with nobody there. There are forty steps. She hasn't thought about her feet, or who's looking, or anything at all."}]}]
 };
 SENT_AWAY.lillian={txt:"Lillian opens the door before the butler can. Her face does three things at once. “It's only that there's a carpet,” she says desperately. “It's from Persia. She's got a man with a brush following people. It's not ME! I grew up in a stockyard! It's the carpet!”",
  sorry:"“You mustn't be sorry! I'm sorry!” says Lillian. “We'll both be sorry, and you'll come next week.” She's still waving when the butler shuts the door.",work:"“Did you?” says Lillian, wistful. “Papa used to come in like that. I used to run and —” Someone coughs in the hall. The door closes.",go:"“Was I rude?” you hear her asking the butler. “Was that rude? I was rude, wasn't I?”"};

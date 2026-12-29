@@ -262,7 +262,7 @@ const G_TOPICS=[
    {line:'chair_silly',to:'a',t:'“Over a chair?”',r:"“It's a good chair,” she says, a little stiffly."},
    {line:'chair_long',to:'b',tags:['asks'],note:['vogel','Her father and Herr Vogel came over on the same boat from Bremen.'],t:'“How long have they been friends?”',r:"“Since the boat,” she says. “They shared a bunk for two weeks. They've been arguing since Bremen.”"}],
   tree:{
-   a:{txt:"“It went on the wagon with the old tables,” says Greta. “Papa says Vogel gave it to him. Vogel says he only lent it. I can't tell which of them is right.”",opts:[
+   a:{txt:"“Papa sold it, with the old tables,” says Greta. “He says Vogel gave it to him. Vogel says he only lent it. I can't tell which of them is right.”",opts:[
      {line:'chair_buy_one',to:'a2',t:'“Buy Herr Vogel another one.”',r:"“I thought of that,” she says. “He'd know. But he might like being asked.”"},
      {line:'chair_both',to:'a2',t:'“They’re probably both right.”',r:"“Don't say that to either of them,” says Greta."},
      {line:'chair_sides',to:'z',t:'“I’d believe your father.”',r:"“He's my father, and he's wrong a lot,” she says. “He's just loud.”"}]},
@@ -271,7 +271,7 @@ const G_TOPICS=[
      {line:'sunday_beer',to:'b2',t:'“Buy them each a beer and say it’s from the other one.”',chk:['hum',11],r:"Greta stops. “That's terrible,” she says. “I'm going to do it.”"},
      {line:'sunday_leave',to:'z',t:'“They’ll sort it out.”',r:"“They're both fifty,” says Greta. “If they were going to, they'd know how.”"}]},
    a2:{txt:"“It creaked,” says Greta. “That's the thing. Papa complained about that chair every night for ten years. Now it was the best chair in Chicago.”",opts:[
-     {line:'wagon_where',to:'z',t:'“Could you find out who bought it?”',r:"“The wagon man might know,” she says. “I could ask on Thursday.” She's working out the way there."},
+     {line:'wagon_where',to:'z',t:'“Could you find out who bought it?”',r:"“The junk man might know,” she says. “I could ask on Thursday.” She's working out the way there."},
      {line:'wagon_make',to:'z',t:'“Find another one that creaks.”',r:"She laughs. “He'd know,” she says. “It has to creak in the right place.”"}]},
    b2:{about:['home','papa'],txt:"“Vogel looked after us, the first year,” says Greta. “He had a cousin with a room. Seven of us were in it.”",opts:[
      {line:'boat_sick',to:'z',t:'“That’s a lot to owe someone.”',r:"“Papa's never forgotten it,” she says. “That's why it's so stupid about the chair.”"},
@@ -366,7 +366,7 @@ const G_TOPICS=[
      {line:'house_quiet',to:'b2',t:'“That sounds nice.”',r:"“It's the best part of the day,” she says. “I've never told them. They'd come and sit with me.”"},
      {line:'house_miss',to:'b2',t:'“It’s too quiet where I am.”',r:"“Is it?” says Greta. She looks at you differently. “You could borrow Karl.”"},
      {line:'house_mine',to:'z',t:'“You should ask them for some help.”',r:"“I do,” she says. “Then I do it again after them.”"}]},
-   a2:{txt:"“I'd do the goose,” says Greta. “With the red cabbage. And dumplings. Does your mother like dumplings?”",opts:[
+   a2:{txt:"“If they came, I'd do the goose,” says Greta. “With the red cabbage. And dumplings. Does your mother like dumplings?”",opts:[
      {line:'menu_all',to:'z',t:'“She’d want to know how you make them.”',r:"“I'd show her,” she says. “I don't show just anybody.”"},
      {line:'menu_simple',to:'z',t:'“She’d be happy with bread and soup.”',r:"“Then she'll get bread and soup,” says Greta. “And then the goose.”"}]},
    b2:{about:['you'],txt:"“What do you do in the evenings?” says Greta. “When you go home, and there's nobody there?”",opts:[

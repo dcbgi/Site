@@ -204,7 +204,7 @@ const N_TOPICS=[
      {line:'curtains_dust',to:'z',t:'“They’ll be black by Easter.”',chk:['hum',10],r:"She laughs in spite of herself. “God forgive you,” she says. “They will.”"}]},
    a2:{txt:"“I'd want to do her proud,” says Nora. “She covered for me when I was late, the whole of February. She never told me until after.”",opts:[
      {line:'proud_you_will',to:'z',t:'“You will.”',r:"“I will,” she says. She's already moving the sleeves about in her head."},
-     {line:'proud_late',to:'z',t:'“Why were you late?”',r:"“Kitty was sick,” says Nora. “I'd wait till the fever went down, and then I'd run.”"}]},
+     {line:'proud_late',to:'z',t:'“Why were you late?”',r:"“Kitty was sick,” says Nora. “My sister. I'd wait till the fever went down, and then I'd run.”"}]},
    b2:{txt:"“You know what I'd like best?” she says. “A key. My own front door, and a key that nobody else has a copy of.”",opts:[
      {line:'key_give',to:'z',t:'“Who would you give the second one to?”',chk:['cha',11],r:"She doesn't answer. She looks at you, and then she gets very interested in her glove."},
      {line:'key_eight',to:'z',t:'“Is it crowded at home?”',r:"“There's no lock at all, at home,” says Nora. “There's nobody left outside to lock out.”"}]},
@@ -549,7 +549,7 @@ THERE.nora={
   {txt:"You find a good one, with a shell in it as clear as print. Nora turns it over. “What's it worth?” she says.",opts:[
     {line:'shellworth_nothing',t:'“Nothing. It’s just old.”',r:"“So's the Ashfords' furniture,” she says. She keeps it."},
     {line:'shellworth_pin',t:'“Put a pin on the back, and call it Italian.”',chk:['acu',11],r:"She holds it against her collar. “Three dollars,” says Nora. “Four with a box.”"},
-    {line:'shellworth_keep',tags:['asks'],note:['kittysea','Kitty thinks the lake is the sea, and Nora hasn’t told her.'],t:'“What would you do with it?”',r:"“Give it to Kitty,” she says. “She thinks the lake's the sea. I've not told her.”"}]},
+    {line:'shellworth_keep',tags:['asks'],note:['kittysea','Kitty thinks the lake is the sea, and Nora hasn’t told her.'],t:'“What would you do with it?”',r:"“Give it to my sister Kitty,” she says. “She thinks the lake's the sea. I've not told her.”"}]},
   {late:1,txt:"It starts to rain. Nora looks at the sky, and then at her hat, and puts the hat inside her coat.",opts:[
     {line:'rainhat_yours',t:'Give her yours.',r:"It comes down to her eyebrows. “How do I look?” she says. She looks like a mushroom. You tell her she looks very well."},
     {line:'rainhat_run',t:'“Run for it.”',r:"You both get soaked. The hat's bone dry. “That's all that matters,” says Nora, out of breath and very happy."},

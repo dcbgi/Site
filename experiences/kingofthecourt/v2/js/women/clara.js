@@ -4,7 +4,7 @@ const C_TOPICS=[
    {line:'what_do_you_think_it',to:'a',tags:['asks'],note:['notebook','Writes everything down in a little notebook. Her handwriting is tiny.'],t:'“What do you think it is?”',r:"Ten minutes later you know more about Devonian seas than you ever expected to."},
    {line:'hold_her_notebook_out_of',to:'b',t:'Hold her notebook out of the spray.',r:"“Thank you.” She doesn't look up, but she means it."},
    {line:'identify_it_before_she_does',to:'a',t:'Identify it before she does.',chk:['acu',12],r:"She stares at you. “That's... correct. Annoyingly.”"},
-   {line:'isnt_this_all_a_bit',to:'b',t:'“Isn’t this all a bit dull?”',r:"She turns back to her rock. The conversation is over."}],
+   {line:'isnt_this_all_a_bit',to:'b',t:'“Isn’t this all a bit dull?”',r:"“Not to me,” says Clara. She turns back to her rock."}],
   tree:{
    a:{txt:"Clara sits back on her heels. “Everything here was under a warm sea,” she says. “Where that cab is. There'd have been something swimming through it.”",opts:[
      {line:'warmsea_what',t:'“What sort of something?”',r:"She draws it for you in the wet sand. It has a great many legs. “They're all gone,” she says. “Every one. And there's the cab.”"},
@@ -48,7 +48,7 @@ const C_TOPICS=[
    {line:'laugh',to:'b',t:'Laugh.',r:"“Thank you. Very helpful.” She's already wading in."},
    {line:'hold_her_notebook_while_she',to:'b',t:'Hold her notebook while she fetches it.',r:"She hands it to you without hesitation. That seems to mean something."},
    {line:'let_me_get_that_for',to:'b',t:'“Let me get that for you, miss.”',r:"She's already in the water. “I am perfectly capable.”"},
-   {line:'hat_often',to:'a',tags:['asks'],note:['practical','Practical to the bone. Has lost four hats to the lake and won’t buy a good one.'],t:'“Does this happen often?”',r:"“I've lost four hats to this lake and one to a goat,” says Clara. “I've stopped buying good ones.”"}],
+   {line:'hat_often',to:'a',tags:['asks'],note:['practical','Practical to the bone. Has lost four hats to the lake and won’t buy a good one.'],t:'“Does this happen often?”',r:"“I've lost four hats to this lake and one to a goat,” says Clara, wading in. “I've stopped buying good ones.”"}],
   tree:{
    a:{txt:"Clara turns the hat over. There's a very small crab in it. “Hello,” she says to it, in quite a different voice.",opts:[
      {line:'crab_name',t:'“You’ll have to give him the hat now.”',r:"“It suits him better,” says Clara. She lets him down at the edge of the water, and waits until he's gone."},
@@ -171,14 +171,14 @@ const C_TOPICS=[
  {out:1,txt:"“Do you change your mind?” says Clara. “I ask everyone. Most people say yes, and then can't think of a time.”",opts:[
    {line:'mind_chicago',to:'a',t:'“About this city. I hated it for a month.”',r:"“And what did it?” she says. She really wants to know."},
    {line:'mind_no',to:'b',t:'“No.”',r:"“That's honest,” says Clara. “It's alarming. But it's honest.”"},
-   {line:'mind_you',to:'b',tags:['asks'],note:['glaciers','Enjoys finding out she was wrong. She was wrong about glaciers for six years.'],t:'“When did you last do it?”',r:"“Tuesday,” she says. “I'd been wrong about glaciers for six years. It was wonderful.”"},
-   {line:'mind_about_you',to:'a',t:'“About you. I thought you were fierce.”',r:"“I AM fierce,” says Clara. “What do you think now?”"}],
+   {line:'mind_you',to:'b',tags:['asks'],note:['glaciers','Enjoys finding out she was wrong. She was wrong about glaciers for six years.'],t:'“When did you last do it?”',r:"“Tuesday,” she says. “It was wonderful.”"},
+   {line:'mind_about_you',to:'a',t:'“About you. I thought you were fierce.”',r:"“I AM fierce,” says Clara. “What changed it?”"}],
   tree:{
    a:{txt:"“I like to know what does it,” she says. “It's hardly ever a good argument. I'd like it to be. It's generally that somebody was kind, or it rained.”",opts:[
      {line:'whatdoes_yes',to:'a2',t:'“For me it was a person.”',r:"“It generally is,” says Clara. “I've had to put it in as a separate column.”"},
      {line:'whatdoes_breakfast',to:'a2',t:'“For me it was a good breakfast.”',r:"She laughs. “Never argue with a man before eight,” she says. “I ought to write that down.” She does."},
      {line:'whatdoes_silly',to:'z',t:'“People ought to use their heads.”',r:"“They ought,” she says. “I've met them, though.”"}]},
-   b:{txt:"“Six years!” says Clara. “I'd TAUGHT it. There are two hundred children in Chicago who are wrong about glaciers, and it's my doing.”",opts:[
+   b:{txt:"“On Tuesday I found out I'd been wrong about glaciers,” says Clara. “For six years! I'd TAUGHT it. There are two hundred children in Chicago who are wrong about glaciers, and it's my doing.”",opts:[
      {line:'glacier_write',to:'b2',t:'“Will you tell them?”',r:"“I've told the ones I could find,” she says. “I stopped one in the street. He's a butcher now.”"},
      {line:'glacier_harm',to:'b2',t:'“How were you wrong?”',r:"She shows you, with your hat and a handful of gravel. A lady crosses the road to avoid you both."},
      {line:'glacier_nobody',to:'z',t:'“I don’t suppose it matters much.”',r:"“It matters to the glaciers,” says Clara."}]},
@@ -202,7 +202,7 @@ const C_TOPICS=[
      {line:'heroine_letter',to:'a2',t:'“Where’s the letter?”',r:"“In the CLOCK,” she says. “Anyone could see it was in the clock.”"},
      {line:'heroine_shout',to:'a2',t:'“You were shouting at a book.”',chk:['hum',10],r:"“I was advising it,” says Clara."},
      {line:'heroine_mock',to:'z',t:'“And you a teacher.”',r:"“Yes,” she says. “It's a disease, I believe. It wears off.”"}]},
-   b:{txt:"“There's something in how it's done,” says Clara, frowning. “She tells you almost nothing about the man, and I'd know him if he came in. I can't see where she's put it.”",opts:[
+   b:{txt:"“There's something in how this one's done,” says Clara, frowning. “She tells you almost nothing about the man, and I'd know him if he came in. I can't see where she's put it.”",opts:[
      {line:'how_done_look',to:'b2',t:'“It’s in what he doesn’t say.”',chk:['acu',11],r:"She stops on the spot. “Say that again,” says Clara. She's looking for her pencil."},
      {line:'how_done_read',to:'b2',t:'“Read me the bit.”',r:"She reads you a page. She does it very flatly, and then, about halfway down, she doesn't."},
      {line:'how_done_only',to:'z',t:'“It’s only a story.”',r:"“That's what I'd have said,” she says. “Last week.”"}]},
@@ -230,10 +230,10 @@ const C_TOPICS=[
      {line:'eightfeet_what',to:'b2',t:'“What did you say?”',r:"“I had nothing to say,” says Clara. “I was going into a hedge.”"},
      {line:'eightfeet_good',to:'b2',t:'“Eight feet’s good.”',r:"“It IS good,” she says. “It's the farthest I'd been.” No one else had said that."},
      {line:'eightfeet_look',to:'z',t:'“You must have looked a sight.”',r:"“I expect I did,” says Clara. She changes her bag to the other arm."}]},
-   a2:{txt:"“You think it's undignified,” she says. She's watching your face.",opts:[
+   a2:{txt:"“You haven't told me what you think of it,” she says. “A teacher, on a bicycle.” She's watching your face.",opts:[
      {line:'undignified_brave',to:'z',t:'“I think it’s brave.”',r:"“It's only a bicycle,” says Clara. She's very pleased."},
-     {line:'undignified_very',to:'z',t:'“Very. I’d like to see it.”',r:"“You may,” she says, “if you bring the arnica.”"}]},
-   b2:{txt:"“I sat in the hedge for a bit,” says Clara. “And I thought: I could go anywhere. As soon as I can turn right.”",opts:[
+     {line:'undignified_very',to:'z',t:'“It’s undignified. I’d like to see it.”',r:"“You may,” she says, “if you bring the arnica.”"}]},
+   b2:{txt:"“I finished up in the hedge,” says Clara. “I sat there for a bit, and I thought: I could go anywhere. As soon as I can turn right.”",opts:[
      {line:'turnright_first',to:'z',t:'“Where would you go first?”',r:"“The quarry,” she says. “And then west, I think. To see the edge of something.”"},
      {line:'turnright_left',to:'z',t:'“You could go left the whole way round.”',r:"Clara considers it as geometry. “One would get there,” she says."}]},
    z:{txt:"“If you tell Mrs. Abernathy,” says Clara, “I'll deny it. She thinks the bruises are from chess.”",opts:[

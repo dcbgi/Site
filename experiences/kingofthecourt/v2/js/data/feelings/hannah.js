@@ -127,7 +127,7 @@ FEELINGS.hannah={
   lasth_find:[.25,.25,.1,"She'd been hoping that somebody would see it like that"],
   lasth_you:[.25,.5,0,"He'd said it plainly"],
   summerletter_what:[.25,.5,0,"She had one in mind"],
-  summerletter_stove:[0,.25,.5,"It's thirty-one. It'll always be thirty-one"],
+  summerletter_stove:[0,.25,.5,"It would be, too. And her sister would laugh"],
   babyfoot_look:[.25,.5,0,"It was just the size of his thumb"],
   babyfoot_boots:[.25,.15,.1,"He was thinking what it was for"],
   babyfoot_cold:[.1,.15,.5,"It runs in the family"],

@@ -181,7 +181,7 @@ FEELINGS.eleanor={
   getbees_help:[.1,.15,.5,"She'd thought it all out"],
   liked_not_odd:[.25,.25,0,"She'd never have worked it out"],
   liked_trouble:[.15,.5,.25,"He'd said it, right out loud"],
-  liked_bees:[.15,.15,.25,"It was as good as done"],
+  liked_bees:[.15,.15,.25,"She'd wanted somebody else to like him, too"],
   rail_shout:[.25,.25,.25,"He'd shouted as loud as she had"],
   rail_hold:[.25,.5,0,"She knew that he wouldn't"],
   rail_who:[.1,.15,.25,"She'd forgotten there was a bet"],
