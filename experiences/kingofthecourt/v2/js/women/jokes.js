@@ -189,17 +189,35 @@ const JOKES={
      {line:'faults_cold',t:'“I’d sooner have a warm coat.”',r:"“You need the coat as well,” she says."}]}}}],
  maggie:[
   {txt:"Maggie, watching the waltz: “My late husband danced like a man fighting off bees. God rest him.”",opts:[
-    {line:'did_the_bees_win',t:'“Did the bees win?”',chk:['hum',11],r:"She laughs, wicked and sudden. “In the end, the whiskey did.”"},
-    {line:'dance_a_few_steps_like',t:'Dance a few steps like a man fighting off bees.',chk:['hum',13],r:"She has to sit down."},
-    {line:'im_sorry_for_your_loss',t:'“I’m sorry for your loss.”',r:"“Don't be. I've had time.”"},
-    {line:'thats_no_way_to_speak',t:'“That’s no way to speak of the dead.”',r:"“He'd have said worse about me.”"},
-    {line:'how_meet_him',tags:['asks'],note:['fellonme','Met her husband at a dance when he fell on her.'],t:'“How did you two meet?”',r:"“He fell on me,” says Maggie. “In this very hall.” She's smiling at the floor, about where it was."}]},
+    {line:'did_the_bees_win',to:'a',t:'“Did the bees win?”',chk:['hum',11],r:"She laughs, wicked and sudden. “In the end, the whiskey did.”"},
+    {line:'dance_a_few_steps_like',to:'a',t:'Dance a few steps like a man fighting off bees.',chk:['hum',13],r:"She has to sit down."},
+    {line:'im_sorry_for_your_loss',to:'b',t:'“I’m sorry for your loss.”',r:"“Don't be. I've had time.”"},
+    {line:'thats_no_way_to_speak',to:'b',t:'“That’s no way to speak of the dead.”',r:"“He'd have said worse about me.”"},
+    {line:'how_meet_him',to:'b',tags:['asks'],note:['fellonme','Met her husband at a dance when he fell on her.'],t:'“How did you two meet?”',r:"“He fell on me,” says Maggie. “In this very hall.” She's smiling at the floor, about where it was."}],
+  tree:{
+   a:{txt:"“He'd one good step,” says Maggie. “Just the one. He'd do it, and look round to see who saw. Then he'd fall over a chair.”",opts:[
+     {line:'onestep_show',t:'“Show me the good one.”',r:"She does it. It really is good. It's got a turn in it, and a sort of a wink. She holds it for a moment at the end, with her hand out to nobody."},
+     {line:'onestep_chair',t:'“I’ve got the chair part already.”',r:"“You HAVE,” she says. “I've seen it. You do it beautifully.”"},
+     {line:'onestep_loved',t:'“You loved him.”',r:"“I did,” says Maggie. “He made it very hard to stop.”"}]},
+   b:{txt:"Maggie watches them go round. Everybody has somebody. “It's not him I look for,” she says. “It's just the arm. You'd be amazed what you miss. It was only an arm.”",opts:[
+     {line:'onlyarm_give',t:'Give her yours.',r:"She hangs on to it with both hands, and goes on watching. “It's a different one,” says Maggie after a while. She sounds as though that were all right."},
+     {line:'onlyarm_other',t:'“I’ve got two.”',r:"“You're a rich man,” she says. She takes the nearer one."},
+     {line:'onlyarm_time',t:'“It’ll get easier.”',r:"“They said it'd take a year,” says Maggie. “I must've started late.”"}]}}},
   {out:1,txt:"“Tommy wants to be a policeman. Or a pirate. He hasn't decided which pays better.”",opts:[
-    {line:'in_this_city_same_job',t:'“In this city? Same job, different hat.”',chk:['hum',11],r:"She laughs so hard the next couple stares."},
-    {line:'pirate_better_pension',t:'“Pirate. Better pension.”',chk:['hum',12],r:"“Don't tell him that. He'll start tonight.”"},
-    {line:'policemans_steady_work',t:'“Policeman’s steady work.”',r:"“That's what I tell him.”"},
-    {line:'neither_i_hope',t:'“Neither, I hope.”',r:"“You hope wrong. He's four.”"},
-    {line:'you_at_four',tags:['asks'],note:['ahorse','At four, she wanted to be a horse.'],t:'“What did you want to be, at four?”',r:"“Taller,” says Maggie. Then: “A horse.”"}]}],
+    {line:'in_this_city_same_job',to:'a',t:'“In this city? Same job, different hat.”',chk:['hum',11],r:"She laughs so hard the next couple stares."},
+    {line:'pirate_better_pension',to:'a',t:'“Pirate. Better pension.”',chk:['hum',12],r:"“Don't tell him that. He'll start tonight.”"},
+    {line:'policemans_steady_work',to:'b',t:'“Policeman’s steady work.”',r:"“That's what I tell him.”"},
+    {line:'neither_i_hope',to:'b',t:'“Neither, I hope.”',r:"“You hope wrong. He's four.”"},
+    {line:'you_at_four',to:'b',tags:['asks'],note:['ahorse','At four, she wanted to be a horse.'],t:'“What did you want to be, at four?”',r:"“Taller,” says Maggie. Then: “A horse.”"}],
+  tree:{
+   a:{txt:"“He's arrested Mam twice,” says Maggie. “She was very good about it. She asked could she finish the potatoes.”",opts:[
+     {line:'arrested_what',t:'“What was the charge?”',r:"“Soap,” she says."},
+     {line:'arrested_bail',t:'“I’ll stand bail.”',r:"“It's four rocks,” says Maggie. “And they've to be good ones.” She's counting on you to have some. You do. You've got one in your pocket."},
+     {line:'arrested_crew',t:'“Is there room on the ship for a cook?”',r:"“There's a vacancy,” she says. “The last one burned the water.”"}]},
+   b:{txt:"“I don't mind what he is,” says Maggie. “So long as when they say his name in a shop, nobody looks down at the counter.”",opts:[
+     {line:'hisname_wont',t:'“They won’t. Not with you at his back.”',r:"“I'm five foot two,” she says. But she's standing up very straight."},
+     {line:'hisname_who',t:'“Do they do that to you?”',chk:['cha',10],r:"“Not so much now,” says Maggie. “I went in and paid. Every shop on the street, a bit at a time. The butcher shook my hand.”"},
+     {line:'hisname_pirate',t:'“They’d hide under it, if he’s a pirate.”',r:"“That'd do,” she says. “I'd settle for that.”"}]}}}],
  lillian:[
   {out:1,no:["park", "dawn", "lecture", "dance", "dig", "races", "show", "opera"],txt:"Lillian drops her spoon. Her laugh honks across the parlor. Every head turns. She goes scarlet.",opts:[
     {line:'honk_back_gravely_like_a',t:'Honk back, gravely, like a reply.',chk:['hum',12],r:"She honks again, helplessly. So does a man at the next table."},
