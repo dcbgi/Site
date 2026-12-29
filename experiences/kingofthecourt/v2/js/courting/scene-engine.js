@@ -27,7 +27,7 @@ function runScene(id,plan,onEnd,{quiet=false,start=0}={}){
   const isQuiet=()=>typeof quiet==='function'?quiet():quiet;
   let i=0;
   const step=()=>{
-    while(i<stages.length){const st=typeof stages[i]==='function'?stages[i]():stages[i];if(st){show(st);return}i++}
+    while(i<stages.length){const st=typeof stages[i]==='function'?stages[i](total):stages[i];if(st){show(st);return}i++}
     finish();
   };
   let cur=null;
@@ -45,7 +45,7 @@ function runScene(id,plan,onEnd,{quiet=false,start=0}={}){
     if($('#leave'))$('#leave').disabled=true;   // no leaving while an answer is being settled
     const o=opts[j];let use=o,ok=true,picked=null;
     if(o.chk){
-      const [k,dc]=o.chk,c=skillCheck(k,dc+pen,{nerve:true,adv:!!(o.adv&&hasNote(w,o.adv)),dice:k==='hum'?DICE.joke:[]});
+      const [k,dc,bonus=0]=o.chk,c=skillCheck(k,dc+pen,{nerve:true,bonus,adv:!!(o.adv&&hasNote(w,o.adv)),dice:k==='hum'?DICE.joke:[]});
       ok=c.pass;
       follow(c,{pass:()=>gain(k,TUNING.skills.checkSuccessGain),fail:()=>{
         if(o.fail){use=o.fail;return}   // its own way of going wrong
@@ -74,7 +74,7 @@ function runScene(id,plan,onEnd,{quiet=false,start=0}={}){
   };
   const finish=left=>{w.named=true;
     if(isQuiet())return onEnd&&onEnd(total,left===true);
-    const H=TUNING.howItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d>-.05?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
+    const H=TUNING.howItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d>H.polite?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
     const nn=w.notes.slice(notesBefore).filter(n=>!n.hide);
     openOv(`<h2>How it went</h2><p class="ui-story">${mood}</p>${nn.length?`<p class="ui-muted">Added to your notebook:</p><ul class="ui-list">${nn.map(n=>`<li>${n.t}</li>`).join('')}</ul>`:''}<div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>onEnd&&onEnd(d,left===true);

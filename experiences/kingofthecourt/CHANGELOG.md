@@ -4,6 +4,7 @@ Newest first.
 
 ## Not merged yet
 
+- Stealing a kiss depends on her now. If she's sure of you (courtship and liking, or she's kissed you before) and the date went well, she kisses you. If the date went badly, she won't. In between it's your Nerve, and it helps if she's sure.
 - All eleven women now have longer, branching talks like Greta's, each about her own life, and more can happen at every place you take them.
 
 ## King of the Court: Greta's longer talks, one New life (2026-12-29, live)
