@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: longer talks with everyone, Greta's flow, kisses (2026-12-29, live)
 
 - No two moments repeat: over ice cream, Nora has her own exchange instead of the one from the show.
 - Greta's talks flow better: each subject leads on from the one before, and an outing has something happen, then talk, then something else before it ends. Answers that didn't fit what came before are fixed.
