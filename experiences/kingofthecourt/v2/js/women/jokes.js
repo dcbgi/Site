@@ -66,16 +66,34 @@ const JOKES={
      {line:'hatstand_dont',t:'“Is this a long one?”',r:"“It is now,” she says."}]}}}],
  clara:[
   {out:1,when:w=>hasNote(w,'debate'),txt:"Clara holds up a fossil. “Three hundred million years old. Older than the professor's opinions, if only just.”",opts:[
-    {line:'and_its_still_more_open',t:'“And it’s still more open-minded than he is.”',chk:['hum',11],r:"She laughs before she can stop herself. “Don't encourage me.”"},
-    {line:'ask_the_fossil_for_its',t:'Ask the fossil for its opinion, very seriously.',chk:['hum',13],r:"She holds it to your ear. “It says you're ridiculous.”"},
-    {line:'what_is_it_exactly',tags:['asks'],note:['crinoids','Can talk about crinoids for ten minutes without a breath. It makes her happy.'],t:'“What is it, exactly?”',r:"Ten minutes on crinoids follow. She's happy."},
-    {line:'rocks_dont_interest_me_much',t:'“Rocks don’t interest me much.”',r:"She puts it away carefully. Rather too carefully."}]},
+    {line:'and_its_still_more_open',to:'a',t:'“And it’s still more open-minded than he is.”',chk:['hum',11],r:"She laughs before she can stop herself. “Don't encourage me.”"},
+    {line:'ask_the_fossil_for_its',to:'a',t:'Ask the fossil for its opinion, very seriously.',chk:['hum',13],r:"She holds it to your ear. “It says you're ridiculous.”"},
+    {line:'what_is_it_exactly',to:'b',tags:['asks'],note:['crinoids','Can talk about crinoids for ten minutes without a breath. It makes her happy.'],t:'“What is it, exactly?”',r:"Ten minutes on crinoids follow. She's happy."},
+    {line:'rocks_dont_interest_me_much',to:'b',t:'“Rocks don’t interest me much.”',r:"She puts it away carefully. Rather too carefully."}],
+  tree:{
+   a:{txt:"“I ought to post it to him,” says Clara. “With a note. ‘From a colleague.’”",opts:[
+     {line:'post_sign',t:'“‘Retired.’”',chk:['hum',11],r:"That finishes her. She has to hold on to the railing. “‘Retired,’” says Clara weakly."},
+     {line:'post_keep',t:'“You’d never part with it.”',r:"She looks at it lying in her hand. “No,” she says. “He'd put it in a drawer.”"},
+     {line:'post_do',t:'“I’ll pay for the stamp.”',r:"“Don't tempt me,” says Clara. She's extremely tempted."}]},
+   b:{txt:"She rubs the thing clean with her thumb, and holds it out for you to feel. “That was alive,” says Clara. “It had bad days.”",opts:[
+     {line:'alive_feel',t:'Take off your glove and feel it.',r:"It's rough, and very cold. She watches you, and not the stone."},
+     {line:'alive_days',t:'“What’s a bad day, for one of those?”',r:"“That one,” she says. “Evidently.”"},
+     {line:'alive_stone',t:'“It’s a stone now.”',r:"“We'll all be a stone now,” says Clara. She puts it away."}]}}},
   {out:1,txt:"“Mrs. Abernathy believes reading after dark ruins a woman's eyes. I've told her I'll go blind on my own schedule.”",opts:[
-    {line:'bring_spectacles_for_the_spectacles',t:'“Bring spectacles for the spectacles.”',chk:['hum',11],r:"She taps hers. “Already ahead of you.”"},
-    {line:'read_to_her_shell_be',t:'“Read to her. She’ll be asleep in a page.”',chk:['hum',12],r:"“Tried it. Darwin. Two paragraphs.”"},
-    {line:'she_means_well',t:'“She means well.”',r:"“They always do.”"},
-    {line:'she_might_be_right',t:'“She might be right.”',r:"“Might she.”"},
-    {line:'reading_after_dark',tags:['asks'],note:['afterdark','Reads after dark, by candle, against orders. Chemistry, at present.'],t:'“What are you reading after dark?”',r:"“Whatever I was told not to.” She considers. “Chemistry, at present.”"}]}],
+    {line:'bring_spectacles_for_the_spectacles',to:'a',t:'“Bring spectacles for the spectacles.”',chk:['hum',11],r:"She taps hers. “Already ahead of you.”"},
+    {line:'read_to_her_shell_be',to:'a',t:'“Read to her. She’ll be asleep in a page.”',chk:['hum',12],r:"“Tried it. Darwin. Two paragraphs.”"},
+    {line:'she_means_well',to:'b',t:'“She means well.”',r:"“They always do.”"},
+    {line:'she_might_be_right',to:'b',t:'“She might be right.”',r:"“Might she.”"},
+    {line:'reading_after_dark',to:'a',tags:['asks'],note:['afterdark','Reads after dark, by candle, against orders. Chemistry, at present.'],t:'“What are you reading after dark?”',r:"“Whatever I was told not to.” She considers. “Chemistry, at present.”"}],
+  tree:{
+   a:{txt:"“She counts the candles,” says Clara. “So I've been buying my own. I keep them in a hatbox. She thinks I have a great many hats.”",opts:[
+     {line:'hatbox_many',t:'“How many hats does she think you have?”',r:"“Nine,” she says. “She's asked to see one of them on Sunday. I'm in some difficulty.”"},
+     {line:'hatbox_bring',t:'“I’ll bring you some.”',r:"“Candles?” says Clara. “Nobody's ever brought me candles.” She'd plainly rather have them than roses."},
+     {line:'hatbox_ask',t:'“Couldn’t you just tell her?”',r:"“You've not met her at breakfast,” she says."}]},
+   b:{txt:"“She sat up with me when I had the grippe,” says Clara. “Three nights. She read me the Psalms. She read them very badly. I'd forgotten that.”",opts:[
+     {line:'grippe_both',t:'“She sounds fond of you.”',r:"“I think she may be,” says Clara. “It would explain the mutton.”"},
+     {line:'grippe_tell',t:'“Did you ever thank her?”',r:"She thinks back. “I corrected her pronunciation,” she says. She looks ashamed. “I'll do it tonight.”"},
+     {line:'grippe_soft',t:'“You like her.”',r:"“I'm used to her,” says Clara. “It's not the same. It's very nearly the same.”"}]}}}],
  eleanor:[
   {when:()=>season()!==3,txt:"Eleanor's bicycle chain has come off again. She glares at it. “It's sabotage. Papa paid it to do this.”",opts:[
     {line:'then_its_the_best_employee',t:'“Then it’s the best employee he has.”',chk:['hum',11],r:"She laughs and throws a glove at you."},
