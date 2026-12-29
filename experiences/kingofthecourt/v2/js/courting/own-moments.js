@@ -10,7 +10,7 @@
    AWAY       meeting her anywhere but her usual place (courting/out-and-about.js).
    THERE      what happens at each place you take her, by venue. late: not how it begins. early: only how it begins.
               on: only when that's what it's about (a venue's on, like data/lectures.js).
-   VIEWS      how she takes an outing she has no scenes of her own for, by venue, and by what
+   VIEWS      how she takes an outing she has no scenes of her own for, and what you can say to it, by venue, and by what
               it's about where that changes.
    FLOW       how her talk gets from one subject to the next (below). */
 const FLOW={},HEARTS={},SENT_AWAY={},VIEWS={},NOT_YET={},AWAY={},THERE={};
@@ -33,24 +33,24 @@ const subject=(id,venue)=>[(sofar,before)=>shareOf(nextSubject(id,TOPICS[id](),v
    yet) and said (the links and pauses already used). */
 const isAbout=(t,about)=>(t.about||[]).some(a=>about.includes(a));
 function leadInto(id,t,before,venue){
-  const F=FLOW[id];if(!F||!t||t.leads||!before.any)return t;
+  if(!t||t.leads||!before.any)return t;
+  const F=FLOW[id];
   const word=(t.about||[]).find(a=>before.about.includes(a)),all=word?F.links[word]:F.pauses[venue?'out':'here'],fresh=all.filter(x=>!before.said.includes(x)),from=fresh.length?fresh:all;
   const lead=from[Math.floor(rnd()*from.length)];before.said.push(lead);
   return {...t,txt:`${lead} ${t.txt}`};
 }
-const nextSubject=(id,list,venue,before)=>leadInto(id,pickTopic(id,list,venue,FLOW[id]?before.about:[]),before,venue);
+const nextSubject=(id,list,venue,before)=>leadInto(id,pickTopic(id,list,venue,before.about),before,venue);
 const heartStage=(id,venue)=>(sofar,before)=>leadInto(id,heartScene(id),before,venue);
 /* At her usual place: something going on there first, and then talk. */
 function usualTalk(id){
-  if(!FLOW[id])return [...subject(id),...subject(id)];
-  const some=ok=>(sofar,before)=>shareOf(nextSubject(id,TOPICS[id]().filter(ok),undefined,before));
-  return [some(t=>t.out!==1),some(t=>t.out===1)];
+  const some=here=>(sofar,before)=>{const all=TOPICS[id](),of=all.filter(t=>(t.out!==1)===here&&(!t.when||t.when(S.women[id])));return shareOf(nextSubject(id,of.length?of:all,undefined,before))};
+  return [some(true),some(false)];
 }
 /* An outing: something happens, you talk, and something else happens before it's over.
    between: a scene of her own that comes up in the middle. */
 function outingTalk(id,venue,first,{gone,between=()=>null}={}){
   const [begin,later]=atThePlace(id,venue,first,gone),[one]=subject(id,venue),[two]=subject(id,venue);
-  return FLOW[id]?[begin,one,between,two,later]:[begin,later,between,one,two];
+  return [begin,one,(sofar,before)=>leadInto(id,between(sofar,before),before,venue),two,later];
 }
 /* first: how it begins the first time you go there, if there's one. After that it can begin any way at all.
    gone: true if you've already left. on: what tonight's about; if she chose something else

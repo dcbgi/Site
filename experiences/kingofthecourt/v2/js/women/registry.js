@@ -10,8 +10,8 @@ Object.assign(WOMEN,{
 Object.assign(HOME,{hannah:'bridgeport',maggie:'bridgeport',addie:'nearnorth',lillian:'prairie',isabel:'prairie',jo:'theater'});
 Object.assign(NATIVE,{hannah:['races'],maggie:['dance'],lillian:['lecture'],addie:['park'],jo:['show'],isabel:['park']});
 Object.assign(TOPICS,{hannah:()=>H_TOPICS,maggie:()=>M_TOPICS,lillian:()=>L_TOPICS,addie:()=>A_TOPICS,jo:()=>J_TOPICS,isabel:()=>I_TOPICS});
-const ASKN={hannah:"“Sunday. He will glare. It is how he says hello.”",maggie:"“Sunday. Tommy will inspect you.”",lillian:"“Oh! Yes! Leave your card with Mother.”",addie:"“Sunday. Mother will feed you. You've been warned.”",jo:"“Saturday. After the show. Bring pickles.”",isabel:"“Leave a card. Father will be rude.”"};
-function repeatNew(id){const w=S.women[id];runScene(id,[...subject(id),...subject(id),giftStage(id),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
+const ASKN={hannah:"“Sunday. My uncle will glare. It is how he says hello.”",maggie:"“Sunday. Tommy will inspect you.”",lillian:"“Oh! Yes! Leave your card with Mother.”",addie:"“Sunday. Mother will feed you. You've been warned.”",jo:"“Saturday. After the show. Bring pickles.”",isabel:"“Leave a card. Father will be rude.”"};
+function repeatNew(id){const w=S.women[id];runScene(id,[...usualTalk(id),giftStage(id),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
   {t:askLine(id,'“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?ASKN[id]:notSure(id)},
   {t:'Say goodbye for now.',r:''}]}],()=>afterCasual(id))}
 /* Every woman's scenes, the same four names for each, so shared code never asks who she is.
@@ -43,7 +43,7 @@ Object.assign(PROP,{
     {t:'Say the one Swedish word you know that matters: “Gott.”',req:()=>hasNote(w,'gott'),fam:'say_the_one_swedish_word',r:"Lars laughs out loud. You've never heard him laugh."},
     {t:`Show him your savings: ${fmt(worth())}.`,shows:{has_saved:25},enough:{fam:'savings_enough',r:"He nods slowly."},short:{fam:'savings_short',r:"He shakes his head."}},
     {line:'ill_write_to_the_farmer',t:'“I’ll write to the farmer myself.”',req:()=>hasNote(w,'minnesota'),fam:'ill_write_to_the_farmer',r:"Hannah snorts. Lars almost does."}]},
-  {txt:"Hannah stands by the stove, arms folded, waiting.",opts:[
+  {txt:"Hannah has got up to stand by the stove, arms folded, waiting.",opts:[
     {line:'ask_her_plainly',t:'Ask her plainly.',chk:['ner',12],r:"She hears you out without blinking."},
     {line:'ask_her_in_swedish_as',t:'Ask her in Swedish, as best you can.',req:()=>hasNote(w,'swedish1'),r:"Your Swedish is terrible. She has never looked so happy."},
     {line:'let_lars_decide_for_her',t:'Let Lars decide for her.',r:"Hannah's jaw tightens."}]}],
@@ -55,12 +55,12 @@ Object.assign(PROP,{
     {t:'Win her over.',chk:['cha',12],fam:'win_her_over',r:"Mrs. Keane allows herself a small smile."}]},
   {txt:"Maggie, before you can say a word: “He comes with me. Tommy. Forever. Say it out loud.”",opts:[
     {line:'he_comes_with_you_forever',t:'“He comes with you. Forever.”',r:"Her eyes fill, and she laughs at herself for it."},
-    {line:'go_outside_and_ask_tommys',t:'Go outside and ask Tommy’s permission first.',chk:['ner',12],r:"Tommy considers carefully, and gives you his best rock."},
+    {line:'go_outside_and_ask_tommys',t:'Go and ask Tommy’s permission first.',chk:['ner',12],r:"Tommy considers carefully, and gives you his best rock."},
     {line:'of_course',t:'“Of course.”',r:"“Say it properly.”"}]}],
  lillian:w=>[
   {txt:"“I came up from nothing,” Big Ed says. “Pig blood to the elbows. I'll not have my girl marry down.”",opts:[
     {t:`Your savings: ${fmt(worth())}.`,shows:{has_saved:80},enough:{fam:'savings_enough',r:"“Huh. Not bad.”"},short:{fam:'savings_short',r:"“That wouldn't buy a decent hog.”"}},
-    {line:'shell_run_shaw_packing_one',t:'“She’ll run Shaw Packing one day. She already keeps your books.”',req:()=>hasNote(w,'books'),fam:'shell_run_shaw_packing_one',r:"Big Ed goes very red, then very quiet. Lillian honks in terror from the doorway."},
+    {line:'shell_run_shaw_packing_one',t:'“She’ll run Shaw Packing one day. She already keeps your books.”',req:()=>hasNote(w,'books'),fam:'shell_run_shaw_packing_one',r:"Big Ed goes very red, then very quiet. Lillian honks in terror behind her napkin."},
     {t:'Talk refrigerated railcars until he grins.',chk:['acu',13],fam:'talk_refrigerated_railcars_until_he',r:"He slaps the table. “Now THAT'S a son-in-law.”"},
     {line:'old_money_wont_have_her',t:'“Old money won’t have her, sir. I will.”',fam:'old_money_wont_have_her',r:"Big Ed looks at you a long while."}]},
   {txt:"Mrs. Shaw wrings her hands. “But what will the Ashfords say?”",opts:[
@@ -73,12 +73,12 @@ Object.assign(PROP,{
     {t:'“Because she’s the best person I know.”',fam:'because_shes_the_best_person',r:"“She is. I'm glad you know it.”"},
     {t:`Your savings: ${fmt(worth())}.`,shows:{has_saved:40},enough:{fam:'savings_enough'},short:{fam:'savings_short'},r:"He waves it off. “Money's the easy part.”"},
     {t:'“Times are changing, sir.”',fam:'times_are_changing_sir',r:"“Not as fast as you think, son.”"}]},
-  {txt:hasNote(w,'foolsbook')?"Addie is in the doorway with her red book. “I'm deciding,” she says, “which book you go in.”":"Addie is in the doorway with a little red book. “I write down the foolish things men say to me,” she says. “I'm deciding which book you go in.”",opts:[
+  {txt:hasNote(w,'foolsbook')?"Addie gets out her red book. “I'm deciding,” she says, “which book you go in.”":"Addie gets out a little red book. “I write down the foolish things men say to me,” she says. “I'm deciding which book you go in.”",opts:[
     {line:'write_me_in_a_new',t:'“Write me in a new one.”',chk:['hum',12],r:"She closes the red book and doesn't open it again."},
     {line:'medical_school_first_or_the',t:'“Medical school first, or the wedding first? Or both at once?”',req:()=>hasNote(w,'medicine'),r:"She drops the book."},
     {line:'ask_her_plainly',t:'Ask her plainly.',chk:['ner',12],r:"She hears you out with a perfectly straight face, and then doesn't."}]}],
  jo:w=>[
-  {txt:"Jo sits on her costume trunk. “Marry an actress,” she says, “and every respectable door in this city closes on you. Are you sure?”",opts:[
+  {txt:"Jo puts both elbows on the table. “Marry an actress,” she says, “and every respectable door in this city closes on you. Are you sure?”",opts:[
     {line:'let_them_close',t:'“Let them close.”',chk:['ner',12],tags:['lasting'],fx:()=>{repAdd(-2)},r:"She stares at you. “You fool,” she says, tenderly."},
     {line:'well_find_new_doors',t:'“We’ll find new doors.”',r:"“Or make them.”"},
     {line:'ill_help_with_liesl_always',t:'“I’ll help with Liesl. Always.”',req:()=>hasNote(w,'liesl'),r:"She can't speak for a moment."},
@@ -92,8 +92,8 @@ Object.assign(PROP,{
     {t:'Answer well.',chk:['cha',13],fam:'answer_well',r:"He grunts. From him, applause."},
     {t:`Your fortune: ${fmt(worth())}.`,shows:{has_saved:150},enough:{fam:'savings_enough',r:"He nods."},short:{fam:'savings_short',r:"He doesn't bother answering."}},
     {line:'because_i_asked_her_what',t:'“Because I asked her what she wants.”',req:()=>hasNote(w,'kentucky'),fam:'because_i_asked_her_what',r:"Silas Crane looks at his daughter. She looks back at him, and doesn't look away."},
-    {line:'i_talk_less_than_they',t:'“I talk less than they did.”',r:"Isabel, in the corner, nearly smiles."}]},
-  {txt:"Isabel is at the window. She says nothing. She's waiting.",opts:[
+    {line:'i_talk_less_than_they',t:'“I talk less than they did.”',r:"Isabel, over her soup, nearly smiles."}]},
+  {txt:"Isabel has gone to the window. She says nothing. She's waiting.",opts:[
     {line:'say_nothing_offer_your_hand',t:'Say nothing. Offer your hand.',r:"She takes it."},
     {line:'after_your_birthday_kentucky_ill',t:'“After your birthday. Kentucky. I’ll wait.”',req:()=>hasNote(w,'kentucky'),r:"She closes her eyes."},
     {line:'ask_her_plainly',t:'Ask her plainly.',chk:['ner',12],r:"She listens to every word."},

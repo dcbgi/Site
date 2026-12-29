@@ -26,20 +26,17 @@ const native=(id,v)=>NATIVE[id].includes(v);
 const TOPICS={greta:()=>G_TOPICS,nora:()=>N_TOPICS,clara:()=>C_TOPICS,eleanor:()=>E_TOPICS,vivienne:()=>V_TOPICS};
 const FARE=v=>['park','dig','dawn'].includes(v)?0:.1;const vcost=v=>todays(VENUES[v].c+FARE(v));
 const outSlots=()=>Object.entries(VENUES).map(([v,x])=>({days:x.days,blks:x.blks,open:x.open,kind:'out',venue:v,label:`${WD[x.days[0]]} ${BL[x.blks[0]].toLowerCase()} — ${x.l} · ${vcost(v)?fmt(vcost(v))+(FARE(v)?' incl. cable car':''):'free'}`}));
-/* An outing she has no scenes of her own for: how she takes it (VIEWS), something from
+/* An outing she has no scenes of her own for: how she takes it, and what you can say to that (VIEWS), something from
    her usual topics, and whatever's on her mind. */
 function genericOut(id,venue){
   const V=VENUES[venue],how=howSheFinds(id,'outings',venue),opening=SCENES[id].opening&&SCENES[id].opening(V);
   const note={loved:'Loved',hated:'Didn’t care for',neutral:'Didn’t mind'}[how];
   let left=false;const gone=()=>left;   // you went home early
-  const first={learn:['v_'+venue,`${note} ${V.l}.`],txt:V.on?VIEWS[id][venue][V.on()]:VIEWS[id][venue],opts:[
-     {line:'gen_sure',t:'Make sure she’s having a good time.',r:how==='loved'?'She is.':'She appreciates the effort, at least.'},
-     {line:'gen_about_her',t:'Make the whole outing about her.',chk:['cha',12],r:'For a while she forgets where she is.'},
-     {line:'gen_about_me',t:'Talk about yourself.',r:'She listens. Mostly.'},
-     how==='hated'?{line:'gen_leave',t:'Suggest you leave early.',tags:['passing'],fx:()=>{left=true},r:'“Oh, thank heavens.” You talk on the way home instead.'}
-                  :{line:'gen_stay',t:'Stay till the very end.',r:'Neither of you wants it to end.'}]};
+  const at=V.on?VIEWS[id][venue][V.on()]:VIEWS[id][venue];
+  const first={learn:['v_'+venue,`${note} ${V.l}.`],...at,opts:[...at.opts,
+     ...(how==='hated'?[{line:'gen_leave',t:'Suggest you leave early.',tags:['passing'],fx:()=>{left=true},r:'“Oh, thank heavens.” You talk on the way home instead.'}]:[])]};
   return [
    opening,   // her own way of starting an outing, if she has one
-   ...(THERE[id]?outingTalk(id,venue,first,{gone}):[first,()=>pickTopic(id,TOPICS[id](),venue)]),
+   ...outingTalk(id,venue,first,{gone}),
    giftStage(id),heartStage(id,venue),partStage(id)];
 }

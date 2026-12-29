@@ -21,7 +21,7 @@ const PROP={
      {t:'“I am.”',fam:'i_am',r:"He nods. That's settled."},
      {t:'“I’d convert, for her.”',fam:'id_convert_for_her',r:"“Would you now.”"},
      {t:'“Does it matter?”',fam:'does_it_matter',r:"Silence. Nora closes her eyes."}]},
-   {txt:"Nora stands by the window, twisting her lace collar. Everyone looks at you.",opts:[
+   {txt:"Nora's gone to stand by the window, twisting her lace collar. Everyone looks at you.",opts:[
      {line:'knee_kitchen',t:'Go down on one knee, there in the kitchen.',chk:['ner',12],r:"Her little sisters shriek. Nora puts both hands over her mouth."},
      {line:'ask_quietly',t:'Ask her quietly, just for her.',r:"The room goes quiet. She looks at nobody but you."},
      {line:'ask_father',t:'Ask her father instead of her.',r:"Nora's chin comes up. “I'm standing right here.”"}]}],
@@ -36,22 +36,22 @@ const PROP={
     {line:'argue_it_like_a_debate',t:'Argue it like a debate. She’ll appreciate that.',chk:['acu',13],r:"She tries to rebut you, and can't, and laughs."},
     {line:'get_flustered',t:'Get flustered.',r:"“Breathe,” she says, almost kindly."}]}],
  eleanor:w=>[
-  {txt:"Walter Price sets down his newspaper. “My daughter has expensive tastes and no sense. What can you offer her?”",opts:[
+  {txt:"Walter Price puts down his fork. “My daughter has expensive tastes and no sense. What can you offer her?”",opts:[
     {t:`Your savings: ${fmt(worth())}.`,shows:{has_saved:60},enough:{fam:'savings_enough',r:"“Hm. Better than I expected.”"},short:{fam:'savings_short',r:"“That wouldn't keep her in bicycles.”"}},
-    {line:'the_world_sir_she_wants',t:'“The world, sir. She wants to see it. I’ll take her.”',req:()=>hasNote(w,'runaway'),fam:'the_world_sir_she_wants',r:"From the hall, Eleanor makes a sound like a kettle."},
+    {line:'the_world_sir_she_wants',t:'“The world, sir. She wants to see it. I’ll take her.”',req:()=>hasNote(w,'runaway'),fam:'the_world_sir_she_wants',r:"From down the table, Eleanor makes a sound like a kettle."},
     {t:'Talk about your plans for business.',chk:['acu',13],fam:'talk_about_your_plans_for',r:"He listens. Grudgingly, he nods."},
     {line:'my_love_sir',t:'“My love, sir.”',fam:'my_love_sir',r:"“Love doesn't pay a milliner.”"}]},
-  {txt:"Eleanor bursts in without knocking. “Well? Did he say yes?”",opts:[
+  {txt:"Walter Price takes you into his study and shuts the door. Eleanor bursts in without knocking. “Well? Did he say yes?”",opts:[
     {line:'go_down_on_one_knee',t:'Go down on one knee right there in the study.',chk:['ner',12],r:"Her father throws up his hands. Eleanor shrieks."},
     {line:'your_fathers_still_thinking',t:'“Your father’s still thinking.”',r:"“Papa!”"},
     {line:'let_her_father_answer',t:'Let her father answer.',r:"She glares at both of you."}]}],
  vivienne:w=>[
-  {txt:"Mrs. Ashford does not offer you a seat. “You understand what this family requires.”",opts:[
+  {txt:"Mrs. Ashford puts down her spoon. “You understand what this family requires.”",opts:[
     {t:`Your fortune: ${fmt(worth())}.`,shows:{has_saved:150},enough:{fam:'savings_enough',r:"For the first time, she looks at you with something like respect."},short:{fam:'savings_short',r:"“That is not a fortune. That is a tip.”"}},
-    {line:'i_know_about_the_railroad',t:'“I know about the railroad stock. I’ll marry her anyway, and I’ll help.”',req:()=>hasNote(w,'failing'),chk:['ner',13],fam:'i_know_about_the_railroad',r:"Mrs. Ashford goes very pale. Then, slowly, she sits down."},
+    {line:'i_know_about_the_railroad',t:'“I know about the railroad stock. I’ll marry her anyway, and I’ll help.”',req:()=>hasNote(w,'failing'),chk:['ner',13],fam:'i_know_about_the_railroad',r:"Mrs. Ashford goes very pale. She takes hold of the edge of the table."},
     {t:'Flatter her.',fam:'flatter_her',r:"“Please. I've been flattered by dukes.”"},
     {line:'i_love_your_daughter',t:'“I love your daughter.”',fam:'i_love_your_daughter',r:"Mrs. Ashford looks at you as if you'd tracked mud in."}]},
-  {txt:"Vivienne stands by the window. She has taken off her gloves.",opts:[
+  {txt:"Vivienne has left the table. She's standing by the window, and she has taken off her gloves.",opts:[
     {line:'ask_her_not_her_mother',t:'Ask her, not her mother.',chk:['cha',13],r:"“Thank you,” she says, before her mother can open her mouth. “No one else has.”"},
     {line:'promise_her_the_lakefront_at',t:'Promise her the lakefront at dawn, every morning.',req:()=>hasNote(w,'dawn'),r:"Her composure breaks completely, for just a moment."},
     {line:'wait_for_her_mothers_verdict',t:'Wait for her mother’s verdict.',r:"Vivienne's face closes."}]}]

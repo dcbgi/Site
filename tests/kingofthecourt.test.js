@@ -518,7 +518,7 @@ describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`
     expect(deep.length).toBeGreaterThan(7);
     for (const t of deep) expect([t.txt, splits(t.tree.a), splits(t.tree.b), new Set(paths(t, t).map((p) => p.length)).size > 1, paths(t, t).every((p) => p[p.length - 1] === "z")]).toEqual([t.txt, true, true, true, true]);
   });
-  if (flow) test("one subject leads to the next: each says what it's about, and she has words to get to it", () => {
+  test("one subject leads to the next: each says what it's about, and she has words to get to it", () => {
     const words = Object.keys(flow.links), all = every.flatMap((t) => [t, ...Object.values(t.tree || {})]).concat(Object.values(there).flat(), Object.values(flow.points));
     expect(every.filter((t) => !(t.about || []).length).map((t) => t.txt)).toEqual([]);
     expect(all.flatMap((m) => m.about || []).filter((a) => !words.includes(a))).toEqual([]);
@@ -533,10 +533,19 @@ describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`
     expect(twice(said.map((m) => m.txt))).toEqual([]);
     expect(twice(said.map((m) => m.opts.map((o) => o.line || o.t).join()))).toEqual([]);
   });
+  test("however an outing begins, you have your own answers to it, and she has one to each", () => {
+    const { views } = load(0), starts = Object.values(views || {}).flatMap((v) => (v.txt ? [v] : Object.values(v))), lines = starts.flatMap((m) => m.opts.map((o) => o.line));
+    expect(starts.filter((m) => !m.txt || m.opts.length < 3 || m.opts.some((o) => !o.line || !o.t || !o.r)).map((m) => m.txt)).toEqual([]);
+    expect(new Set(lines).size).toBe(lines.length);
+    expect(starts.flatMap((m) => m.about || []).filter((a) => !flow.links[a])).toEqual([]);
+  });
+  test("at her usual place there are always two subjects to come", () => {
+    expect(every.filter((t) => !t.when).length).toBeGreaterThan(1);
+  });
   test("whatever a lecture is about, she has something to say about that and not about another", () => {
     const { views } = load(0), own = ownVenues(id).includes("lecture"), subjects = Object.keys(LECTURES.LECTURES);
     if (!own) expect(Object.keys(views.lecture)).toEqual(subjects);
-    if (!own) expect(new Set(Object.values(views.lecture)).size).toBe(subjects.length);
+    if (!own) expect(new Set(Object.values(views.lecture).map((m) => m.txt)).size).toBe(subjects.length);
     for (const on of subjects) {
       const fits = there.lecture.filter((m) => !m.on || m.on === on);
       expect([on, fits.filter((m) => !m.late).length >= 1, there.lecture.filter((m) => m.on === on).length >= 2, fits.length >= 2]).toEqual([on, true, on === "electricity" ? expect.any(Boolean) : true, true]);
@@ -545,6 +554,9 @@ describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`
     const chose = [...read("women", `${id}.js`).matchAll(/const first=\{on:'(\w+)'/g)].map((m) => m[1]);
     expect(there.lecture.map((m) => m.on).filter((on) => on && !subjects.includes(on) && !chose.includes(on))).toEqual([]);
     expect(Object.entries(there).filter(([v, ms]) => v !== "lecture" && ms.some((m) => m.on)).map(([v]) => v)).toEqual([]);
+  });
+  test("she comes to each thing she likes with something you can answer any way: not a question your own would skip", () => {
+    expect(Object.values(flow.points).filter((x) => x.txt.includes("?")).map((x) => x.txt)).toEqual([]);
   });
   test("every place has at least three things happen there, each with one question", () => {
     expect(Object.keys(there).sort()).toEqual([...allVenues].sort());
@@ -570,6 +582,22 @@ describe("where each woman is", () => {
       expect([P.see, P.first, P.again || P.topics].every(Boolean)).toBe(true);
       if (r.holiday) expect(holidays).toContain(r.holiday);
     }
+  });
+  test.each(Object.keys(W).filter((id) => W[id].length > 1))("%s: wherever you find her you have your own answers, and she tells you who she is before you talk", (id) => {
+    const A = {}, part = own(id).match(new RegExp(`\\nAWAY\\.${id}=[\\s\\S]*?\\n\\};?(?=\\n|$)`))[0], F = DATA.FEELINGS[id].lines;
+    new Function("AWAY", "season", "CLARA_LIBRARY", part)(A, () => 0, []);
+    const { hello, spots, opts, who, end, bye } = A[id], sets = [hello, ...Object.values(spots).map((P) => P.opts)];
+    expect([opts, Boolean(who && end && bye)]).toEqual([undefined, true]); // no answers shared between places
+    for (const set of sets) expect([set.length >= 3, set.filter((o) => !F[o.line] || !o.t || !o.r)]).toEqual([true, []]);
+    const all = sets.flat();
+    for (const k of ["line", "t", "r"]) expect(new Set(all.map((o) => o[k])).size).toBe(all.length);
+    const name = (read("data", "women.js") + read("women", "registry.js")).match(new RegExp(`\\b${id}:\\{name:'[^']*',first:'(\\w+)'`))[1]; // a stranger until she's said it
+    expect(Object.values(spots).filter((P) => P.first.includes(name)).map((P) => P.first)).toEqual([]);
+    const code = read("courting", "out-and-about.js"), unnamed = new Function(`${code.match(/const unnamed=.*/)[0]} return unnamed;`)();
+    const before = Object.values(spots).flatMap((P) => P.opts.map((o) => unnamed(o.r, name)));
+    expect(before.filter((r) => r.includes(name) || /\b(?:to|at|of|for|and|that|with|from) She\b/.test(r))).toEqual([]);
+    expect(code.indexOf("opts:A.hello")).toBeGreaterThan(0);
+    expect(code.indexOf("opts:A.hello")).toBeLessThan(code.indexOf("nextSubject(id,topics"));
   });
   test("on every holiday some women are out, where it's open, and never in two places", () => {
     HOL.forEach(([day, name], season) => {

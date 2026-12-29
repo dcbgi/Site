@@ -8,6 +8,9 @@ Newest first.
 - Women who aren't looking for a husband don't marry somebody else. They stop seeing you, and you can win them back: once she likes you enough again she'll go out with you. Being seen with somebody else costs nothing while you aren't seeing each other.
 - Pickpockets on the streetcar are far rarer.
 - Every talk with every woman was read answer by answer. Where what she said next didn't follow from what you'd said, it's been rewritten.
+- Every conversation follows on from both sides: what you can say fits what she's just said, and what she says next fits your answer. Every outing, holiday and chance meeting has its own answers for you, instead of the same few everywhere.
+- Every woman gets from one subject to the next in her own words, the way Nora and Greta already did.
+- When you meet a woman out on a holiday, she tells you who she is and you can answer before you talk about anything else.
 - Trading at the Board of Trade uses the money in your bank account. What you win or lose goes back into the bank, so there's no need to carry it through the streets.
 - Public lectures have a new subject each week: electricity, fossils, the stars, the telephone or the Arctic. Every woman has her own things to say about each.
 
