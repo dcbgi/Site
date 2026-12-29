@@ -3,6 +3,31 @@
    Sizes and order: see feelings.js. */
 FEELINGS.isabel={
  lines:{
+  /* at lectures on something other than electricity */
+  hadtoes_tell:[.1,.25,.5,"He'd taken it very well, in the end"],
+  hadtoes_what:[.25,.25,.1,"She'd had hold of his hand, and she hadn't noticed till after"],
+  hadtoes_keep:[.25,.25,0,"She hadn't had to ask"],
+  neversaid_good:[.15,.25,.25,"It had looked as if it was going to say something back"],
+  neversaid_you:[.25,.5,.1,"She'd counted. It was eleven words more"],
+  neversaid_like:[.15,.15,.25,"It'd be dark, and it would have a label"],
+  beentalking_yes:[.25,.25,.1,"He'd noticed, and he hadn't told her"],
+  beentalking_more:[.1,.1,.25,"He'd meant it nicely. It just doesn't work like that"],
+  beentalking_why:[.25,.15,0,"She hadn't known that until she said it"],
+  staysstill_arm:[.5,.25,0,"She'd seen the whole sky, and she hadn't fallen over it"],
+  staysstill_which:[.25,.25,.1,"He'd got it at the second try. She'd moved his chin"],
+  staysstill_where:[.25,.15,.1,"She'd done it so often. She always goes round by the river"],
+  nuthatch_back:[.25,.25,.5,"It had been a duck, really. It was a very kind duck"],
+  nuthatch_hello:[.25,.5,0,"She'd forgotten the other four hundred. She'd clean forgotten them"],
+  nuthatch_like:[.15,.15,.25,"She'd been sorry to come out"],
+  itrings_let:[.25,.25,.25,"You could just let it RING"],
+  itrings_me:[.25,.25,.1,"She'd worked it out before he asked"],
+  itrings_door:[.15,.15,.25,"The bishop had said good morning to them"],
+  fortydogs_both:[.5,.25,0,"She'd never put her hand up with somebody before"],
+  fortydogs_later:[-.25,-.15,0,"She'd known that he wouldn't"],
+  fortydogs_ask:[.25,.25,.1,"He'd offered, and he'd let her say no"],
+  ownheart_still:[.25,.25,.1,"He'd heard it stop. He'd gone up on his toes"],
+  ownheart_hands:[.25,.5,.15,"It was going quite fast"],
+  ownheart_gone:[.25,.15,.1,"She'd given herself till the Thursday"],
   /* what happens where you go, and what comes next on a subject */
   forthemare_teeth:[.1,.25,.5,"He'd been well looked after"],
   forthemare_her:[.25,.25,0,"He hadn't asked if she was fast"],

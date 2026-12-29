@@ -357,18 +357,50 @@ THERE.vivienne={
     {line:'scraped_good',t:'“Good.”',r:"“It was,” she says. She says it as though you'd asked about something much larger."},
     {line:'scraped_half',tags:['asks'],note:['governess','Had a governess who ate her leftovers in the passage.'],t:'“Who told you that?”',r:"“A governess,” says Vivienne. “She used to eat the other half in the passage. I heard her.”"}]}],
  lecture:[
-  {txt:"The hall's gone black, so that everyone can see the spark. In the dark Vivienne says, very near to you: “I've got my elbows on my knees. I'm slumping.”",opts:[
+  {on:'electricity',txt:"The hall's gone black, so that everyone can see the spark. In the dark Vivienne says, very near to you: “I've got my elbows on my knees. I'm slumping.”",opts:[
     {line:'slump_too',t:'“I’ve got my mouth open.”',r:"There's a small sound beside you, quickly swallowed. “So have I,” whispers Vivienne. When the lamps come up you're both sitting like statues."},
     {line:'slump_hand',t:'Find her hand.',chk:['ner',12],r:"She lets it be found. The spark goes off, blue-white, and for half a second you see her face. She wasn't looking at the spark."},
     {line:'slump_how',tags:['asks'],note:['slump','Likes the dark, because she can sit how she wants.'],t:'“How is it?”',r:"“It's heaven,” she says. “I can feel my back. I'd forgotten that I had one.”"}]},
-  {txt:"The lecturer asks if there are any questions from the gentlemen. Vivienne's hand has come up off her lap by about an inch. It goes down again.",opts:[
+  {on:'electricity',txt:"The lecturer asks if there are any questions from the gentlemen. Vivienne's hand has come up off her lap by about an inch. It goes down again.",opts:[
     {line:'inch_say',t:'Stand up. “The lady has a question.”',chk:['ner',11],r:"There's a rustle. She gets to her feet. It's a very good question. He has to go and look something up."},
     {line:'inch_for',t:'“Shall I ask it for you?”',r:"“No,” says Vivienne. Then she says: “It's about what it does when nobody's using it.” You ask it for her. She listens to the answer with her whole face."},
     {line:'inch_what',tags:['asks'],note:['question','Has questions, and doesn’t ask them.'],t:'“What was it?”',r:"“Where it goes, when it isn't being looked at,” she says. “It doesn't matter. I know the feeling.”"}]},
-  {late:1,txt:"“I understood it,” says Vivienne on the steps. She has stopped there, with people going round her. “I understood all of it. I didn't know that I could do that.”",opts:[
+  {on:'electricity',late:1,txt:"“I understood it,” says Vivienne on the steps. She has stopped there, with people going round her. “I understood all of it. I didn't know that I could do that.”",opts:[
     {line:'understood_course',t:'“Explain it to me.”',r:"She does it with a glove for the wire and an earring for the lamp. She gets it perfectly right. She gets it right twice, because she wants to."},
     {line:'understood_knew',t:'“I’m not surprised.”',r:"“I am,” she says. She doesn't seem to be able to stop smiling. It isn't the one for bowing with."},
-    {line:'understood_never',tags:['asks'],note:['understood','Was only taught French and how to get out of a carriage.'],t:'“Did you never learn any of it?”',r:"“I learned French, and how to get out of a carriage,” says Vivienne."}]}],
+    {line:'understood_never',tags:['asks'],note:['understood','Was only taught French and how to get out of a carriage.'],t:'“Did you never learn any of it?”',r:"“I learned French, and how to get out of a carriage,” says Vivienne."}]},
+  {on:'fossils',txt:"There's a fern on the screen. It's turned to stone, with every vein still in it. “It fell in some mud,” says Vivienne quietly. “It was only a leaf. Nobody was keeping it for anything.”",opts:[
+    {line:'onlyaleaf_kings',t:'“It’s lasted better than the kings.”',r:"“Yes,” she says. “And nobody's dusted it.”"},
+    {line:'onlyaleaf_bones',t:'“Do you like it better than the big bones?”',r:"“Everybody looks at the big bones,” says Vivienne. She goes on looking at the leaf until he changes the slide."},
+    {line:'onlyaleaf_you',tags:['asks'],note:['glovehole','If they ever dig up anything of hers, she’d like it to be a glove with a hole in it.'],t:'“What should they find of yours?”',r:"She considers it. “Not the portrait,” says Vivienne. “A glove, perhaps. With a hole in it.”"}]},
+  {on:'fossils',late:1,txt:"Afterwards people may go up and look. There's a row of ladies, with their hands behind their backs. Vivienne glances left. She glances right. She takes off one glove and puts her whole palm on the bone.",opts:[
+    {line:'palmon_stand',t:'Stand where you’ll hide her.',r:"She has a good minute and a half. When she's put the glove back on she does up the button rather slowly. “Thank you,” she says."},
+    {line:'palmon_same',t:'Put yours next to it.',r:"“It's cold,” you say. “It isn't as cold as I thought,” says Vivienne. Your hands are about an inch apart. Neither of you mentions it."},
+    {line:'palmon_like',tags:['asks'],note:['crackbone','Found the place where the old bone had been broken, and had mended.'],t:'“What’s it like?”',r:"“Rough,” she says. “There's a crack, here. It was broken, and it got better.” She keeps her thumb on the place. “He never mentioned that.”"}]},
+  {on:'astronomy',txt:"“That one may not be there any more,” Vivienne says in the dark. “He's just said so. It could have gone out a thousand years ago, and we're all still admiring it.” There's a silence. “I know several families like that.”",opts:[
+    {line:'goneout_good',t:'“It must have been a good star.”',r:"“It was,” she says. After a moment she says it again, more quietly. “It was.”"},
+    {line:'goneout_tell',t:'“Somebody ought to tell them.”',r:"“Oh, one never does,” says Vivienne. You can hear that she's smiling."},
+    {line:'goneout_know',tags:['asks'],note:['tobetold','Would always rather be told the truth.'],t:'“Would you want to be told?”',r:"“Yes,” she says at once. “I should want to be told, and then I should want everybody to stop looking.”"}]},
+  {on:'astronomy',txt:"He needs somebody to hold a lamp and be the sun. He looks along the front row, and he stops at Vivienne. “If you'd be so good, madam,” he says.",opts:[
+    {line:'besun_go',t:'“Go on. I’ll hold your bag.”',r:"She goes. She holds the lamp up very high, and a boy with an orange walks round and round her. He trips. She doesn't laugh. You can see what it costs her."},
+    {line:'besun_moon',t:'“Do you need a moon?”',chk:['ner',11],r:"He does. He gives you a lemon. You go round the boy, who goes round Vivienne. She's pressed her lips together. Her shoulders are shaking."},
+    {line:'besun_want',tags:['asks'],note:['comet','Would rather be the comet than the sun.'],t:'“Would you rather not?”',r:"“I'm always the one in the middle, holding still,” she says. She gets up. You hear her ask him something. “I'm afraid we haven't got a comet, madam,” says the professor."}]},
+  {on:'telephone',txt:"He asked for a lady's voice. Vivienne has been sent into the next room, with a card to read. “‘Mary had a little lamb,’” says the box on the stage, beautifully. Then it says, much lower: “Is anyone there? I can't see a soul.”",opts:[
+    {line:'cantsee_here',t:'Go up to the box. “I’m here.”',chk:['ner',10],r:"“Oh, good,” says the box. “I've taken my shoes off.” The hall roars. There's a pause. “Could they HEAR that?” says Vivienne."},
+    {line:'cantsee_quiet',t:'Say nothing, and see what she does.',r:"“I rather like it,” says the box, to nobody. It starts to hum. The whole hall's leaning forward."},
+    {line:'cantsee_read',tags:['asks'],note:['byheart','Knows poems by heart, and will say them if nobody can see her.'],t:'“Read us something you like better.”',r:"There's nothing but the hiss of the wire. Then she says it without the card: eight lines, about a bird. Nobody in the hall moves."}]},
+  {on:'telephone',late:1,txt:"“Mother won't touch ours,” says Vivienne on the steps. “The butler has to say into it that Mrs. Ashford's not at home. She stands beside him and tells him what to say.”",opts:[
+    {line:'nothome_hear',t:'“Can’t they hear her?”',r:"“They all can,” she says. “Nobody's ever told her.” She isn't quite laughing."},
+    {line:'nothome_ring',t:'“Could I ring you?”',chk:['cha',11],r:"She looks at you. “You'd get the butler,” says Vivienne. “He has his supper at six.” She walks on a little. “Until a quarter past.”"},
+    {line:'nothome_used',tags:['asks'],note:['numberplease','Rang the exchange one night, and talked to the girl for an hour.'],t:'“Have you ever used it?”',r:"“Once,” she says. “At night. I picked it up, and a girl said, ‘Number, please,’ and I said that I hadn't got one. She was very nice about it. We talked for an hour.”"}]},
+  {on:'arctic',txt:"It's a picture of a ship, shut in the ice. There's nothing else in any direction. “How quiet it must have been,” says Vivienne. She doesn't take her eyes off it.",opts:[
+    {line:'shutin_callers',t:'“For two years.”',r:"“Two years,” she says. “And no callers.”"},
+    {line:'shutin_out',t:'“They couldn’t get out, though.”',r:"“No,” says Vivienne. After a while she says: “But they all knew it. They could say so to one another.”"},
+    {line:'shutin_take',tags:['asks'],note:['burnpiano','Would take the piano to the Arctic, and let them burn it.'],t:'“What would you have taken?”',r:"“The piano,” she says. “They'd have wanted it for firewood by March. I'd have let them.”"}]},
+  {on:'arctic',late:1,txt:"“His wife sent four ships to look for him,” says Vivienne. You're out on the pavement. “After everybody had told her to stop. She spent every penny that she had. People thought it wasn't good manners.”",opts:[
+    {line:'fourships_right',t:'“She was right.”',r:"“She was too late,” she says. “But yes. She was right.” She takes your arm. She doesn't do that in the street."},
+    {line:'fourships_never',t:'“She never got him back.”',r:"“No,” says Vivienne. “She got to know, though. It isn't the same as nothing.”"},
+    {line:'fourships_spoons',tags:['asks'],note:['thespoons','If she had to sell everything, she’d start with the family spoons.'],t:'“Would you have sold everything?”',r:"“I'd have started with the spoons,” says Vivienne."}]}],
  dance:[
   {txt:"“They're all touching,” says Vivienne. She isn't shocked. She's trying to follow it. “They don't know one another, and they've all got hold of somebody.”",opts:[
     {line:'touching_hand',t:'Hold out your hand, and leave it there.',r:"She looks at it for eight bars or so. Then she takes off her glove, and gives you hers. She doesn't dance. She just holds on."},
@@ -440,7 +472,12 @@ SENT_AWAY.vivienne={txt:"A maid leaves you on the step. It's Vivienne who comes,
 VIEWS.vivienne={
  park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Three people have bowed to Vivienne already. She's given each of them exactly the same smile.",
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Everyone is looking at Vivienne. Her ice has melted. She hasn't been able to find a way to eat it.",
- lecture:"A packed public lecture on electricity, gaslight hissing overhead. In the dark, with no one looking, Vivienne leans forward. When the lamps come up she's sitting perfectly straight again.",
+ lecture:{
+  electricity:"A packed public lecture on electricity, gaslight hissing overhead. In the dark, with no one looking, Vivienne leans forward. When the lamps come up she's sitting perfectly straight again.",
+  fossils:"A packed public lecture on fossils, gaslight hissing overhead. Vivienne has a very good seat, and she's sitting very well in it. Her program's in her lap. She's writing down the names of the bones.",
+  astronomy:"A packed public lecture on the stars. They've put the lamps out for the slides. When you look round Vivienne has taken off her hat, and she's got her head right back.",
+  telephone:"A packed public lecture on the telephone, gaslight hissing overhead. “We have one at home,” Vivienne says, very low. “It's in the pantry. Mother's afraid of it.”",
+  arctic:"A packed public lecture on the Arctic, gaslight hissing overhead. He tells them how hungry they were. “I do hope that someone's giving him supper,” says Vivienne. At the interval she sends round to see."},
  dance:"Turner Hall on a Wednesday night: a loud band, a louder crowd, polkas until ten. A brewer has asked Vivienne to dance. Then another. She's holding your arm as if the floor were tilting.",
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. Vivienne turns over one stone with the toe of a very expensive boot. After a while she crouches, and uses her fingers.",
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Every man her mother knows is in the clubhouse, and every one of them has seen you.",

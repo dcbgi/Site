@@ -3,6 +3,31 @@
    Sizes and order: see feelings.js. */
 FEELINGS.vivienne={
  lines:{
+  /* at lectures on something other than electricity */
+  onlyaleaf_kings:[.15,.25,.25,"One spends such a lot of time being dusted"],
+  onlyaleaf_bones:[.25,.25,0,"He'd seen which one she was looking at"],
+  onlyaleaf_you:[.25,.15,.15,"She had one in mind. She'd mended it herself, badly"],
+  palmon_stand:[.5,.25,0,"He hadn't said a word. He'd only moved"],
+  palmon_same:[.25,.5,0,"It was an inch. She'd looked"],
+  palmon_like:[.25,.25,.1,"She'd found something that the professor hadn't"],
+  goneout_good:[.25,.25,0,"He'd been kind about it, and he didn't know what it was"],
+  goneout_tell:[.1,.25,.25,"One sends flowers"],
+  goneout_know:[.25,.1,0,"Nobody had ever asked her that. They only stop talking when she comes in"],
+  besun_go:[.25,.25,.15,"She'd done it perfectly, and it had been the greatest fun"],
+  besun_moon:[.25,.25,.5,"He'd kept bowing, every time he came past"],
+  besun_want:[.25,.15,.25,"She'd asked. She'd actually asked him"],
+  cantsee_here:[.25,.25,.5,"She'd never made four hundred people laugh before. She'd like to do it again"],
+  cantsee_quiet:[.1,.15,.1,"She was quite put out, when she knew. Then she wasn't"],
+  cantsee_read:[.25,.25,.1,"She'd said it to a wall, and it had been listening"],
+  nothome_hear:[.1,.25,.5,"Half of Prairie Avenue rings up on purpose"],
+  nothome_ring:[.5,.25,.1,"She'd stood in the pantry for the whole quarter of an hour"],
+  nothome_used:[.25,.15,.25,"The girl's name was Bess. She had a bad tooth"],
+  shutin_callers:[.15,.25,.5,"She'd packed, in her head"],
+  shutin_out:[.25,.15,0,"That was the part she'd envied"],
+  shutin_take:[.25,.15,.15,"She'd have played it right up to the last leg"],
+  fourships_right:[.5,.25,0,"He hadn't said that it was a pity"],
+  fourships_never:[.1,.15,0,"She'd thought about it for the whole of the last slide"],
+  fourships_spoons:[.25,.15,.25,"She'd have started with the spoons in any case"],
   /* what happens where you go, and what comes next on a subject */
   roses_tell:[.25,.15,0,"She'd have said yes. She's never been asked"],
   roses_sorry:[.25,.25,0,"She hadn't thought that it showed"],

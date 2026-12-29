@@ -447,7 +447,7 @@ describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
     const src = read("women", `${id}.js`), views = (src.match(new RegExp(`VIEWS\\.${id}=\\{[\\s\\S]*?\\n\\};`)) || [""])[0];
     expect(src).toMatch(`HEARTS.${id}={`);
     expect(src).toMatch(`SENT_AWAY.${id}={`);
-    expect([...views.matchAll(/^ (\w+):"/gm)].map((m) => m[1]).sort()).toEqual(allVenues.filter((v) => !ownVenues(id).includes(v)).sort());
+    expect([...views.matchAll(/^ (\w+):["{]/gm)].map((m) => m[1]).sort()).toEqual(allVenues.filter((v) => !ownVenues(id).includes(v)).sort());
   });
 });
 
@@ -469,12 +469,37 @@ describe("getting to know her", () => {
 });
 
 /* A subject is a tree: what you say picks the branch, branches split again, and all of them come back around. */
+const LECTURES = new Function(`const S={day:0};${read("data", "lectures.js")}; return {LECTURES,on:(day)=>{S.day=day;return lectureOn()}};`)();
+describe("public lectures", () => {
+  const week = (n) => LECTURES.on(n * 7 + 3), all = Object.keys(LECTURES.LECTURES);
+  test("the subject is the same all week, changes every week, and they all come round", () => {
+    for (let n = 0; n < 30; n++) {
+      expect([0, 1, 2, 3, 4, 5, 6].map((d) => LECTURES.on(n * 7 + d))).toEqual(Array(7).fill(week(n)));
+      expect(week(n)).not.toBe(week(n + 1));
+    }
+    expect(new Set(all.map((_, n) => week(n))).size).toBe(all.length);
+  });
+  test("what happens at one is about that subject, or about the one she chose", () => {
+    const lists = [], notes = new Set(), run = (first, on) => {
+      lists.length = 0;
+      const atThePlace = new Function("S", "TUNING", "VENUES", "hasNote", "pickTopic", "THERE0", `${read("courting", "own-moments.js")}; THERE.her=THERE0; return atThePlace;`)(
+        { women: { her: {} } }, { talk: { share: 1 } }, { lecture: { on: () => on } }, (w, k) => notes.has(k), (id, list) => { lists.push(list.map((m) => m.n)); return list[0]; },
+        { lecture: [{ n: "any" }, { n: "a", on: "a" }, { n: "b", on: "b" }, { n: "aLate", on: "a", late: 1 }, { n: "own", on: "own", late: 1 }] });
+      const [begin, later] = atThePlace("her", "lecture", first);
+      return [begin().n, later() && lists];
+    };
+    expect(run(null, "a")).toEqual(["any", [["any", "a"], ["any", "a", "aLate"]]]);
+    expect(run(null, "b")).toEqual(["any", [["any", "b"], ["any", "b"]]]);
+    expect(run({ n: "first", learn: ["f"] }, "b")).toEqual(["first", [["any", "b"]]]);
+    expect(run({ n: "first", on: "own", learn: ["f"] }, "b")).toEqual(["first", [["any", "own"]]]);
+  });
+});
 describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`).includes(`THERE.${id}={`)))("longer talks: %s", (id) => {
   /* her own file, run by itself: only what it says, none of the game around it */
   const load = (season) => {
     const src = read("women", `${id}.js`), G = src.match(/const (\w_TOPICS)=\[/)[1], tables = Object.fromEntries(["FLOW", "HEARTS", "SENT_AWAY", "VIEWS", "NOT_YET", "AWAY", "THERE", "HOLIDAY_FAMILY", "PROP", "RES", "VOW", "MEMO", "ADAY", "SPOTS"].map((k) => [k, {}]));
     const topics = new Function(...Object.keys(tables), "season", `${src}; return ${G}.concat({${block(read("women", "jokes.js"), id).replace(/,\s*$/, "")}}.${id});`)(...Object.values(tables), () => season);
-    return { topics, there: tables.THERE[id], flow: tables.FLOW[id] };
+    return { topics, there: tables.THERE[id], flow: tables.FLOW[id], views: tables.VIEWS[id] };
   };
   const { topics: every, there, flow } = load(0), topics = every.filter((t) => t.tree);
   const paths = (t, m, seen = []) => m.opts.flatMap((o) => o.to ? (seen.includes(o.to) ? ["loop"] : paths(t, t.tree[o.to], [...seen, o.to])) : [seen]);
@@ -507,6 +532,19 @@ describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`
     const twice = (xs) => xs.filter((x, i) => xs.indexOf(x) !== i);
     expect(twice(said.map((m) => m.txt))).toEqual([]);
     expect(twice(said.map((m) => m.opts.map((o) => o.line || o.t).join()))).toEqual([]);
+  });
+  test("whatever a lecture is about, she has something to say about that and not about another", () => {
+    const { views } = load(0), own = ownVenues(id).includes("lecture"), subjects = Object.keys(LECTURES.LECTURES);
+    if (!own) expect(Object.keys(views.lecture)).toEqual(subjects);
+    if (!own) expect(new Set(Object.values(views.lecture)).size).toBe(subjects.length);
+    for (const on of subjects) {
+      const fits = there.lecture.filter((m) => !m.on || m.on === on);
+      expect([on, fits.filter((m) => !m.late).length >= 1, there.lecture.filter((m) => m.on === on).length >= 2, fits.length >= 2]).toEqual([on, true, on === "electricity" ? expect.any(Boolean) : true, true]);
+    }
+    // anything else must be what she chose herself, the first time
+    const chose = [...read("women", `${id}.js`).matchAll(/const first=\{on:'(\w+)'/g)].map((m) => m[1]);
+    expect(there.lecture.map((m) => m.on).filter((on) => on && !subjects.includes(on) && !chose.includes(on))).toEqual([]);
+    expect(Object.entries(there).filter(([v, ms]) => v !== "lecture" && ms.some((m) => m.on)).map(([v]) => v)).toEqual([]);
   });
   test("every place has at least three things happen there, each with one question", () => {
     expect(Object.keys(there).sort()).toEqual([...allVenues].sort());

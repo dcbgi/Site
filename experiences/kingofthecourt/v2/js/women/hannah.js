@@ -384,18 +384,50 @@ THERE.hannah={
     {line:'sunwall_row',t:'“All in a row?”',r:"“By height,” says Hannah. “I had the end.”"},
     {line:'sunwall_miss',tags:['asks'],note:['december','Comes from a place with three hours of sun in December.'],t:'“Which do you like better?”',r:"She opens one eye. “Here there's more,” she says. “But you don't notice who's next to you.” She's noticed."}]}],
  lecture:[
-  {txt:"The professor's made a small tower out of wire, with a lamp on top. It's leaning. Hannah's been looking at nothing else. “He'll have to go to the left,” she says. “It's going to FALL on him.”",opts:[
+  {on:'electricity',txt:"The professor's made a small tower out of wire, with a lamp on top. It's leaning. Hannah's been looking at nothing else. “He'll have to go to the left,” she says. “It's going to FALL on him.”",opts:[
     {line:'wiretower_warn',t:'“Sir! To your left!”',chk:['ner',10],r:"He jumps. It falls exactly where he was. There's applause. “I'd have let him finish the sentence,” says Hannah. “But that was good.”"},
     {line:'wiretower_fix',tags:['asks'],note:['threelegs','Says a thing should have three legs, because three can’t argue.'],t:'“How would you do it?”',r:"“Three legs,” she says. “Not four. Three can't argue.” She draws it on your cuff. You never do get it out."},
     {line:'wiretower_wait',t:'“Give it a minute.”',r:"It takes two. He's in the middle of the word ‘stability.’"}]},
-  {txt:"There's a word he keeps using. Hannah's written it down four different ways. “‘Insulator,’” she says at last, under her breath. “Is it a person?”",opts:[
+  {on:'electricity',txt:"There's a word he keeps using. Hannah's written it down four different ways. “‘Insulator,’” she says at last, under her breath. “Is it a person?”",opts:[
     {line:'insulator_tell',t:'“It’s what stops it getting out.”',r:"“Like a coat,” she says. She puts that. She underlines it. “He should've said ‘coat.’”"},
     {line:'insulator_person',t:'“He’s Italian.”',chk:['hum',11],r:"She looks at the stage. She looks at you. It's a full minute before the bench starts shaking."},
     {line:'insulator_say',tags:['asks'],note:['fourways','Writes a word down four ways until she’s got it.'],t:'“You don’t have to follow all of it.”',r:"“I'm going to follow all of it,” says Hannah."}]},
-  {late:1,txt:"On the way out there's a pole, with nothing on it yet. Hannah gives it a shove with her shoulder. She gives it another. “They haven't gone down deep enough,” she says. “In March it'll be lying in the street, with the light on.”",opts:[
+  {on:'electricity',late:1,txt:"On the way out there's a pole, with nothing on it yet. Hannah gives it a shove with her shoulder. She gives it another. “They haven't gone down deep enough,” she says. “In March it'll be lying in the street, with the light on.”",opts:[
     {line:'pole_shove',t:'Put your shoulder to it, too.',r:"It moves. A policeman would like to know what you think you're doing. Hannah tells him. He gives it a shove himself, and writes down the number."},
     {line:'pole_job',t:'“You should be the one putting them up.”',r:"She stands there with her hand on the pole and looks along the whole length of the street, at every place where there'll be one. “Six feet,” says Hannah. “I'd go down six feet.”"},
-    {line:'pole_light',tags:['asks'],note:['stars','Isn’t sure about electric light. You couldn’t see the stars.'],t:'“Will you like it, the light?”',r:"“For working, yes,” she says. “For the other things, I don't know. You couldn't see any stars.”"}]}],
+    {line:'pole_light',tags:['asks'],note:['stars','Isn’t sure about electric light. You couldn’t see the stars.'],t:'“Will you like it, the light?”',r:"“For working, yes,” she says. “For the other things, I don't know. You couldn't see any stars.”"}]},
+  {on:'fossils',txt:"He's putting a skeleton together on the stage. He's got one leg up, and he's starting on the next. Hannah has hold of the seat in front of her. “He's put the heavy end out,” she says. “Where's the POST?”",opts:[
+    {line:'thepost_hold',t:'Go up and hold it.',chk:['mig',11],r:"You get there as it starts to go. You've got both arms round its leg. “Hold it!” says Hannah, and she's up there too, with a broom handle. It stays. They clap for the broom."},
+    {line:'thepost_prof',t:'“He’s a professor.”',r:"“He's not a carpenter,” says Hannah. It stays up. “For now,” she says."},
+    {line:'thepost_where',tags:['asks'],note:['goodbarn','Thinks that a skeleton is built like a barn.'],t:'“Where would you put it?”',r:"“Under the hips,” she says. “It's a barn. That's the beam, and the rest hangs off it.” She looks at it some more. “It's a GOOD barn.”"}]},
+  {on:'fossils',late:1,txt:"“We've got that stone on our street,” says Hannah, on the way home. “The gray, with shells in it. It's from the quarry.” She's frowning. “I've put those shells in WALLS.”",opts:[
+    {line:'shellwalls_again',t:'“Then somebody’ll find them again.”',r:"She hadn't thought of that. “They'd better look behind the plaster,” says Hannah. She's a good deal happier."},
+    {line:'shellwalls_show',t:'“Show me which wall.”',r:"It's an hour's walk, and it's dark. She finds it with her thumb: one small shell, by somebody's back step. “There,” she says. She pats it."},
+    {line:'shellwalls_mind',tags:['asks'],note:['snailwork','Has built fossils into half the walls on her street.'],t:'“Does it bother you?”',r:"“No,” she says, when she's thought. “It was in the sea, and now it keeps the wind off the Kowalskis. That's good work, for a snail.”"}]},
+  {on:'astronomy',txt:"“At home, in June, there aren't any,” says Hannah. “It doesn't get dark.” The professor has just said that the stars are always there. She's thinking about it. “So they were up there the whole time, and I never said good night.”",opts:[
+    {line:'goodnight_now',t:'“Say it now.”',r:"“God natt,” says Hannah to the ceiling. Somebody says, “Ssh.” She looks much better."},
+    {line:'goodnight_managed',t:'“I expect they managed.”',chk:['hum',10],r:"She looks at you. There's the pause. Then the whole bench is shaking."},
+    {line:'goodnight_june',tags:['asks'],note:['paintedbarn','Painted a barn all night once, because it never got dark.'],t:'“What did you do, when it never got dark?”',r:"“Worked,” she says. “You forget to stop. My sister and I painted a barn once, and when we'd finished it was four in the morning.”"}]},
+  {on:'astronomy',late:1,txt:"There's a man outside with a telescope on three legs. It's a nickel a look. Hannah walks all round it. She moves one leg out with her foot, about an inch. “Now you can ask a dime,” she tells him.",opts:[
+    {line:'threefoot_dime',t:'Give him a dime.',r:"He won't take it. He gives Hannah the first look, and the second. “There are HOLES in it,” she says. She means the moon. She's delighted."},
+    {line:'threefoot_did',t:'“What did you do to it?”',r:"“It was standing on its heel,” says Hannah. “Nobody can look at anything, standing on their heel.”"},
+    {line:'threefoot_build',tags:['asks'],note:['telescope','Reckons that she could build a telescope, except for the glass.'],t:'“Could you build one?”',r:"She's already counting. “The tube is easy,” she says. “I could do the legs tonight. It's only the glass that I'd have to buy.”"}]},
+  {on:'telephone',txt:"“So I talk, and it shakes,” says Hannah, working it out. “And a long way off another one shakes the same.” She puts her hand flat on the back of the seat in front. “Say something.”",opts:[
+    {line:'itshakes_name',t:'Put your mouth to the wood, and say her name.',r:"She waits. She feels it. She doesn't take her hand away for some time. The man in the seat says that he felt it as well."},
+    {line:'itshakes_howdy',t:'“Howdy.”',r:"“HOWDY!” says Hannah. She can't help it. The man in the seat drops his hat."},
+    {line:'itshakes_right',tags:['asks'],note:['whosawing','Can tell who’s sawing by holding the other end of the board.'],t:'“Is that how it works, do you think?”',r:"“It's a saw,” she says. “If you hold one end of the board you can feel who's got the other. I always know if it's Lars.”"}]},
+  {on:'telephone',late:1,txt:"“It doesn't go to Sweden,” says Hannah, outside. “I asked him. He was kind about it. He said, ‘Not yet.’ There's the sea.” She's looking along the street, at the wire.",opts:[
+    {line:'nosweden_cable',t:'“They’ve laid one under it, for telegrams.”',chk:['acu',10],r:"Hannah stops. “On the BOTTOM?” she says. “The whole way?” You tell her about the ship, and the drum, and how thick it is. She has you tell her twice."},
+    {line:'nosweden_letter',t:'“You can keep a letter.”',r:"“Yes,” says Hannah. “I've got them all.” She walks for a while. “But you can't hear them laugh.”"},
+    {line:'nosweden_say',tags:['asks'],note:['babysound','Would like to hear her sister’s baby.'],t:'“What would you say, if it did?”',r:"“I'd say, ‘Hold the baby up to it,’” she says. “Then I wouldn't say anything.”"}]},
+  {on:'arctic',txt:"“Nordenskiöld,” says Hannah out loud. The professor has left somebody out. “He went the WHOLE way round the top. He's one of ours.” She's standing up. She doesn't seem to know it.",opts:[
+    {line:'oneofours_stand',t:'Stand up, too.',r:"So does a man at the back, with a big fair beard. “Nordenskiöld!” he says. There are nine of you by the end of it. The professor puts him in."},
+    {line:'oneofours_spell',t:'“How’s he going to spell that?”',r:"“SLOWLY,” says Hannah. She does it for him, for the whole hall to hear. He still leaves out the ‘k.’"},
+    {line:'oneofours_saw',tags:['asks'],note:['sawhim','Saw a famous explorer come home, over everybody’s heads. She was glad to be tall, that day.'],t:'“Is he famous there?”',r:"“I saw him come home,” she says. “We went on the cart, for two days. There was a lamp in every window. It was good to be tall, that time. I saw ALL of him.”"}]},
+  {on:'arctic',late:1,txt:"“They had wood,” says Hannah. “He SAID. They had a whole boat. And they sat there with no door.” She's got her hammer out of her bag. She isn't going to do anything with it. “I'd have had a door on by supper.”",opts:[
+    {line:'nodoor_window',t:'“With a window?”',r:"“A small one,” she says. “South.” She thinks about it. “For when it comes back.”"},
+    {line:'nodoor_starving',t:'“They were starving, Hannah.”',r:"She stops. She puts the hammer away. “Yes,” she says. “I know.” After a bit she says, “I'd still have done the door.”"},
+    {line:'nodoor_cold',tags:['asks'],note:['breadoven','Fell through the ice when she was nine, and was put in the bread oven to get warm.'],t:'“Have you ever been as cold as that?”',r:"“I went through the ice,” says Hannah. “I was nine. My mother put me in the bread oven. It was only warm! But I'm polite to ovens.”"}]}],
  dance:[
   {txt:"Hannah's found out that if she lands on the second board from the wall, the lamp jumps. She's doing it on purpose now. The man with the tuba has begun to watch for it.",opts:[
     {line:'secondboard_too',t:'Land on it with her.',r:"Both lamps jump. The tuba player gets up and bows. Someone says that they'll have the floor down. “It's a good floor,” says Hannah. “I looked.”"},
@@ -455,7 +487,12 @@ VIEWS.hannah={
  park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Hannah has stopped to look at a bench. “Who built this?” she says. “He should be ashamed.” She fixes it.",
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Hannah's chair is very small and gold. She's sitting on it very carefully.",
  dawn:"The lakefront at dawn, empty and gray and enormous. Hannah has gone very quiet. “It looks like the sea,” she says. “If you don't taste it.”",
- lecture:"A packed public lecture on electricity, gaslight hissing overhead. Hannah listens with her brow furrowed. At the end she asks who puts up the poles. He doesn't know. She shakes her head at him.",
+ lecture:{
+  electricity:"A packed public lecture on electricity, gaslight hissing overhead. Hannah listens with her brow furrowed. At the end she asks who puts up the poles. He doesn't know. She shakes her head at him.",
+  fossils:"A packed public lecture on fossils, gaslight hissing overhead. Hannah isn't looking at the bones. She's looking at the iron rod that's holding them up. “That won't last,” she says.",
+  astronomy:"A packed public lecture on the stars. They've put the lamps out for the slides. Hannah finds the North Star before he's got his pointer up. “I've walked home by that one,” she says.",
+  telephone:"A packed public lecture on the telephone, gaslight hissing overhead. Hannah listens to every word. At the end she goes up and asks if she can take the back off.",
+  arctic:"A packed public lecture on the Arctic, gaslight hissing overhead. He says that it was forty below. Everybody gasps. Hannah waits. “And was there wind?” she says."},
  dance:"Turner Hall on a Wednesday night: a loud band, a louder crowd, polkas until ten. Hannah doesn't know the steps. She stamps through them anyway. People have started to clap.",
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. Hannah finds you a rock. It takes both of you to lift. “This is a good one,” she says.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. A man comes on in a cowboy hat and twirls a rope. Hannah stands up. Everyone behind her shouts. She doesn't hear.",

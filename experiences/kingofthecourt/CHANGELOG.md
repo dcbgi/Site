@@ -9,6 +9,7 @@ Newest first.
 - Pickpockets on the streetcar are far rarer.
 - Every talk with every woman was read answer by answer. Where what she said next didn't follow from what you'd said, it's been rewritten.
 - Trading at the Board of Trade uses the money in your bank account. What you win or lose goes back into the bank, so there's no need to carry it through the streets.
+- Public lectures have a new subject each week: electricity, fossils, the stars, the telephone or the Arctic. Every woman has her own things to say about each.
 
 ## King of the Court: Nora's flow (2026-12-29, live)
 

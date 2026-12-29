@@ -644,12 +644,12 @@ THERE.greta={
     {line:'breakfast_eat',t:'Eat it in three bites.',r:"“You didn't taste that,” says Greta. She's smiling."},
     {line:'breakfast_favorite',tags:['asks'],note:['rolls','Likes baking plain rolls best.'],t:'“What’s your favorite thing to bake?”',r:"“These,” she says. “Cakes are for customers. This is what I'd make if nobody was buying.”"}]}],
  lecture:[
-  {txt:"The lecturer has been talking for forty minutes. Greta's head drops, and she sits up fast. “I heard all of that,” she whispers.",opts:[
+  {on:'electricity',txt:"The lecturer has been talking for forty minutes. Greta's head drops, and she sits up fast. “I heard all of that,” she whispers.",opts:[
     {line:'nod_shoulder',t:'Offer her your shoulder.',r:"She's asleep before he turns the page. She snores a little. You decide not to mention it."},
     {line:'nod_quiz',t:'“What did he just say?”',chk:['hum',10],r:"“Electricity,” she says. “It was electricity last time I was awake.”"},
     {line:'nod_important',t:'“This part’s important.”',r:"“Then you listen to it,” says Greta."},
     {line:'nod_school',tags:['asks'],note:['school','Left school at thirteen to work in the bakery. Liked arithmetic.'],t:'“Did you like school?”',r:"“I liked arithmetic,” she says. “I left at thirteen. Papa needed me.”"}]},
-  {about:['bread'],txt:"The lecturer says that one day machines will make all our bread. Greta is suddenly wide awake.",opts:[
+  {on:'electricity',about:['bread'],txt:"The lecturer says that one day machines will make all our bread. Greta is suddenly wide awake.",opts:[
     {line:'machine_argue',t:'“Tell him.”',r:"She puts up her hand. “Who tastes it?” she asks. The lecturer doesn't have an answer."},
     {line:'machine_buy',t:'“You could buy one of those machines.”',r:"She opens her mouth to say no. Then she thinks about it. “How much are they?”"},
     {line:'machine_right',t:'“He’s probably right.”',r:"“He's never kneaded anything in his life,” she says."},
@@ -658,7 +658,47 @@ THERE.greta={
     {line:'classes_go',t:'“You should go.”',r:"“When?” says Greta. “I'd be asleep on the desk.” She folds it up and keeps it."},
     {line:'classes_what_for',t:'“What would you need that for?”',r:"“Bookkeeping,” she says. “If I had a shop.” She puts the leaflet in her pocket."},
     {line:'classes_teach_her',t:'“I could show you some bookkeeping.”',chk:['acu',12],r:"You draw two columns on the back of the leaflet. She gets it in five minutes and corrects your adding."},
-    {line:'classes_which',tags:['asks'],note:['bookkeeping','Would like to learn bookkeeping. Her father keeps the accounts in his head.'],t:'“Which one would you take?”',r:"“Bookkeeping,” says Greta. “Papa keeps it all in his head. It doesn't all fit.”"}]}],
+    {line:'classes_which',tags:['asks'],note:['bookkeeping','Would like to learn bookkeeping. Her father keeps the accounts in his head.'],t:'“Which one would you take?”',r:"“Bookkeeping,” says Greta. “Papa keeps it all in his head. It doesn't all fit.”"}]},
+  {on:'fossils',about:['brothers'],txt:"They're passing a tooth along the rows. It's as long as a bread knife. Greta holds it up to the light. “Karl would give both his shoes for this,” she says.",opts:[
+    {line:'bigtooth_bring',t:'“Ask if he can come and see it.”',r:"She does it at the end, with her chin out. The professor says to bring him on Saturday. “He'll be sick,” says Greta. She means that it's good."},
+    {line:'bigtooth_eat',t:'“What do you think it ate?”',r:"“Meat,” she says. She turns it over. “Look at that edge. It's better than my knife.”"},
+    {line:'bigtooth_bag',t:'“It won’t fit in your bag.”',chk:['hum',10],r:"“I know,” says Greta. “I tried.”"},
+    {line:'bigtooth_karl',tags:['asks'],note:['horseshoe','Her brother Karl takes the things he finds to bed with him.'],t:'“What would he do with it?”',r:"“Take it to bed,” she says. “He's got a horseshoe in there now. Fritz has to lie on the edge.”"}]},
+  {on:'fossils',late:1,txt:"“Two professors,” says Greta on the steps. “They dig in the same place, and they hate each other. When one of them's finished he smashes what's left, so that the other one can't have it.” She's wide awake. “He SMASHES it!”",opts:[
+    {line:'smashes_bill',t:'“What would you have done?”',r:"“Sent him a bill,” says Greta."},
+    {line:'smashes_men',t:'“Men get like that.”',r:"“Papa won't lend out his ladder,” she says, thinking about it. “But he wouldn't break it.”"},
+    {line:'smashes_only',t:'“It’s only old bones.”',r:"“They weigh a ton,” says Greta. “Somebody had to dig for them.”"},
+    {line:'smashes_bakers',tags:['asks'],note:['herrroth','Won’t say good morning to a baker who ruined his flour sooner than give it away.'],t:'“Do bakers do that?”',r:"“Herr Roth poured lye on his old flour, so that no one would get it for nothing,” she says. “We don't say good morning to Herr Roth.”"}]},
+  {on:'astronomy',txt:"He puts the moon up on the screen, as big as a house. Greta sits up. “I see that every morning,” she whispers. “It's never that close.”",opts:[
+    {line:'bigmoon_more',t:'“You see it more than he does.”',r:"She thinks about that. “I do,” says Greta. “He's never up at four. Look at him.”"},
+    {line:'bigmoon_seas',t:'Show her which parts they call the seas.',chk:['acu',11],r:"“Seas,” she says. “With no water in them.” She shakes her head. “Who's in charge of the names?”"},
+    {line:'bigmoon_sleep',t:'“You can sleep. It’s dark.”',r:"“I'm awake,” says Greta. She's asleep before the next slide."},
+    {line:'bigmoon_four',tags:['asks'],note:['atfour','Sees the lamplighter, the milk and a cat before anyone else is up.'],t:'“What else do you see at four?”',r:"“The lamplighter,” she says. “The milk. A cat who thinks he works for us.” She nods at the screen. “And that.”"}]},
+  {on:'astronomy',late:1,txt:"“He says the light left that star before I was born,” says Greta. She's stopped outside with her head back. “So it's old. We're looking at old light.”",opts:[
+    {line:'oldlight_price',t:'“Yesterday’s light, at today’s price.”',chk:['hum',11],r:"She laughs so hard that she has to hold on to the railing. “I'm telling Papa that one,” says Greta."},
+    {line:'oldlight_pick',t:'“Find one that’s as old as you are.”',r:"“And next year I'd need a new one,” she says. But she looks for one."},
+    {line:'oldlight_up',t:'“You’re up in five hours.”',r:"“I know,” says Greta. She gives it one more minute."},
+    {line:'oldlight_shown',tags:['asks'],note:['onestar','Her father only knows one star. He showed it to them every night on the boat.'],t:'“Did anybody ever teach you them?”',r:"“Papa, on the boat,” she says. “He only knew one. He showed it to us every night.”"}]},
+  {on:'telephone',about:['bread'],txt:"He has a telephone at each end of the stage, with a wire between them. Greta leans forward. “Could a customer order bread on that?” she whispers.",opts:[
+    {line:'orderbread_ask',t:'“Stand up and ask him.”',r:"“Could a customer order bread on that?” says Greta, so that the whole hall hears it. He says that yes, madam, they could. She sits down and starts adding up."},
+    {line:'orderbread_four',t:'“They’d ring you at four in the morning.”',chk:['hum',10],r:"“No,” she says. “No. Nobody talks to me at four.”"},
+    {line:'orderbread_cost',t:'“It’s a hundred and twenty-five dollars a year.”',r:"Greta closes her eyes for a moment. “How many rolls is that?” she says. She works it out. She doesn't tell you."},
+    {line:'orderbread_first',tags:['asks'],note:['ovenon','Her father asks her every night if the oven’s been seen to.'],t:'“Who’d ring you first?”',r:"“Papa,” says Greta. “From upstairs. He'd want to know if I'd seen to the oven.”"}]},
+  {on:'telephone',late:1,about:['brothers'],txt:"“They had boys to join up the wires, at first,” says Greta, outside. “But the boys were rude to people. So now it's girls.” She nods. “Fritz would have lasted an hour.”",opts:[
+    {line:'ruderboys_karl',t:'“How long would Karl last?”',r:"“He'd ask everybody who they were, and why they wanted to know,” she says. “Nobody would ever get through.”"},
+    {line:'ruderboys_you',t:'“Would you do it?”',r:"“Sitting down?” says Greta. She thinks about it for half the street. “No. I'd want to join in.”"},
+    {line:'ruderboys_fritz',t:'Do Fritz, answering a telephone.',chk:['hum',11],r:"She has to stop walking. “Don't,” she says. “He'll hear about it, and he'll want one.”"},
+    {line:'ruderboys_worst',tags:['asks'],note:['sermonlong','Fritz told the pastor that his sermons were too long.'],t:'“What’s the rudest he’s ever been?”',r:"“He told the pastor that the sermon was longer than the bread line,” says Greta. “The pastor laughed. That made it worse.”"}]},
+  {on:'arctic',about:['bread'],txt:"He's been to the Arctic. He says that they lived on hard biscuit for two winters. Greta's wide awake. “Who baked it?” she whispers.",opts:[
+    {line:'hardbiscuit_hand',t:'Put your hand up, and point at her.',r:"“Who baked the biscuit?” says Greta. He has to think. “A firm in Baltimore, madam,” he says. “It broke two of my teeth.” She writes down the name."},
+    {line:'hardbiscuit_yours',t:'“They should have taken yours.”',r:"“Mine would have been gone by Greenland,” she says. She's pleased."},
+    {line:'hardbiscuit_cook',t:'“They could’ve used you.”',chk:['cha',10],r:"“As what?” says Greta. “As the cook,” you say. She looks at the picture of the tent for a long time. “They'd have come home fatter,” she says."},
+    {line:'hardbiscuit_keep',tags:['asks'],note:['ryekeeps','Says that a good rye keeps for two weeks.'],t:'“How long does yours keep?”',r:"“The rye? Two weeks,” she says. “Three, if you've got a saw.”"}]},
+  {on:'arctic',late:1,about:['you'],txt:"“The sun goes down in October, and it doesn't come up till February,” says Greta on the steps. “I'd get so much done.”",opts:[
+    {line:'nosun_sleep',t:'“You’d sleep.”',r:"“For a week,” she says. “And THEN I'd get so much done.”"},
+    {line:'nosun_when',t:'“How would you know when to get up?”',r:"“I'd know,” says Greta. “I've been up at four for ten years. I don't need the sun for it.”"},
+    {line:'nosun_with',t:'“I’d come with you.”',r:"“You'd want a lamp,” she says. “And you'd want to talk.” She takes your arm. “All right.”"},
+    {line:'nosun_first',tags:['asks'],note:['behindovens','Hasn’t been able to clean behind the ovens since they moved in. It bothers her.'],t:'“What would you do first?”',r:"“Clean behind the ovens,” says Greta. She doesn't have to think. “Nobody's seen it since we moved in.”"}]}],
  dig:[
   {txt:"You find a stone with a shell pressed into it. Greta turns it over. “How old?” she asks.",opts:[
     {line:'fossil_explain',t:'Explain how it got there.',chk:['acu',12],r:"“So this was all under the sea,” she says, looking at the street. “And now it's Halsted.”"},
@@ -729,7 +769,12 @@ SENT_AWAY.greta={txt:"Greta comes down in the good shoes. She looks you over fro
 VIEWS.greta={
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Greta finishes hers in four bites. “The cream's been stretched,” she says. She'd know.",
  dawn:"The lakefront at dawn, empty and gray and enormous. Greta is the only person in Chicago who isn't yawning. “This is late,” she says.",
- lecture:"A packed public lecture on electricity, gaslight hissing overhead. Greta is asleep before the second slide, bolt upright, with her eyes half open. She's plainly done this in church.",
+ lecture:{
+  electricity:"A packed public lecture on electricity, gaslight hissing overhead. Greta is asleep before the second slide, bolt upright, with her eyes half open. She's plainly done this in church.",
+  fossils:"A packed public lecture on fossils, gaslight hissing overhead. There's a leg bone on the table that's taller than Greta. She looks at it with interest. Then she's asleep, sitting up.",
+  astronomy:"A packed public lecture on the stars. They've put the lamps out, so that he can show his slides. “It's dark,” says Greta happily. It's the last thing she says for half an hour.",
+  telephone:"A packed public lecture on the telephone, gaslight hissing overhead. Greta's asleep before he's got the lid off. Then the bell goes, and she's on her feet. “The rolls,” she says, to four hundred people.",
+  arctic:"A packed public lecture on the Arctic, gaslight hissing overhead. He says how cold it was, for a long time. Greta has put your coat on over hers. She's awake, but only just."},
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. “Rocks,” says Greta. She looks at one. She looks at you. “You wanted to show me rocks.”",
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Greta watches a man lose a week's pay in two minutes and shakes her head. But when they come round the turn she's on her toes.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. Greta doesn't clap for the tenor. She claps for the dog until her hands hurt.",

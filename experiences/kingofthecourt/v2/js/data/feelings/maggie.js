@@ -3,6 +3,31 @@
    Sizes and order: see feelings.js. */
 FEELINGS.maggie={
  lines:{
+  /* at lectures on something other than electricity */
+  inthesugar_tell:[.25,.25,.1,"She'd remember it all her life. ‘The young man’"],
+  inthesugar_never:[.1,.25,.5,"He'd gone white. She'd never forget it"],
+  inthesugar_where:[.25,.15,.15,"He'd asked as if it were a proper question. Tommy would've said so"],
+  nosoul_swim:[.1,.25,.5,"She'd told him that very thing, and he'd had to sit down"],
+  nosoul_nothing:[.15,.15,.25,"There's a line behind her, Saturdays, and they all sigh"],
+  nosoul_bother:[.25,.15,.1,"She'd been afraid that it would, and it didn't"],
+  wishmatch_was:[.1,.1,.15,"She'd sooner a match than nothing"],
+  wishmatch_shut:[.25,.5,0,"He'd his face all screwed up, like Tommy"],
+  wishmatch_what:[.25,.25,.15,"She wouldn't tell him how much bigger"],
+  fryingpan_look:[.25,.25,.25,"He'd bent right down. He'd seen the pan"],
+  fryingpan_dipper:[.1,.15,.5,"She'd burn it, too, and she was only looking at it"],
+  fryingpan_tommy:[.25,.15,.25,"It's on the windowsill yet, the spoon"],
+  insideman_what:[.1,.25,.5,"He'd wanted to know. Off she went"],
+  insideman_magnet:[.1,.1,.25,"She'd been going to bring him a cushion"],
+  insideman_house:[.15,.15,.1,"She'd said it light, but it was true"],
+  theface_know:[.5,.25,.25,"He'd got it in one. She hadn't even done the mustache"],
+  theface_shut:[.15,.25,.25,"She'd nothing to say! Her!"],
+  theface_who:[.25,.1,0,"She's two years of it saved up"],
+  whichsix_look:[.25,.25,.15,"It was better with two. They'd got right along to the end"],
+  whichsix_ask:[.5,.15,0,"Somebody'd asked for them, by name"],
+  whichsix_go:[.25,.1,0,"She's the only one who looks at his, now, bar Tommy"],
+  haveitout_be:[.15,.25,.5,"He'd done the voice. He'd got his hat on crooked"],
+  haveitout_let:[.25,.15,.1,"He knew her that well"],
+  haveitout_take:[.15,.15,.25,"The cat had got off, in the story. She'd noticed that"],
   /* what happens where you go, and what comes next on a subject */
   turnthree_tell:[.15,.25,.5,"He'd done it with a perfectly straight face"],
   turnthree_with:[.1,.25,.5,"Nobody'd die at THAT table for years"],

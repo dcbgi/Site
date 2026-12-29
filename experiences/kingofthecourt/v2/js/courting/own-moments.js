@@ -9,7 +9,9 @@
               far (h, c, f, as above) and what she isn't sure of. none: nothing yet.
    AWAY       meeting her anywhere but her usual place (courting/out-and-about.js).
    THERE      what happens at each place you take her, by venue. late: not how it begins. early: only how it begins.
-   VIEWS      how she takes an outing she has no scenes of her own for, by venue.
+              on: only when that's what it's about (a venue's on, like data/lectures.js).
+   VIEWS      how she takes an outing she has no scenes of her own for, by venue, and by what
+              it's about where that changes.
    FLOW       how her talk gets from one subject to the next (below). */
 const FLOW={},HEARTS={},SENT_AWAY={},VIEWS={},NOT_YET={},AWAY={},THERE={};
 /* A LONGER TALK (designer, 2026-12-29). A subject is a tree: each answer can lead to a branch
@@ -51,10 +53,13 @@ function outingTalk(id,venue,first,{gone,between=()=>null}={}){
   return FLOW[id]?[begin,one,between,two,later]:[begin,later,between,one,two];
 }
 /* first: how it begins the first time you go there, if there's one. After that it can begin any way at all.
-   gone: true if you've already left. */
+   gone: true if you've already left. on: what tonight's about; if she chose something else
+   herself (first.on), it's about that. */
 function atThePlace(id,venue,first,gone=()=>false){
-  const w=S.women[id],all=THERE[id][venue],open=first&&!hasNote(w,first.learn[0])?()=>first:()=>pickTopic(id,[...(first?[first]:[]),...all.filter(m=>!m.late)]);
-  return [()=>shareOf(open()),()=>gone()?null:shareOf(pickTopic(id,all.filter(m=>!m.early)))];
+  const w=S.women[id],all=THERE[id][venue];let on=VENUES[venue].on&&VENUES[venue].on();
+  const fits=m=>!m.on||m.on===on;
+  const begin=()=>first&&!hasNote(w,first.learn[0])?first:pickTopic(id,[...(first?[first]:[]),...all.filter(m=>!m.late&&fits(m))]);
+  return [()=>{const m=begin();if(m&&m.on)on=m.on;return shareOf(m)},()=>gone()?null:shareOf(pickTopic(id,all.filter(m=>!m.early&&fits(m))))];
 }
 /* What you've got going for you with her, best first: only what's worth remarking on. */
 function goingForYou(id){

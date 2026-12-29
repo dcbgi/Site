@@ -512,20 +512,60 @@ THERE.nora={
     {line:'hats_mine',t:'Take yours off to her.',r:"“You're not on your way to a bank,” says Nora. She seems to like it best, all the same."},
     {line:'hats_why',tags:['asks'],note:['hattest','Men take off their hats to her store voice, and not to her own.'],t:'“Why the voice?”',r:"“In the store voice I get the hat,” she says. “In the other one I get a look.” She tries the other one on the seventh. She gets a look."}]}],
  lecture:[
-  {about:['money'],txt:"An hour on electricity. Nora has counted the lamps, the exits and the bald heads. “Does he ever get to the part where somebody buys it?” she whispers.",opts:[
+  {on:'electricity',about:['money'],txt:"An hour on electricity. Nora has counted the lamps, the exits and the bald heads. “Does he ever get to the part where somebody buys it?” she whispers.",opts:[
     {line:'invest',t:'“That man in front owns the company. He’s counting us.”',r:"She sits forward. “Which man?” She listens to the rest like a banker."},
     {line:'bald_heads',t:'“How many bald heads?”',chk:['hum',10],r:"“Forty-one. Forty-two if he takes off the wig.” You both have to look at the floor."},
     {line:'slip_out',t:'“Shall we slip out?”',r:"She has her coat on before you finish the sentence."},
     {line:'pay_attention',t:'“Hush. This is important.”',r:"“Is it,” she says, and starts on the lamps again."},
     {line:'buy_if_sold',tags:['asks'],note:['lecture','Bored by lectures. Would like a lamp in every room, and nobody minding the candle.'],t:'“What would you buy, if it was for sale?”',r:"“The lamps. One in every room,” she whispers. “So nobody'd ever say ‘mind the candle’ to me again.”"}]},
-  {about:['store'],txt:"The lecturer passes round a little glass bulb. When it gets to Nora she holds it up to her face like an earring.",opts:[
+  {on:'electricity',about:['store'],txt:"The lecturer passes round a little glass bulb. When it gets to Nora she holds it up to her face like an earring.",opts:[
     {line:'bulb_suits',t:'“It suits you.”',r:"“Does it come in a pair?” she whispers. The man beside you coughs."},
     {line:'bulb_careful',t:'“Be careful with that.”',r:"“I handle eight-dollar gloves all day,” says Nora. She passes it on very gently, to make her point."},
     {line:'bulb_sell',tags:['asks'],note:['sellbulb','Could sell electric light better than the man who makes it.'],t:'“How would you sell it?”',r:"“I'd not say a word about how it works,” she says. “I'd say, ‘You'll never have to get out of bed to put it out.’”"}]},
   {txt:"There are four other women in the hall. Nora has found them all. “That one's a teacher,” she says. “That one's a widow. That one's lost.”",opts:[
     {line:'lost_one',t:'“Which one are you?”',r:"“I'm the one with the good seat,” says Nora."},
     {line:'lost_help',t:'Go and help the lost one.',r:"She'd wanted the sewing circle, next door. She pats your arm. “You're soft,” says Nora, when you sit down. She's pleased."},
-    {line:'lost_how',tags:['asks'],note:['widow','Notices when people are lonely, and doesn’t joke about it.'],t:'“How do you know she’s a widow?”',r:"“She's put her bag on the seat beside her,” she says. “And then moved it. Twice.” She's stopped smiling."}]}],
+    {line:'lost_how',tags:['asks'],note:['widow','Notices when people are lonely, and doesn’t joke about it.'],t:'“How do you know she’s a widow?”',r:"“She's put her bag on the seat beside her,” she says. “And then moved it. Twice.” She's stopped smiling."}]},
+  {on:'fossils',about:['money'],txt:"An hour on fossils. “So a man goes out in a field,” whispers Nora, “and he finds an old bone, and somebody gives him MONEY for it?”",opts:[
+    {line:'bonemoney_rich',t:'“Rich men collect them.”',r:"Nora sits up. “Which rich men?” she says. She's got a pencil from somewhere."},
+    {line:'bonemoney_quarry',t:'“There’s a quarry full of them in Bridgeport.”',chk:['acu',11],r:"“There is NOT,” says Nora. Then she goes quiet. “The boys on our street throw those at the cat,” she says."},
+    {line:'bonemoney_not',t:'“He doesn’t do it for the money.”',r:"“He's a gold watch on him,” she says."},
+    {line:'bonemoney_sell',tags:['asks'],note:['boneduke','Could sell anything, if she’s let say who it belonged to.'],t:'“How would you sell one?”',r:"“I'd say it was a duke,” says Nora. “I'd get twice as much.”"}]},
+  {on:'fossils',late:1,about:['store'],txt:"There's a skeleton up on the screen, forty feet long. It's mostly neck. Nora looks it up and down. “You'd never get a collar on that,” she says.",opts:[
+    {line:'longneck_gloves',t:'“She’d want gloves to match.”',chk:['hum',10],r:"“Size ninety,” says Nora. “And she'd want them by Friday.”"},
+    {line:'longneck_seat',t:'“She’d see over everybody at the opera.”',r:"“She'd BE the opera,” she whispers."},
+    {line:'longneck_listen',t:'“Let’s listen.”',r:"“I was listening,” she says. “He said that its brain was the size of a walnut. I was being polite.”"},
+    {line:'longneck_lady',tags:['asks'],note:['sendsback','Has a customer who sends everything back.'],t:'“Do you think it was a lady?”',r:"“She was, with that neck,” says Nora. “I've had her in the store. She sends everything back.”"}]},
+  {on:'astronomy',about:['store'],txt:"He puts up a picture of Saturn, with the ring round it. A murmur goes through the hall. “That's the brim that they're all wearing in Paris,” whispers Nora.",opts:[
+    {line:'paris_price',t:'“What would you charge for it?”',r:"“From Paris? Nine dollars,” she says at once. “Four, if it came from Ohio.”"},
+    {line:'paris_miles',t:'“It’s nine hundred million miles away.”',chk:['acu',10],r:"“So's Paris,” says Nora."},
+    {line:'paris_door',t:'“You’d never get it through a door.”',chk:['hum',10],r:"“You wouldn't need the door,” she says. “They'd come out to YOU.”"},
+    {line:'paris_where',tags:['asks'],note:['pastdolans','Would like to go past Mrs. Dolan’s in a better hat than Mrs. Dolan’s got.'],t:'“Where would you wear it?”',r:"“Past Mrs. Dolan's,” says Nora. “Twice. Then I'd take it off, because of the neck.”"}]},
+  {on:'astronomy',late:1,about:['family'],txt:"Outside, Nora's looking up. You don't see many of them, over the city. “Mam says there's more of them at home,” she says. “In Ireland. She says that you could read by them.”",opts:[
+    {line:'readby_out',t:'“We could go out to where it’s dark, and look.”',r:"“In these shoes?” says Nora. Then she says: “How far?”"},
+    {line:'readby_believe',t:'“Do you believe her?”',r:"“I don't,” she says. “But she gets a look when she says it.” She's got the same one."},
+    {line:'readby_free',t:'“At least they’re free.”',r:"“Give them time,” says Nora."},
+    {line:'readby_back',tags:['asks'],note:['towhat','Her mother talks about going home to Ireland, and doesn’t mean it.'],t:'“Would she go back?”',r:"“She says so every winter,” says Nora. “And every spring she says, ‘To what?’” She's still looking up."}]},
+  {on:'telephone',about:['store'],txt:"He has a telephone on the stage. A man in the next building says “Good evening” out of it, and a woman in the front row screams. “I could sell gloves out of that,” whispers Nora. “And I'd be SITTING DOWN.”",opts:[
+    {line:'sitdown_voice',t:'“You’ve got the voice for it.”',r:"“‘Good evening, madam,’” says Nora, very low. The man beside you turns round to see who's come in."},
+    {line:'sitdown_see',t:'“They couldn’t see the gloves.”',r:"“That's the beauty of it,” she says. “They'd have to take my word.”"},
+    {line:'sitdown_business',t:'“It’s meant for business.”',r:"“I AM business,” says Nora."},
+    {line:'sitdown_who',tags:['asks'],note:['onlyoneleft','Says that the way to sell a thing is to say somebody else wants it.'],t:'“Who’d you ring first?”',r:"“Mrs. Potter Palmer,” she says. “I'd say, ‘We've only the one pair left, madam, and there's another lady asking.’ She'd have a carriage round in ten minutes.”"}]},
+  {on:'telephone',late:1,about:['money'],txt:"“A hundred and twenty-five dollars a year,” says Nora, on the way out. “To have one in your hall. I asked him.” She's counting on her fingers. “That's near enough half of what I make.”",opts:[
+    {line:'yearly_talk',t:'“You’d have nobody to ring, either.”',r:"“That's what I said to him,” she says. “You pay a hundred and twenty-five dollars, and then you've to wait for your friends to get rich.”"},
+    {line:'yearly_one',t:'“Everybody’ll have one, one day.”',r:"“Mam won't,” says Nora. “She'd think that it was listening.”"},
+    {line:'yearly_two',t:'“I’d have two.”',chk:['cha',11],r:"“TWO,” says Nora. She's got hold of your arm with both hands. “One UPSTAIRS.”"},
+    {line:'yearly_who',tags:['asks'],note:['dentist','Keeps a list of who’s got a telephone. She can’t get over the dentist.'],t:'“So who’s got one?”',r:"“I've a list started,” she says. “Palmer. Field. Armour. And a dentist on State Street.” She can't get over the dentist."}]},
+  {on:'arctic',about:['store'],txt:"The man on the stage has on what he wore in the Arctic. It's fur, from his chin to his boots. Nora hasn't looked at his face once. “What IS that?” she whispers.",opts:[
+    {line:'allfur_deer',t:'“Reindeer, he says.”',r:"“It's cut all wrong,” says Nora. “You'd never get away with that shoulder.” She can't stop looking at it."},
+    {line:'allfur_warm',t:'“It’s warm, whatever it is.”',r:"“I can SEE that it's warm,” she says. She gives you an elbow."},
+    {line:'allfur_feel',t:'“Go up after, and ask to feel it.”',r:"She does. She turns back the cuff, very professionally. “Who did your seams?” she asks. It was a lady in Greenland called Ivalu, he says. “Tell her they're lovely,” says Nora."},
+    {line:'allfur_wear',tags:['asks'],note:['sealskin','Tried on a two-hundred-dollar sealskin when nobody was about.'],t:'“Would you wear fur?”',r:"“I'd SLEEP in it,” she says. “I tried on a sealskin once, when there was nobody on the floor. Two hundred dollars. I said, ‘No, I don't think so,’ to the mirror, and I put it back.”"}]},
+  {on:'arctic',late:1,txt:"“They ate their boots,” says Nora. She's said it twice since you came out. “There were men with MONEY behind that. There was a senator. And they ate their boots.”",opts:[
+    {line:'ateboots_count',t:'“Somebody should’ve counted the food.”',r:"“I'd have counted it,” says Nora. “I'd have counted it twice, and then I'd have stayed at home.”"},
+    {line:'ateboots_paper',t:'“They got their names in the paper.”',r:"“So did the boots,” she says."},
+    {line:'ateboots_supper',t:'“Shall we get some supper?”',r:"“Please,” says Nora. “Something that was never a boot.”"},
+    {line:'ateboots_hungry',tags:['asks'],note:['hatesbutter','Told Kitty she didn’t like butter, so that she wouldn’t miss it.'],t:'“Did you ever go hungry?”',r:"She looks to see why you're asking. “There was always bread,” says Nora. “There wasn't always anything on it.” She walks on a bit. “Kitty thinks that she hates butter. I told her that.”"}]}],
  races:[
   {about:['money'],txt:"Nora has no interest in the horses. “Which one belongs to the richest man?” she asks. “He'd not keep a slow one.”",opts:[
     {line:'sound_method',t:'“That’s as good a system as any.”',r:"Her horse comes in second. “He keeps a nearly fast one,” she says."},

@@ -3,6 +3,31 @@
    Sizes and order: see feelings.js. */
 FEELINGS.jo={
  lines:{
+  /* at lectures on something other than electricity */
+  infront_wave:[.15,.25,.25,"He'd had the left arm. He'd come in right on time"],
+  infront_rest:[.1,.25,.5,"She'd said that about a tenor once, but it wasn't as good"],
+  infront_light:[.15,.15,.25,"Only on the shoulder. He'd had a coat on"],
+  specimen_name:[.25,.25,.25,"She was a Bertha. Anybody could see it"],
+  specimen_kerchief:[.25,.25,0,"He'd known what she was looking for"],
+  specimen_should:[.25,.1,.1,"It'd have brought the house down, too"],
+  nexttoher_which:[.25,.25,0,"She'd said it before she'd looked at it"],
+  nexttoher_here:[.15,.25,.1,"She's told everybody since. She says that she was there"],
+  nexttoher_lucky:[.1,.15,.25,"It was a good pan. She'd got Edwin from the same shop"],
+  thathouse_move:[.15,.25,.5,"She'd been waiting her whole life for somebody to say it"],
+  thathouse_see:[.5,.25,0,"She doesn't look. You never look. She'd looked"],
+  thathouse_small:[.25,.15,.25,"He'd fixed the boiler, too. She'd always thought that was nice"],
+  theboxhat_down:[.25,.25,.25,"He hadn't said, ‘Oh, go on.’ They ALWAYS say, ‘Oh, go on’"],
+  theboxhat_go:[.15,.25,.15,"She'd wanted to, and she'd been going to kill him"],
+  theboxhat_money:[.25,.15,.25,"She'd be twenty-two. She'd be twenty-two for YEARS"],
+  breathe_loud:[.25,.25,.5,"He was. He'd just gone and said so"],
+  breathe_coal:[.1,.1,.25,"Nobody'd ever thought of HIM"],
+  breathe_stage:[.25,.25,.1,"She'd never told anybody. They'd have started doing it on purpose"],
+  iceshow_notices:[.1,.25,.5,"‘A triumph,’ said the bear"],
+  iceshow_which:[.25,.25,.25,"She'd played the same part as a lieutenant"],
+  iceshow_you:[.15,.15,.25,"It's the only house that she's ever heard of where nobody'd go home early"],
+  tookhats_yours:[.25,.5,0,"No one's supposed to do that to her. Not for nothing"],
+  tookhats_short:[.15,.15,.5,"He was learning the business"],
+  tookhats_you:[.25,.1,.15,"She'd been twenty-three. She'd had her trunk packed"],
   /* what happens where you go, and what comes next on a subject */
   thegift_tell:[.25,.25,0,"He'd been thinking of the girl. He hadn't been looking at her ankles"],
   thegift_dog:[.1,.15,.5,"He sends a card at Christmas. It's a paw"],

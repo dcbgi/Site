@@ -3,6 +3,31 @@
    Sizes and order: see feelings.js. */
 FEELINGS.addie={
  lines:{
+  /* at lectures on something other than electricity */
+  theskull_brain:[.1,.25,.5,"Two of them were in the front row"],
+  theskull_lamp:[.5,.25,0,"He'd held it steady, and he hadn't said one word"],
+  theskull_know:[.25,.25,.1,"She'd meant to show him on the skull"],
+  laborer_back:[.5,.25,.1,"There it was, and there it would stay"],
+  laborer_letter:[.25,.15,.25,"He'd known that she would. He'd only been holding the door"],
+  laborer_yours:[.25,.1,0,"She'd heard it with a tray in her hands"],
+  howfargot_lunch:[.1,.25,.5,"It was exactly what he looked like"],
+  howfargot_half:[.25,.25,.25,"She'd found the one that he missed. It was behind the pointer"],
+  howfargot_you:[.15,.15,.25,"The pastor had asked her what she thought of it"],
+  wereclosed_wait:[.5,.25,.15,"He hadn't raised his voice, and he hadn't moved"],
+  wereclosed_go:[-.25,-.15,0,"She'd stood in that line for half an hour"],
+  wereclosed_what:[.25,.25,.25,"He'd asked her, and then he'd let her do it"],
+  realear_bone:[.25,.25,.1,"He'd asked WHICH. People generally ask her to stop"],
+  realear_said:[.1,.25,.5,"She'd got herself under control, and then he said it again"],
+  realear_turn:[.15,.15,.25,"It hadn't crossed her mind that it might"],
+  letfinish_then:[.15,.25,.25,"She could see his face. She'd been to see it several times"],
+  letfinish_anyway:[.5,.15,0,"It was the whole of it, and he'd said it in six words"],
+  letfinish_who:[.15,.15,.25,"She'd got the order worked out. Worst first"],
+  lemons_say:[.25,.15,0,"She'd been right, and she'd wished that she wasn't"],
+  lemons_sign:[.15,.25,.25,"It was in very large letters. She has it still"],
+  lemons_tell:[.25,.15,.1,"He'd noticed which book"],
+  onedoctor_not:[.1,.25,.5,"She'd heard herself say it, and she'd waited to see if he'd let it go"],
+  onedoctor_home:[.5,.25,0,"He'd said it as though it were a plain fact"],
+  onedoctor_first:[.25,.15,.15,"She'd know him by his feet"],
   /* what happens where you go, and what comes next on a subject */
   bookindex_f:[.1,.25,.5,"It was a popular one"],
   bookindex_why:[.25,.25,0,"No one had ever asked it as a real question"],

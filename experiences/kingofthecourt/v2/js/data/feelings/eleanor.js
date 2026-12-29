@@ -3,6 +3,31 @@
    Sizes and order: see feelings.js. */
 FEELINGS.eleanor={
  lines:{
+  /* at lectures on something other than electricity */
+  wrongend_who:[.15,.15,.25,"She couldn't see what the fuss was"],
+  wrongend_seen:[.1,.25,.5,"She was still going at breakfast"],
+  wrongend_you:[.15,.15,.15,"She still thinks it was the horse's fault"],
+  monster_train:[.5,.25,.1,"He'd asked what TIME"],
+  monster_hat:[.15,.1,.25,"Everyone always starts with the hat"],
+  monster_with:[.15,.15,.5,"She'd been measuring the hall"],
+  canals_wave:[.25,.25,.25,"It was only polite"],
+  canals_cracks:[-.1,0,.1,"Someone's got to say it, poor man"],
+  canals_ask:[.25,.25,.15,"She'd had the question ready since she was ten"],
+  lyingdown_do:[.5,.25,.25,"He'd just DONE it. In his good coat"],
+  lyingdown_hold:[.25,.25,.5,"He'd gone a bit green. It was perfect"],
+  lyingdown_scare:[.25,.15,.1,"It was the best news she'd had all year"],
+  itsme_there:[.15,.25,.5,"The whole hall had said good evening back"],
+  itsme_come:[.1,.1,.25,"He did sound small, in there"],
+  itsme_like:[.25,.15,.25,"He'd wanted to know what it was LIKE"],
+  outwindow_here:[.25,.25,0,"She'd never thought of Chicago as abroad"],
+  outwindow_mother:[.1,.15,.5,"She'd have to go farther than Cairo"],
+  outwindow_who:[.25,.15,.15,"She'd got the first one ready. It was about the crocodile"],
+  inabag_fat:[.1,.25,.5,"She'd have picked him, too"],
+  inabag_you:[.25,.5,.25,"He'd said it as if it were obvious"],
+  inabag_stand:[.15,.15,.25,"She'd weighed it up quite fairly"],
+  northpole_walk:[.5,.25,.25,"They'd have gone, too, if it hadn't been for the bridge"],
+  northpole_what:[.15,.15,.15,"She'd turned right round on the spot to show him"],
+  northpole_first:[.25,.25,.1,"It had been bothering her since the second slide"],
   /* what happens where you go, and what comes next on a subject */
   maproute_how:[.1,.15,.5,"She hadn't decided what sort of animal"],
   maproute_follow:[.25,.5,0,"They'd gone the whole way"],

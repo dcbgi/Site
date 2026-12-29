@@ -83,7 +83,7 @@ function actions(id){
   if(id==='coal'){
     addWeeks(add,'Buy coal','7 nights of heat in winter',ITEMS.coal_week,n=>{buyCoal(7*n);toast(`Coal for ${coalNights()} nights.`)});
   }
-  if(id==='lecture'){add('Attend the lecture',`${priceOf('lecture')} · takes the evening`,ITEMS.lecture,()=>{advance(1);gain('acu',.15);toast('A lecture on electricity.');closeOv()})}
+  if(id==='lecture'){add('Attend the lecture',`${priceOf('lecture')} · takes the evening`,ITEMS.lecture,()=>{advance(1);gain('acu',.15);toast(`A lecture on ${LECTURES[lectureOn()]}.`);closeOv()})}
   if(id==='ice'){add('A dish of ice cream',`${priceOf('ice_cream')} · takes this part of the day`,ITEMS.ice_cream,()=>{const m=hereToTalk('ice');advance(1);if(m)talkTo(m);else{toast('Strawberry ice. Worth every cent.');closeOv()}})}
   if(id==='races'){add('Bet on the races','Saturday afternoon · gambling',ITEMS.races,()=>mgRaces())}
   if(id==='theater'){add('See the show',`${priceOf('theater_show')} · takes the evening`,ITEMS.theater_show,()=>{const m=hereToTalk('theater');advance(1);gain('hum',TUNING.growth.theaterHumor);if(m)talkTo(m);else{gain('hum',TUNING.growth.theaterComicHumor);toast('Jugglers, a tenor, a dog act, a comic in a checked suit. You laugh more than you expected.');closeOv()}})}

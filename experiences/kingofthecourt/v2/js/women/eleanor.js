@@ -393,18 +393,50 @@ THERE.eleanor={
     {line:'seaweed_out',t:'Pick it out for her.',r:"It takes longer than it ought to. She stands perfectly still, which isn't like her. “Is that all of it?” says Eleanor. You're not sure."},
     {line:'seaweed_pew',tags:['asks'],note:['sermon','Spends the sermon deciding who she’d save from a flood.'],t:'“What do you do all through the sermon?”',r:"“I look at the hats, and I decide who I'd save if there was a flood,” she says."}]}],
  lecture:[
-  {txt:"“I'm going to ask a question,” Eleanor whispers. “I don't know what it is yet. I'm just going to stand up and see what comes out.”",opts:[
+  {on:'electricity',txt:"“I'm going to ask a question,” Eleanor whispers. “I don't know what it is yet. I'm just going to stand up and see what comes out.”",opts:[
     {line:'askq_do',t:'“Go on. I dare you.”',chk:['ner',10],r:"She's up. “Could you fry an EGG with it?” she says. There's a pause. The professor looks at his machine in a new way."},
     {line:'askq_wait',t:'“Wait till he’s finished.”',r:"“By then I'll have THOUGHT about it,” says Eleanor. She sinks down again. The moment's gone."},
     {line:'askq_what',tags:['asks'],note:['doesithurt','Always wants to know if things hurt.'],t:'“What do you really want to know?”',r:"“If it hurts,” she says. “I always want to know if things hurt. They never say.”"}]},
-  {txt:"Eleanor's drawing on the back of the program. It's the professor. He's got wings, for some reason, and he's being chased by a goose.",opts:[
+  {on:'electricity',txt:"Eleanor's drawing on the back of the program. It's the professor. He's got wings, for some reason, and he's being chased by a goose.",opts:[
     {line:'goose_add',t:'Add a second goose.',r:"She puts a hat on it. You put a cigar in the first one's beak. Neither of you hears one word about copper wire."},
     {line:'goose_like',tags:['asks'],note:['draws','Draws people from the ears outward.'],t:'“That’s really like him.”',r:"“It's the EARS,” she says, pleased. “I only do ears. And then I put a person round them.”"},
     {line:'goose_listen',t:'“You’re missing it.”',r:"“You can tell me after,” says Eleanor. “With gestures.”"}]},
-  {late:1,txt:"Outside, Eleanor puts her hands on the lamppost, and then takes them off again. “All that STUFF,” she says. “Going along inside things. And nobody can see it. Doesn't it make you want to shout?”",opts:[
+  {on:'electricity',late:1,txt:"Outside, Eleanor puts her hands on the lamppost, and then takes them off again. “All that STUFF,” she says. “Going along inside things. And nobody can see it. Doesn't it make you want to shout?”",opts:[
     {line:'shoutit_do',t:'Shout.',r:"You both do. Windows go up. You have to run the length of the street, and it's worth it."},
     {line:'shoutit_yes',t:'“It makes me want to know how.”',r:"“You find out how,” she says. “And I'll do the shouting. We'd be awfully good.”"},
-    {line:'shoutit_feel',tags:['asks'],note:['abouttostart','Feels all the time as if something’s about to start.'],t:'“What does it feel like, for you?”',r:"“Like something's about to START,” says Eleanor. “All the time. Doesn't everybody feel like that?”"}]}],
+    {line:'shoutit_feel',tags:['asks'],note:['abouttostart','Feels all the time as if something’s about to start.'],t:'“What does it feel like, for you?”',r:"“Like something's about to START,” says Eleanor. “All the time. Doesn't everybody feel like that?”"}]},
+  {on:'fossils',txt:"“He put the head on the WRONG END,” whispers Eleanor. She's got both hands over her mouth. “Did you hear? He built the whole skeleton, and he put its head on its TAIL. And then he showed everybody!”",opts:[
+    {line:'wrongend_who',t:'“How did he find out?”',r:"“Another professor told him,” she says. “In front of people. They've hated each other ever since.” She thinks about it. “I'd have just moved it.”"},
+    {line:'wrongend_seen',t:'“It could see where it had been.”',chk:['hum',10],r:"That does it. You have to hold her hat over her face until she's finished. “Where it had BEEN,” says the hat."},
+    {line:'wrongend_you',tags:['asks'],note:['wrongway','Got on a horse facing the wrong way when she was six.'],t:'“Have you ever got something the wrong way round?”',r:"“A horse,” she says. “I was six. I got on facing the tail. I thought that the horse was late.”"}]},
+  {on:'fossils',late:1,txt:"“I want to go and dig one up,” says Eleanor. You're outside, and she's walking backwards in front of you. “In Wyoming. They sleep in tents, and there are bandits, and at the end there's a MONSTER.”",opts:[
+    {line:'monster_train',t:'“When’s the train?”',r:"“Nine,” she says. She stops. “There really is one at nine. I looked.” You both think about it for a good deal too long."},
+    {line:'monster_hat',t:'“You’d want a hat for that.”',r:"“I'd want a PICKAXE,” says Eleanor. “I've got hats.”"},
+    {line:'monster_with',tags:['asks'],note:['monsterhall','Would like to put a dinosaur in her mother’s front hall.'],t:'“What would you do with it, when you’d got it out?”',r:"“Put it in Mother's front hall,” she says. “So that everybody'd have to go round it.”"}]},
+  {on:'astronomy',txt:"It's Mars. It's red, and it's got lines on it. “Those are CANALS,” Eleanor says in your ear. “He says that somebody might have dug them. SOMEBODY! Up THERE!”",opts:[
+    {line:'canals_wave',t:'Wave.',r:"She waves as well. So does the boy behind you. The professor would like to know what they're all doing."},
+    {line:'canals_cracks',t:'“They might only be cracks.”',r:"“They MIGHT,” says Eleanor kindly. She doesn't believe it for a second."},
+    {line:'canals_ask',tags:['asks'],note:['marspeople','Wants to know what the people on Mars think we’re doing.'],t:'“What would you ask them?”',r:"“What they think we're DOING,” she says. “All of us, rushing about. I'd love to know what they think a train is.”"}]},
+  {on:'astronomy',late:1,txt:"“He says we're going round the sun at eighteen miles a second,” says Eleanor. She's lying down, on a bench, outside the hall, with people coming past. “Lie down. You can FEEL it.”",opts:[
+    {line:'lyingdown_do',t:'Lie down.',r:"There isn't room, so you lie on the ground. A man lifts his hat to you both. After a minute you think that perhaps you can."},
+    {line:'lyingdown_hold',t:'Hold on tight to the bench.',chk:['hum',11],r:"“That's RIGHT,” she says. She gets hold of your sleeve. “We're nearly at the corner.”"},
+    {line:'lyingdown_scare',tags:['asks'],note:['notstill','Was very glad to hear that the earth is moving.'],t:'“Doesn’t it scare you?”',r:"“It's sitting still that scares me,” says Eleanor. “And all this time I WASN'T!”"}]},
+  {on:'telephone',txt:"They wanted somebody to go into the next building and talk down the wire. Eleanor isn't in her seat any more. The box on the stage gives a crackle. “It's ME!” it says.",opts:[
+    {line:'itsme_there',t:'Shout, “What’s in there?”',r:"“There's a CUPBOARD,” says the box. “There's a man here, and he's eating an egg. He says good evening.”"},
+    {line:'itsme_come',t:'Shout, “Come back! You’re missing it!”',r:"“I'm not MISSING it,” says the box. “I'm IN it.”"},
+    {line:'itsme_like',tags:['asks'],note:['bishop','Liked the telephone, because nobody could see who she was.'],t:'Shout, “What does it feel like?”',r:"“Like being NOBODY,” says the box. “I haven't even got a hat on. I could be anyone!” You can hear it thinking. “I could be a bishop.”"}]},
+  {on:'telephone',late:1,txt:"“One day you'll be able to ring up Cairo,” says Eleanor in the street. “And you'd say, ‘What's it like there?’ And they wouldn't have to tell you. They'd just hold it out of the window.”",opts:[
+    {line:'outwindow_here',t:'“What would they hear, if we did it here?”',r:"She stops. You both listen. There's a cable car, and a dog, and somebody's piano. “Oh,” she says softly. “They'd think that was heaven.”"},
+    {line:'outwindow_mother',t:'“Your mother could ring you in Cairo.”',r:"Her face falls. “Oh, NO,” says Eleanor."},
+    {line:'outwindow_who',tags:['asks'],note:['hesterring','Has a great-aunt who ran off abroad, and eleven years of questions for her.'],t:'“Who’d you ring?”',r:"“Aunt Hester,” she says at once. “If I knew where. I've got eleven years of questions.”"}]},
+  {on:'arctic',txt:"“They slept four in a BAG,” whispers Eleanor. “All winter. If one of them turned over, they all had to.” She's looking along the row, at the men next to you. “Which would you have?”",opts:[
+    {line:'inabag_fat',t:'“The fat one.”',r:"“He'd be LOVELY,” she says. The fat one is looking very hard at his program. He's gone pink. He doesn't seem sorry."},
+    {line:'inabag_you',t:'“You.”',chk:['cha',11],r:"“I kick,” says Eleanor. She's looking at you with great interest. “You'd be black and blue.”"},
+    {line:'inabag_stand',tags:['asks'],note:['wolves','Would sooner have a winter with wolves than one with her mother’s dinners.'],t:'“Could you stand it? All winter?”',r:"“I've stood a whole winter of Mother's dinners,” she says. “At least there'd be WOLVES.”"}]},
+  {on:'arctic',late:1,txt:"“Nobody's got there,” says Eleanor. “To the Pole. Not ONE person.” She's stopped at the corner, and she's looking north, up the street. “It's just up there. With nobody standing on it.”",opts:[
+    {line:'northpole_walk',t:'Start walking.',r:"You get as far as the river. The bridge is up. “It's always something,” says Eleanor."},
+    {line:'northpole_what',t:'“What’s there, when you get there?”',r:"“Nothing!” she says. “Snow! But EVERYTHING would be south!”"},
+    {line:'northpole_first',tags:['asks'],note:['whattheysang','Would want to know what the explorers sang.'],t:'“Would you want to be the first?”',r:"She thinks about it, which she doesn't always. “I'd want to be the one who told it properly,” says Eleanor. “He left out the good parts. He never said what they SANG.”"}]}],
  dance:[
   {txt:"“I don't know this one,” says Eleanor. “Do you know this one?” Nobody's ever been less put off by it. She's got you by both wrists.",opts:[
     {line:'dontknow_make',t:'Make one up.',r:"You make up one with a hop in it. By the third time round, six other couples are doing the hop."},
@@ -466,7 +498,12 @@ VIEWS.eleanor={
  park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Eleanor walks so fast that you have to keep catching up.",
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Eleanor has tried yours, hers, and, when the gentleman wasn't looking, some of the next table's.",
  dawn:"The lakefront at dawn, empty and gray and enormous. Eleanor is up on the breakwater with her arms out. “You could just GO,” she says. “You could just get on something and go.”",
- lecture:"A packed public lecture on electricity, gaslight hissing overhead. Eleanor sat through forty minutes for the promise of a spark. When it came she shouted “HA!” and a professor turned around.",
+ lecture:{
+  electricity:"A packed public lecture on electricity, gaslight hissing overhead. Eleanor sat through forty minutes for the promise of a spark. When it came she shouted “HA!” and a professor turned around.",
+  fossils:"A packed public lecture on fossils, gaslight hissing overhead. There's a bone on the stage as big as a sofa. Eleanor has asked twice if she can sit on it. The second time he said yes.",
+  astronomy:"A packed public lecture on the stars. They've put the lamps out, so that he can show his slides. “Oh, can we go THERE?” says Eleanor, every time there's a new one.",
+  telephone:"A packed public lecture on the telephone, gaslight hissing overhead. The professor says “Hello” at one end of the hall, and a box says it at the other. “HELLO!” shouts Eleanor. Then everybody does.",
+  arctic:"A packed public lecture on the Arctic, gaslight hissing overhead. He's lost two toes. Eleanor has asked if she can see. He's thinking about it."},
  dance:"Turner Hall on a Wednesday night: a loud band, a louder crowd, polkas until ten. Eleanor's hair has come down on one side. She's stamping. She has never looked less like a Price.",
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. Eleanor finds a shell and wants to know how far it swam. She's soaked to the knee and hasn't noticed.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. When they ask for a volunteer, you have to hold on to the back of Eleanor's coat.",

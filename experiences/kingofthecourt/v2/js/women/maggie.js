@@ -399,18 +399,50 @@ THERE.maggie={
     {line:'himup_say',t:'“What’ll she tell him?”',r:"“That I've gone to get the sun,” says Maggie. “He'll want to know what we paid.”"},
     {line:'himup_stay',tags:['asks'],note:['getsun','Tells Tommy she’s gone out to get the sun.'],t:'“Five more minutes.”',r:"“Four,” she says. She sits down again, close up. “I'm a terrible mother.” She isn't, and you tell her so."}]}],
  lecture:[
-  {txt:"The lecturer needs a volunteer to hold a wire. There's a silence. You can feel Maggie filling up beside you. “Somebody has to,” she whispers. “The poor man.”",opts:[
+  {on:'electricity',txt:"The lecturer needs a volunteer to hold a wire. There's a silence. You can feel Maggie filling up beside you. “Somebody has to,” she whispers. “The poor man.”",opts:[
     {line:'holdwire_go',t:'“Go on, then.”',chk:['ner',9],r:"Her hair stands straight up. All of it. The whole hall's on its feet. “What's happened?” says Maggie. “What are they looking at? Is it my slip?”"},
     {line:'holdwire_you',t:'Put up your own hand.',r:"It's you whose hair goes up. She gets hiccups, and has to be thumped. She tells it at Mass, and at the butcher's, and to a man on the train."},
     {line:'holdwire_safe',tags:['asks'],note:['volunteer','Always volunteers, because she’s sorry for whoever’s asking.'],t:'“Is it safe?”',r:"“I didn't think of that,” she says. She stops filling up. “I've a boy at home. I've to think of that.”"}]},
-  {txt:"“He says one day there'll be a light in every house,” murmurs Maggie. “You'd turn a knob. You'd see every bit of the dirt.” She's horrified. “He's not a married man.”",opts:[
+  {on:'electricity',txt:"“He says one day there'll be a light in every house,” murmurs Maggie. “You'd turn a knob. You'd see every bit of the dirt.” She's horrified. “He's not a married man.”",opts:[
     {line:'everydirt_dark',t:'“You’d keep one room dark.”',r:"“I'd keep them ALL dark,” she says. “I'd have the one light, on the street, pointed at Mrs. Brophy's.”"},
     {line:'everydirt_night',t:'“Think of it, though. When he wakes up at night.”',r:"She's quiet. “You'd just turn the knob,” says Maggie. “And there you'd be. He'd see it was only you.” She looks at the lamp again. “Oh, that's a different thing.”"},
     {line:'everydirt_wife',tags:['asks'],note:['profwife','Invents a wife for every lecturer.'],t:'“What would his wife say?”',r:"Maggie does the wife. She does her finding the cobwebs. The row in front has given up on the lecture altogether."}]},
-  {late:1,txt:"“I understood about a quarter of it,” says Maggie, outside. “It was the quarter about the frog.” She's walking along with her hands behind her back, like the professor. “I left school at eleven. Did you know that?”",opts:[
+  {on:'electricity',late:1,txt:"“I understood about a quarter of it,” says Maggie, outside. “It was the quarter about the frog.” She's walking along with her hands behind her back, like the professor. “I left school at eleven. Did you know that?”",opts:[
     {line:'schooleleven_more',tags:['asks'],note:['eleven','Was the best in the room, and left school at eleven.'],t:'“Would you have stayed?”',r:"“I was good at it,” she says. “I was the best in the room. Then Da's back went.” She walks on a few steps. “I don't tell that one much. There's no end on it.”"},
     {line:'schooleleven_frog',t:'“That’s the best quarter.”',r:"“The poor FROG,” says Maggie. “He'd only come in for a look.”"},
-    {line:'schooleleven_quick',t:'“You’re quicker than anyone in there.”',r:"“I'm quicker than the FROG,” she says. But she's stopped doing the professor. She's walking like herself."}]}],
+    {line:'schooleleven_quick',t:'“You’re quicker than anyone in there.”',r:"“I'm quicker than the FROG,” she says. But she's stopped doing the professor. She's walking like herself."}]},
+  {on:'fossils',txt:"They're letting people hold one. It's a gray stone, with a little curled shell in it. Maggie's had her turn, and she hasn't passed it on. “Tommy's got this,” she whispers. “He's got NINE of them. There's one in the sugar.”",opts:[
+    {line:'inthesugar_tell',t:'“Tell the professor.”',chk:['ner',10],r:"She does. He comes down off the stage. He'd like to know where, and which way up it was, and if the young man would be free on Saturday."},
+    {line:'inthesugar_never',t:'“I’m never having sugar at yours again.”',r:"“You've HAD it,” says Maggie. “You'd two spoons.” She gets the hiccups. It goes on until the interval."},
+    {line:'inthesugar_where',tags:['asks'],note:['sugarrock','Tommy gets his rocks at the quarry, with his grandmother. There’s one in the sugar.'],t:'“Where does he get them?”',r:"“The quarry, by the canal,” she says. “Mam takes him. She sits on a box and she minds his pocket.”"}]},
+  {on:'fossils',late:1,txt:"“Thousands and thousands of years,” says Maggie, outside. “And there wasn't a soul. It was only the sea, and them in it.” She blesses herself. “What am I to tell Father Quinn?”",opts:[
+    {line:'nosoul_swim',t:'“Tell him they were good swimmers.”',chk:['hum',10],r:"“He'll want to know were they baptized,” she says. “Well, they were WET.”"},
+    {line:'nosoul_nothing',t:'“You don’t have to tell him anything.”',r:"“I'd burst,” says Maggie. “I've never kept a thing from that man. He's asked me to.”"},
+    {line:'nosoul_bother',tags:['asks'],note:['niceday','Isn’t bothered by how old the world is. She hopes that they had a nice day for it.'],t:'“Does it bother you?”',r:"She thinks about it. “It doesn't,” says Maggie. “Somebody had to be first. I hope they'd a nice day for it.”"}]},
+  {on:'astronomy',txt:"There's a bright spark up on the screen, and it goes out. It's only the professor's match. Maggie has her eyes shut. She'd wished on it before anybody could tell her.",opts:[
+    {line:'wishmatch_was',t:'“That was a match, Maggie.”',r:"“I know it was,” she says, with her eyes shut. “It's all in how you mean it.”"},
+    {line:'wishmatch_shut',t:'Shut yours as well.',r:"When you open them she's looking at you. “I'm not asking,” says Maggie. “You'd lose it.”"},
+    {line:'wishmatch_what',tags:['asks'],note:['wishboots','Mostly wishes for boots for Tommy.'],t:'“What do you usually wish for?”',r:"“Boots,” she says. “For Tommy. They only do small ones.” She opens one eye. “I went a bit bigger, that time.”"}]},
+  {on:'astronomy',late:1,txt:"“He says there's a man up there, with a belt and a dog,” says Maggie. She's standing in the middle of the street with her head back. “I can't see him. I see a frying pan. I've ALWAYS seen the frying pan.”",opts:[
+    {line:'fryingpan_look',t:'Get down to her height, and look.',r:"You're cheek to cheek. “There's the handle,” says Maggie. “You could do an egg on that.” You see it. You'll never see anything else there again."},
+    {line:'fryingpan_dipper',t:'“That’s the Big Dipper.”',r:"“It's supper, is what it is,” she says."},
+    {line:'fryingpan_tommy',tags:['asks'],note:['spoonstar','Tommy wanted a star for his collection, and went and got a spoon for it.'],t:'“Does Tommy like the stars?”',r:"“He wanted one for his collection,” says Maggie. “I said that they were hot. So he went and got a spoon.”"}]},
+  {on:'telephone',txt:"“There's a man inside that,” whispers Maggie. “I'm not saying it's not science. I'm only saying, if you took the back off you'd find a little man, and he'd be RAGING.”",opts:[
+    {line:'insideman_what',t:'“What’s he raging about?”',r:"“His dinner,” she says. She does him for you. He's from Cork, and he's been in there since Tuesday. Nobody near you is looking at the stage."},
+    {line:'insideman_magnet',t:'“It’s only a magnet and some wire.”',r:"“God love him,” says Maggie. “Is that all he's got to lie down on?”"},
+    {line:'insideman_house',tags:['asks'],note:['littleman','Wouldn’t have a telephone in the house. Enough people come in by the door.'],t:'“Would you have one in the house?”',r:"“I would not,” she says. “There's enough of them come in by the door.”"}]},
+  {on:'telephone',late:1,txt:"“I'd be no use on one,” says Maggie, going home. “I do it all with the face. You'd ring me up, and I'd be in the hall pulling faces, and you'd think that I'd died.”",opts:[
+    {line:'theface_know',t:'“I’d know.”',r:"She stops. “I think you might,” she says. She shuts her mouth and pulls one, to see. “That’s the professor,” you say. It was."},
+    {line:'theface_shut',t:'Shut your eyes. “Go on. Say something.”',r:"“I've nothing to say,” says Maggie. There's a silence. You can hear her trying not to laugh."},
+    {line:'theface_who',tags:['asks'],note:['doesntreach','Would ring her husband, to shout at him. Then she’d listen.'],t:'“Who’d you ring, if you could?”',r:"“Himself,” she says. She doesn't have to think. “I'd give him an awful piece of my mind. And then I'd let him get a word in.” She takes a breath. “I don't suppose that it reaches.”"}]},
+  {on:'arctic',txt:"He's got a photograph of them, from before they went. There are twenty-five men, all looking straight at you. “Six came home, he says,” whispers Maggie. She isn't joking. She's going along the rows, face by face. “He hasn't told us which.”",opts:[
+    {line:'whichsix_look',t:'Look with her.',r:"You go along them together. “He's got a mother,” she says. “He’d be annoying about it,” you say of the next one. She laughs, and she wipes her face with her glove."},
+    {line:'whichsix_ask',t:'Put your hand up. “Which six, sir?”',r:"He comes forward with his stick and shows you. He says all six names. Then he says the others. “Thank you,” says Maggie."},
+    {line:'whichsix_go',tags:['asks'],note:['lookatpicture','Thinks that somebody should always look at the picture.'],t:'“Do you want to go?”',r:"“No,” she says. “I was the one at home, the last time. You'd want somebody to look at the picture.”"}]},
+  {on:'arctic',late:1,txt:"“I'm having it out with them,” says Maggie, on the pavement. “All them men. ‘Where are you off to?’ ‘The North Pole.’ ‘What's at it?’ ‘Nothing, Maggie.’ ‘Right, so. Bring your scarf.’”",opts:[
+    {line:'haveitout_be',t:'“I’ll be home by Tuesday, love.”',chk:['hum',10],r:"“You will NOT be home by Tuesday,” she says. “You'll be home with one foot, and you'll want your tea.” A couple coming by have stopped to hear how it ends."},
+    {line:'haveitout_let',t:'“You’d have let them go, though.”',r:"“I'd have packed for them,” says Maggie. “I'd have been roaring crying, and I'd have packed.”"},
+    {line:'haveitout_take',tags:['asks'],note:['thecat','Wouldn’t get on a boat if the cat wouldn’t.'],t:'“What would you make them bring?”',r:"“A clean shirt, a medal and a cat,” she says. “And if the cat won't get on the boat, neither do you.”"}]}],
  dig:[
   {txt:"“It's a rock,” says Maggie. She's holding it out at arm's length. “I want you to know I've four hundred at home. I've them in the BED.”",opts:[
     {line:'fourhundred_good',t:'“This one’s different.”',r:"“They're all different,” she says. “He's told me how. Every one.” She turns it over. She sighs, and it goes into the pocket. “He hasn't got one with a stripe.”"},
@@ -457,7 +489,12 @@ VIEWS.maggie={
  park:"Lincoln Park on a Sunday afternoon: families, nursemaids, a brass band somewhere. Maggie counts children without meaning to. “Whose is that one?” she says. “Has nobody GOT that one?”",
  ice:"Marble tables, strawberry ice, couples pretending not to look at each other. Maggie has wrapped half her wafer in a handkerchief for Tommy. She's eaten the other half very slowly, looking at the ceiling.",
  dawn:"The lakefront at dawn, empty and gray and enormous. “I'm up at this hour every day of my life,” says Maggie, “and I'd no idea THIS was going on.”",
- lecture:"A packed public lecture on electricity, gaslight hissing overhead. Maggie has been whispering what she thinks the professor's wife is like. The whole row is listening to her instead.",
+ lecture:{
+  electricity:"A packed public lecture on electricity, gaslight hissing overhead. Maggie has been whispering what she thinks the professor's wife is like. The whole row is listening to her instead.",
+  fossils:"A packed public lecture on fossils, gaslight hissing overhead. He holds up a bone as long as Maggie is. “Somebody's mother had to feed that,” she says. That's the whole row gone.",
+  astronomy:"A packed public lecture on the stars. They've put the lamps out for the slides. “That's the moon,” Maggie tells the lady on her other side, “and that's the professor's thumb.” He moves it.",
+  telephone:"A packed public lecture on the telephone, gaslight hissing overhead. There's a box on the stage that talks. Maggie's been answering it back, under her breath. The row in front is listening to her instead.",
+  arctic:"A packed public lecture on the Arctic, gaslight hissing overhead. “No,” says Maggie, every time he goes any farther north. “No, don't. Turn round.” By the end the whole row's saying it."},
  dig:"The gravel shore below Lincoln Park, wind off the lake, cold hands. Maggie picks up one rock, puts it in her pocket, and sighs. “I do this all week,” she says. “I'd thought there'd be chairs.”",
  races:"Washington Park on race day: silks, dust, ten thousand people shouting. Maggie's gone white. She knows the smell of the place, and the men by the rail. “He used to stand just there,” she says.",
  show:"Vaudeville on State Street: jugglers, a tenor, a trained dog. Maggie's laugh gets there before everyone else's. The comic has started playing to her. By the end he's bowing to your row.",

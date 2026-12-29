@@ -3,6 +3,31 @@
    Sizes and order: see feelings.js. */
 FEELINGS.hannah={
  lines:{
+  /* at lectures on something other than electricity */
+  thepost_hold:[.25,.25,.5,"He'd held the other end"],
+  thepost_prof:[0,.1,.15,"She'd given it till Friday"],
+  thepost_where:[.25,.15,.1,"It was. Whoever built that knew what they were doing"],
+  shellwalls_again:[.25,.25,.15,"A thousand years from now, and it'd still be plumb"],
+  shellwalls_show:[.5,.25,0,"He'd walked an hour to see a wall"],
+  shellwalls_mind:[.15,.15,.25,"She'd told Mrs. Kowalski. Mrs. Kowalski had been very pleased"],
+  goodnight_now:[.25,.25,.15,"It had been twenty Junes. They'd be wondering"],
+  goodnight_managed:[.1,.15,.5,"She'd told it to Lars. He'd said, ‘Who?’"],
+  goodnight_june:[.15,.25,.1,"It had been red. She'd still know that red"],
+  threefoot_dime:[.15,.25,.1,"He'd have paid it, too. The whole dime"],
+  threefoot_did:[.15,.15,.15,"She'd have told the man, if he'd asked"],
+  threefoot_build:[.25,.15,.1,"She'd got the wood for it. It was meant to be a chair"],
+  itshakes_name:[.25,.25,.1,"She'd had it in her hand"],
+  itshakes_howdy:[.1,.25,.5,"He'd got it just right. It was how the sheriff says it"],
+  itshakes_right:[.25,.15,.1,"Lars stops in the middle, to be angry"],
+  nosweden_cable:[.25,.25,0,"Somebody had gone the whole way with the one rope"],
+  nosweden_letter:[.15,.1,0,"It was true, and she'd wanted it to be enough"],
+  nosweden_say:[.25,.15,.1,"She'd know her. She was quite sure that she'd know her"],
+  oneofours_stand:[.25,.25,.25,"He'd stood up before he knew what it was for"],
+  oneofours_spell:[.1,.15,.25,"She'd gone up at the end and put it in"],
+  oneofours_saw:[.25,.25,.1,"She'd put her sister on her shoulders"],
+  nodoor_window:[.25,.25,0,"He'd seen that they'd want one. All winter, and no sun"],
+  nodoor_starving:[.1,.15,.1,"You do the thing that you know how to do"],
+  nodoor_cold:[.25,.15,.25,"It had smelled of rye"],
   /* what happens where you go, and what comes next on a subject */
   trettio_look:[.25,.15,.25,"It works better with two"],
   trettio_say:[.15,.25,.5,"It was the worst accent she had ever heard"],

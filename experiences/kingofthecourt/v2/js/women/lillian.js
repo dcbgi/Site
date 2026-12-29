@@ -297,7 +297,7 @@ function lillianDate(d){
      {line:'ignore_him_entirely',t:'Ignore him entirely.',r:"He writes something unflattering."},
      {line:'be_stiff_and_careful_the',t:'Be stiff and careful the whole visit.',r:"Lillian matches you, stiff and careful. It's awful for both of you."}]},
    giftStage('lillian'),partStage('lillian')];
-  const first={learn:["naps","Insists on philosophy lectures. Falls asleep in them."],txt:"Lillian insisted on a philosophy lecture. Twenty minutes in, she's asleep on your shoulder, snoring faintly.",opts:[
+  const first={on:'philosophy',learn:["naps","Insists on philosophy lectures. Falls asleep in them."],txt:"Lillian insisted on a philosophy lecture. Twenty minutes in, she's asleep on your shoulder, snoring faintly.",opts:[
      {line:'let_her_sleep_take_notes',t:'Let her sleep. Take notes for her.',r:"She wakes, horrified, and reads your notes with enormous gratitude."},
      {line:'wake_her',t:'Wake her.',r:"“I was resting my eyes.” She wasn't."},
      {line:'write_her_a_summary_she',t:'Write her a summary she can pretend she followed.',chk:['acu',12],r:"She quotes it at dinner and gets it almost right."},
@@ -328,18 +328,54 @@ HEARTS.lillian={
 /* What happens at each place she might go with you. */
 THERE.lillian={
  lecture:[
-  {txt:"“I'm NOT going to sleep,” says Lillian. She's sitting bolt upright, with a hatpin in her hand. “I've got a system. Every time he says ‘whereas,’ I prick myself in the thumb.”",opts:[
+  {on:'philosophy',txt:"“I'm NOT going to sleep,” says Lillian. She's sitting bolt upright, with a hatpin in her hand. “I've got a system. Every time he says ‘whereas,’ I prick myself in the thumb.”",opts:[
     {line:'hatpin_count',t:'“How many so far?”',r:"She holds up the thumb. “He's only on the first PAGE,” she says."},
     {line:'hatpin_take',t:'Take the pin, and give her your shoulder instead.',r:"“But I'll miss it,” says Lillian. “I’ll wake you if anything happens,” you say. She looks at the professor. She looks at the shoulder. It isn't much of a contest."},
     {line:'hatpin_go',tags:['asks'],note:['hatpin','Goes to lectures so as to be the sort of person who goes.'],t:'“Why do you make yourself come?”',r:"“So I'll be the sort of person who came,” she says. She's pricked herself again. “It hasn't happened yet.”"}]},
-  {txt:"He's written a sum up on the blackboard, for the voltage. There's a small noise from Lillian. “It's wrong,” she says, without moving her lips. “It's a four. He's left out the four. Oh, somebody TELL him.”",opts:[
+  {on:'electricity',txt:"He's written a sum up on the blackboard, for the voltage. There's a small noise from Lillian. “It's wrong,” she says, without moving her lips. “It's a four. He's left out the four. Oh, somebody TELL him.”",opts:[
     {line:'leftfour_shout',t:'“Tell him yourself.”',chk:['ner',11],r:"“It's a FOUR!” says Lillian. It fills the place. He looks. He rubs it out. He says, “The young lady is quite correct,” and three hundred people turn round. For once she looks straight back."},
     {line:'leftfour_note',t:'Pass a note up.',r:"It goes hand to hand, right along the rows. He reads it out. “‘With best wishes, it is a four.’” “I didn't like to be abrupt,” says Lillian."},
     {line:'leftfour_leave',tags:['asks'],note:['leftfour','Can’t sit still if there’s a wrong sum on the board.'],t:'“It doesn’t matter.”',r:"“It'll blow UP,” she says. It does. It's only a small one."}]},
-  {late:1,txt:"“I liked that,” says Lillian. She's astonished. You're out on the pavement. “I was awake for ALL of it. I kept thinking, ‘I'd run it along the tracks. The poles are there already. You'd halve the cost.’” She puts her hand to her mouth. “Did I say that out loud, in there?”",opts:[
+  {on:'electricity',late:1,txt:"“I liked that,” says Lillian. She's astonished. You're out on the pavement. “I was awake for ALL of it. I kept thinking, ‘I'd run it along the tracks. The poles are there already. You'd halve the cost.’” She puts her hand to her mouth. “Did I say that out loud, in there?”",opts:[
     {line:'alongtracks_write',t:'“Who do we write to?”',chk:['acu',10],r:"“You don't think it's stupid?” she says. You've got a pencil out. It takes the back of the program, both cuffs and part of your collar. They're using it in Indiana by the spring."},
     {line:'alongtracks_all',t:'“You did. The man in front was taking notes.”',r:"“Was he?” says Lillian. She doesn't look sorry. She looks like Papa. “I hope he got the bit about the POLES.”"},
-    {line:'alongtracks_philosophy',tags:['asks'],note:['dosomething','Likes things that do something better than philosophy.'],t:'“So it’s wires you like, and not Plato.”',r:"She's quiet. “It's things that DO something,” she says. “Is it all right to like those better?” It's quite clear that she'd always thought it wasn't."}]}],
+    {line:'alongtracks_philosophy',tags:['asks'],note:['dosomething','Likes things that do something better than philosophy.'],t:'“So it’s wires you like, and not Plato.”',r:"She's quiet. “It's things that DO something,” she says. “Is it all right to like those better?” It's quite clear that she'd always thought it wasn't."}]},
+  {on:'philosophy',late:1,txt:"“I've got it,” says Lillian, on the way out. “I THINK that I've got it. They're all in a cave, looking at the wall.” She stops. “Why doesn't somebody turn ROUND?”",opts:[
+    {line:'turnround_one',t:'“One of them does.”',r:"“Does he?” she says. “What happens?” You tell her that he goes outside, and that they all laugh at him when he comes back. She's quiet for half a block. “I'm glad he went,” says Lillian."},
+    {line:'turnround_question',t:'“That’s the whole question.”',r:"“Is it?” she says. “I asked the QUESTION?” She walks along looking like someone who asked the question."},
+    {line:'turnround_part',tags:['asks'],note:['thestart','Likes the start of a philosophy lecture best. She’s awake for it.'],t:'“Which part did you like best?”',r:"“The start,” says Lillian. “I was awake for it.” She honks. She puts up a hand to cover it, and then she takes the hand away again."}]},
+  {on:'fossils',txt:"There's a whole skeleton up on the stage. Lillian's lips are moving. “Eleven hundred pounds, dressed,” she says. Then she hears it. “Oh, I didn't say that. I'm SORRY.”",opts:[
+    {line:'dressed_pound',t:'“What’s it worth a pound?”',r:"She looks round. She leans in. “It'd be terribly tough,” she whispers. “You'd have to can it.”"},
+    {line:'dressed_tell',t:'“Tell the professor.”',chk:['ner',11],r:"She does, in about the smallest voice there is. He works it out on the board, the long way. It takes him ten minutes. “Eleven hundred,” he says. “And FORTY,” says Lillian."},
+    {line:'dressed_how',tags:['asks'],note:['douglas','Can tell what an animal weighed from its bones. Her father taught her.'],t:'“How did you get that?”',r:"“You count the ribs, and you look at the hip,” she says. “Papa taught me, on a bull called Douglas.”"}]},
+  {on:'fossils',late:1,txt:"“They were ENORMOUS,” says Lillian in the street. “They ran everything. And then one day there weren't any.” She's looking along at all the big houses. “It does make one feel better about Mrs. Ashford.”",opts:[
+    {line:'weremore_skeleton',t:'“She’ll make a lovely skeleton.”',chk:['hum',10],r:"There's a honk. It goes right down the street and comes back. She doesn't cover it up until the second half."},
+    {line:'weremore_what',t:'“What finished them off?”',r:"“He doesn't know,” says Lillian. “I think they wouldn't change. Papa says that it's always that.”"},
+    {line:'weremore_worry',tags:['asks'],note:['doessums','Does sums in bed, instead of worrying about Mrs. Ashford.'],t:'“Do you still worry about her?”',r:"“Not so much,” she says. “I used to lie there and go over what I'd said. Now I do sums.”"}]},
+  {on:'astronomy',txt:"He's writing up how far it is to the nearest star. He's still writing. There are a great many noughts. Lillian's on the edge of her seat. “Oh, that's a BEAUTIFUL one,” she breathes.",opts:[
+    {line:'noughts_say',t:'“How do you even say that?”',r:"“Twenty-five TRILLION,” says Lillian. She says it again, more slowly. “Papa's never had one of those.”"},
+    {line:'noughts_train',t:'“How long is that by train?”',chk:['acu',10],r:"She has it before he's put down the chalk. “Fifty-seven million years,” she says. “You'd want a sandwich.”"},
+    {line:'noughts_what',tags:['asks'],note:['belongs','Likes a number that isn’t somebody’s money.'],t:'“What do you like about it?”',r:"“It isn't anybody's,” says Lillian. “Most numbers are somebody's money.”"}]},
+  {on:'astronomy',late:1,txt:"“I felt so SMALL in there,” says Lillian, outside. She sounds surprised. “I liked it. Nobody's ever told me that I was small.”",opts:[
+    {line:'feltsmall_suits',t:'“It suits you.”',r:"“I'm going to be small until Tuesday,” she says. She walks along taking up no room at all. Then she honks at a dog."},
+    {line:'feltsmall_not',t:'“You don’t have to be small.”',r:"She looks at you sideways. “No,” says Lillian slowly. “I suppose not. It was only nice to visit.”"},
+    {line:'feltsmall_who',tags:['asks'],note:['inyards','The dressmaker calls out her measurements, in yards. She minds it.'],t:'“Who tells you that you’re not?”',r:"“The dressmaker,” she says. “She calls it out. In yards.”"}]},
+  {on:'telephone',txt:"He's showing you how to speak into it. You're to use your ordinary voice. “Papa doesn't,” Lillian whispers. “He SHOUTS. He thinks that's what pushes it along.”",opts:[
+    {line:'papashouts_far',t:'“How far can they hear him?”',chk:['hum',10],r:"“Indiana,” she says, “WITHOUT the telephone.” She's set herself off. The professor stops, and he asks if somebody's brought a goose."},
+    {line:'papashouts_hear',t:'“I’d like to hear him try.”',r:"“Stand on our front steps at about nine,” says Lillian."},
+    {line:'papashouts_you',tags:['asks'],note:['fourhundredhams','Ordered four hundred hams by telephone. She’d meant four.'],t:'“Do you ever use it?”',r:"“They don't let me,” she says. “I ordered four hundred hams. I'd meant FOUR. It was a very bad line. The orphans were very nice about it.”"}]},
+  {on:'telephone',late:1,txt:"“It's going to be everywhere,” says Lillian on the steps. “It's bound to be. A man with a telephone will always beat a man with a letter. I'd buy the company.” She sees your face. “I mean, it's a very interesting toy.”",opts:[
+    {line:'buyit_first',t:'“No. Say the first thing again.”',r:"She looks about. “I'd buy the company,” says Lillian. It's louder. “I'd buy ALL of it!” A man on the steps takes the cigar out of his mouth."},
+    {line:'buyit_much',t:'“How much would you put in?”',r:"“Ninety dollars, to begin with,” she says at once. “And I'd double it every time a town got a second bank.” She clears her throat. “Somebody told me that.”"},
+    {line:'buyit_back',tags:['asks'],note:['explainit','Has been told to let men explain money to her.'],t:'“Why did you take it back?”',r:"“Mother says that a man doesn't like a girl to know a figure,” says Lillian. “I'm to ask him to explain it to me.”"}]},
+  {on:'arctic',txt:"“It was the CANS,” says Lillian. She's got hold of your sleeve. He's showing a heap of them, left behind on the ice. “Look at that seam. That's bad solder. Oh, they ATE out of those!”",opts:[
+    {line:'badsolder_tell',t:'“Tell him.”',chk:['ner',11],r:"She's up. She does solder, for four minutes. He asks her what firm she's with. “I'm only Lillian,” she says."},
+    {line:'badsolder_yours',t:'“Would your father’s have done that?”',r:"“PAPA'S?” says Lillian. It fills the hall. “We open one in every fifty! He'd have gone up there himself, with a COW!”"},
+    {line:'badsolder_know',tags:['asks'],note:['theline','Used to sit with the girls on the canning line. She was fast.'],t:'“How do you know about seams?”',r:"“I used to sit with the girls on the line,” she says. “When I was ten. They let me do a hundred. I was FAST.”"}]},
+  {on:'arctic',late:1,txt:"“There was one who went out for shrimps,” says Lillian. You're halfway home. “Every day, for miles, so that the others could have a spoonful. He only said it the ONCE.” She blows her nose. “I'd have started with that.”",opts:[
+    {line:'shrimps_name',t:'“What was his name?”',r:"“He never SAID,” she says. You look at each other. You go back. It was Brainard, and he got home. Lillian cries all over the program. She's so relieved."},
+    {line:'shrimps_tickets',t:'“It wouldn’t sell tickets.”',r:"“It'd sell ME one,” says Lillian."},
+    {line:'shrimps_you',tags:['asks'],note:['withalist','Can do anything, so long as somebody gives her a list.'],t:'“Would you have gone?”',r:"“I'd have been frightened to death,” she says. “But if somebody'd given me a LIST.”"}]}],
  park:[
   {txt:"There's a string quartet by the water. Everybody has their eyes shut, and looks spiritual. “I can't do it,” whispers Lillian. “When I shut mine I just see sandwiches.”",opts:[
     {line:'sandwiches_what',t:'“What kind?”',r:"“Tongue,” she says. She shuts them again. “And there's one with egg.” She's got the most beautiful expression. A lady points her out to her daughter."},

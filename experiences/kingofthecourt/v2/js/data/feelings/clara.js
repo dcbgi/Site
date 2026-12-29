@@ -3,6 +3,31 @@
    Sizes and order: see feelings.js. */
 FEELINGS.clara={
  lines:{
+  /* at lectures on something other than electricity */
+  sealily_sir:[.25,.25,.15,"He'd believed her straight off, and he'd stood up"],
+  sealily_head:[.1,.25,.5,"It was a perfectly practical answer"],
+  sealily_tell:[.25,.15,.25,"She'd have shown him the stalk as well, if there'd been room"],
+  hername_what:[.5,.25,0,"It was the right question, and he'd asked it first"],
+  hername_write:[.25,.15,.25,"She'd had the first line before they reached the street"],
+  hername_yours:[.25,.25,.15,"She'd started doing it when she was nine"],
+  holdshand_you:[.25,.5,0,"With his HAT. She'd be using that"],
+  holdshand_let:[.25,.25,.25,"She'd given them a full minute by the clock"],
+  holdshand_how:[.15,.15,.25,"It had been a potato, till somebody ate it"],
+  nantucket_look:[.25,.25,.15,"He'd looked. She'd rather hoped that he would"],
+  nantucket_king:[.1,.25,.5,"She'd often thought about the King's face"],
+  nantucket_you:[.25,.15,.1,"It's the best advice she's ever been given"],
+  crossout_have:[.25,.25,.1,"He'd read all of it, and he'd asked about line nine"],
+  crossout_nervous:[.15,.25,0,"She'd been one of those herself, on a first morning"],
+  crossout_always:[.15,.15,.1,"Mr. Tibbs says it's rude"],
+  cantuse_miss:[.25,.15,0,"It was a kinder way to put it than hers, and it was still true"],
+  cantuse_wife:[.5,.15,.1,"He'd found the hole in it. She'd walked right past"],
+  cantuse_teach:[.25,.1,0,"She hasn't turned her back on a class since"],
+  opensea_who:[.15,.15,.25,"She could name him. She did, on the way home"],
+  opensea_pleased:[.25,.25,.1,"He'd noticed that she was happy, and he'd wanted to know why"],
+  opensea_you:[.15,.25,.25,"She'd brought the wrong boots"],
+  everyday_you:[.5,.25,0,"He'd said it as if it were a plain fact about her"],
+  everyday_skip:[.1,.15,.25,"She'd have sharpened it, too"],
+  everyday_what:[.25,.15,.1,"She'd like it to be somebody nice"],
   /* what happens where you go, and what comes next on a subject */
   warmsea_what:[.25,.15,.1,"He'd wanted to see it too"],
   warmsea_fare:[0,.15,.5,"She'd answered before she knew it"],

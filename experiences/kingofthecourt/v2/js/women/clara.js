@@ -306,7 +306,7 @@ function claraDate(d){
      {line:'what_do_you_think',t:'“What do you think?”',r:"She tells you, at length, and with footnotes."}]},
    giftStage('clara'),partStage('clara')];
   const lec=d.venue==='lecture';
-  const first=lec?{learn:["lectures","Never misses a public lecture. Takes notes faster than anyone."],txt:"The lecture hall is packed for a talk on electricity. Clara takes notes as if her life depends on it.",opts:[
+  const first=lec?{learn:["lectures","Never misses a public lecture. Takes notes faster than anyone."],txt:`The lecture hall is packed for a talk on ${LECTURES[lectureOn()]}. Clara takes notes as if her life depends on it.`,opts:[
      {line:'ask_the_speaker_a_sharp',t:'Ask the speaker a sharp question at the end.',chk:['acu',12],r:"The speaker fumbles. Clara squeezes your arm in triumph."},
      {line:'take_notes_for_her_when',t:'Take notes for her when her pencil breaks.',r:"She reads your notes later and corrects two of them. Fondly."},
      {line:'whisper_jokes_about_the_speakers',t:'Whisper jokes about the speaker’s mustache.',r:"“Hush.” But her shoulders shake."},
@@ -344,18 +344,50 @@ HEARTS.clara={
 /* What happens at each place she might go with you. */
 THERE.clara={
  lecture:[
-  {txt:"The lecturer says something about iron, very confidently. Clara's pencil stops. “That isn't so,” she says, not quite under her breath. The row in front turns round.",opts:[
+  {on:'electricity',txt:"The lecturer says something about iron, very confidently. Clara's pencil stops. “That isn't so,” she says, not quite under her breath. The row in front turns round.",opts:[
     {line:'iron_louder',t:'“Say it louder.”',chk:['ner',11],r:"She does. There's a silence. “Quite right,” says the lecturer. “I beg your pardon, madam.” Clara sits down with her ears scarlet."},
     {line:'iron_hush',t:'“Not now.”',r:"She shuts her mouth and writes it down so hard that the pencil breaks."},
     {line:'iron_what',tags:['asks'],note:['corrects','Will correct a lecturer if he gets something wrong.'],t:'“What’s the right answer?”',r:"She writes it on your program, with a small diagram. The man in front holds out his hand for it when you've finished."}]},
-  {txt:"They bring out a machine that makes sparks, and ask for a volunteer. Clara's hand goes up before he's finished the sentence.",opts:[
+  {on:'electricity',txt:"They bring out a machine that makes sparks, and ask for a volunteer. Clara's hand goes up before he's finished the sentence.",opts:[
     {line:'sparks_hair',t:'Watch.',r:"Every hair on her head stands up. She looks at you across the whole hall, enchanted."},
     {line:'sparks_both',t:'Go up with her.',chk:['ner',10],r:"You take hands, as instructed. It goes through both of you. “Did you FEEL that?” says Clara. She hasn't let go."},
     {line:'sparks_why',tags:['asks'],note:['onlynew','Isn’t afraid of new things. She says they’re only new.'],t:'“Aren’t you nervous?”',r:"“Of what?” she says over her shoulder. “It's only new.”"}]},
   {late:1,txt:"Coming out, two men are arguing about whether any of it will ever be of use to anybody. Clara walks behind them on purpose, to hear.",opts:[
     {line:'ofuse_join',t:'“Ask her. She followed it.”',r:"They do, rather amused. Four minutes later they aren't amused. One of them is taking notes."},
     {line:'ofuse_think',tags:['asks'],note:['onewaits','Thinks you should give a new idea time before you ask what use it is.'],t:'“Will it?”',r:"“A baby isn't of use,” says Clara. “One waits.”"},
-    {line:'ofuse_dinner',t:'“I’d like to know if there’s supper.”',r:"“That,” she says, “is a use.”"}]}],
+    {line:'ofuse_dinner',t:'“I’d like to know if there’s supper.”',r:"“That,” she says, “is a use.”"}]},
+  {on:'fossils',txt:"“That's upside down,” says Clara. He's got a slide up of a sea lily, turned to stone, and it's standing on its head. She waits. He goes on talking. “It's UPSIDE DOWN,” she tells you, in real distress.",opts:[
+    {line:'sealily_sir',t:'“Sir, it’s upside down.”',chk:['ner',10],r:"He looks. He turns it round. “I've shown it like that for six years,” he says faintly. “Thank you,” says Clara. She says it to you."},
+    {line:'sealily_head',t:'Put your own head upside down.',r:"She looks at you. She tries it. “Oh, that IS better,” says Clara. The people behind you change seats."},
+    {line:'sealily_tell',tags:['asks'],note:['sealily','Can do an impression of a sea lily.'],t:'“How can you tell?”',r:"“Its arms go up,” she says. “It's waiting for its supper to fall in.” She shows you, with her own. The lady behind has to move her hat."}]},
+  {on:'fossils',late:1,txt:"“A girl of twelve found the first one,” says Clara, going down the steps very fast. “The great sea lizard. She dug it out herself. And a gentleman bought it, and it's HIS name on the card.”",opts:[
+    {line:'hername_what',t:'“What was hers?”',r:"“Mary Anning,” she says. She stops. “Say it.” You say it. “Good,” says Clara. “That's one more.”"},
+    {line:'hername_write',t:'“Somebody should write that down.”',r:"She looks at you rather sharply. “Somebody may,” says Clara."},
+    {line:'hername_yours',tags:['asks'],note:['inkname','Writes her name in ink on the back of every fossil she finds.'],t:'“Do you put your name on yours?”',r:"“On the back,” she says. “In ink. With the date.” She pats her bag. “I'd like to see a gentleman get THAT off.”"}]},
+  {on:'astronomy',txt:"He asks if anybody can tell him why the moon changes shape. There's a long silence. Clara's holding her own right hand down with her left. “I teach it,” she says through her teeth. “It isn't fair to the others.”",opts:[
+    {line:'holdshand_you',t:'Answer it yourself.',chk:['acu',11],r:"You do it with your hat for the earth. “Quite right, sir,” he says. Clara's looking at you as though there were nobody else in the hall."},
+    {line:'holdshand_let',t:'“They’ve had their chance.”',r:"Up it goes. She does it in four sentences. He puts down his chalk. “Would you care to do the next part, too?” he says. She would."},
+    {line:'holdshand_how',tags:['asks'],note:['turnip','Teaches the phases of the moon with a lamp and a turnip.'],t:'“How do you teach it?”',r:"“With a lamp and a turnip,” says Clara. “Somebody has to walk the turnip round. They fight over it.”"}]},
+  {on:'astronomy',late:1,txt:"“There was a lady on Nantucket who watched the sky every night from her father's roof,” says Clara. You're walking. “For years. And then one night there was a comet, and it was hers. The King of Denmark sent her a medal.”",opts:[
+    {line:'nantucket_look',t:'Look up.',r:"So does she. You stand there, two people with their mouths open. “Not tonight,” says Clara. “One has to put in the years.”"},
+    {line:'nantucket_king',t:'“What does the King of Denmark get out of it?”',chk:['hum',10],r:"She laughs, which she doesn't do for just anybody. “He'd offered it to whoever was first,” says Clara. “I don't believe he was expecting a librarian.”"},
+    {line:'nantucket_you',tags:['asks'],note:['metastronomer','Met a famous lady astronomer when she was nine, and asked her a question.'],t:'“Would you have liked that?”',r:"“I met her, once,” says Clara. “I was nine. I asked her what she did when it was cloudy. She said, ‘The mending.’”"}]},
+  {on:'telephone',txt:"He's explaining how a voice goes down a wire, and he's explaining it badly. Clara's crossing out everything that he's said. She's writing it again underneath.",opts:[
+    {line:'crossout_have',t:'“Can I have yours?”',r:"She tears it out and gives it to you. It's eleven lines long. You understand it. “There,” says Clara."},
+    {line:'crossout_nervous',t:'“I think he’s only nervous.”',r:"She looks at him over her spectacles. Her face changes. The next time he looks up she nods at him. He gets a good deal better."},
+    {line:'crossout_always',tags:['asks'],note:['plainly','Writes a thing out in plain words until she’s sure that she understands it.'],t:'“Do you always do that?”',r:"“It's how I listen,” she says. “If I can't say it plainly, I haven't understood it.”"}]},
+  {on:'telephone',late:1,txt:"“The man who made it teaches the deaf,” says Clara. She's walking slowly. “His mother can't hear, and nor can his wife. And he's made a machine that neither of them can use. I can't decide if that's sad.”",opts:[
+    {line:'cantuse_miss',t:'“He was trying to make something for them.”',r:"“Yes,” she says. “And he missed, and he hit this.” She thinks it over for the whole length of the block. “A great many things are like that.”"},
+    {line:'cantuse_wife',t:'“What does his wife say about it?”',r:"Clara stops dead. “Nobody ASKED her,” she says. “He never even told us her name.” She gets out the notebook."},
+    {line:'cantuse_teach',tags:['asks'],note:['peter','Had a deaf pupil called Peter. She stopped talking to the blackboard because of him.'],t:'“Have you ever taught anyone deaf?”',r:"“Peter,” she says. “He sat at the front and watched my mouth. I'd had no idea how much I say to the blackboard.”"}]},
+  {on:'arctic',txt:"“It was all wrong, you know,” Clara whispers happily. “They thought that there was warm water at the top. An open sea! It was on the CHARTS. They sent ships to it for years, and it was never there.”",opts:[
+    {line:'opensea_who',t:'“Who put it on the charts?”',r:"“Somebody who'd never been,” she says. “It's always somebody who's never been.”"},
+    {line:'opensea_pleased',t:'“You sound pleased.”',r:"“They went and LOOKED,” says Clara. “That's the only way that anybody ever stops being wrong.”"},
+    {line:'opensea_you',tags:['asks'],note:['tidier','Thought that Chicago would be finished when she got here.'],t:'“What have you been wrong about like that?”',r:"She thinks. “Chicago,” she says. “I'd understood that it was finished.”"}]},
+  {on:'arctic',late:1,txt:"“They wrote it all down,” says Clara outside. “How cold it was, and where the wind was, every day, right to the end. They could hardly hold the pencil.” She's got her own notebook against her chest. “Nobody would have known, if they'd missed one.”",opts:[
+    {line:'everyday_you',t:'“You wouldn’t have missed one either.”',r:"“No,” she says. She doesn't say it proudly. “I'd have wanted somebody to be able to use it.”"},
+    {line:'everyday_skip',t:'“I’d have missed one.”',r:"“You'd have meant to,” says Clara. “I'd have come round with the pencil.”"},
+    {line:'everyday_what',tags:['asks'],note:['checkable','Writes down what she saw, and when, so that someone can tell if she was wrong.'],t:'“What do you put in yours?”',r:"“What I saw, and what time it was,” she says. “Then if I'm wrong, somebody will be able to tell.”"}]}],
  dig:[
   {txt:"Clara has marked out a square with string. “That's yours,” she says. “This one's mine. You're not to come over the string.”",opts:[
     {line:'string_over',t:'Put one finger over the string.',r:"She raps it with the trowel, not hard. “I saw that,” says Clara. A minute later her own elbow's well over yours."},
