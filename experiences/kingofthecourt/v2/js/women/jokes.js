@@ -127,17 +127,35 @@ const JOKES={
      {line:'swing_grown',t:'“We all have to get off it sometime.”',r:"“WHY?” says Eleanor."}]}}}],
  vivienne:[
   {out:1,no:["park", "ice", "dawn", "lecture", "dance", "dig", "races", "show"],txt:"In the seats below, a gentleman has fallen asleep and is snoring through the soprano's aria.",opts:[
-    {line:'hes_the_only_honest_critic',t:'“He’s the only honest critic in the house.”',chk:['hum',12],r:"The corner of her mouth moves. For her, that's a roar."},
-    {line:'hum_along_with_the_snore',t:'Hum along with the snore, softly.',chk:['hum',14],r:"She covers her mouth with a glove. Her shoulders shake."},
-    {line:'how_rude',t:'“How rude.”',r:"“Quite.”"},
-    {line:'laugh_loudly',t:'Laugh loudly.',r:"Heads turn. She looks straight ahead."},
-    {line:'ever_asleep',tags:['asks'],note:['envysleep','Has never once been allowed to fall asleep at the opera. Envies the people who do.'],t:'“Have you ever fallen asleep here?”',r:"“I've never been permitted to,” says Vivienne. She watches him with something very like envy."}]},
+    {line:'hes_the_only_honest_critic',to:'a',t:'“He’s the only honest critic in the house.”',chk:['hum',12],r:"The corner of her mouth moves. For her, that's a roar."},
+    {line:'hum_along_with_the_snore',to:'a',t:'Hum along with the snore, softly.',chk:['hum',14],r:"She covers her mouth with a glove. Her shoulders shake."},
+    {line:'how_rude',to:'b',t:'“How rude.”',r:"“Quite.”"},
+    {line:'laugh_loudly',to:'b',t:'Laugh loudly.',r:"Heads turn. She looks straight ahead."},
+    {line:'ever_asleep',to:'a',tags:['asks'],note:['envysleep','Has never once been allowed to fall asleep at the opera. Envies the people who do.'],t:'“Have you ever fallen asleep here?”',r:"“I've never been permitted to,” says Vivienne. She watches him with something very like envy."}],
+  tree:{
+   a:{txt:"The man's wife digs him in the ribs. He sits up and shouts “BRAVO!” It's in the middle of a prayer. Vivienne has shut her eyes, and there are tears on her cheeks.",opts:[
+     {line:'bravo_too',t:'“Bravo,” you agree, under your breath.',chk:['hum',11],r:"“Don't,” she says. “Please. I've a whole act to get through with this face.”"},
+     {line:'bravo_cover',t:'Hold your program up in front of her.',r:"She gets behind it. It shakes for some time. When she comes out she's perfectly composed, apart from her nose."},
+     {line:'bravo_wife',t:'“His wife’s used to it.”',r:"“She was reading a letter,” says Vivienne. “In her fan. They're the happiest two people here.”"}]},
+   b:{txt:"“Everybody's watching him,” murmurs Vivienne. “It's a mercy. They've stopped watching me. I can move my foot.”",opts:[
+     {line:'movefoot_do',t:'“Move both.”',r:"You hear it, very faintly, under the skirts. It's a dance step. Her face doesn't change at all."},
+     {line:'movefoot_gone',t:'“You could be gone before they looked back.”',r:"She looks at the curtain at the back of the box, and you see her measure it. “Four steps,” says Vivienne. She stays. But she's got it by heart."},
+     {line:'movefoot_mind',t:'“Do they really watch you?”',r:"“Look up,” she says. You do. There are eleven pairs of opera glasses, and they aren't pointed at the stage."}]}}},
   {out:1,txt:"“Mother has invited a duke's nephew to dinner. He collects beetles. He brings them.”",opts:[
-    {line:'seat_him_beside_your_mother',t:'“Seat him beside your mother. And the beetles beside him.”',chk:['hum',12],r:"“I may do exactly that.”"},
-    {line:'does_he_ever_bring_the',t:'“Does he ever bring the good beetles?”',chk:['hum',13],r:"For one moment she laughs properly, and is startled by it."},
-    {line:'he_sounds_dull',t:'“He sounds dull.”',r:"“He is a beetle with a title.”"},
-    {line:'thats_a_good_match_for',t:'“That’s a good match for you.”',r:"She looks at you as if you'd brought a beetle."},
-    {line:'how_many_nephews',tags:['asks'],note:['nine','Stopped counting the men her mother invites at nine. One brought a contract.'],t:'“How many of them have there been?”',r:"“I stopped at nine. One of them brought a contract.”"}]}],
+    {line:'seat_him_beside_your_mother',to:'a',t:'“Seat him beside your mother. And the beetles beside him.”',chk:['hum',12],r:"“I may do exactly that.”"},
+    {line:'does_he_ever_bring_the',to:'a',t:'“Does he ever bring the good beetles?”',chk:['hum',13],r:"For one moment she laughs properly, and is startled by it."},
+    {line:'he_sounds_dull',to:'b',t:'“He sounds dull.”',r:"“He is a beetle with a title.”"},
+    {line:'thats_a_good_match_for',to:'b',t:'“That’s a good match for you.”',r:"She looks at you as if you'd brought a beetle."},
+    {line:'how_many_nephews',to:'a',tags:['asks'],note:['nine','Stopped counting the men her mother invites at nine. One brought a contract.'],t:'“How many of them have there been?”',r:"“I stopped at nine. One of them brought a contract.”"}],
+  tree:{
+   a:{txt:"“One of them got out,” says Vivienne. “On Sunday, during the ham. It walked the length of the table. Nobody said a word. We all watched it go by.”",opts:[
+     {line:'hambeetle_route',t:'“Which way was it going?”',r:"“Toward the door,” she says. “I've never wished anyone so well.”"},
+     {line:'hambeetle_pass',t:'“Did anyone pass it the mustard?”',chk:['hum',12],r:"She hadn't been expecting that. She has to turn right round and look at the wall."},
+     {line:'hambeetle_you',t:'“What did you do?”',r:"“I moved my glass,” says Vivienne. “To let it through. He saw me do it. He's proposed.”"}]},
+   b:{txt:"“He asked if I'd like to see the pins,” she says. “I said that I'd like to see the beetles before the pins. He told me there wasn't any point in them before the pins.”",opts:[
+     {line:'pins_see',t:'“I see why you left.”',r:"“I didn't leave,” says Vivienne. “I had the pudding. That's rather the trouble with me.”"},
+     {line:'pins_you',t:'“And how did you feel about the pins?”',chk:['cha',11],r:"She looks at you for a moment. “As one would,” she says, quietly. “If one had been brought up in a case.”"},
+     {line:'pins_science',t:'“It’s how they study them.”',r:"“I'm sure that it's very instructive,” says Vivienne, “for one of them.”"}]}}}],
  hannah:[
   {txt:"A coal heaver tells Hannah to smile more. She looks at him until he leaves.",opts:[
     {line:'thats_the_most_frightening_thing',t:'“That’s the most frightening thing I’ve seen in Chicago.”',chk:['hum',10],r:"“Good.” But she's smiling now."},
