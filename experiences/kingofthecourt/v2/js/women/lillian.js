@@ -433,7 +433,7 @@ THERE.lillian={
     {line:'longtear_dear',tags:['asks'],note:['thetrain','Lost eleven yards of silk on the stairs, and liked her legs.'],t:'“What’ll your mother say?”',r:"“It's four hundred dollars,” she says. She works it out. “That's thirty-six dollars a yard. It'd come to ninety-one hogs.” She gives it a wave. “Goodbye,” says Lillian to the hogs."}]}],
  opera:[
   {txt:"Lillian's got tears running down her neck. “She's going to TELL him,” she says. “She's going to tell him that she's his sister, and it's too LATE, he's had the poison!” Nobody's told her that you're supposed to look bored.",opts:[
-    {line:'thepoison_hold',t:'Give her your hand to hold on to.',r:"She's got it in both of hers.. When he finally dies, she kisses it by mistake. She stares at it. “I thought that was mine,” says Lillian."},
+    {line:'thepoison_hold',t:'Give her your hand to hold on to.',r:"She's got it in both of hers. When he finally dies, she kisses it by mistake. She stares at it. “I thought that was mine,” says Lillian."},
     {line:'thepoison_too',t:'Cry, too.',chk:['cha',10],r:"You weren't going to. It's just that she minds so MUCH. She passes you the dry end of the handkerchief. There isn't one, really."},
     {line:'thepoison_doctor',tags:['asks'],note:['weeps','Cries at the opera with her whole face, and doesn’t care who sees.'],t:'“Couldn’t someone fetch a doctor?”',r:"“That's him in the CHORUS!” she says. “He's been there since the first act! He's holding a SPEAR!”"}]},
   {txt:"In the interval a lady says to Lillian, “And how are you finding the Verdi?” Lillian opens her mouth. You can see the cuff coming up. There's nothing on it. She's forgotten to write anything down.",opts:[

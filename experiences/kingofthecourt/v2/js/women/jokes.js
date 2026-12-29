@@ -282,17 +282,35 @@ const JOKES={
      {line:'advertising_cost',t:'“That’s no way to run a business.”',r:"“You should have seen the line,” she says."}]}}}],
  jo:[
   {txt:"Jo, still in stage paint: “The juggler dropped a club on the trombonist. Best laugh of the night, and it wasn't even in the act.”",opts:[
-    {line:'keep_it_in_charge_extra',t:'“Keep it in. Charge extra.”',chk:['hum',11],r:"“That's what I said! The trombonist disagreed.”"},
-    {line:'mime_the_trombonist_going_down',t:'Mime the trombonist going down, very slowly.',chk:['hum',13],r:"She laughs so hard her greasepaint cracks."},
-    {line:'is_he_all_right',t:'“Is he all right?”',r:"“He'll live. His dignity won't.”"},
-    {line:'vaudevilles_a_low_business',t:'“Vaudeville’s a low business.”',r:"“Then what are you doing here?”"},
-    {line:'worst_night',tags:['asks'],note:['dogact','Still wonders about a very small dog that got loose in Rockford.'],t:'“What’s the worst you’ve seen go wrong?”',r:"“Dog act. Rockford. They all got loose.” She thinks. “We never found the smallest one.”"}]},
+    {line:'keep_it_in_charge_extra',to:'a',t:'“Keep it in. Charge extra.”',chk:['hum',11],r:"“That's what I said! The trombonist disagreed.”"},
+    {line:'mime_the_trombonist_going_down',to:'a',t:'Mime the trombonist going down, very slowly.',chk:['hum',13],r:"She laughs so hard her greasepaint cracks."},
+    {line:'is_he_all_right',to:'b',t:'“Is he all right?”',r:"“He'll live. His dignity won't.”"},
+    {line:'vaudevilles_a_low_business',to:'b',t:'“Vaudeville’s a low business.”',r:"“Then what are you doing here?”"},
+    {line:'worst_night',to:'b',tags:['asks'],note:['dogact','Still wonders about a very small dog that got loose in Rockford.'],t:'“What’s the worst you’ve seen go wrong?”',r:"“Dog act. Rockford. They all got loose.” She thinks. “We never found the smallest one.”"}],
+  tree:{
+   a:{txt:"“You can't WRITE that,” says Jo. She's wiping her eyes and most of her face has come off on the towel. “I've been falling over that chair since I was nineteen. I've got it down to a sixteenth of an inch. And some fool with a club does it by ACCIDENT.”",opts:[
+     {line:'sixteenth_teach',t:'“Teach me the chair.”',chk:['ref',11],r:"She does. There's a lot more to it than you'd think. It's mostly in the hip. You go down for the ninth time, and she says, “THAT'S it! That's a laugh! Do you feel it?” You feel it."},
+     {line:'sixteenth_half',t:'“You’ve got half a face.”',r:"“It's my better half,” says Jo. She looks in the mirror, one eye black and one eye bare. She looks at the bare one for a moment longer. “Which do you want?” she says. You tell her."},
+     {line:'sixteenth_trombone',t:'“Where’s the club now?”',r:"“They're still looking for the mouthpiece,” she says."}]},
+   b:{txt:"“I went to see him,” says Jo. “The trombonist. He's got a lump, here. He said, ‘Did they laugh?’ I said, ‘They ROARED.’” She throws the towel over the mirror. “He lay there and smiled.”",opts:[
+     {line:'grapes_get',t:'“That’s the best medicine he’ll get.”',r:"“It's the only one,” says Jo. “I've seen a man with a broken leg ask to have the curtain held.” She's looking at you as if you might, after all, have been let in at the right door."},
+     {line:'grapes_you',t:'“Would you have?”',r:"“I HAVE,” she says. She lifts her fringe. There's a scar there. “Duluth. A sandbag. They stood on their seats.” She's as proud as anything."},
+     {line:'grapes_mad',t:'“You’re all mad.”',r:"“Yes,” says Jo. “What's yours called?”"}]}}},
   {out:1,txt:"“Critic in the Tribune called me ‘adequate.’ Adequate! I'll have it on my gravestone.”",opts:[
-    {line:'here_lies_jo_she_was',t:'“Here lies Jo. She was adequate. Then she wasn’t.”',chk:['hum',12],r:"“Oh, that's good. That's horrible. Write it down.”"},
-    {line:'adequate_is_what_they_call',t:'“Adequate is what they call genius they can’t afford.”',chk:['hum',13],r:"She points at you. “You. Stay.”"},
-    {line:'he_doesnt_know_anything',t:'“He doesn’t know anything.”',r:"“No. But he knows adjectives.”"},
-    {line:'adequates_not_bad',t:'“Adequate’s not bad.”',r:"“Don't talk to me.”"},
-    {line:'keep_notices',tags:['asks'],note:['notices','Keeps every bad notice. Sends the good ones away to someone.'],t:'“Do you keep them? The notices?”',r:"“Every bad one,” says Jo. “The good ones I post to somebody.”"}]}],
+    {line:'here_lies_jo_she_was',to:'a',t:'“Here lies Jo. She was adequate. Then she wasn’t.”',chk:['hum',12],r:"“Oh, that's good. That's horrible. Write it down.”"},
+    {line:'adequate_is_what_they_call',to:'a',t:'“Adequate is what they call genius they can’t afford.”',chk:['hum',13],r:"She points at you. “You. Stay.”"},
+    {line:'he_doesnt_know_anything',to:'b',t:'“He doesn’t know anything.”',r:"“No. But he knows adjectives.”"},
+    {line:'adequates_not_bad',to:'b',t:'“Adequate’s not bad.”',r:"“Don't talk to me.”"},
+    {line:'keep_notices',to:'b',tags:['asks'],note:['notices','Keeps every bad notice. Sends the good ones away to someone.'],t:'“Do you keep them? The notices?”',r:"“Every bad one,” says Jo. “The good ones I post to somebody.”"}],
+  tree:{
+   a:{txt:"“I met him, you know,” says Jo. “At a party. He's about this high. He'd got gravy on his tie. I said, ‘How was your supper?’ He said, ‘Very good.’ I said, ‘I thought that it looked ADEQUATE on you.’”",opts:[
+     {line:'onhistie_what',t:'“What did he say?”',r:"“He laughed,” she says. She's disgusted. “He laughed till he choked. He bought me a beer. I had a rotten time hating him after that.”"},
+     {line:'onhistie_next',t:'“What did he write the next time?”',r:"Jo looks at the ceiling. “‘Miss Kessler,’” she recites, “‘was more than adequate.’” She holds it as long as she can. “I sent him a TIE,” she says."},
+     {line:'onhistie_right',t:'“Was he right, that night?”',chk:['ner',11],r:"It goes very quiet. “Yes,” says Jo. “I had a cold, and I coasted. He was the only one who saw it.” She rubs her nose. “You're a cool customer. Asking me that.”"}]},
+   b:{txt:"“I know it by heart,” says Jo. “It's nine lines long. The seals got twelve. ‘Miss Kessler, a seasoned performer.’ SEASONED. I'm a ham.”",opts:[
+     {line:'seasoned_ham',t:'“You’re a smoked ham, at the very least.”',chk:['hum',11],r:"“With a CLOVE in me,” says Jo. She's doubled up. She has to hold on to the rail. “Oh, God. You're a terrible man. Put your arm there, I'll fall.”"},
+     {line:'seasoned_write',t:'“What would you have put?”',r:"That stops her. “‘She was there,’” she says finally. “‘You could tell that she was really there.’ That'd do me. I'd not need twelve lines.”"},
+     {line:'seasoned_mean',t:'“I’m sure he meant it as a compliment.”',r:"“They always do,” says Jo. “You can feel it going in.”"}]}}}],
  isabel:[
   {txt:"Isabel's horse lips at your hat. “He likes you. That's not a compliment. He also likes the trash heap.”",opts:[
     {line:'then_im_in_good_company',t:'“Then I’m in good company.”',chk:['hum',11],r:"A short laugh, the first you've heard from her."},

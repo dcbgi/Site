@@ -1,32 +1,269 @@
 /* ---------- Jo ---------- */
 const J_TOPICS=[
  {txt:"Backstage, the manager is fussing over a seventeen-year-old soprano in a loud, flattering voice. Jo watches, chewing a pickle very slowly.",opts:[
-   {line:'hes_a_fool',t:'“He’s a fool.”',r:"“He's a fool with a payroll.”"},
-   {line:'she_is_very_pretty',t:'“She is very pretty.”',r:"Jo takes another pickle and turns her back on you."},
-   {line:'a_cutting_remark_about_the',t:'A cutting remark about the manager’s waistcoat.',chk:['hum',12],r:"Jo chokes on her pickle laughing."},
-   {line:'are_you_worried',tags:['asks'],note:['manager','The theater manager wants to replace her with a younger singer.'],t:'“Are you worried?”',r:"“I'm thirty. I'm always worried.”"}]},
+   {line:'hes_a_fool',to:'a',t:'“He’s a fool.”',r:"“He's a fool with a payroll.”"},
+   {line:'she_is_very_pretty',to:'b',t:'“She is very pretty.”',r:"Jo takes another pickle and turns her back on you."},
+   {line:'a_cutting_remark_about_the',to:'a',t:'A cutting remark about the manager’s waistcoat.',chk:['hum',12],r:"Jo chokes on her pickle laughing."},
+   {line:'are_you_worried',to:'b',tags:['asks'],note:['manager','The theater manager wants to replace her with a younger singer.'],t:'“Are you worried?”',r:"“I'm thirty. I'm always worried.”"}],
+  tree:{
+   a:{txt:"“He told her she's got ‘the gift,’” says Jo. “He told me that. He told the DOG that.” She fishes about in the jar. “She believes him. Look at her.”",opts:[
+     {line:'thegift_tell',t:'“Somebody should warn her.”',r:"“They warned me,” says Jo. “I thought they were jealous.” She puts the lid back on. “I've told the wardrobe girl never to leave her on her own with him. It's quicker.”"},
+     {line:'thegift_dog',t:'“Did the dog have it?”',r:"“The dog had EVERYTHING,” she says. “He went to New York.”"},
+     {line:'thegift_true',t:'“Maybe she has.”',r:"“She has,” says Jo. She bites the end off a pickle. “I wasn't asking.”"}]},
+   b:{txt:"“She asked me how I do my eyes,” says Jo. She hasn't turned round. “She said, ‘I hope I look like you when I'm OLD.’ She meant it. She's a dear little thing. I could have pushed her in the orchestra.”",opts:[
+     {line:'howeyes_did',t:'“What did you tell her?”',r:"“‘Soot,’” she says. “‘And spite.’” She wrote it down."},
+     {line:'howeyes_show',t:'“Did you show her?”',r:"Her shoulders come down. “Yes,” says Jo. “I sat her on the trunk, and I showed her. I did one, and she did the other.” She turns round. “It's a waste, otherwise. Isn't it?”"},
+     {line:'howeyes_not',t:'“You’re not old.”',r:"“I didn't ask you, either,” she says."}]}}},
  {txt:"The stagehands are gathered around Jo, who is reading Macbeth aloud and doing all the voices.",opts:[
-   {line:'listen_quietly',t:'Listen quietly.',r:"She does Lady Macbeth straight at you. You'll have dreams."},
-   {line:'take_a_part',t:'Take a part.',chk:['acu',12],r:"You're a terrible Banquo. The stagehands cheer anyway."},
-   {line:'heckle_playfully',t:'Heckle, playfully.',r:"She throws the book at you. Literally. It's a good throw."},
-   {line:'shakespeares_dull',t:'“Shakespeare’s dull.”',r:"Every stagehand in the room turns to look at you."},
-   {line:'where_shakespeare',tags:['asks'],note:['shakespeare','Reads Shakespeare to the stagehands. Learned it from a book left in a trunk in Toledo.'],t:'“Where did you learn it?”',r:"“Out of a trunk somebody left in a boarding house in Toledo,” says Jo. “One boot and the whole of Shakespeare.”"}]},
+   {line:'listen_quietly',to:'a',t:'Listen quietly.',r:"She does Lady Macbeth straight at you. You'll have dreams."},
+   {line:'take_a_part',to:'b',t:'Take a part.',chk:['acu',12],r:"You're a terrible Banquo. The stagehands cheer anyway."},
+   {line:'heckle_playfully',to:'b',t:'Heckle, playfully.',r:"She throws the book at you. Literally. It's a good throw."},
+   {line:'shakespeares_dull',to:'b',t:'“Shakespeare’s dull.”',r:"Every stagehand in the room turns to look at you."},
+   {line:'where_shakespeare',to:'a',tags:['asks'],note:['shakespeare','Reads Shakespeare to the stagehands. Learned it from a book left in a trunk in Toledo.'],t:'“Where did you learn it?”',r:"“Out of a trunk somebody left in a boarding house in Toledo,” says Jo. “One boot and the whole of Shakespeare.”"}],
+  tree:{
+   a:{txt:"“They've never let me,” says Jo, when the men have gone back to the ropes. “I've asked. They say, ‘Jo, they'd be waiting for you to fall over.’” She strokes the cover flat. “They would, too. I'd come on with the dagger, and there'd be a TITTER.”",opts:[
+     {line:'titter_first',t:'“For the first line, maybe.”',chk:['acu',11],r:"She gives you a look that makes you glad there's no dagger. Then it changes. “For the first LINE,” says Jo. She's turning the pages. “I'd want them to. I'd want them right there, with their mouths open.”"},
+     {line:'titter_me',t:'“I wasn’t laughing.”',r:"“No,” she says. “I saw you. You'd gone a very nasty color.” It's the highest praise she knows."},
+     {line:'titter_true',t:'“You are funnier than you’re frightening.”',r:"“I'm exactly as funny as I'm frightening,” says Jo. She smiles at you. You stop smiling."}]},
+   b:{txt:"Jo's got her foot up on a barrel. “Whoever's in here,” she says, thumping the book, “he'd been on. You can tell. There's always something to do while the other fellow gets changed.”",opts:[
+     {line:'whoeverinhere_porter',t:'“The porter’s your part.”',chk:['hum',10],r:"“The PORTER!” she says. “Yes! Drunk! With a lantern!” She does him on the spot. There's a stagehand has to be helped off the flies."},
+     {line:'whoeverinhere_know',t:'“I never thought of it like that.”',r:"“Nobody does,” says Jo. “They think he was a statue.” She hunts through it with a licked thumb. “Here. Sit down. This bit's only there because a boy had to get out of a dress.”"},
+     {line:'whoeverinhere_long',t:'“It still goes on a bit.”',r:"“So do you,” she says."}]}}},
  {out:"She's slipping most of a week's pay into an envelope addressed in careful handwriting.",when:w=>likes(w,'level6')&&!hasNote(w,'liesl'),txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
-   {line:'ask_who_its_for',tags:['asks'],note:['liesl','Pays for her little sister Liesl’s convent school in Milwaukee. Nobody knows.'],t:'Ask who it’s for.',chk:['cha',13],r:"A long pause. “My sister. Liesl. Convent school. She's going to be a lady.” She says it fiercely."},
-   {line:'say_nothing',t:'Say nothing.',r:"She notices you not asking. She likes it."},
-   {line:'saving_for_a_rainy_day',t:'“Saving for a rainy day?”',r:"“Something like that.”"},
-   {line:'thats_a_lot_to_send',t:'“That’s a lot to send away.”',r:"“Mind your business.”"}]},
+   {line:'ask_who_its_for',to:'a',tags:['asks'],note:['liesl','Pays for her little sister Liesl’s convent school in Milwaukee. Nobody knows.'],t:'Ask who it’s for.',chk:['cha',13],r:"A long pause. “My sister. Liesl. Convent school. She's going to be a lady.” She says it fiercely."},
+   {line:'say_nothing',to:'b',t:'Say nothing.',r:"She notices you not asking. She likes it."},
+   {line:'saving_for_a_rainy_day',to:'b',t:'“Saving for a rainy day?”',r:"“Something like that.”"},
+   {line:'thats_a_lot_to_send',to:'b',t:'“That’s a lot to send away.”',r:"“Mind your business.”"}],
+  tree:{
+   a:{txt:"“She writes to me about pianos,” says Jo. “And a girl called Agnes. She thinks that I've a position. ‘In entertainment.’ She's told the nuns.” She licks the flap. “I put on my best hand. I've got a separate PEN.”",opts:[
+     {line:'aposition_pen',t:'“Let me see the hand.”',r:"It's beautiful. It's round, and careful, and it's got no jokes in it anywhere. Jo takes it back quickly. “That's who I'd have been,” she says."},
+     {line:'aposition_walk',t:'“I’ll walk you to the post.”',r:"She keeps her hand on it in her pocket the whole way. She holds it in the slot for a second or two before she lets it go. “There goes the rent,” says Jo."},
+     {line:'aposition_tell',t:'“You ought to tell her what you do.”',r:"“You ought to keep your trap shut,” she says. It's really quite friendly. It's a warning, all the same."}]},
+   b:{txt:"Jo's put it away inside her dress. What's left is a dollar and some cents, and she's making it into two small heaps. “That's food,” she says, “and that's everything else.” She moves a nickel. She moves it back.",opts:[
+     {line:'twoheaps_supper',t:'“I haven’t eaten. Come and keep me company.”',r:"She knows precisely what you're doing. She lets the nickel alone. “You're to order the liver,” says Jo. “I'm going to want some of it.”"},
+     {line:'twoheaps_which',t:'“Which are the pickles in?”',r:"“That's not food,” she says, shocked. “That's CHURCH.”"},
+     {line:'twoheaps_lend',t:'“I can lend you something.”',r:"The heaps are gone. You didn't even see her hand. “I'm all right, thanks,” says Jo."}]}}},
  {txt:"A rich man with a gold-topped cane is waiting at the stage door with orchids. Jo groans.",opts:[
-   {line:'tell_him_shes_already_gone',t:'Tell him she’s already gone home.',chk:['ner',12],r:"He leaves. Jo, hiding behind a flat, blows you a kiss."},
-   {line:'show_her_the_back_way',t:'Show her the back way out.',r:"“A man who knows the back way. Dangerous.”"},
-   {line:'lucky_girl',t:'“Lucky girl.”',r:"She looks at you like you're one of them."},
-   {line:'stand_back_and_see_what',t:'Stand back and see what she does.',r:"She sends him off with three words. You don't hear them. He does."},
-   {line:'johnnies_want',tags:['asks'],note:['johnnies','Despises stage-door Johnnies. Not one of them could name a song.'],t:'“What do they want?”',r:"“To be seen waiting,” says Jo. “Not one of them could name a song.”"}]},
+   {line:'tell_him_shes_already_gone',to:'a',t:'Tell him she’s already gone home.',chk:['ner',12],r:"He leaves. Jo, hiding behind a flat, blows you a kiss."},
+   {line:'show_her_the_back_way',to:'a',t:'Show her the back way out.',r:"“A man who knows the back way. Dangerous.”"},
+   {line:'lucky_girl',to:'b',t:'“Lucky girl.”',r:"She looks at you like you're one of them."},
+   {line:'stand_back_and_see_what',to:'b',t:'Stand back and see what she does.',r:"She sends him off with three words. You don't hear them. He does."},
+   {line:'johnnies_want',to:'b',tags:['asks'],note:['johnnies','Despises stage-door Johnnies. Not one of them could name a song.'],t:'“What do they want?”',r:"“To be seen waiting,” says Jo. “Not one of them could name a song.”"}],
+  tree:{
+   a:{txt:"You're in the alley, the two of you, behind the ash cans. Jo's got her skirt bunched up in one hand and a jar in the other. She's shaking with laughter. “I did this for a DUKE, once,” she whispers. “I went out down the coal chute.”",opts:[
+     {line:'coalchute_duke',t:'“What did the duke do?”',r:"“He married the contortionist,” says Jo. “She'd got stuck.”"},
+     {line:'coalchute_where',t:'“Where to?”',r:"“Somewhere with a stove, and no mirrors,” she says. She's stopped laughing, but her eyes haven't. “You choose. I'm sick of choosing.”"},
+     {line:'coalchute_flowers',t:'“Those were good orchids.”',r:"“You go and have supper with him, then,” says Jo. “He'll want you to wear the hat.”"}]},
+   b:{txt:"The cane's gone. The orchids are on the ash can. Jo turns one over with her toe. “Four dollars, those are,” she says. “He'd have told me so by the soup.”",opts:[
+     {line:'fourorchids_give',t:'“Give them to the scrubwoman.”',r:"You do it together. She's called Mrs. Dolan, and she's sixty. She puts one behind each ear, and does the whole of the back stairs like that. “Now THEY'VE had a night out,” says Jo."},
+     {line:'fourorchids_pickle',t:'“I’ve got eleven cents. How do you feel about a pretzel?”',r:"Jo puts her hand over her heart. “Take me,” she says, to the gods. A window goes up. “Take me AWAY from all this!”"},
+     {line:'fourorchids_polite',t:'“He seemed polite enough.”',r:"“He was,” says Jo. “They are. They're as polite as you like until you've sat down.”"}]}}},
  {out:"She's in a strange quiet mood today, humming a German lullaby to herself.",txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
-   {line:'ask_about_home',tags:['asks'],note:['milwaukee','From Milwaukee. German family. Hasn’t been home in six years.'],t:'Ask about home.',r:"“Milwaukee. Beer, Lutherans, and my mother's disappointment.”"},
-   {line:'hum_along',t:'Hum along.',chk:['acu',11],r:"She stops, startled, then sings the second verse softly, just for you."},
-   {line:'homesick',t:'“Homesick?”',r:"“Always. Never.”"},
-   {line:'leave_her_be',t:'Leave her be.',r:"She squeezes your hand."}]}
+   {line:'ask_about_home',to:'a',tags:['asks'],note:['milwaukee','From Milwaukee. German family. Hasn’t been home in six years.'],t:'Ask about home.',r:"“Milwaukee. Beer, Lutherans, and my mother's disappointment.”"},
+   {line:'hum_along',to:'a',t:'Hum along.',chk:['acu',11],r:"She stops, startled, then sings the second verse softly, just for you."},
+   {line:'homesick',to:'b',t:'“Homesick?”',r:"“Always. Never.”"},
+   {line:'leave_her_be',to:'b',t:'Leave her be.',r:"She squeezes your hand."}],
+  tree:{
+   a:{txt:"“My father sang that,” says Jo. “He was a cooper. He had a very low voice. He never sang it to US. He sang it to the barrels.” She has a try at the bottom note. She can't get there. “You had to be under the bench.”",opts:[
+     {line:'underbench_you',t:'“Were you?”',r:"“Every night,” she says. “With the shavings. He knew. He used to put a cushion there, and he never said.”"},
+     {line:'underbench_barrel',t:'“That explains the volume.”',r:"She gives a snort. It breaks the mood right in half, and she's glad of it. “He filled a seat, too,” says Jo."},
+     {line:'underbench_words',t:'“What do the words mean?”',r:"“‘Go to sleep,’” she says. “‘The sheep's outside, and the moon's his shepherd. I'm here.’” She shrugs. “It's not much of a lyric.” She sings it to you again, though, from there."}]},
+   b:{txt:"She's leaning on you slightly. She may not know it. “Some nights you come off, and it's all still going,” says Jo. “In your ears. All that row. And you go up the stairs, and shut your door, and it's just YOU in there, with your ears ringing.”",opts:[
+     {line:'earsringing_sit',t:'“Sit here till it stops.”',r:"It takes about twenty minutes. A tram goes by, and then there isn't another. “There,” says Jo. “Do you hear that? That's nothing. That's lovely, that is.”"},
+     {line:'earsringing_hum',t:'“What does it sound like?”',r:"She listens. “A very big kettle,” she says, “that's proud of me.”"},
+     {line:'earsringing_all',t:'“But you had them on their feet!”',r:"“I did,” says Jo. She straightens up. She's stopped leaning. “Weren't they grand?”"}]}}},
+ {out:1,txt:"“Four years in the same room,” says Jo, “and I've never unpacked the trunk. I tripped over it this morning. I said, ‘Excuse me.’”",opts:[
+   {line:'nevertrunk_why',to:'b',tags:['asks'],note:['trunk','Has had the same room for four years and never unpacked her trunk.'],t:'“Why not unpack it?”',r:"“You never know,” she says. She waits, as if there might be more to it than that. There isn't."},
+   {line:'nevertrunk_said',to:'a',t:'“What did the trunk say?”',r:"“‘Mind where you're going,’” says Jo. “I said, ‘You first.’”"},
+   {line:'nevertrunk_lift',to:'b',t:'“I’ll help you carry it out of the way.”',r:"“Out of the way of WHAT?” she says. “It's a bed and a hook.” But she looks at you twice."},
+   {line:'nevertrunk_sad',to:'a',t:'“That’s no way to live.”',r:"“It's three dollars a week,” says Jo."}],
+  tree:{
+   a:{txt:"“It's been round the country twice,” she says. “It's got labels from towns that burned down. It fell off a train in Ohio, and the train waited. It never waited for ME.”",opts:[
+     {line:'trunktrain_who',to:'a2',t:'“Which of you gets better billing?”',chk:['hum',10],r:"“In Dayton? The trunk,” says Jo. “They'd spelled it right.”"},
+     {line:'trunktrain_left',to:'a2',t:'“You got left behind?”',r:"“In Lima, Ohio,” she says. “In spangles. In February. I walked up to a farm and sang for my breakfast. They thought that I was an angel. I had two eggs.”"},
+     {line:'trunktrain_new',to:'z',t:'“You should buy a new one.”',r:"“You should wash your mouth out,” says Jo."}]},
+   b:{txt:"“My mother packed it,” says Jo. “She folded everything in thirds. She didn't say a word. Then she put in a pot holder.” She holds up her hands. “A POT HOLDER.”",opts:[
+     {line:'potholder_kept',to:'b2',t:'“Have you still got it?”',r:"“It's still in there,” she says. “At the bottom. I've gone right down to it a few times.”"},
+     {line:'potholder_pot',to:'b2',t:'“Did she put in a pot?”',r:"“She knew me better than that,” says Jo."},
+     {line:'potholder_kind',to:'z',t:'“That was thoughtful.”',r:"“It was a comment,” she says."}]},
+   a2:{txt:"“I'll tell you what's a joke,” says Jo. “I'm good at leaving. I could do it in eleven minutes. I'd be on the platform before you'd found your hat. And I've been in this town for four years, and I water the landlady's geranium.”",opts:[
+     {line:'geranium_name',to:'z',t:'“How’s the geranium?”',r:"“Leggy,” says Jo. “She wants a south window.” She hears herself. “Oh, God help me,” she says, “I've gone and settled.”"},
+     {line:'geranium_stay',to:'z',t:'“You don’t look like you’re leaving.”',chk:['cha',11],r:"“Don't I?” she says. She looks down, to see what it is that's given her away."}]},
+   b2:{txt:"“I sent her a ticket, once,” says Jo. “My first good week. Front row. She sent it back. She'd ironed it.” She laughs. She does it beautifully. “It was the flattest ticket you ever saw.”",opts:[
+     {line:'ironedticket_row',to:'z',t:'“What did you do with the seat?”',r:"“I sang to it,” she says. She'd been going to stop there. “I still save one. When it's a good house. It's a stupid thing to do.”"},
+     {line:'ironedticket_not',to:'z',t:'“You don’t have to make that one funny.”',chk:['ner',11],r:"She's got her mouth open to do it. She shuts it. “Well, now what do I do with my face?” says Jo."}]},
+   z:{txt:"“Anyhow,” says Jo. “I've hung up one dress. Last week. On the hook.” She's watching you out of the side of her eye. “Don't make a thing of it.”",opts:[
+     {line:'onedress_not',t:'“Make a thing of what?”',r:"“Good man,” says Jo."},
+     {line:'onedress_color',t:'“Which dress?”',r:"“The gray one,” she says. “It's the one I'd wear if I was only going out for bread.”"},
+     {line:'onedress_applaud',t:'Applaud.',r:"She takes the bow. She does the whole thing, right down to the roses. “You ass,” says Jo, delighted."}]}}},
+ {out:1,txt:"“They've put up the new bills,” says Jo. “I'm still on them. I had to get down on my knees to find me. I'm under the seals.”",opts:[
+   {line:'theseals_good',to:'a',t:'“Are they good seals?”',r:"“They're MARVELOUS,” she says bitterly. “One of them plays the horn.”"},
+   {line:'theseals_size',to:'b',tags:['asks'],note:['elevenred','Her name used to be eleven inches high, in red. Now it’s under the seals.'],t:'“How big did you use to be?”',r:"“Eleven inches,” says Jo. “In red. You could read me from a tram.” She shows you, between her hands. She leaves them there for a second."},
+   {line:'theseals_fools',to:'b',t:'“Then they’re fools.”',r:"“They're not, you know,” she says. “They can count.”"},
+   {line:'theseals_paint',to:'a',t:'“I’ve got a pot of paint.”',r:"She takes hold of your lapel. “Don't tempt me,” says Jo. “I've got a ladder.”"}],
+  tree:{
+   a:{txt:"“The worst of it is, I like them,” says Jo. “There's a little one called Bismarck. He waits for me in the wings. I give him a herring. He's the only man in the company who's never asked me how old I am.”",opts:[
+     {line:'bismarck_meet',to:'a2',t:'“I ought to be jealous.”',r:"“You ought,” she says. “He's got lovely eyes. He's all his own hair.”"},
+     {line:'bismarck_after',to:'a2',t:'“Where do they go, after the season?”',r:"“That's just what I asked,” says Jo. “Nobody'd thought about it.” She's frowning. “I've had a word with the zoo.”"},
+     {line:'bismarck_fish',to:'z',t:'“It must smell back there.”',r:"“It does,” says Jo. “And now there are seals as well.”"}]},
+   b:{txt:"“You go down half an inch at a time,” she says. “You don't see it. Then there's a day when you walk past a wall, and it takes you a minute.” She shrugs. She's got a very good shrug. It reaches the balcony.",opts:[
+     {line:'halfinch_minute',to:'b2',t:'“It wouldn’t take me a minute.”',chk:['cha',11],r:"“What wouldn't?” says Jo. “Finding you on it.” She gives you a long hard stare. She can't find the string on it."},
+     {line:'halfinch_seals',to:'b2',t:'“It’s the shrug that they’re paying for.”',r:"“This?” she says. She does it again, smaller. “I got it off a baker in Racine.”"},
+     {line:'halfinch_time',to:'z',t:'“It happens to everybody.”',r:"“It doesn't happen to TENORS,” says Jo."}]},
+   a2:{txt:"“They get to be about twelve, and they won't do the horn any more,” says Jo. “They look at it. You can see that they remember. And they just think, ‘No, I don't believe I will.’ And they go and lie down.” She seems much struck by it. “I'd never thought of that.”",opts:[
+     {line:'liedown_would',to:'z',t:'“Would you?”',r:"“Not yet,” she says. She rolls her shoulders. “I've still got a couple of toots in me. But I like knowing that there's a rock.”"},
+     {line:'liedown_herring',to:'z',t:'“I’d bring the herring.”',r:"It comes out before you've thought. Jo doesn't say anything smart. She does up a button that was done up already."}]},
+   b2:{txt:"“I went back with a pencil,” says Jo. “Last night, after the second house. I was only going to put a mustache on the soprano.” She stops. “There was a little girl there, reading it. With her finger. She'd got all the way down to me. She said, ‘What's a Kessler?’”",opts:[
+     {line:'whatskessler_say',to:'z',t:'“What did you tell her?”',r:"“I said, ‘It's what's holding up the seals,’” says Jo. She's pleased with it. She looks away, and she's more than pleased. “She went back and said it to her mother.”"},
+     {line:'whatskessler_draw',to:'z',t:'“And the mustache?”',r:"“She did it,” she says. “I held her up.”"}]},
+   z:{txt:"“If I go below the plumbing notice,” says Jo, “you've my permission to shoot me.”",opts:[
+     {line:'plumbing_loud',t:'“They’d hear you from under the river.”',r:"“They would,” she says. “They'd say, ‘Who's THAT?’” She's cheered up no end."},
+     {line:'plumbing_read',t:'“I’d read the plumbing.”',r:"“You'd come in on your knees with a candle,” says Jo. She thinks about it. “You would, too.”"},
+     {line:'plumbing_pipe',t:'“You could marry the plumber.”',r:"“I've met him,” she says. “He drips.”"}]}}},
+ {out:1,txt:"“I'll show you something disgusting,” says Jo. She's got a tin bucket. It has a face painted on it, and a small mustache. “This is Edwin. I'm sick in him every night at ten to eight.”",opts:[
+   {line:'edwin_every',to:'b',tags:['asks'],note:['edwin','Is sick in a bucket called Edwin before every show.'],t:'“Every night?”',r:"“Eleven years,” she says. “I've missed two. I was dreadful both times.”"},
+   {line:'edwin_how',to:'a',t:'“How do you do, Edwin.”',chk:['hum',9],r:"“He won't shake hands,” says Jo. “You'd be glad of it, if you knew.”"},
+   {line:'edwin_ugh',to:'a',t:'“You were right. That’s disgusting.”',r:"“ISN'T it?” she says fondly."},
+   {line:'edwin_frightened',to:'b',t:'“But you’re never nervous.”',r:"“I'm never nervous at ten to NINE,” says Jo."}],
+  tree:{
+   a:{txt:"“He's named for Edwin Booth,” says Jo. “I met him, once, in a corridor. I'd been told that he was the greatest actor living. He was sitting on a laundry basket with his head between his knees. He said, ‘Is it a full house?’ I said yes. He said, ‘Oh, GOD.’”",opts:[
+     {line:'boothbasket_did',to:'a2',t:'“What did you do?”',r:"“I held his crown,” she says. “Then he got up, he put it on, and he was nine feet tall. I've never got over it.”"},
+     {line:'boothbasket_same',to:'a2',t:'“Then you’re in good company.”',r:"“The best,” says Jo. “We ought to have a club. We'd need a drain.”"},
+     {line:'boothbasket_great',to:'z',t:'“I thought the great ones didn’t get nervous.”',r:"“You thought wrong, love,” she says. “It's the bad ones who sleep.”"}]},
+   b:{txt:"“It's always the same,” says Jo. “I think, ‘They're going to find out.’ I don't know what. Eleven years, and I've never known what. I only know that it's going to be TONIGHT.”",opts:[
+     {line:'findout_what',to:'b2',t:'“What’s the worst it could be?”',r:"She's never tried to look at it. She does, for a bit. “That there's nobody in here,” she says. “That they'd lift up the wig, and there'd be a peg.”"},
+     {line:'findout_tonight',to:'b2',t:'“I’ve found out. You’re fine.”',chk:['hum',11],r:"“What did you find?” says Jo suspiciously. “Pickles,” you say. She has to put Edwin down."},
+     {line:'findout_silly',to:'z',t:'“But they love you.”',r:"“They love a woman who isn't in the bucket at ten to eight,” she says."}]},
+   a2:{txt:"“And then you go on,” says Jo. “And it's the strangest thing. It all stops. It's quiet in there. It's the only place in the world where I know what to do with my hands.” She looks down at them. “I'm no good with them out here.”",opts:[
+     {line:'myhands_take',to:'z',t:'Take one.',chk:['ner',10],r:"“There,” you say. “That's one of them seen to.” She regards it with deep suspicion. She gives you the other."},
+     {line:'myhands_know',to:'z',t:'“Out here you don’t have to do anything with them.”',r:"“Don't I?” says Jo. She lets them hang there. She looks extraordinarily awkward. She looks about nineteen."}]},
+   b2:{txt:"“There was a girl in Peoria who used to hold my hair,” says Jo. “She did the wardrobe. She never said, ‘You'll be fine.’ She'd say, ‘That was the soup.’” She wipes Edwin's mustache with her thumb. “I've had men send me emeralds, and I couldn't tell you what they looked like. I could draw you that girl.”",opts:[
+     {line:'thesoup_hair',to:'z',t:'“I’m free at ten to eight.”',r:"“You're not serious,” says Jo. You are. On Saturday there you are. “That was the herring,” you tell her. She laughs so hard that she misses."},
+     {line:'thesoup_name',to:'z',t:'“What was her name?”',r:"“Ada,” she says. “Ada Platt. She had warts.” You both think well of Ada Platt for a moment."}]},
+   z:{txt:"“Don't you ever tell the Tribune,” says Jo.",opts:[
+     {line:'telltribune_bill',t:'“Edwin ought to be on the bill.”',r:"“He'd be over ME,” she says, “the way things are going.”"},
+     {line:'telltribune_never',t:'“Not a word.”',r:"She nods. She puts him away, under the shelf, with his face to the wall. “It's so he won't see me change,” says Jo."},
+     {line:'telltribune_brave',t:'“I think that’s the bravest bucket in Chicago.”',r:"“Get out,” says Jo. She's got something in her eye. “Go on. Get out before I name one after you.”"}]}}},
+ {out:1,txt:"“I've lost a note,” says Jo. She says it to the lid of the pickle jar. “It's the top one. I had it on Thursday. I've looked everywhere.”",opts:[
+   {line:'topnote_know',to:'b',tags:['asks'],note:['topnote','Has lost her top note, and hasn’t told the theater.'],t:'“Does anyone know?”',r:"“You,” she says. “And a cat.”"},
+   {line:'topnote_pocket',to:'a',t:'“Have you tried your other coat?”',chk:['hum',10],r:"“I've had the LINING out,” says Jo. There's a wobble in it, but it's a laugh."},
+   {line:'topnote_rest',to:'b',t:'“You’re only tired.”',r:"“I've been tired since 1874,” she says. “I had the note.”"},
+   {line:'topnote_few',to:'a',t:'“You’ve got plenty of others.”',r:"“You've plenty of fingers,” says Jo. “Pick one.”"}],
+  tree:{
+   a:{txt:"“It isn't even in many songs,” she says. “It's in one. It's the last note of the last verse, and they lean forward for it. I've seen them do it. Nine hundred people, all at once. I used to think, ‘You lovely greedy pigs. HERE.’”",opts:[
+     {line:'greedypigs_now',to:'a2',t:'“What did you do on Saturday?”',r:"“I pointed at the balcony,” says Jo. “I put my hand to my ear. And THEY sang it.” She shakes her head. “It brought the house down. They think I did it on purpose.”"},
+     {line:'greedypigs_miss',to:'a2',t:'“You’ll miss it.”',r:"“Yes,” she says. “I keep going to use it.”"},
+     {line:'greedypigs_song',to:'z',t:'“Sing a different song.”',r:"“They don't come for a DIFFERENT song,” says Jo."}]},
+   b:{txt:"“I found it in a barn,” says Jo. “I was fourteen. I'd been told to go and shout for the cow, and out it came. The cow sat down. I thought, ‘What was THAT?’ I did it again, and I never went back in to supper.” She turns the jar round and round. “It's the oldest thing I've got.”",opts:[
+     {line:'cowsat_thanks',to:'b2',t:'“Sixteen years. It worked hard.”',chk:['cha',11],r:"She stops turning the jar. “It did,” says Jo. “It never missed a matinee.” She's not laughing. “I never thought of thanking it. I've just been calling it names.”"},
+     {line:'cowsat_cow',to:'b2',t:'“What was the cow’s name?”',r:"“Hildegard,” she says. “She'd a very good ear. She walked out on my cousin.”"},
+     {line:'cowsat_barn',to:'z',t:'“Maybe you should go back to the barn.”',r:"“Maybe I should,” says Jo. “I'd want a bigger cow.”"}]},
+   a2:{txt:"“Do you know what I did after?” says Jo. “I went up on the roof, and I had a go at it. By myself. It was raining. I got a sort of a squeak. Then somebody across the alley opened a window, and said, ‘IS THAT CAT ALL RIGHT?’”",opts:[
+     {line:'isthatcat_say',to:'z',t:'“What did you tell him?”',r:"“‘He's thirty,’” says Jo. She can't go on. She's hanging on to you, she's laughing so hard, and some of it isn't laughing."},
+     {line:'isthatcat_there',to:'z',t:'“Next time, I’ll come up with an umbrella.”',r:"“What for?” she says. “To hold.” She has a look at that from several sides. “It's a flat roof,” says Jo. “There's room for two.”"}]},
+   b2:{txt:"“I'll take the song down,” she says. “A tone. Nobody'll know. The conductor'll know, he'll look at his shoes.” She breathes in. “And then it'll be mine again, only it'll be browner. I've always liked brown.” She's trying it on. You can see her turning to look at the back.",opts:[
+     {line:'likebrown_sing',to:'z',t:'“Let me hear it brown.”',chk:['ner',11],r:"She does four bars, right down in the bottom of it. The hair goes up on your arms. “Oh,” says Jo. She'd only been trying to be cheerful. “Oh, but that's BETTER.”"},
+     {line:'likebrown_suits',to:'z',t:'“It’ll suit you.”',r:"“Will it?” she says. “Or are you being nice?” “Have I ever been?” Jo breathes out. “No,” she says. “Thank God.”"}]},
+   z:{txt:"Jo holds out the jar. There's one left. “Halves,” she says. She doesn't do halves.",opts:[
+     {line:'lasthalf_eat',t:'Take your half. Say nothing.',r:"You sit there and crunch. It's a very loud thing to do, and it's about the most peaceful you've ever seen her."},
+     {line:'lasthalf_all',t:'“You have it. You’re in mourning.”',r:"“I am,” says Jo with her mouth full. “I'm a widow. I'd like it noted.”"},
+     {line:'lasthalf_toast',t:'“To the note.”',r:"You knock the two bits together. “To the note, the old cow,” says Jo."}]}}},
+ {out:1,txt:"“You see this?” says Jo. It's a hatbox. It's full of gloves. There are nineteen of them, and they're all men's, and they're all lefts. “They leave them. So as to have to come back.”",opts:[
+   {line:'nineteenlefts_did',to:'b',tags:['asks'],note:['lefts','Has a hatbox of nineteen left-hand gloves. Men leave them so as to have to come back. None did.'],t:'“Did they? Come back?”',r:"“Count the gloves,” she says."},
+   {line:'nineteenlefts_hand',to:'a',t:'“You could start a shop, for one-handed men.”',chk:['hum',10],r:"“I've had an offer,” says Jo. “He'd only fifteen cents. He couldn't clap, either.”"},
+   {line:'nineteenlefts_keep',to:'b',t:'“Why do you keep them?”',r:"“They're good gloves,” she says. She picks one up and puts it down. “I use them for the stove.”"},
+   {line:'nineteenlefts_lucky',to:'a',t:'“You’ve had a lot of admirers.”',r:"“I've had a lot of LEFTS,” says Jo."}],
+  tree:{
+   a:{txt:"“That's a banker,” says Jo. “That's a man who made pianos. That one's a lieutenant, he cried. This one, he told me I'd changed his life. He'd left his TRAM TICKET in the thumb.” She drops it back in. “It was a return.”",opts:[
+     {line:'wasreturn_cried',to:'a2',t:'“Did you like any of them?”',r:"“The lieutenant,” she says. She's caught a bit off guard. “He'd big ears. He carried my bag, and he asked me if it was heavy work.” She shuts the lid halfway. “He had a very nice wife, I believe.”"},
+     {line:'wasreturn_reuse',to:'a2',t:'“Was the ticket any good?”',r:"“I went to EVANSTON on it,” says Jo."},
+     {line:'wasreturn_flatter',to:'z',t:'“I can see why they’d fall for you.”',r:"“They fell, all right,” she says. “They got up again by the morning.”"}]},
+   b:{txt:"“The first one I kept because I believed it,” says Jo. “I was nineteen. I put it on the windowsill, where he'd see. I'd got my good dress on for a week. I got to be very fond of that glove.” She finds it for you. It's gone quite pale. “That's the sun.”",opts:[
+     {line:'palegloves_you',to:'b2',t:'“He was an idiot.”',r:"“He was a hat salesman,” she says. “It's allowed.” But she's put the pale one on the top."},
+     {line:'palegloves_week',to:'b2',t:'“What happened after the week?”',r:"“I took off the dress,” says Jo, “and I went and got better.” She says it lightly. “I mean, I got better at SINGING. I was furious. I got a whole octave out of that man.”"},
+     {line:'palegloves_silly',to:'z',t:'“You were young.”',r:"“I was,” she says. “I was so young. I can't tell you how young I was. He told ME.”"}]},
+   a2:{txt:"“You'll have noticed that I've been looking at your hands,” says Jo. “I do it with everybody. I check that they've got both of them on, when they go.” She's smiling. “You've never left so much as a button. I've LOOKED.”",opts:[
+     {line:'bothgloves_need',to:'z',t:'“I didn’t think I needed an excuse.”',chk:['cha',11],r:"The smile's still there, but she seems to have forgotten about it. “No,” says Jo. “You just come in. You just walk in and sit down.”"},
+     {line:'bothgloves_cold',to:'z',t:'“It’s cold out. I need them.”',r:"“That's the most honest thing that a man ever said in this dressing room,” says Jo. “I'd like it in needlepoint.”"}]},
+   b2:{txt:"“I had a clear-out in the spring,” she says. “I got as far as the stove with them. I had the lid up. And I thought, ‘Jo, if you burn these you'll have been wrong about nineteen men, and you'll have nothing to show for it.’”",opts:[
+     {line:'clearout_show',to:'z',t:'“You’ve got something to show for it.”',r:"“What?” says Jo. “An octave.” She throws a banker at you. She's bright pink."},
+     {line:'clearout_burn',to:'z',t:'“I’ll hold up the lid, if you like.”',r:"You go and do it, the two of you, one after another. She gives each of them a line. The lieutenant gets a salute. She keeps the pale one. “She was all right,” says Jo. “That girl.”"}]},
+   z:{txt:"“You'd better be off,” says Jo. She looks you over, top to bottom. She's holding out her palm. “Show me.”",opts:[
+     {line:'showme_both',t:'Hold up both hands, gloves on.',r:"“All present,” says Jo. She inspects them, back and front. She takes rather longer over the left."},
+     {line:'showme_right',t:'Leave the right one.',r:"She stares at it. “That's the wrong HAND,” says Jo. She sits down on the trunk, and she laughs until the stage manager comes. It's got a box of its own."},
+     {line:'showme_wed',t:'“I’ll see you Wednesday.”',r:"That's all you say. On Wednesday she's put the kettle on. She's furious to have been caught at it."}]}}},
+ {out:1,txt:"“I've written a song,” says Jo. “It's got no jokes. Nobody dies in it. The manager says, ‘Where's the TURN, Jo?’ I said that there isn't one. She just goes home.”",opts:[
+   {line:'justhome_hear',to:'b',tags:['asks'],note:['ownsong','Has written a song of her own. It’s got no jokes in it.'],t:'“Can I hear it?”',r:"“No,” says Jo, very fast."},
+   {line:'justhome_turn',to:'a',t:'“You could have her trip on the step.”',r:"“He's OFFERED me that,” she says. “He offered me a dog.”"},
+   {line:'justhome_what',to:'b',t:'“What happens when she gets there?”',r:"She blinks. “She lights the lamp,” says Jo. “How did you know that there's another verse?”"},
+   {line:'justhome_who',to:'a',t:'“Will it sell?”',r:"“You've a promising future in management,” she says."}],
+  tree:{
+   a:{txt:"“I give them what they want,” says Jo. “I'm not proud. I'll fall over a chair. I've fallen over that chair two thousand times, and I love that chair. It's just that I'd like to do three minutes, once, where I'm standing UP.”",opts:[
+     {line:'standingup_when',to:'a2',t:'“When’s the house at its quietest?”',r:"She narrows her eyes. “Second house, Tuesday,” she says. “After the acrobats. They're worn out. They'd listen to a coal bill.” She's begun to walk up and down."},
+     {line:'standingup_chair',to:'a2',t:'“What does the chair say?”',r:"“He'd be lost without me,” says Jo. “He'd be furniture.”"},
+     {line:'standingup_safe',to:'z',t:'“Better to stick to what works.”',r:"“That's what's on his WALL,” she says. “He's got it framed.”"}]},
+   b:{txt:"“It's stupid,” says Jo. “It's only a woman walking home. It's late, and her feet hurt. She goes past all the windows. She thinks about what they've had for supper. That's the first verse. It's all SUPPERS.” She's gone red. “I warned you.”",opts:[
+     {line:'allsuppers_what',to:'b2',t:'“What have they had?”',r:"“Cabbage,” she says. “Then chops. Then there's one with a birthday.” She isn't red any more. She's in the street. “She stops for a minute, at that one.”"},
+     {line:'allsuppers_know',to:'b2',t:'“I’ve done that walk.”',r:"Jo looks at you. “Have you?” she says slowly. “Then it's not only me.”"},
+     {line:'allsuppers_funny',to:'z',t:'“It could be funny, with the cabbage.”',r:"“Everything could,” says Jo. “That's the trouble with me.”"}]},
+   a2:{txt:"“If it goes wrong, I'll have the chair in the wings,” says Jo. “I can always go and get the chair.” She stops walking. “I shan't, though. I'll just die there. I'll have to stand and hear nine hundred people not know what to do with their FEET.”",opts:[
+     {line:'getthechair_one',to:'z',t:'“There’ll be one who does.”',r:"“One what?” she says. Then she's got it. “You'd clap at a coal bill,” says Jo. But she's stopped looking for the chair."},
+     {line:'getthechair_fall',to:'z',t:'“If it dies, I’ll fall over in the aisle.”',chk:['ner',10],r:"“Would you?” says Jo. “With a tray?” “With two.” She takes hold of both of your ears and shakes your head for you."}]},
+   b2:{txt:"You don't ask again. You don't say anything. After a while she starts, down at the floor, hardly over her breath. It's very plain. There's a key in it, and a cold stove, and a lamp. When she gets to the lamp she doesn't put anything on the end of it. She just stops.",opts:[
+     {line:'thelamp_quiet',to:'z',t:'Wait. Let it stay quiet.',r:"It's the longest you've ever heard her not say something. “Well?” she says at last. She sees your face. “Oh,” says Jo. “Good.”"},
+     {line:'thelamp_drag',to:'z',t:'“The cabbage goes on a line too long.”',chk:['acu',11],r:"She breathes in, to kill you. She runs it through in her head. “It DOES,” says Jo. She's got her pencil out. She looks happier than you've ever seen her."}]},
+   z:{txt:"“If you tell anyone,” says Jo, “I'll say that you wrote it.”",opts:[
+     {line:'yousay_deny',t:'“No one would believe it. It’s too good.”',r:"“That's not flattery, is it?” says Jo. She checks it for a false bottom. “No,” she says. “It's an insult to you. That's all right, then.”"},
+     {line:'yousay_tuesday',t:'“Tuesday. Second house. After the acrobats.”',r:"She says a short word in German. She does it, though. She stands up. There's one line about chops, and she sings that at row F."},
+     {line:'yousay_again',t:'“Sing me the birthday again.”',r:"“You get it once,” she says. She's halfway through before she's finished saying so."}]}}},
+ {out:1,txt:"“I had yesterday off,” says Jo, “so I went shopping. I told the grocer that I was a schoolteacher. I bought a cabbage. I'd no idea what to do with it. I took it for a walk.”",opts:[
+   {line:'cabbagewalk_name',to:'a',t:'“Did it behave?”',r:"“It was no trouble at all,” she says. “An old man tipped his hat to us.”"},
+   {line:'cabbagewalk_why',to:'b',tags:['asks'],note:['schoolteacher','On her day off, tells shopkeepers she’s a schoolteacher.'],t:'“Why a schoolteacher?”',r:"“I wanted to see what they'd do,” says Jo. “He said, ‘Mind the step, ma'am.’” She does him: the hat, the voice. She does it twice. “‘Ma'am.’”"},
+   {line:'cabbagewalk_what',to:'b',t:'“What would you teach?”',r:"“Falling,” she says. “And deportment.”"},
+   {line:'cabbagewalk_lie',to:'a',t:'“So you lied to the poor man.”',r:"“I lied to a grocer,” says Jo. “He had his thumb on the scale. We were neither of us at our best.”"}],
+  tree:{
+   a:{txt:"“I like to see how long I can go,” says Jo. “I've been a nurse. I've been a widow from Moline. I was a missionary for the whole of a Sunday, and I had to give a man fifty cents. Nobody's ever looked at me and said, ‘I know you. You're the one who falls off the chair.’”",opts:[
+     {line:'frommoline_miss',to:'a2',t:'“Would you like it if they did?”',r:"“I'd die,” she says. She thinks some more. “I waited, a bit. At the tram stop. I had my good side out.”"},
+     {line:'frommoline_me',to:'a2',t:'“And who am I walking out with?”',chk:['hum',11],r:"“That depends,” says Jo. “What's my husband do? In Moline?” “He’s dead.” “Oh, so he IS,” she says. “I'm all alone in the world.” She takes your arm in a way that they'd talk about in Moline."},
+     {line:'frommoline_real',to:'z',t:'“Why not just be yourself?”',r:"“You go first,” she says."}]},
+   b:{txt:"“You should have seen how he wrapped it,” says Jo. “In two sheets. With string. If he'd known, he'd have winked, and thrown in a carrot.” She looks out at the street. “I've had carrots all my life. I'd never had the string.”",opts:[
+     {line:'neverstring_next',to:'b2',t:'“You had it because of how you talk, not what you said you were.”',chk:['acu',11],r:"“I was doing a VOICE,” says Jo. She goes back over it. She frowns. “No, I wasn't,” she says. “I'd forgotten to.”"},
+     {line:'neverstring_carrot',to:'b2',t:'“I’ll see that you get string.”',r:"You don't have any on you. On Thursday there's a jar at the stage door in two sheets of brown paper. It's got a bow. “Ma'am,” says the doorman. She has to go back inside for a minute."},
+     {line:'neverstring_carrots',to:'z',t:'“I’d sooner have the carrot.”',r:"“You would,” says Jo."}]},
+   a2:{txt:"“The worst was a wedding,” says Jo. “I got swept up in it. I was only standing on the church steps, in the gray. They thought that I was the groom's side. I had cake. I danced with an uncle. An old lady told me to keep my feet warm.” She counts it out on her fingers. “I was somebody's cousin for five hours. I've never been in anything that good.”",opts:[
+     {line:'grooms_go',to:'z',t:'“Did you keep your feet warm?”',r:"“I've worn two pairs ever since,” she says. She pulls up her skirt an inch to show you. She isn't being funny."},
+     {line:'grooms_uncle',to:'z',t:'“How was the uncle?”',r:"“He led with his stomach,” says Jo. “I've had worse from professionals.”"}]},
+   b2:{txt:"“I ate it, in the end,” she says. “The cabbage. Raw. I sat on the bed in my gray dress, with my feet together, and I thought, ‘Well, Miss Kessler. What did we learn today?’”",opts:[
+     {line:'whatlearned_what',to:'z',t:'“What did you?”',r:"“That it wants salt,” says Jo. Then, after a bit: “That I wouldn't have minded a second chair.”"},
+     {line:'whatlearned_cook',to:'z',t:'“Next week, bring it to me. I’ll boil it.”',r:"“You can COOK?” she says. “I can boil.” “I've been going about with the wrong class of man,” says Jo."}]},
+   z:{txt:"“Next Monday I'm thinking of being a bookkeeper,” says Jo. “Will you know me?”",opts:[
+     {line:'bookkeeper_know',t:'“I’d know you in a sack.”',r:"“I've WORN a sack,” she says. “In Toledo. You'd have been the only one.”"},
+     {line:'bookkeeper_not',t:'“No. I’ll have to introduce myself.”',r:"She likes that extremely. She puts out her hand. “Miss Kessler,” she says, in gray. “I do the sums.” “How do you do, ma’am,” you say."},
+     {line:'bookkeeper_shake',t:'“I’ll need my accounts looked at.”',r:"“That'll be extra,” says the bookkeeper, in a voice that you never heard out of any bookkeeper."}]}}},
+ {out:1,txt:"There's an old woman selling oranges on the corner, and Jo's bought eleven. She doesn't like oranges. “That's Lottie Vane,” she says when you're out of hearing. “She was the biggest thing in Cincinnati.”",opts:[
+   {line:'lottievane_know',to:'b',tags:['asks'],note:['oranges','Buys oranges she doesn’t like, from an old woman who used to be a star.'],t:'“Does she know that you know?”',r:"“God, no,” says Jo. “I say, ‘Lovely oranges.’ She says, ‘Two cents, dearie.’ We've both got it off by heart.”"},
+   {line:'lottievane_what',to:'b',t:'“What did she sing?”',r:"Jo tells you. She does a line of it. She does it perfectly straight. “They unhitched the horses,” she says. “They pulled her carriage themselves. I've seen the picture.”"},
+   {line:'lottievane_eleven',to:'a',t:'“What’ll you do with eleven oranges?”',r:"“I've been teaching the juggler,” says Jo. “He's up to nine.”"},
+   {line:'lottievane_sad',to:'a',t:'“How sad.”',r:"“She's got a stool, and she's got a dog,” she says. “Nobody shouts at her to smile. I've known worse Tuesdays.”"}],
+  tree:{
+   a:{txt:"“There are more of them than you'd think,” says Jo. “There's a Juliet in the laundry on Wells Street. There's a man who drives the ice, and he was the best Mercutio I ever saw. He'll still give you a bit of it. You've got to stand in the drip.”",opts:[
+     {line:'juliet_go',to:'a2',t:'“Take me to see him.”',r:"He's enormous. He does the whole of Queen Mab with a block of ice on his shoulder. Women come out onto the steps with their arms floury. Jo's lips are moving all the way through."},
+     {line:'juliet_well',to:'a2',t:'“Is he happy?”',r:"She'd been all ready with something. “Do you know,” says Jo, “I think that he is? He's got forearms, and four children. He says that the houses are smaller, but they're always glad to see you.”"},
+     {line:'juliet_fall',to:'z',t:'“That’s a long way to fall.”',r:"“It's three steps down, off any stage,” she says. “I've counted them.”"}]},
+   b:{txt:"“She had furs,” says Jo. “She'd a dog with a diamond collar. She'd a man who only looked after the DOG. And she told everybody to go to hell, because she thought there'd always be somebody new to tell.” She's peeling an orange. She's got no idea that she is. “I send the new ones to her. For oranges. I say, ‘Look at her hands when she gives you your change.’”",opts:[
+     {line:'herhands_what',to:'b2',t:'“What’s in her hands?”',r:"“She gives it to you as if it were flowers,” says Jo. She shows you: the wrist, the little turn. “Two cents! She's never lost it. They can't GET that off you.”"},
+     {line:'herhands_you',to:'b2',t:'“That’s not going to be you.”',chk:['hum',11],r:"“How do you know?” says Jo. “Because you unhitched your own horses.” She thinks it over, chewing. “I never HAD any horses,” she says."},
+     {line:'herhands_save',to:'z',t:'“She should have saved her money.”',r:"“So she should,” she says. “You want to go and tell her? It's two cents.”"}]},
+   a2:{txt:"“I had a thought about it,” says Jo. “When they stop wanting me. I thought, I could teach the little ones. I don't mean to sing. Anyone can sing. How to read a contract. How to sleep in a chair. Which ones to never, ever be in a lift with.” She sniffs. “There ought to be somebody who'd tell them.”",opts:[
+     {line:'teachlittle_now',to:'z',t:'“Why wait till they stop?”',r:"Jo opens her mouth. There's the little soprano, going by with her boots undone and a man holding the door. “YOU,” says Jo. “Button those. Come here. Sit.” She's still at it an hour later."},
+     {line:'teachlittle_good',to:'z',t:'“I’d have liked one of you, when I started.”',r:"“You'd never have listened,” she says. “I'd have boxed your ears.” She's a bit gruff. She gives you half of the orange."}]},
+   b2:{txt:"“I sang her song once,” says Jo. “On purpose. We'd the windows open, it was August. I did all four verses, and I did it her way. When I came out she'd packed up her stool. She'd gone. There was an orange on the step.” She turns it over in her hands. “It might have been anybody's.”",opts:[
+     {line:'orangestep_hers',to:'z',t:'“You know whose it was.”',r:"“Yes,” says Jo. She's got juice all down her wrist. She lets it run. “I ate that one,” she says. “It was the only good one I ever had.”"},
+     {line:'orangestep_dearie',to:'z',t:'“And the next day?”',r:"“‘Lovely oranges,’” says Jo. “‘Two cents, dearie.’” She waits, just as long as Lottie must have waited. “‘You took the third verse too fast.’”"}]},
+   z:{txt:"“Hold out your hands,” says Jo. She gives you the oranges. You've got ten and a half of them. “You're to eat one a day. You're pale.”",opts:[
+     {line:'ordersoranges_yes',t:'“Yes, ma’am.”',r:"“Don't you ‘ma'am’ me,” says Jo. She's gone off up the street with her hat on crooked. She's humming the third verse, slowly."},
+     {line:'ordersoranges_you',t:'“Only if you do.”',r:"“I HATE them,” she says. She looks at the one in her hand. She has a bite, with her eyes screwed up, looking right at you."},
+     {line:'ordersoranges_juggle',t:'Juggle them.',chk:['ref',11],r:"You've got three up. It's quite a sight. Then there's one down the drain and one in a lady's hood. “Go and buy some more,” says Jo, weak with it. “Buy them from LOTTIE.”"}]}}}
 ];
 function joMeet(){
   const w=S.women.jo;w.met=true;addNote(w,'where',AWAY.jo.where());
@@ -60,16 +297,18 @@ function joDate(d){
      {line:'laugh',t:'Laugh.',r:"She laughs too."},
      {line:'look_embarrassed_to_be_seen',t:'Look embarrassed to be seen with her.',r:"She notices. She always notices."}]},
    giftStage('jo'),partStage('jo')];
-  return [
-   {learn:["frontrow","Sang a whole verse straight at me from the stage."],txt:"From the front row, you watch Jo sing. Halfway through, she finds you in the crowd and sings the next verse straight at you.",opts:[
+  const first={learn:["frontrow","Sang a whole verse straight at me from the stage."],txt:"From the front row, you watch Jo sing. Halfway through, she finds you in the crowd and sings the next verse straight at you.",opts:[
      {line:'hold_her_gaze',t:'Hold her gaze.',r:"The audience turns to see who she's singing to. You don't care."},
      {line:'look_away_embarrassed',t:'Look away, embarrassed.',r:"She finishes the verse to someone else."},
      {line:'stand_and_applaud_in_the',t:'Stand and applaud in the middle of the song.',chk:['ner',12],r:"Scandalous. She nearly breaks character laughing."},
-     {line:'whistle',t:'Whistle.',r:"“Stage-door Johnny,” she mouths at you, not kindly."}]},
+     {line:'whistle',t:'Whistle.',r:"“Stage-door Johnny,” she mouths at you, not kindly."}]};
+  return [
+   ...atThePlace('jo','show',first),
+   ...subject('jo','show'),...subject('jo','show'),
    ()=>hasNote(w,'liesl')&&!S.flags.jLiesl?{txt:"“Liesl wrote,” she says, waving a letter. “She came top in French. Top! My sister, the lady.”",opts:[
      {line:'you_did_that',t:'“You did that.”',tags:['lasting'],fx:()=>{S.flags.jLiesl=1},r:"Jo turns away fast so you won't see her face."},
      {line:'we_should_visit_her',t:'“We should visit her.”',tags:['lasting'],fx:()=>{S.flags.jLiesl=1},r:"“In Milwaukee? With you?” She looks at you as if you'd offered her the moon."},
-     {line:'does_she_know_where_the',t:'“Does she know where the money comes from?”',tags:['lasting'],fx:()=>{S.flags.jLiesl=1},r:"“No. And she never will.” A door closes."}]}:pickTopic('jo',J_TOPICS),
+     {line:'does_she_know_where_the',t:'“Does she know where the money comes from?”',tags:['lasting'],fx:()=>{S.flags.jLiesl=1},r:"“No. And she never will.” A door closes."}]}:null,
    giftStage('jo'),()=>heartScene('jo'),partStage('jo')];
 }
 
@@ -85,6 +324,126 @@ HEARTS.jo={
  c:{note:"Likes that I don’t flatter her.",txt:"“You've never told me I was marvelous,” Jo says. “Not once. You said the second verse dragged.” She's fiddling with a hook on her sleeve. “It did drag. I fixed it. I sang it at you to see if you'd notice.”"},
  f:{note:"Likes that I’m funny when I’m not trying to be.",txt:"“I stole a line off you,” Jo says. “Tuesday's second house. It stopped the show. I stood there, and I thought, he's not even IN tonight, the idiot, and I wanted to run out and tell you.”"},
  answers:{more:"“Never give them two encores,” says Jo.",back:"You leave out the singing altogether. She waits for it, and waits, and it doesn't come. When you've finished, she says a very bad word in German, quite tenderly.",head:"“Now you're getting it!” says Jo. “Pause longer. Then hit ‘insufferable.’”",shrug:"“Take the bow, you donkey,” says Jo. “God knows when there'll be another.”"}
+};
+/* What happens at each place she might go with you. */
+THERE.jo={
+ show:[
+  {txt:"She's come off, and she's still got the light all over her. She walks straight past you to the wall, puts her forehead on the bricks, and stays there. “Don't talk,” says Jo. “I'm coming down.”",opts:[
+    {line:'comingdown_wait',t:'Stand next to her. Don’t talk.',r:"You have a look at the bricks. They're good bricks. After a time there's a shoulder against yours. “All right,” says Jo to the wall. “Who won the war?”"},
+    {line:'comingdown_water',t:'Fetch her a glass of water.',r:"She drinks it in one, and gives you the glass, and holds out her hand for another. She's not looked round. “That's a gift,” she says. “Knowing it's water.”"},
+    {line:'comingdown_what',tags:['asks'],note:['comingdown','After a show, she stands with her forehead against the wall and doesn’t want talking to.'],t:'“What’s it like?”',r:"You get one eye. “It's like falling off a roof,” says Jo, “very slowly, and everybody's cheering.” The eye closes. “Ask me in ten minutes. I'll make it funny.”"}]},
+  {txt:"There's a hiss from behind the flat. It's the soprano. She's very white. “I can't,” she says. “Miss Kessler, I can't, there's nothing there, I've opened my mouth and there's nothing THERE.” It's forty seconds.",opts:[
+    {line:'nothingthere_bucket',t:'“Where’s Edwin?”',chk:['ref',9],r:"Jo looks at you. You've already got him in your hand. “Good man,” she says. She's got the girl's hair in one fist. “That was the soup, love. Now you're empty. Now you can go ON.”"},
+    {line:'nothingthere_watch',t:'Get out of the way.',r:"Jo takes her by both ears. You don't hear what she says. It's four words. The girl goes out there and opens her mouth. It's all there. Jo's holding on to the rope. “Little COW,” she says, with tears running down."},
+    {line:'nothingthere_said',tags:['asks'],note:['fourwords2','Got the young soprano onto the stage when she couldn’t go on.'],t:'“What did you say to her?”',r:"“‘They paid. You're here,’” says Jo. “It's what I had said to me.” She lets go of the rope. “I'd never have got to thirty on it. But it'll get you through a verse.”"}]},
+  {late:1,txt:"The house is dark. There's one lamp left on a pole in the middle of the stage. Jo has walked out to it in her stockings, with her hair in a plait. “Come on,” she says. “Come and see what it looks like from here.”",opts:[
+    {line:'onelamp_go',t:'Go and stand next to her.',r:"It's nine hundred empty chairs, and a great deal of dark. “That's what I look at,” says Jo. She finds your hand. “It's a lot, isn't it?” She's never brought anybody out here."},
+    {line:'onelamp_fall',t:'Do the chair.',chk:['ref',11],r:"You do it. You do it perfectly, for once. There's nobody there to see. The crash goes all round the gallery. “BRAVO!” yells Jo, up to the gods, with both hands. “Oh, they LOVED you!”"},
+    {line:'onelamp_lamp',tags:['asks'],note:['ghostlamp','Says good night to an empty stage.'],t:'“Why do they leave the lamp?”',r:"“For the ghosts,” she says. “So that they can do their turn.” She moves it an inch to the left. “That's Lottie's mark, there. I always say good night to it.”"}]}],
+ dance:[
+  {txt:"Jo has trodden on a butcher, two clerks and a policeman. “This is HEAVEN,” she shouts. “Nobody's COUNTING!” The man who's calling has stopped. He's peering at her. “Say,” he says. “Aren't you —”",opts:[
+    {line:'arentyou_no',t:'“She’s my sister. She’s from Moline.”',chk:['hum',10],r:"“Pleased to meet you,” says Jo, through her nose. She's gone cross-eyed. She's given herself a limp. The caller goes away, quite worried. You get as far as the coats before you both slide down the wall."},
+    {line:'arentyou_ask',t:'Look at her. Let her say.',r:"It's a long second. “No,” says Jo pleasantly. “I'm just dancing.” He goes. She gets hold of your collar and off you go again. “You let me ANSWER,” she yells in your ear."},
+    {line:'arentyou_yes',tags:['asks'],note:['justdancing','Dances badly on purpose, where nobody knows her.'],t:'“She certainly is!”',r:"They've got her up on the table by ten. She gives them all three verses. She's magnificent. She doesn't look at you while she does it."}]},
+  {txt:"She's got you by the front of your coat, and she's going the wrong way round the floor. “I've danced backward in a corset since I was nineteen,” says Jo. “I'm going FORWARD. Look out!”",opts:[
+    {line:'forward_shout',t:'Shout, “MIND YOUR BACKS!”',r:"They get out of the way. By the third time round, there's a whole string of people going the wrong way after you. “I've started a MOVEMENT!” howls Jo."},
+    {line:'forward_back',t:'“I’ll go backward. I’ve never tried it.”',r:"You're no good at it. You go into the stove. “It's HARD, isn't it?” she says, radiant. She steers you off it. “You've got to trust the other fellow. I never could.”"},
+    {line:'forward_right',tags:['asks'],note:['goforward','Is tired of dancing backward.'],t:'“We’re going the wrong way.”',r:"“I KNOW!” she says. She slows down, though. She lets the others go by."}]},
+  {late:1,txt:"Jo's sitting on the back step with her boots off. There's steam coming off her. “Do you know what they said when I left?” she says. “In there? They said, ‘Good night, Yellow.’ They don't know my NAME. They've called me Yellow all night.”",opts:[
+    {line:'yellow_yellow',t:'“Good night, Yellow.”',r:"“Good night, Backward,” says Jo. She tips over sideways till her head's on your knee. She's humming. It isn't one of hers. She's asleep before the bridge."},
+    {line:'yellow_best',t:'“You like it better than your name.”',r:"“It's not better,” she says. “It's LIGHTER.” She wiggles her toes. “You could carry it with one hand.”"},
+    {line:'yellow_back',tags:['asks'],note:['yellow','At Turner Hall they don’t know her name. They call her Yellow.'],t:'“Will you come back?”',r:"“If I come back, I'll be a regular,” says Jo. “They'll ask me how my mother is.” She says it as if it were a threat. You can see that she's thinking what she'd wear."}]}],
+ park:[
+  {txt:"There's a band. They're murdering ‘Aura Lee.’ Jo has laid her hat over her face. “I'm not going to do anything about it,” she says through the straw. “I'm a woman lying on some grass.” Her foot's going.",opts:[
+    {line:'auralee_foot',t:'Hold her foot still.',r:"“Thank you,” says the hat. A minute goes by. The other foot starts. “Oh, for God's SAKE,” says Jo, and she's up and striding across the lawn, and the tuba's looking terrified."},
+    {line:'auralee_leave',t:'“We can go where you can’t hear it.”',r:"You find a hollow, down by the water. There's nothing there but a duck. “How'd you know that was what I wanted?” says Jo. “I'd have lain there till I DIED.”"},
+    {line:'auralee_sing',tags:['asks'],note:['dayoffband','Can’t lie still when a band’s out of tune, even on her day off.'],t:'“Go and show them.”',r:"“I'm OFF,” she says. The hat doesn't move. “I'm always being asked to go and show them.”"}]},
+  {txt:"A small boy's come up and he's looking down at Jo. “My mother says you're a actress,” he says. The mother's on a bench with her lips pressed together. Jo opens one eye. “What do YOU say?” says Jo.",opts:[
+    {line:'aactress_fall',t:'“Ask her to show you how to fall.”',r:"She shows him. In ten minutes she's got nine of them. They're going down all over the lawn, stone dead, and getting up again. The mother's lips have come unstuck. “Could you do my husband?” she says."},
+    {line:'aactress_look',t:'Tip your hat to the mother. Sit up closer to Jo.',chk:['ner',9],r:"You do it pleasantly. You take your time. “You needn't have,” says Jo. She's looking straight up into the tree. “I'm used to it.” “I’m not,” you say."},
+    {line:'aactress_say',tags:['asks'],note:['anactress','Is used to mothers calling their children away.'],t:'“What did he say?”',r:"“He said I'd got grass on me,” says Jo. “I told him it was a costume.” She waits till he's trotted off. “It's a word that they save up for you. ‘Actress.’ You'd think I had something catching.”"}]},
+  {late:1,txt:"The sun's nearly gone. Jo has got leaves in her hair, and a green stain right down the back of her good gray skirt. She holds it out to look. “That'll never come out,” she says. She's enormously pleased.",opts:[
+    {line:'greenstain_keep',t:'“It’s where you were.”',r:"“That's right,” says Jo. She smooths it down. “I was THERE, wasn't I? I've got it in writing.” She wears it on Monday to the grocer's."},
+    {line:'greenstain_leaves',t:'Take the leaves out, one at a time.',r:"There are eleven. She stands quite still for it. It's not a thing she's good at. “You've missed one,” says Jo. You haven't."},
+    {line:'greenstain_day',tags:['asks'],note:['thatcloud','Had nothing to say about a cloud. She said it was gorgeous.'],t:'“What was the best of it?”',r:"She doesn't have to think. “Being bored,” she says. “About three o'clock. There was a cloud. I thought, ‘I've nothing to say about that cloud.’” She sighs. “It was GORGEOUS.”"}]}],
+ ice:[
+  {txt:"The lady's still looking. So's her husband. “I've had him,” says Jo, behind her spoon. She means as an audience. “Row C. He laughs a beat late. He has to ask her if it's all right.”",opts:[
+    {line:'rowc_late',t:'“Give him one now.”',r:"She drops her spoon down her front, and looks after it. That's all. It's only the LOOK. There's a silence, and then, one beat late, a great honk from the next table. His wife hits him with her fan."},
+    {line:'rowc_nod',t:'Nod to him, as one man to another.',chk:['cha',10],r:"He goes purple. Then he nods. He goes further: he half stands up. “Miss Kessler,” he says. Jo's spoon has stopped. “Well, well,” she says when he's sat down. “He's got a SPINE.”"},
+    {line:'rowc_mind',tags:['asks'],note:['rowc','Gets recognized by men who won’t say hello in front of their wives.'],t:'“Do you mind it?”',r:"“What? Being known?” says Jo. “I mind being known and then NOT.” She licks the spoon. “He'll cut me dead on State Street tomorrow. He's a very nice man.”"}]},
+  {txt:"“I'll tell you what's wrong with this,” says Jo. She's got a mouthful of strawberry. “It's trying to be LIKED.” She reaches into her bag. There's a jar in there. She has a look round. “Cover me.”",opts:[
+    {line:'coverme_stand',t:'Stand up and open a newspaper.',r:"You can hear it. You can hear it from behind the paper: a small, wet crunch. “Oh, that's better,” says Jo. “Oh, that's got some ARGUMENT in it.” There's a hand comes round the edge with a piece for you."},
+    {line:'coverme_try',t:'Hold out your own dish.',r:"It's horrible. It's the worst thing you've ever put in your mouth. It's cold, it's sweet, and it's shouting. You have some more. “It GROWS on you,” she says, awed. She'd only been joking."},
+    {line:'coverme_here',tags:['asks'],note:['argument','Doesn’t care for food that’s trying to be liked.'],t:'“You can’t do that in here.”',r:"“No,” says Jo. She shuts the bag. She eats up her strawberry, with her little finger out, down to the last pink drop."}]},
+  {late:1,txt:"Jo's gone quiet over a family by the door. There's a father, and four of them in a row, all with their napkins tucked in. The smallest has got it in her ear. “We'd one of these at home,” says Jo. “I used to look in at the window. We'd all take a turn at the good bit of the glass.”",opts:[
+    {line:'goodglass_in',t:'“And now you’re inside.”',r:"“I KEEP forgetting,” she says. She looks round at the marble and the gilt. She looks out at the street. There's a boy with his nose on the pane. “Oh, no,” says Jo. “Get him in here. Get him a large.”"},
+    {line:'goodglass_turn',tags:['asks'],note:['goodglass','As a child, she took turns looking in at the ice cream parlor window.'],t:'“How long was a turn?”',r:"“A count of twenty,” she says. “My brother cheated. He'd say ‘eighteen’ twice.” She's grinning. She's got strawberry on her chin. “I'd have given my LEG for that glass.”"},
+    {line:'goodglass_yours',t:'Slide your dish across to her.',r:"“What's that for?” she says. “A count of twenty,” you say. She eats it in eleven. She looks at you over the top of the glass."}]}],
+ dawn:[
+  {txt:"“This is when I go to BED,” says Jo. “I've never been here for the next part. What happens?” The gray's getting thinner. “Do they bring it up slowly, or is it all at once?”",opts:[
+    {line:'bringup_slow',t:'“Slowly. Then all at once.”',r:"It does just that. “Who's on the LAMPS?” says Jo, with her head back. “Look at that! He's not rushing it! Oh, you beautiful man.” She claps till her hands are red."},
+    {line:'bringup_wait',t:'“Wait and see.”',r:"She waits. She's not good at it. She's got your sleeve. When it comes she doesn't say one thing, and she's still got your sleeve."},
+    {line:'bringup_never',tags:['asks'],note:['sunrise','Had only ever seen a painted sunrise, with a rip in it.'],t:'“You’ve really never seen one?”',r:"“I've seen a painted one,” she says. “It'd a rip in it. A boy pulled it up on a string.” She keeps her eyes on the water. “I always thought it looked cheap. I see now it was the string.”"}]},
+  {txt:"Jo's put her feet in. She's screamed. The gulls have left. “It's COLD,” she says between her teeth. She doesn't come out.",opts:[
+    {line:'feetin_too',t:'Take your boots off, and go in.',r:"You stand there, the pair of you, and swear. She does it in German. You learn a good deal. “Again!” says Jo, and goes in up to the knee."},
+    {line:'feetin_coat',t:'Hold out your coat for when she’s done.',r:"She comes out blue. You do her feet with the lining. You do between the toes. “Nobody's done that since I was SIX,” says Jo. Her teeth are chattering too hard for her to make anything out of it."},
+    {line:'feetin_why',tags:['asks'],note:['wakeup','Stood in the lake at dawn because it woke her up.'],t:'“Why do you stay in?”',r:"“It'll be over in a minute,” she says. “I don't get many things that wake me up. I get things that keep me up. It's not the same.”"}]},
+  {late:1,txt:"There's a crowd coming down the steps now: girls from the box factory, going to work. They're yawning. One of them's singing. It's Jo's song. She's got the words wrong. Jo grips your arm. “She's put her own ones IN,” she breathes. “They're about a FOREMAN.”",opts:[
+    {line:'foreman_join',t:'Join in the chorus.',r:"You do, and there's a shout. Now the lot of them have got it, all down the promenade. They've no idea. They go past not three feet from her. “'Morning!” they say to her. “'Morning!” says Jo."},
+    {line:'foreman_tell',t:'“You could tell her whose it is.”',r:"“It's HERS,” says Jo. “Listen to it. She's got it halfway to work already.” She's gone and lost the use of her voice. “I've only ever done it for people sitting down.”"},
+    {line:'foreman_words',tags:['asks'],note:['boxfactory','Heard the factory girls singing her song, with worse words.'],t:'“Are they better words?”',r:"She listens with her head on one side. “They're FILTHY,” she says. There's a sort of reverence in it. “I'm having them.”"}]}],
+ lecture:[
+  {txt:"“Three things,” says Jo, on her fingers. “He's talking to his shoes. He's standing in his own light. And he told us how it ends at the BEGINNING.” She's sitting on her hands. “I could fix him in ten minutes.”",opts:[
+    {line:'fixhim_interval',t:'“There’s an interval.”',chk:['ner',9],r:"You find him at the back with a glass of milk. She takes away the milk. “Chin,” says Jo. “Now. Who are you mad about?” “M-Michael Faraday,” he says. “Then tell HER,” she says, and points at a lady in the gallery. He brings the place down."},
+    {line:'fixhim_dead',t:'“He could fall over the battery.”',r:"He does. It isn't on purpose. There's a flash, and he's on his back with his hair on fire. The hall wakes up. “THERE we are,” says Jo with deep content. “Keep it IN!”"},
+    {line:'fixhim_leave',tags:['asks'],note:['fixhim','Can’t watch a man die on a stage without wanting to help.'],t:'“He’s doing his best.”',r:"“I know,” she says. “That's what's killing me.” She gets one hand out and starts clapping, in a place where nobody'd clap. He looks up. He looks so grateful that you can't bear it."}]},
+  {txt:"Jo's fast asleep. She's sitting straight up with her eyes open. It's a professional trick. You'd only know from the snore. The professor thinks that she's the best listener he's ever had. He's giving it all to her.",opts:[
+    {line:'eyesopen_nod',t:'Nod her head for her, now and then.',r:"You work it with one finger, at the back of the neck. He's in raptures. He asks her a question. “Hm,” says Jo in her sleep. “EXACTLY!” he cries."},
+    {line:'eyesopen_let',t:'Let her sleep. Put your coat round her.',r:"She sleeps for two hours. When it's over she shuts her eyes, and THEN she wakes up. “I'd a dream that someone was being kind to me,” she says. She sees the coat. “Oh, it's you.”"},
+    {line:'eyesopen_wake',tags:['asks'],note:['eyesopen','Can sleep sitting up, with her eyes open.'],t:'Nudge her.',r:"“I'M ON!” says Jo. She's on her feet. She's halfway into the first verse. She sits down. Four hundred people are looking at her. “Carry on,” she tells him graciously."}]},
+  {late:1,txt:"Outside there's one of the new lamps up on a pole. It fizzes. Jo's gone and stood under it. She holds up her hand and looks at it: every line, every freckle. “Well, that's the end of ME,” she says.",opts:[
+    {line:'newlamp_look',t:'Come and look at her in it.',chk:['ner',10],r:"You take your time. She lets you. It's about the hardest thing that you've ever seen her do. “Well?” says Jo. “There you are,” you say. She breathes out."},
+    {line:'newlamp_pink',t:'“Put a bit of pink paper round it.”',r:"“They'll have to,” she says. “Or there won't be a woman over twenty on the American stage.” She gets out her handkerchief. It's pink. You give her a leg up. It lasts until Thursday, that corner."},
+    {line:'newlamp_gas',tags:['asks'],note:['gaslight','Prefers gaslight. She says it forgives you.'],t:'“What’s wrong with it?”',r:"“Gas LIKES you,” says Jo. “It moves about. It'll forgive you for things.” She squints up into it. “That doesn't. That just tells everybody.” She sticks out her tongue at it."}]}],
+ dig:[
+  {txt:"Jo's put another one in her pocket. It's got two stripes. She's caught you looking. “It's for a friend,” she says. “I told you. She's particular.” She's gone quite pink about it.",opts:[
+    {line:'particular_find',t:'Find her a better one.',r:"It takes you an hour. It's got three, and one of them's gold. Jo takes it away from you, and turns her back, and wraps it up in her handkerchief. She never asks you why you didn't ask."},
+    {line:'particular_two',t:'“What does she say to a spot?”',r:"“She'd send it BACK,” says Jo. “With a note.” She's laughing. She's got her hand flat over the pocket."},
+    {line:'particular_friend',tags:['asks'],note:['stripes','Collects striped stones for a friend. She says that she can take her or leave her.'],t:'“You must be fond of her.”',r:"“I can take her or leave her,” she says. She picks up another. She holds it to the light, she puts it down. She goes on looking till it's dark."}]},
+  {txt:"The professor's found a jawbone. He's holding it up. “And what might THIS have been?” he says. Jo's hand goes up. “A critic,” says Jo.",opts:[
+    {line:'ajawbone_which',t:'“You can tell by the teeth. He only used the back ones.”',chk:['hum',11],r:"“For CHEWING it over,” says Jo. The professor's trying to go on. His shoulders have started. He has to hand the jaw to someone."},
+    {line:'ajawbone_buffalo',t:'“What was it, sir?”',r:"It was a beaver. “As big as a BEAR,” he says. Jo stops with her mouth open. “A beaver as big as a bear,” she says. “Here? On CLARK STREET?” She makes him tell her all of it. She's got to have the noise that it made."},
+    {line:'ajawbone_hush',tags:['asks'],note:['beaver','Was very taken with a beaver as big as a bear.'],t:'“Let the man speak.”',r:"“I was HELPING,” she says. She puts her hand down in her lap. Her face has gone perfectly polite. It's an awful thing to see."}]},
+  {late:1,txt:"Jo's sitting on a rock with her collar up. She's been looking at the layers in the cliff. “He says that each of those is ten thousand years,” she says. “I've been worrying about next SEASON.”",opts:[
+    {line:'tenthousand_small',t:'“Does it make you feel small?”',r:"“It makes me feel terrific,” says Jo. “Nobody'll remember the soprano, EITHER.” She stretches out both her legs."},
+    {line:'tenthousand_which',t:'“Which one are we?”',r:"She climbs up. She finds it. It's the top half inch, and it's mostly grass. She pats it. “Hello,” says Jo. “Come and look. We've got a daisy.”"},
+    {line:'tenthousand_worry',tags:['asks'],note:['nextseason','The theater hasn’t told her about next season.'],t:'“What’s next season?”',r:"“They haven't said,” she says. “That's how they tell you.” She looks at the cliff for another ten thousand years or so. “Ask me again when I'm a fossil. I'll be on the top shelf.”"}]}],
+ races:[
+  {txt:"“COME ON, YOU LUMP!” bawls Jo. The people in front have put their hats back on. The lump's seventh. He puts his ears up. “He HEARD me!” she says. “Did you see that? I've got him! COME TO MOTHER!”",opts:[
+    {line:'thelump_too',t:'Yell with her.',r:"You've got no voice left by the turn. He comes in third. He's never been third in his life. She's on your back, and she's beating you with her program."},
+    {line:'thelump_lump',tags:['asks'],note:['perseverance','Always shouts for the horse at the back.'],t:'“What’s his name?”',r:"It's Perseverance. “It ISN'T,” says Jo. She grabs the card. She sits down hard. “Well, of course it is,” she says. “I'd have to go and pick HIM.” She stands up on the seat for the next bit."},
+    {line:'thelump_quiet',t:'“You’ll lose your voice.”',r:"“It's MINE to lose,” she says. But she stops. She does her scarf up. He comes in eighth."}]},
+  {txt:"A man's leaning over the rail. He's got a waxed mustache and a diamond pin. “Jo KESSLER,” he says. “As I live and breathe. You were a sensation in '81.” He looks at you. “Is this your father?” It's a joke. He's waiting for you both to enjoy it.",opts:[
+    {line:'sensation81_dad',t:'“I’m her trombonist. I had an accident.”',chk:['hum',11],r:"Jo snorts. “It's his EMBOUCHURE,” she says. She's got to turn her back. The man looks from the one to the other. He knows that there's been a joke. He can tell that he's not in it."},
+    {line:'sensation81_now',t:'“You should see her now.”',chk:['cha',10],r:"You don't say it loudly. He goes off to find a fresh one. “That's not flattery,” says Jo. She's trying to make up her mind. “You said it to HIM. You didn't even look round to see if I'd heard.”"},
+    {line:'sensation81_who',tags:['asks'],note:['thelampman','Once hit a theater owner with a lamp.'],t:'“Who’s he?”',r:"“He owned a theater,” she says. “I was twenty-four. He told me I was a sensation in the dressing room, too, and I hit him with a lamp.” She waves to him cheerfully. “He's never mentioned the lamp.”"}]},
+  {late:1,txt:"They're all going home. Jo's walking along the rail by the empty track, with a paper of peanuts. “It's my favorite part,” she says. “When they've cleared off. It's got nothing to prove.” There's a boy out there with a rake, smoothing it all flat for tomorrow.",opts:[
+    {line:'therake_race',t:'“Race you to the post.”',chk:['ref',10],r:"You're both of you in the wrong boots. She's a terrible cheat. She's got you by the coat at the halfway. “By a NOSE!” she says, on top of you, on the grass. The boy with the rake says that it was a dead heat."},
+    {line:'therake_same',t:'“It’s like the stage with the one lamp.”',r:"She stops cracking nuts. “You got that,” says Jo. “I'd only just got it myself.” She goes on along the rail, with her hand on it. “They're all the same place, really. After.”"},
+    {line:'therake_boy',tags:['asks'],note:['fritzrake','Likes a place best when everybody’s gone home.'],t:'Call the boy over for some peanuts.',r:"He's called Fritz. He's from MILWAUKEE. They're off in German before he's got his cap off. She doesn't do a voice. She's just a woman talking about a street. You didn't know that she had that one."}]}],
+ opera:[
+  {txt:"“All right,” says Jo at last. The soprano's been going for eleven minutes. “It wasn't flat.” It comes out of her sideways. “It was the best thing I ever heard, and I'd like to push her off that tower.”",opts:[
+    {line:'thattower_push',t:'“She’s about to jump.”',r:"She does it, in a very large frock, with a thud. “Oh, GOOD,” says Jo. She's got her handkerchief in her mouth. A man says ‘shush.’ She has to leave the row altogether. You can hear her out in the corridor."},
+    {line:'thattower_you',tags:['asks'],note:['remarkableface','Tried for the opera at twenty. They told her she had a remarkable face.'],t:'“You could have done this.”',r:"“No,” says Jo. She isn't fishing. “I tried. I was twenty. There's a man in Cincinnati, he heard me out. He said, ‘You have a remarkable face.’” She turns back to the stage. “He was right. It's paid the rent.”"},
+    {line:'thattower_honest',t:'“That can’t have been easy to say.”',r:"“It tasted TERRIBLE,” she says. She gets out a pickle to take it away. She offers you the jar, there in the gallery, in the middle of the death."}]},
+  {txt:"“Do you know what gets up my nose?” says Jo. It's the interval. “It isn't the singing. It's THEM.” She nods down at the boxes. “They wouldn't cross the road to see me, and it's the same JOB. It's a woman, and a noise, and a frock. They've put gold on it.”",opts:[
+    {line:'samejob_better',t:'“You’ve got a better chair.”',r:"She turns right round in her seat. “I HAVE,” says Jo. “She's got nothing to fall over at all, poor cow. She has to do it all with her LUNGS.”"},
+    {line:'samejob_down',t:'“They’re missing the best thing in town.”',r:"“You always say something nice when I'm being nasty,” she says. “I can't get a good run at it.” She subsides. She looks down again. “That one's asleep. The one in the emeralds. She's got her shoes off.”"},
+    {line:'samejob_ask',tags:['asks'],note:['onebox','Says that opera and vaudeville are the same job, only they’ve put gold on it.'],t:'“Would you want them there?”',r:"She thinks. “ONE,” she says. “I'd like one box. I'd like to hear somebody in a tiara laugh through her nose.” She puts her chin on the rail. “Then I'd know it was the same.”"}]},
+  {late:1,txt:"Everybody's out in the street and shouting for cabs. The soprano's come out of the side door. She's in a brown coat. She's quite small, and she looks fit to drop. There's no one there to meet her. Jo's stopped walking.",opts:[
+    {line:'browncoat_go',t:'“Go on. You’ve got a jar.”',r:"Jo crosses over. She doesn't say one word about the singing. She takes off the lid. The soprano looks into it, and then she looks at Jo. “Oh, thank GOD,” she says. She's from Pittsburgh."},
+    {line:'browncoat_cab',t:'Get the lady a cab.',chk:['ref',9],r:"You run after one. You hold the door. She gives you her hand. It's very cold. “That's the ticket,” says Jo when it's gone. “You saw she was tired. All of those people, and nobody saw that she was TIRED.”"},
+    {line:'browncoat_wall',tags:['asks'],note:['pittsburgh','Saw the soprano come out alone, and stopped being rude about her.'],t:'“She’ll be wanting a wall.”',r:"“She'll be wanting a wall,” says Jo. She takes your arm. She holds it hard. She doesn't look round until you're past the corner. “I've been an absolute PIG about her,” she says."}]}]
 };
 SENT_AWAY.jo={txt:"Jo comes out of the stage door with her coat on over the spangles. She stops on the step and walks round you, once, the whole way, like a woman buying a horse. “Well, I've played with a mud act,” she says. “But the German's just had her tablecloths done, and she's the only cook in Chicago who'll feed me after eleven.”",
  sorry:"“You're forgiven, you're disgusting, good night,” says Jo, and kisses her own finger and puts it on the one clean bit of your forehead.",work:"“I know the look,” she says. “I've had it myself, with sequins.” She buttons her coat. “Go to bed. I can eat a herring by myself. I've had the practice.”",go:"“And he's OFF,” says Jo to the alley. There's some applause from a window."};
