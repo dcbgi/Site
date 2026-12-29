@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- All eleven women now have longer, branching talks like Greta's, each about her own life, and more can happen at every place you take them.
+
 ## King of the Court: Greta's longer talks, one New life (2026-12-29, live)
 
 - Greta's talks are longer. What you say decides where a subject goes: it branches, branches again, and comes back around to the same ending.

@@ -313,17 +313,35 @@ const JOKES={
      {line:'seasoned_mean',t:'“I’m sure he meant it as a compliment.”',r:"“They always do,” says Jo. “You can feel it going in.”"}]}}}],
  isabel:[
   {txt:"Isabel's horse lips at your hat. “He likes you. That's not a compliment. He also likes the trash heap.”",opts:[
-    {line:'then_im_in_good_company',t:'“Then I’m in good company.”',chk:['hum',11],r:"A short laugh, the first you've heard from her."},
-    {line:'offer_the_horse_your_hat',t:'Offer the horse your hat, formally.',chk:['hum',13],r:"The horse accepts. Isabel laughs out loud and has to retrieve it."},
-    {line:'pat_the_horse',t:'Pat the horse.',r:"“He bites. Not today, apparently.”"},
-    {line:'step_back_nervously',t:'Step back nervously.',r:"“He can smell that, you know.”"},
-    {line:'how_long_had_him',tags:['asks'],note:['nineyears','Has had her horse nine years. Or he’s had her.'],t:'“How long have you had him?”',r:"“Nine years.” She thinks. “He has had me.”"}]},
+    {line:'then_im_in_good_company',to:'a',t:'“Then I’m in good company.”',chk:['hum',11],r:"A short laugh, the first you've heard from her."},
+    {line:'offer_the_horse_your_hat',to:'a',t:'Offer the horse your hat, formally.',chk:['hum',13],r:"The horse accepts. Isabel laughs out loud and has to retrieve it."},
+    {line:'pat_the_horse',to:'b',t:'Pat the horse.',r:"“He bites. Not today, apparently.”"},
+    {line:'step_back_nervously',to:'b',t:'Step back nervously.',r:"“He can smell that, you know.”"},
+    {line:'how_long_had_him',to:'b',tags:['asks'],note:['nineyears','Has had her horse nine years. Or he’s had her.'],t:'“How long have you had him?”',r:"“Nine years.” She thinks. “He has had me.”"}],
+  tree:{
+   a:{txt:"Ezekiel's still thinking about the hat. He's got a bit of the ribbon on his lip. “He ate a Methodist's,” says Isabel. “He was sick. It was the feather.” She takes the ribbon off him, and holds it out to you. It's quite wet.",opts:[
+     {line:'thefeather_wear',t:'Put it on.',r:"Isabel's got her face in his mane. Her shoulders are shaking. Ezekiel looks at you, and you'd swear that he's sorry."},
+     {line:'thefeather_keep',t:'“He can keep it. He’s earned it.”',r:"She ties it on his bridle, over one ear. He holds up his head. He wears it for a month. “He won't let me take it off,” she says, “I've asked.”"},
+     {line:'thefeather_scratch',t:'Find the place behind his ear.',chk:['ref',10],r:"You can feel the whole horse let go. His eye shuts. He's got his chin on your shoulder, and it weighs about as much as you do. “How did you know that was there?” says Isabel."}]},
+   b:{txt:"Isabel looks at the horse. The horse looks at Isabel. It takes some time. You've got the feeling that you've been discussed.",opts:[
+     {line:'discussed_what',t:'“What did he say?”',r:"“He says that you smell of soap,” says Isabel, “and you've got something in your left pocket.” It's an apple. You'd forgotten it."},
+     {line:'discussed_wait',t:'Stand there and be looked at.',r:"He takes a step, and he breathes out, all down your front. It's hot, and it's mostly grass. Isabel's hand has come away from the rein. “All right,” she says to him. “I thought so, too.”"},
+     {line:'discussed_well',t:'“I’m more used to streetcars.”',r:"“He was frightened of those,” she says. “I told him that they can't help it.”"}]}}},
   {out:1,txt:"“Father's latest suitor for me came to the house in a carriage. Half a mile. In fine weather.”",opts:[
-    {line:'a_brave_man_carriages_are',t:'“A brave man. Carriages are very dangerous.”',chk:['hum',12],r:"“Lethal,” she agrees, dead serious, eyes laughing."},
-    {line:'i_walked_uphill_both_ways',t:'“I walked. Uphill. Both ways.”',chk:['hum',11],r:"“Chicago is flat.” “Not today.”"},
-    {line:'some_men_dont_ride',t:'“Some men don’t ride.”',r:"“Some men don't do anything.”"},
-    {line:'thats_sensible',t:'“That’s sensible.”',r:"“That's the problem.”"},
-    {line:'say_to_him',tags:['asks'],note:['goodmorning','Said one thing to her last suitor, and it was the wrong time of day.'],t:'“What did you say to him?”',r:"“Good morning,” says Isabel. She considers it. “It was evening.”"}]}]
+    {line:'a_brave_man_carriages_are',to:'a',t:'“A brave man. Carriages are very dangerous.”',chk:['hum',12],r:"“Lethal,” she agrees, dead serious, eyes laughing."},
+    {line:'i_walked_uphill_both_ways',to:'a',t:'“I walked. Uphill. Both ways.”',chk:['hum',11],r:"“Chicago is flat.” “Not today.”"},
+    {line:'some_men_dont_ride',to:'b',t:'“Some men don’t ride.”',r:"“Some men don't do anything.”"},
+    {line:'thats_sensible',to:'b',t:'“That’s sensible.”',r:"“That's the problem.”"},
+    {line:'say_to_him',to:'b',tags:['asks'],note:['goodmorning','Said one thing to her last suitor, and it was the wrong time of day.'],t:'“What did you say to him?”',r:"“Good morning,” says Isabel. She considers it. “It was evening.”"}],
+  tree:{
+   a:{txt:"“He stood on the step,” says Isabel, “and he waited for someone to open it. It was OPEN.” She's going to have trouble getting through this. “He waited eleven minutes. It started to rain. I was at the window. I didn't like to interrupt.”",opts:[
+     {line:'itwasopen_how',t:'“How did it end?”',r:"“The cat went in,” she says. “He followed the cat.”"},
+     {line:'itwasopen_you',t:'“And you’d been there the whole time.”',r:"“I was rooting for him,” says Isabel. “I thought, ‘Now. Push it.’” She sighs. “I'd have married him if he'd PUSHED it.” She thinks. “No, I wouldn't.”"},
+     {line:'itwasopen_knock',t:'“I’d have come round by the stable.”',chk:['cha',10],r:"“That's where I'd have been,” she says, “if I'd known that you were coming.”"}]},
+   b:{txt:"“The horses had to stand,” says Isabel. She's not joking now. “It was three hours. It was for half a mile. They'd got them reined up so tight that they couldn't put their heads down. I went out and let out the straps. He didn't notice.” She looks at her hands. “I noticed that he didn't.”",opts:[
+     {line:'reinedup_good',t:'“Did they put their heads down?”',r:"“Both of them,” she says. “All the way. The near one groaned.” She lets out her own breath. “You're the first person who's asked how it was for THEM.”"},
+     {line:'reinedup_him',t:'“Somebody should tighten HIS collar.”',r:"“His MAN does,” says Isabel. “I felt quite sorry for him, then.” Her mouth moves. “I'd have let him out a hole.”"},
+     {line:'reinedup_fashion',t:'“It’s the fashion, I suppose.”',r:"“Yes,” she says. She's looking off to the left."}]}}}]
 };
 G_TOPICS.push(...JOKES.greta);N_TOPICS.push(...JOKES.nora);C_TOPICS.push(...JOKES.clara);
 E_TOPICS.push(...JOKES.eleanor);V_TOPICS.push(...JOKES.vivienne);H_TOPICS.push(...JOKES.hannah);

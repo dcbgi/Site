@@ -84,7 +84,7 @@ a line to the end of another answer. If she has something to tell, give it a top
 split again, and they all come back around, so a talk is short or long depending on what you say and always
 ends the same way. A branch has to follow from every answer that leads to it. Each place has several things that can
 happen there (`THERE`, in her file). Each moment of a longer talk counts for `TUNING.talk.share` of its row, so
-talking longer isn't an easier way to win her. Greta has hers; a woman without them still has the short talks.
+talking longer isn't an easier way to win her. Every woman has them.
 
 **Women.** Shared code never names a woman. What sets her apart is a row in `WAYS`
 (`v2/js/data/women.js`); her scenes are in `SCENES` (`v2/js/women/registry.js`), with the same names
