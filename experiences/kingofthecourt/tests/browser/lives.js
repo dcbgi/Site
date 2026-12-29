@@ -39,7 +39,7 @@ const play=async({goal,days,skill,money})=>{
      const val=x=>{try{const v=x.o?feelingSum(feelingAbout(cur.id,shown(x.o))):0;return isFinite(v)?v:0}catch(e){return 0}};
      (Math.random()<skill?pool.reduce((a,b)=>val(b)>val(a)?b:a):any(pool)).b.click();continue}
    if(lines.length){any(lines).click();continue}
-   if(q('#pay')&&/Your stake/.test($('#ovc h2').textContent)){const want=Math.max(1,Math.floor((S.money-S.rentDue-rentAmt()-1.6)*.6));if(+$('#pay').innerText.replace(/[^\d.]/g,'')<want&&n<60){const o=[100,10,1].find(x=>+$('#pay').innerText.replace(/[^\d.]/g,'')+x<=want);const e=[...document.querySelectorAll('#ovc [data-s]')].find(x=>x.innerText==='+$'+o);if(e){e.click();continue}}q('#pay').click();continue}
+   if(q('#pay')&&/Your stake/.test($('#ovc h2').textContent)){const want=Math.max(1,Math.floor(S.bank*.6));if(+$('#pay').innerText.replace(/[^\d.]/g,'')<want&&n<60){const o=[100,10,1].find(x=>+$('#pay').innerText.replace(/[^\d.]/g,'')+x<=want);const e=[...document.querySelectorAll('#ovc [data-s]')].find(x=>x.innerText==='+$'+o);if(e){e.click();continue}}q('#pay').click();continue}
    if(q('#buy')&&q('#sell')){const t=$('#ovc').innerText,up=NEWSUP.some(x=>t.includes(x)),ok=/wire|telegram/.test(t);(ok?(up?q('#buy'):q('#sell')):q('#pass')).click();continue}
    const go=q('#cont')||q('#cont2')||q('#go')||q('#buy');if(go){go.click();continue}
    if($('#ovc h2')&&/^See .* again/.test($('#ovc h2').textContent)){const s=[...document.querySelectorAll('#ovc [data-i]')].filter(b=>+b.dataset.i>=0);if(s.length){const sl=cur?possibleDates(cur.id):[],free=s.filter(b=>{const d=sl[+b.dataset.i];return !d||!Object.keys(S.hired).some(k=>onShift(k,d.day,d.blk))&&!S.dates.some(x=>x.day===d.day&&x.blk===d.blk)});if(!free.length){any([...document.querySelectorAll('#ovc [data-i]')].filter(b=>+b.dataset.i<0).concat(s)).click();continue}if(free.length<s.length){any(free).click();continue}(s.find(b=>/call|dinner|tea/i.test(b.textContent)&&Math.random()<.6)||any(s)).click();continue}}
@@ -82,7 +82,9 @@ const play=async({goal,days,skill,money})=>{
    if(!F&&H){const w=H.week||H.buy[0].week,d=H.week?0:Math.min(...H.buy.map(x=>x.down));if(rich()>todays(d)+w*2+10&&wage+rich()/20>w+3){await press(H.at,H.name);const t=[...document.querySelectorAll('#ovc .ui-action')].reverse().find(x=>!x.disabled&&/^(Rent it|Buy it)/.test(x.innerText));if(t){t.click();note('took '+up)}closeOv();if(t)continue}}}
   /* work */
   /* the floor is only open mornings, so a trader goes there before any other work */
-  if(goal==='trade'&&b===0&&rich()>keep()+6&&S.money>2&&await doIt('trade','Trade on the floor'))continue;
+  /* and what they trade with is in the bank */
+  if(goal==='trade'&&b<2&&!closed('bank')&&S.money>keep()+4){const a=cents(S.money-keep()-3);S.money=cents(S.money-a);S.bank=cents(S.bank+a)}
+  if(goal==='trade'&&b===0&&rich()>keep()+6&&await doIt('trade','Trade on the floor'))continue;
   let worked=false;for(const k of Object.keys(S.hired)){if(expected(k)&&S.worked[k]!==S.day&&!S.inj&&can({shift:k})&&!(goal==='court'&&Math.random()<.05)){if(await doIt(PL[k],shiftLabel(k))){worked=true;break}}}if(worked)continue;
   if(b<3&&Object.keys(S.hired).length<(main||S.hired.dock||S.hired.smithy||S.hired.clerk?1:2)&&!(b>0&&S.food>1&&Object.keys(S.hired).length)){if(S.paper!==S.day&&b<2&&S.money>.2)await doIt('store','Newspaper');const n0=Object.keys(S.hired).length,w=n0?['bartend']:main?[main,...(S.day>=(main==='bartend'?0:4)?['dock','smithy','telegraph','clerk']:[])]:['smithy','dock','telegraph','clerk'];let got=false;for(const k of w)if(!S.hired[k]&&S.open[k]>=S.day&&await doIt(PL[k],jobTitle(k))){got=true;break}if(got)continue}
   /* another job only until their own trade is hiring: the paper says when */

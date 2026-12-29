@@ -6,6 +6,8 @@ Newest first.
 
 - How long a woman waits for you before she says yes to somebody else is her own now. It depends on how much she wants to marry. She never leaves while you have a date planned.
 - Women who aren't looking for a husband don't marry somebody else. They stop seeing you, and you can win them back: once she likes you enough again she'll go out with you. Being seen with somebody else costs nothing while you aren't seeing each other.
+- Pickpockets on the streetcar are far rarer.
+- Trading at the Board of Trade uses the money in your bank account. What you win or lose goes back into the bank, so there's no need to carry it through the streets.
 
 ## King of the Court: Nora's flow (2026-12-29, live)
 

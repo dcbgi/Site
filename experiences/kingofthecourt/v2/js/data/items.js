@@ -13,7 +13,7 @@ const ITEMS={
  /* half a session by candlelight, once a night */
  night_reading:   {candle:true},
  bread:           {open:'bakery',money:.2},
- trading_floor:   {open:'trade',holds:10},
+ trading_floor:   {open:'trade',banked:10},
  saloon_tables:   {open:'saloon',holds:.25},
  poker_hand:      {holds:.5},
  pool_table:      {open:'saloon',money:TUNING.pool.price},
