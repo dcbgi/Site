@@ -9,6 +9,7 @@ const OUTCOMES={
  date_outing_loved:{court:.5},
  date_outing_neutral:{},
  date_outing_hated:{court:-.5},                    // (draft)
+ stopped_seeing_you:{court:-3},                    // (draft) you left it too long, and she isn't looking for a husband
  gift_loved:{court:2},
  gift_liked:{court:.5},
  gift_hated:{court:-1},

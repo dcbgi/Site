@@ -831,4 +831,8 @@ test("every woman waits for you as long as she would, not all the same", () => {
   expect(waits.filter((n) => !(n >= 14))).toEqual([]);
   expect(new Set(waits).size).toBe(waits.length);
   expect(read("systems", "time.js")).toContain("TRAITS[id].waits");
+  // the ones who aren't looking for a husband wait longer than everyone who is
+  const free = Object.values(TRAITS).filter((t) => t.notLooking).map((t) => t.waits), rest = Object.values(TRAITS).filter((t) => !t.notLooking).map((t) => t.waits);
+  expect(free.length).toBeGreaterThan(0);
+  expect(Math.min(...free)).toBeGreaterThan(Math.max(...rest));
 });

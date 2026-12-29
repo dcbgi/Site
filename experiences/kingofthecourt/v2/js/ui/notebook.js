@@ -15,7 +15,7 @@ function notebook(tab='life',who){
   /* A section that opens and closes; pass 1 to start it open. */
   const fold=(h,open)=>h&&h.replace(/^<h3 class="notebook-heading">(.*?)<\/h3>/,`<details${open?' open':''}><summary>$1</summary>`)+'</details>';
   const DID={dock:'the docks',smithy:'the forge',telegraph:'the telegraph',clerk:'the store counter',trade:'the trading floor',bartend:'behind the bar'};
-  const status=w=>w.gone?'Lost to another man.':w.dates?`Courting · ${w.dates} outing${w.dates>1?'s':''}`:'Acquaintance';
+  const status=w=>w.gone?'Lost to another man.':w.apart?'Not seeing each other':w.dates?`Courting · ${w.dates} outing${w.dates>1?'s':''}`:'Acquaintance';
   const TABS={
    life:['My life',()=>'<div class="notebook-skills">'+Object.keys(SK).map(k=>statBar(SK[k],S.sk[k],sk(k))).join('')+'</div>'
     +fold(sec('Dates',[...S.dates].sort((a,b)=>a.day-b.day||a.blk-b.blk).map(d=>`<b>${WOMEN[d.who].first}</b>: ${d.label} (${dayOf(d.day).name} ${BL[d.blk].toLowerCase()}${d.day===S.day?', today':''}). Starts at <b>${startPlace(d)}</b>: call for her there.`),'None set.'),1)

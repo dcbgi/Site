@@ -19,7 +19,7 @@ const ARRIVE={jo:{show:'You walk Jo to the stage door. She has kept you a seat i
 const travelText=(id,v)=>(ARRIVE[id]||{})[v]
  ||`You call for ${WOMEN[id].first} ${CALL_FOR[id]}. ${FARE(v)?'You ride the cable car together to':'You set out together for'} ${GOING_TO[v]}.`;
 const HOME={greta:'bakery',nora:'bridgeport',clara:'nearnorth',eleanor:'nearnorth',vivienne:'prairie'};
-const courting=who=>!S.women[who].gone&&(S.women[who].called||S.women[who].dates>0||S.dates.some(x=>x.who===who));
+const courting=who=>!S.women[who].gone&&((!S.women[who].apart&&(S.women[who].called||S.women[who].dates>0))||S.dates.some(x=>x.who===who));
 const NATIVE={nora:Object.keys(VENUES),greta:['park','dance'],clara:['lecture','dig'],eleanor:['races'],vivienne:['dawn']};
 /* Has she her own scenes for this outing? */
 const native=(id,v)=>NATIVE[id].includes(v);
