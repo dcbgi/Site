@@ -11,7 +11,7 @@ Object.assign(HOME,{hannah:'bridgeport',maggie:'bridgeport',addie:'nearnorth',li
 Object.assign(NATIVE,{hannah:['races'],maggie:['dance'],lillian:['lecture'],addie:['park'],jo:['show'],isabel:['park']});
 Object.assign(TOPICS,{hannah:()=>H_TOPICS,maggie:()=>M_TOPICS,lillian:()=>L_TOPICS,addie:()=>A_TOPICS,jo:()=>J_TOPICS,isabel:()=>I_TOPICS});
 const ASKN={hannah:"“Sunday. He will glare. It is how he says hello.”",maggie:"“Sunday. Tommy will inspect you.”",lillian:"“Oh! Yes! Leave your card with Mother.”",addie:"“Sunday. Mother will feed you. You've been warned.”",jo:"“Saturday. After the show. Bring pickles.”",isabel:"“Leave a card. Father will be rude.”"};
-function repeatNew(id){const w=S.women[id];runScene(id,[pickTopic(id,TOPICS[id]().filter(t=>!t.when||t.when(w))),giftStage(id),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
+function repeatNew(id){const w=S.women[id];runScene(id,[...subject(id),...subject(id),giftStage(id),{txt:`${WOMEN[id].first} looks at you, waiting.`,opts:[
   {t:askLine(id,'“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?ASKN[id]:notSure(id)},
   {t:'Say goodbye for now.',r:''}]}],()=>afterCasual(id))}
 /* Every woman's scenes, the same four names for each, so shared code never asks who she is.

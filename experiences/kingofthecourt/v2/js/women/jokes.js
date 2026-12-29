@@ -158,17 +158,35 @@ const JOKES={
      {line:'pins_science',t:'“It’s how they study them.”',r:"“I'm sure that it's very instructive,” says Vivienne, “for one of them.”"}]}}}],
  hannah:[
   {txt:"A coal heaver tells Hannah to smile more. She looks at him until he leaves.",opts:[
-    {line:'thats_the_most_frightening_thing',t:'“That’s the most frightening thing I’ve seen in Chicago.”',chk:['hum',10],r:"“Good.” But she's smiling now."},
-    {line:'practice_the_same_look_on',t:'Practice the same look on a sack of coal.',chk:['hum',12],r:"“No. Eyebrows lower. Ja. Better.”"},
-    {line:'he_shouldnt_have_said_that',t:'“He shouldn’t have said that.”',r:"“No.”"},
-    {line:'you_do_have_a_nice',t:'“You do have a nice smile.”',r:"The look turns on you."},
-    {line:'work_on_everyone',tags:['asks'],note:['cows','Has a look that stops any man. It doesn’t work on cows.'],t:'“Does that work on everyone?”',r:"“Not on cows,” says Hannah. “Cows have no shame.”"}]},
+    {line:'thats_the_most_frightening_thing',to:'a',t:'“That’s the most frightening thing I’ve seen in Chicago.”',chk:['hum',10],r:"“Good.” But she's smiling now."},
+    {line:'practice_the_same_look_on',to:'a',t:'Practice the same look on a sack of coal.',chk:['hum',12],r:"“No. Eyebrows lower. Ja. Better.”"},
+    {line:'he_shouldnt_have_said_that',to:'b',t:'“He shouldn’t have said that.”',r:"“No.”"},
+    {line:'you_do_have_a_nice',to:'b',t:'“You do have a nice smile.”',r:"The look turns on you."},
+    {line:'work_on_everyone',to:'a',tags:['asks'],note:['cows','Has a look that stops any man. It doesn’t work on cows.'],t:'“Does that work on everyone?”',r:"“Not on cows,” says Hannah. “Cows have no shame.”"}],
+  tree:{
+   a:{txt:"“My grandmother had a better one,” says Hannah. “She looked at a priest once. He went home and changed the sermon.”",opts:[
+     {line:'grandlook_try',t:'Give her your own best look.',chk:['hum',10],r:"She inspects it from both sides. “You look like someone who's lost his key,” she says."},
+     {line:'grandlook_save',t:'“You should save it for the men from City Hall.”',r:"“I'll send them a photograph,” says Hannah."},
+     {line:'grandlook_like',t:'“I like it. It’s a lot of truth in one go.”',r:"She doesn't know what to do with that. She does the look at the ground for a while."}]},
+   b:{txt:"“Why do they want it?” says Hannah. She really wants to know. “I'm carrying seventy pounds. What's there to smile at? Is the sack funny?”",opts:[
+     {line:'sackfunny_is',t:'Look closely at the sack.',r:"“It's got a hole in it,” you say. She looks round. There's a line of coal all the way back to Archer Avenue, and four boys following. NOW she's laughing."},
+     {line:'sackfunny_no',t:'“No. He just wanted something from you.”',r:"“Then he can pay for it,” she says. “It's a nickel. For you it's free.” It's quick, and it's a very good one."},
+     {line:'sackfunny_mean',t:'“I’m sure he meant well.”',r:"“Then he can carry the sack,” says Hannah."}]}}},
   {out:1,txt:"“Uncle Lars says Chicago winters are soft. He says in Sweden the snow has teeth.”",opts:[
-    {line:'here_the_snow_has_lawyers',t:'“Here the snow has lawyers.”',chk:['hum',12],r:"She doesn't laugh. Then, a minute later, she does."},
-    {line:'does_the_snow_bite_swedes',t:'“Does the snow bite Swedes or only visitors?”',chk:['hum',11],r:"“Only the ones who complain.”"},
-    {line:'i_believe_him',t:'“I believe him.”',r:"“So do I. He was bitten.”"},
-    {line:'that_doesnt_make_sense',t:'“That doesn’t make sense.”',r:"“It is a Swedish saying. It doesn't have to.”"},
-    {line:'miss_snow',tags:['asks'],note:['quiet','Doesn’t miss the snow. Misses how quiet it is after.'],t:'“Do you miss it?”',r:"“The snow, no.” She thinks about it. “After the snow. It is very quiet.”"}]}],
+    {line:'here_the_snow_has_lawyers',to:'a',t:'“Here the snow has lawyers.”',chk:['hum',12],r:"She doesn't laugh. Then, a minute later, she does."},
+    {line:'does_the_snow_bite_swedes',to:'a',t:'“Does the snow bite Swedes or only visitors?”',chk:['hum',11],r:"“Only the ones who complain.”"},
+    {line:'i_believe_him',to:'b',t:'“I believe him.”',r:"“So do I. He was bitten.”"},
+    {line:'that_doesnt_make_sense',to:'b',t:'“That doesn’t make sense.”',r:"“It is a Swedish saying. It doesn't have to.”"},
+    {line:'miss_snow',to:'b',tags:['asks'],note:['quiet','Doesn’t miss the snow. Misses how quiet it is after.'],t:'“Do you miss it?”',r:"“The snow, no.” She thinks about it. “After the snow. It is very quiet.”"}],
+  tree:{
+   a:{txt:"“You'd be good in our village,” says Hannah. “From November there's nothing to do but sit. A man who can say a thing is worth two cows.”",opts:[
+     {line:'twocows_which',t:'“Good cows?”',r:"“One good,” she says, after giving it some thought. “One like Uncle Lars.”"},
+     {line:'twocows_deal',t:'“I’d take the cows.”',r:"“Yes,” says Hannah. “They're warmer.” She isn't smiling at all. You're nearly certain it's a joke."},
+     {line:'twocows_go',t:'“I’d like to see it. The village.”',r:"“Would you?” she says. She looks at you, and puts you in it, in the snow, by the pump. She leaves you there for some time."}]},
+   b:{txt:"“When it's very cold you can hear someone talking from the other side of the lake,” says Hannah. “Every word. My mother used to tell me my faults from there.”",opts:[
+     {line:'faults_say',t:'“What were they?”',r:"“That I didn't come when she called,” she says. “I couldn't say that I hadn't heard.”"},
+     {line:'faults_quiet',t:'“What did you say back?”',r:"She smiles a little. “‘Good night, Mother,’” says Hannah. “You didn't even have to shout it.”"},
+     {line:'faults_cold',t:'“I’d sooner have a warm coat.”',r:"“You need the coat as well,” she says."}]}}}],
  maggie:[
   {txt:"Maggie, watching the waltz: “My late husband danced like a man fighting off bees. God rest him.”",opts:[
     {line:'did_the_bees_win',t:'“Did the bees win?”',chk:['hum',11],r:"She laughs, wicked and sudden. “In the end, the whiskey did.”"},
