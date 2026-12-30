@@ -3,16 +3,19 @@
 let nextStart=null;
 const releaseDate=()=>new Date(RELEASE.date+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
 function title(){
-  const sv=load();
+  const sv=load(),other=otherSave();
+  const when=s=>`${other?`${dayOf(s.day).name} ${BL[s.blk].toLowerCase()}, `:''}${dayOf(s.day).seasonName} ${dayOf(s.day,s.startYear).year}, ${fmt(s.money)}`;
   nextStart=1885+Math.floor(Math.random()*6);
   const yr=sv&&!sv.over?dayOf(sv.day,sv.startYear).year:nextStart;
   if(!S){const d=sv&&!sv.over?sv.day:0;$('#hDate').textContent=`${dayOf(d).name} · ${dayOf(d).seasonName} ${yr}`}
   openOv(`<div class="title-page"><h1>King of the Court</h1><p class="title-subtitle">Chicago, ${yr}</p>
-   <div class="ui-actions">${sv&&!sv.over?`<button class="ui-action ui-primary" id="cont">Continue<small style="color:var(--ink)">${dayOf(sv.day).seasonName} ${yr}, ${fmt(sv.money)}</small></button>`:''}
+   <div class="ui-actions">${sv&&!sv.over?`<button class="ui-action ui-primary" id="cont">Continue<small style="color:var(--ink)">${when(sv)}</small></button>`:''}${other?`<button class="ui-action" id="other">Other save<small>${when(other)}</small></button>`:''}
    <button class="ui-action" id="new">New life</button>
    <button class="ui-action" id="achievements">Achievements</button></div>
    <p class="ui-muted">1880s dating simulation. Tap places on the map to work, shop and court. Rent is due every Sunday. Food runs out.</p><p class="ui-muted">Latest release: ${RELEASE.name}<br>${releaseDate()}</p><p><a href="../../../index.html" style="color:var(--mut)">← Back to Home</a></p></div>`);
-  if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);logEvent('Loaded','the saved game');closeOv();resumeAnswer()};
+  const go=s=>{S=fix(s);logEvent('Loaded','the saved game');closeOv();resumeAnswer()};
+  if(sv&&!sv.over)$('#cont').onclick=()=>go(sv);
+  if(other)$('#other').onclick=()=>{swapSaves();go(load())};
   $('#new').onclick=begin;$('#achievements').onclick=achievementsPage;
 }
 function begin(){forgetUndo();S=newState();S.startYear=nextStart;save();closeOv();

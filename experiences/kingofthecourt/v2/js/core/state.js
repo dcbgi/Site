@@ -22,6 +22,9 @@ function save(){noteAchievements(S);try{localStorage.setItem(SAVEKEY,JSON.string
 function autosave(){if(S&&!S.over)save()}
 window.addEventListener('pagehide',()=>{if(!ovOpen)autosave()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!ovOpen)autosave()});
+/* The other save on the main menu, if there is one. Playing it puts the one you were in where it was. */
+function otherSave(){try{return JSON.parse(localStorage.getItem(OTHERKEY))}catch(e){return null}}
+function swapSaves(){const now=localStorage.getItem(SAVEKEY);localStorage.setItem(SAVEKEY,localStorage.getItem(OTHERKEY));now?localStorage.setItem(OTHERKEY,now):localStorage.removeItem(OTHERKEY);forgetUndo()}
 function load(){try{return JSON.parse(localStorage.getItem(SAVEKEY))}catch(e){return null}}
 window.claude?.hot?.snapshot?.(()=>({S}));
 

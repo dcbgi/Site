@@ -4,6 +4,7 @@ Newest first.
 
 ## Not merged yet
 
+- The main menu shows a second save if there is one, and you can go back and forth between the two. One life has one: the Tuesday night from report #46.
 - Clara's talks: every answer checked against what she says next, all the way to the end. Where it didn't follow, or she mentioned something only another answer brings up, she has a line that fits (#46).
 
 ## King of the Court: Undo (2026-12-30, live)
