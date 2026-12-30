@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: Achievements (2026-12-30, live)
 
 - Achievements, on the main menu: who you've married, eloping, and reaching the top position of each job. Each is done or it isn't, and they last from one life to the next. Weddings from before this count if your phone still has them in its log.
 - Everything a woman says or does fits where you are: nobody reads a book at the opera, or looks up at the ceiling in the park. That's the talks, the short lines between them, what she says to a gift and the moment she tells you she likes you, for all 11 women. Where a line only fit in one place she now has another for the rest; the old ones are the same.
