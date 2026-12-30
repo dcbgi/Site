@@ -68,8 +68,17 @@ function actions(id){
   if(id==='saloon'){job('bartend','Tend bar','memory game · tips on top',mgBar,saloonVisit)}
   if(id==='saloon'){add('Gamble','Evening · faro, chuck-a-luck or draw poker',ITEMS.saloon_tables,()=>{saloonVisit();gambleMenu()})}
   if(id==='opera'){add('Buy two opera tickets',`${priceOf('opera_tickets')} · a gift`,ITEMS.opera_tickets,()=>{S.inv.opera=(S.inv.opera||0)+1;toast('Bought two opera tickets.');closeOv()})}
-  /* Women you can simply walk up to here. */
-  for(const who of womanAt(id)){const away=awayKey(who),how=away?[AWAY[who].spots[away].see,`Talk with ${WOMEN[who].first}`]:(WAYS[who]||{}).approach;if(how)add(how[S.women[who].met?1:0],'Takes this part of the day',{no_date_with:who},()=>{if(id==='park')exercise();advance(1);talkTo(who,away)})}
+  /* Women you can simply walk up to here. The ones you don't know are at a corner (CORNERS): one button for each,
+     and if there are two of them there, you choose who to talk to. */
+  const strangers={};
+  for(const who of womanAt(id)){
+    const away=awayKey(who),spot=away?AWAY[who].spots[away]:{},[corner,known]=away?[spot.corner,`Talk with ${WOMEN[who].first}`]:(WAYS[who]||{}).approach||[];
+    const meet=()=>{if(id==='park')exercise();advance(1);talkTo(who,away)};
+    if(corner&&S.women[who].met)add(known,'Takes this part of the day',{no_date_with:who},meet);
+    else if(corner)(strangers[corner]=strangers[corner]||[]).push({t:spot.look,f:meet});
+  }
+  for(const c in strangers){const them=strangers[c];
+    add(CORNERS[c],'Takes this part of the day',{open:id},()=>{if(them.length<2)return them[0].f();const here=actionList();for(const x of them)here.add(x.t,'Takes this part of the day',{open:id},x.f);actionMenu(CORNERS[c],'<p>Who do you talk to?</p>',here.A)})}
   if(id==='opera'&&!closed('operashow')){const who=Object.keys(WHEREABOUTS).find(k=>WHEREABOUTS[k][0].at==='opera'),v=S.women[who],T=WAYS[who].opera;
     add('Attend the opera',`Gallery seat · ${priceOf('opera_seat')} · takes the evening`,ITEMS.opera_seat,()=>{advance(1);
     const music=(h,t)=>choose(h,t,[{t:'Enjoy the music',f:closeOv}]);

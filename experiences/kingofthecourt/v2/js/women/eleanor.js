@@ -586,13 +586,13 @@ AWAY.eleanor={where:()=>(season()===3?'Skates':'Rides her bicycle')+' in Lincoln
    {line:'hello_what_for',t:'“What is he for?”',r:"She has to think about that one. “Sitting,” says Eleanor."},
    {line:'hello_has_point',t:'“He might have a point.”',r:"“He's got hundreds of them,” she says. “He reads them out at breakfast.”"}],
  spots:{
-  "Independence Day":{see:'See what the shouting is',first:"A sack race has gone badly wrong. The young woman at the bottom of the pile isn't in the race at all. She crawls out laughing, with grass in her hair and one shoe.",
+  "Independence Day":{corner:'shouting',first:"A sack race has gone badly wrong. The young woman at the bottom of the pile isn't in the race at all. She crawls out laughing, with grass in her hair and one shoe.",
    again:"There's been a disaster in the sack race. Eleanor crawls out from under it with grass in her hair. “It's YOU!” she says.",
    opts:[
      {line:'away_other_shoe',t:'“Where’s your other shoe?”',r:"“It's winning,” says Eleanor. You both look. Somebody's dog has got it, and it's well ahead."},
      {line:'away_pull_up',t:'Hold out a hand, and pull her up.',r:"She comes up so fast that you both nearly go down again. “Thank you!” says Eleanor. “Shall we do it on PURPOSE?”"},
      {line:'away_people_look',t:'“People are looking.”',r:"“I should HOPE so,” says Eleanor. But she brushes the grass off."}]},
-  Christmas:{see:'Skate on the pond with the crowd',first:"Somebody's made a chain of twenty skaters, and the young woman on the end of it has just been let go. She arrives at your feet, on her back, in a good deal of snow.",
+  Christmas:{corner:'skating',first:"Somebody's made a chain of twenty skaters, and the young woman on the end of it has just been let go. She arrives at your feet, on her back, in a good deal of snow.",
    again:"Eleanor comes off the end of a chain of skaters at a terrible speed. You're what she uses to stop.",
    opts:[
      {line:'away_merry_xmas',t:'“Merry Christmas.”',r:"“Merry CHRISTMAS!” says Eleanor. She's got snow in both ears. “Did you see how far I WENT?”"},

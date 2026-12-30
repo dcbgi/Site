@@ -122,7 +122,9 @@ her hand, the next line can't say she lets go of it.
 for every woman.
 
 **Where she is.** Her rows in `WHEREABOUTS` (`v2/js/systems/calendar.js`): her usual place first, then any
-other place or holiday. Each of those needs her words for it, and your own answers to them, in `AWAY`, in her own file.
+other place or holiday. A name on a button never means two different things. Where you walk up to somebody you
+don't know is a corner (`CORNERS`, `v2/js/data/women.js`), and a corner is one button: with two women there, you go, and then
+you choose. Each of her other places needs her words for it, and your own answers to them, in `AWAY`, in her own file.
 
 **Numbers.** Tuning numbers live in `v2/js/data/tuning.js`, each marked as the designer's or a draft.
 
@@ -166,6 +168,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every home can be taken, furnished and lived in, in order | `tests/browser/homes.js` |
 | Every wedding and ending page fits its box | `tests/browser/endings.js` |
 | Every achievement is done by doing it, lasts into the next life, and is on its page | `tests/browser/achievements.js` |
+| Two buttons in a menu never have the same name; two women at one corner are one button, and you choose there | `tests/browser/menus.js` |
 | After an outing, how she found the place and everything she told you is in the notebook, or it says something slipped | `tests/browser/notebook.js` |
 | Being out with several women, and calling it off, costs what its stage says and nothing else | `tests/browser/courtship.js` |
 | What comes up on the screen is the version that fits where you really are | `tests/browser/places.js` |

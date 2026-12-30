@@ -584,20 +584,20 @@ AWAY.clara={where:()=>'Hunts fossils on the Lincoln Park lakeshore, Saturday aft
    {line:'hello_was_brave',t:'“That was brave.”',r:"“It was a train,” says Clara. “I sat down, and it did the rest.”"},
    {line:'hello_family_mind',t:'“Didn’t your family mind?”',r:"“Some of them still do,” says Clara. “They write to me about it.”"}],
  spots:{
-  "Decoration Day":{see:'Stop by the bandstand',first:"A band's playing for the old soldiers, and the park smells of cut lilac. A young woman in spectacles sits very straight on a bench at the back, writing something in a small notebook.",
+  "Decoration Day":{corner:'bandstand',look:'The woman in spectacles, writing in a notebook',first:"A band's playing for the old soldiers, and the park smells of cut lilac. A young woman in spectacles sits very straight on a bench at the back, writing something in a small notebook.",
    again:"The band's playing for the old soldiers. Clara's on a bench at the back with her notebook. She moves her bag so that you can sit.",
    opts:[
      {line:'away_taking_notes',t:'“Are you taking notes?”',r:"“Observations,” says Clara. “Crowds are very regular, if you watch them long enough. They'd be appalled to know.”"},
      {line:'away_slow_march',t:'“They’re playing that very slowly.”',r:"“It's for marching to,” says Clara. “Some of them have a cane, now. I think it's rather good of the band.”"},
      {line:'away_nose_in_it',t:'“You’ll miss the band, with your nose in that.”',r:"“I can hear it from here,” says Clara. She doesn't look up."}]},
-  "Independence Day":{see:'Find a spot for the fireworks',first:"It's nearly dark, and the whole park is looking up. A young woman in spectacles is looking at her watch instead. “Eleven seconds between them,” she remarks, possibly to you.",
+  "Independence Day":{corner:'fireworks',look:'The woman in spectacles, looking at her watch',first:"It's nearly dark, and the whole park is looking up. A young woman in spectacles is looking at her watch instead. “Eleven seconds between them,” she remarks, possibly to you.",
    again:"It's nearly dark. Clara's timing the fireworks with her watch. “Eleven seconds,” she says, by way of good evening.",
    opts:[
      {line:'away_count_along',t:'Count the next one with her.',r:"You both count under your breath. It's twelve. “He's getting tired,” says Clara, and writes it down."},
      {line:'away_how_often',t:'“You’re missing the fireworks.”',r:"“I've seen them,” she says. “They go up. I wanted to know how often.”"},
      {line:'away_just_enjoy',t:'“Can’t you just enjoy it?”',r:"“I was,” says Clara."}],
    bye:"“Good night,” says Clara. By the time you look back she's got her watch out again."},
-  library:{see:'Sit at the long table',first:"There's one lamp still lit at the long table in the reading room, and a young woman in spectacles behind a wall of books. She's reading two of them at once.",topics:CLARA_LIBRARY,note:'Reads at the Public Library on Tuesday evenings.',
+  library:{corner:'readingroom',first:"There's one lamp still lit at the long table in the reading room, and a young woman in spectacles behind a wall of books. She's reading two of them at once.",topics:CLARA_LIBRARY,note:'Reads at the Public Library on Tuesday evenings.',
    opts:[
      {line:'away_room_for_one',t:'“Is there room behind there for one more?”',r:"She moves eleven books to make a gap. “Mind the Germans,” whispers Clara. “They're in order.”"},
      {line:'away_which_book',t:'“Which of the two is better?”',r:"“They disagree,” says Clara, very low. “I'm waiting to see who loses his temper first.”"},

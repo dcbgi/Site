@@ -575,13 +575,13 @@ AWAY.maggie={where:()=>'Dances at Turner Hall on Wednesday nights.',
    {line:'hello_sorry_trouble',t:'“I’m sorry for your trouble.”',r:"“It's two years,” she says. “But you said it nicely.”"},
    {line:'hello_no_feeling',t:'“I wasn’t feeling about for anything.”',r:"“You were, a bit,” says Maggie. “Everybody does. You've a very honest forehead.”"}],
  spots:{
-  "Decoration Day":{see:'Walk down the lilac path',first:"The paths are full of people with flowers, on their way to the cemeteries or on their way back. A dark-haired woman has sat down on the grass with her empty hands in her lap, and is looking at the lake.",
+  "Decoration Day":{corner:'lilacs',first:"The paths are full of people with flowers, on their way to the cemeteries or on their way back. A dark-haired woman has sat down on the grass with her empty hands in her lap, and is looking at the lake.",
    again:"Maggie's sitting on the grass, looking at the lake. She's been to the cemetery and back already. “There you are,” she says, as if you were late.",
    opts:[
      {line:'away_sit_grass',t:'Sit down on the grass, not too near.',r:"She moves her skirt over, to make room. Neither of you says anything for a bit. “It's a grand lake, all the same,” says Maggie."},
      {line:'away_keep_company',t:'“Would you like some company?”',r:"She gives it some thought. “I would,” says Maggie, as though it surprised her."},
      {line:'away_must_be_hard',t:'“It must be hard, a day like this.”',r:"“It's a day,” says Maggie. “It's got a morning and an evening, like the rest.”"}]},
-  Christmas:{see:'Watch the sledding',first:"There's one good hill in the park, and every child in the city is on it. A dark-haired woman comes down it on a tea tray, whooping. She's the oldest by twenty years.",
+  Christmas:{corner:'sledding',first:"There's one good hill in the park, and every child in the city is on it. A dark-haired woman comes down it on a tea tray, whooping. She's the oldest by twenty years.",
    again:"Maggie comes down the hill on a tea tray, and a small boy comes down after her on his stomach. “His turn,” she says, out of breath. “I'm told.”",
    opts:[
      {line:'away_room_tray',t:'“Is there room on that tray?”',r:"“There is if you breathe in,” says Maggie. You go down backward. You lose your hat."},

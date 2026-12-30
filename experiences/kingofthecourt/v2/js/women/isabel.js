@@ -570,13 +570,13 @@ AWAY.isabel={where:()=>'Rides the bridle path in Lincoln Park on Sunday mornings
    {line:'hello_how_do',t:'“How do you do, Ezekiel.”',r:"He looks at you down the whole length of his nose. “He does very well,” says Isabel."},
    {line:'hello_big_brute',t:'“He’s a big brute, isn’t he?”',r:"Isabel puts her hand over his ear."}],
  spots:{
-  "Decoration Day":{see:'Take the quiet path',first:"The drums have started, over by the road, and a tall woman's walking an enormous gray horse up and down behind the trees with her hand flat on his neck. She's talking to him. It's a longer speech than you'd have guessed.",
+  "Decoration Day":{corner:'quietpath',first:"The drums have started, over by the road, and a tall woman's walking an enormous gray horse up and down behind the trees with her hand flat on his neck. She's talking to him. It's a longer speech than you'd have guessed.",
    again:"There are drums over by the road. Isabel's walking Ezekiel behind the trees, where it's quieter. She nods you in alongside.",
    opts:[
      {line:'away_walk_quietly',t:'Walk alongside for a while. Don’t say anything.',r:"It's a quarter of a mile before either of you speaks. “Thank you,” says Isabel."},
      {line:'away_the_drums',t:'“Is it the drums?”',r:"“He doesn't know that it's a holiday,” says Isabel. “I've told him twice.”"},
      {line:'away_join_party',t:'“You’re missing the parade.”',r:"She listens to it for a moment. “No,” says Isabel."}]},
-  Thanksgiving:{see:'Take the quiet path',first:"The bridle path's empty, with everyone in at dinner, and the leaves are down. A tall woman comes along it at a walk on an enormous gray horse, with her face turned up and her eyes shut.",
+  Thanksgiving:{corner:'quietpath',first:"The bridle path's empty, with everyone in at dinner, and the leaves are down. A tall woman comes along it at a walk on an enormous gray horse, with her face turned up and her eyes shut.",
    again:"The bridle path's empty but for Isabel, out on Ezekiel. “There are eleven people in our house,” she says. For her, that's a complaint.",
    opts:[
      {line:'away_wait_there',t:'Step off the path, and wait there.',r:"Ezekiel stops by himself, right in front of you. “He doesn't do that,” says Isabel."},

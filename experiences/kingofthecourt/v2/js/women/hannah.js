@@ -575,13 +575,13 @@ AWAY.hannah={where:()=>'Buys coal for her uncle at the coal yard, Tuesday and Th
    {line:'hello_sounds_done',t:'“It sounds finished to me.”',r:"“No,” she says. “There is a lot of it. Yesterday I got ‘gravy.’”"},
    {line:'hello_slow_loud',t:'“WHERE — ARE — YOU — FROM?”',r:"“From Sweden,” says Hannah. “They have ears there.”"}],
  spots:{
-  Thanksgiving:{see:'Walk by the water',first:"There's a skin of early ice along the edge of the pond. A tall young woman's crouching beside it, testing it with her fist. Everybody else in Chicago is at dinner.",
+  Thanksgiving:{corner:'water',look:'The tall woman crouching by the ice',first:"There's a skin of early ice along the edge of the pond. A tall young woman's crouching beside it, testing it with her fist. Everybody else in Chicago is at dinner.",
    again:"Hannah's crouching by the pond, testing the first ice with her fist. “They are all eating a turkey,” she says. “We don't have this day.”",
    opts:[
      {line:'away_strong_ice',t:'“Will it hold?”',r:"She hits it again, and listens to it. “A duck,” says Hannah. “Not two ducks.” She's pleased you asked."},
      {line:'away_cold_enough',t:'“Cold enough for you?”',r:"Hannah considers the air. “No,” she says. “This is October, at home.”"},
      {line:'away_wet_hand',t:'“You’ll get your hand wet.”',r:"“It is wet already,” she says."}]},
-  Christmas:{see:'Watch the skaters',first:"A tall young woman's crossing the pond in long, slow, easy strokes, with her hands behind her back. Grown men get out of her way.",
+  Christmas:{corner:'skaters',look:'The tall woman out skating',first:"A tall young woman's crossing the pond in long, slow, easy strokes, with her hands behind her back. Grown men get out of her way.",
    again:"Hannah comes across the pond in long, easy strokes, and stops exactly in front of you without seeming to try.",
    opts:[
      {line:'away_looks_easy',t:'“You make it look easy.”',r:"“It is easy,” says Hannah. “You lean, and you wait. Here they do not wait.”"},

@@ -18,23 +18,33 @@ const WOMEN={
 };
 /* What sets one woman apart in shared code. Shared code reads these rows and never
    checks for a woman by name: to give someone a quirk, add it here (see AGENTS.md).
-   approach  what the button says at her usual place, before and after you've met
+   approach  her usual place: the corner where you walk up to her (CORNERS), and what the button says once you've met
    suit      what she makes of your clothes, by suit level: a note
    seenOut   what being seen with her does to your reputation, and the note
    noFamily  nobody to ask for her hand
    opera, house  what you see at the opera, or outside her house, before you know her
    curls     portrait */
+/* WHERE YOU CAN WALK UP TO SOMEBODY YOU DON'T KNOW: the name of each, by its code. A name never means two
+   things, and a corner has one button: with two women there, you go, and then you choose (systems/places.js). */
+const CORNERS={
+ gloves:'Browse the glove counter',teller:'Linger a while',scale:'Wait at the coal scale',readingroom:'Sit in the reading room',
+ shore:'Wander down to the water',bicycles:'Walk along the bicycle path',bridle:'Walk the bridle path',quietpath:'Take the quiet path',
+ bandstand:'Stop by the bandstand',lilacs:'Walk down the lilac path',
+ fireworks:'Find a spot for the fireworks',shade:'Look for some shade',shouting:'See what the shouting is',longtable:'Sit at the long table',band:'Sit near the band',
+ water:'Walk by the water',crowd:'Walk with the crowd',
+ skaters:'Watch the skaters',skating:'Skate on the pond with the crowd',pond:'Walk by the pond',sledding:'Watch the sledding',chestnuts:'Stop at the chestnut cart'
+};
 const WAYS={
  greta:{suit:{2:['suit2','Teased me about my fancy tailored suit. “Who are you trying to impress?”']}},
- nora:{curls:1,approach:['Browse the glove counter','Visit Nora at the glove counter'],
+ nora:{curls:1,approach:['gloves','Visit Nora at the glove counter'],
   suit:{1:['suit1','Noticed my Sunday suit. Approved.'],2:['suit2','Couldn’t stop admiring my tailored suit.']}},
- clara:{noFamily:1,approach:['Wander down to the water','Talk with Clara']},
- eleanor:{approach:['Walk along the bicycle path','Talk with Eleanor']},
+ clara:{noFamily:1,approach:['shore','Talk with Clara']},
+ eleanor:{approach:['bicycles','Talk with Eleanor']},
  vivienne:{opera:{engaged:'The Ashford box is dark tonight. You hear Miss Ashford is engaged.',distant:'Far below and across, in a gilded box, a dark-haired young woman sits perfectly still through the whole first act. The Ashfords of Prairie Avenue, someone whispers.'},
   house:['The Ashford mansion is here. You may only call when invited.','You may only call at the Ashfords\' when invited.']},
- isabel:{approach:['Walk the bridle path','Talk with Isabel']},
- hannah:{approach:['Linger a while','Talk with Hannah']},
- addie:{approach:['Linger a while','Talk with Addie']},
+ isabel:{approach:['bridle','Talk with Isabel']},
+ hannah:{approach:['scale','Talk with Hannah']},
+ addie:{approach:['teller','Talk with Addie']},
  jo:{noFamily:1,seenOut:{rep:'seenWithActress',note:['repjo','People talk when I’m seen with an actress. My reputation takes the hit.']}}
 };
 const noFamily=id=>!!(WAYS[id]||{}).noFamily;

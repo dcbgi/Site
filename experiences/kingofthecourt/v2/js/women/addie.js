@@ -577,13 +577,13 @@ AWAY.addie={where:()=>'Does her father’s banking on Monday and Wednesday morni
    {line:'hello_whats_cooking',t:'“What are they having?”',r:"She tells you. It's nine courses, with the sauces. You weren't hungry before."},
    {line:'hello_never_heard',t:'“I’ve never heard of it.”',r:"“No,” she says kindly. “You'd have to have been asked.”"}],
  spots:{
-  "Decoration Day":{see:'Stop by the bandstand',first:"The old soldiers have marched by, and some of them are standing about in the sun with their medals on. A young Black woman in gray gets up from her bench to give an old sergeant her seat, and goes on reading standing up.",
+  "Decoration Day":{corner:'bandstand',look:'The woman in gray, reading a book',first:"The old soldiers have marched by, and some of them are standing about in the sun with their medals on. A young Black woman in gray gets up from her bench to give an old sergeant her seat, and goes on reading standing up.",
    again:"The old soldiers are resting in the shade. Addie's given one of them her bench. She's reading against a tree, and lifts one finger to say she's nearly at the end of the page.",
    opts:[
      {line:'away_what_reading',t:'“What are you reading?”',r:"She turns the cover so you can see it. It has a diagram of a lung on it. “It's lighter than it looks,” says Addie."},
      {line:'away_good_of_you',t:'“That was good of you, giving him your seat.”',r:"“He walked here from Vicksburg,” says Addie. “I walked from the streetcar.”"},
      {line:'away_stiff_neck',t:'“You’ll get a stiff neck, reading like that.”',r:"“I'll get one from looking up,” says Addie."}]},
-  Christmas:{see:'Walk by the pond',first:"A young Black woman in a good gray coat's walking slowly around the pond with a book open in one glove, turning the pages with her teeth. She hasn't walked into anybody yet.",
+  Christmas:{corner:'pond',first:"A young Black woman in a good gray coat's walking slowly around the pond with a book open in one glove, turning the pages with her teeth. She hasn't walked into anybody yet.",
    again:"Addie's walking around the pond with a book open in one glove. She turns a page with her teeth and sees you see it. “My hands were cold,” says Addie.",
    opts:[
      {line:'away_watch_way',t:'“I’ll watch where we’re going, if you like.”',r:"She looks at the path, and the people on it, and at you. She takes hold of your sleeve, and goes back to her page. “Step,” you say, now and then."},

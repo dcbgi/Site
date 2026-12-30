@@ -559,13 +559,13 @@ AWAY.lillian={where:()=>'Comes to the ice cream parlor on Tuesday, Thursday and 
    {line:'hello_no_smell',t:'“I hadn’t noticed a thing.”',r:"“You're very kind,” she says. “It's Tuesdays, mostly.”"},
    {line:'hello_be_rich',t:'“Shaw? You must be rich.”',r:"“Papa is,” says Lillian. She looks at her gloves."}],
  spots:{
-  "Independence Day":{see:'Look for some shade',first:"The society picnic's under the elms, all white linen. One very well-dressed girl is sitting just off the end of it, by herself, with a bag of peanuts she plainly bought from a cart.",
+  "Independence Day":{corner:'shade',first:"The society picnic's under the elms, all white linen. One very well-dressed girl is sitting just off the end of it, by herself, with a bag of peanuts she plainly bought from a cart.",
    again:"Lillian's sitting just off the end of the society picnic with a bag of peanuts. Her whole face lights up when she sees you.",
    opts:[
      {line:'away_share_it',t:'“Are you going to eat all of that yourself?”',r:"She looks at the bag in her hand. “I was,” says Lillian bravely, and holds it out to you."},
      {line:'away_sit_with_you',t:'“Do you mind if I sit here?”',r:"She looks at all of the empty places. “Here?” says Lillian. “No! Yes. I mean do.”"},
      {line:'away_wheres_everyone',t:'“Where are your friends?”',r:"“Oh, about,” says Lillian. “They're about.”"}]},
-  Christmas:{see:'Stop at the chestnut cart',first:"A very well-dressed girl's standing by the chestnut cart in a fur too big for her. She's bought three bags, and seems to be trying to look like someone who's waiting for people.",
+  Christmas:{corner:'chestnuts',first:"A very well-dressed girl's standing by the chestnut cart in a fur too big for her. She's bought three bags, and seems to be trying to look like someone who's waiting for people.",
    again:"Lillian's by the chestnut cart, in a fur that's too big for her, with three bags of chestnuts. “I always buy too many,” she says. “It's in case.”",
    opts:[
      {line:'away_who_for',t:'“Who are the other two for?”',r:"“People,” says Lillian. She looks at you, and holds one out. “You're a person,” she says."},

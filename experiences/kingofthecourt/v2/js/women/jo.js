@@ -573,13 +573,13 @@ AWAY.jo={where:()=>'Sings at the Vaudeville Theater on Saturday nights.',
    {line:'hello_on_a_wall',t:'“I’ve seen your name on a wall.”',r:"“What size?” says Jo at once."},
    {line:'hello_look_thirty',t:'“You don’t look thirty.”',r:"“No,” she says. “I look marvelous. It comes off with cold cream.”"}],
  spots:{
-  "Independence Day":{see:'Sit near the band',first:"A tenor's working his way through something about the flag. At the next table a yellow-haired woman has her feet up on a chair and her eyes shut, and is quietly singing it better.",
+  "Independence Day":{corner:'band',first:"A tenor's working his way through something about the flag. At the next table a yellow-haired woman has her feet up on a chair and her eyes shut, and is quietly singing it better.",
    again:"There's a tenor on. Jo's at the next table with her feet up and her eyes shut, singing it quietly along with him. She pushes out a chair for you with one foot.",
    opts:[
      {line:'away_better_than_him',t:'“You’re better than he is.”',r:"“The DOG'S better than he is,” says Jo. She hasn't opened her eyes."},
      {line:'away_buy_pretzel',t:'“I’ll fetch you something to eat.”',r:"“Something with vinegar on it,” says Jo at once. “You're a prince.”"},
      {line:'away_up_there',t:'“Shouldn’t you be up there?”',r:"“It's somebody else's turn,” says Jo. “Listen to that. He's murdering it. I'm having a lovely time.”"}]},
-  Thanksgiving:{see:'Walk by the water',first:"It's too early, and too cold, and there's almost nobody in the park. A yellow-haired woman in a man's overcoat is feeding most of a pie to the ducks.",
+  Thanksgiving:{corner:'water',look:'The yellow-haired woman feeding the ducks',first:"It's too early, and too cold, and there's almost nobody in the park. A yellow-haired woman in a man's overcoat is feeding most of a pie to the ducks.",
    again:"Jo's by the water in a man's overcoat, feeding a pie to the ducks. “The company had a dinner,” she says. “I lasted as far as the speeches.”",
    opts:[
      {line:'away_what_pie',t:'“What kind is it?”',r:"“Mince,” says Jo. “They don't care for the raisins. Look at that one. He's sending it BACK.”"},

@@ -6,8 +6,8 @@
    end     how it winds up
    yes     she'll let you call (or her line in ASKN). ask: how you ask, if not “May I call on you?”
    bye     what she does when you go
-   spots   by holiday or place. see: the button before you know her. first: what you see
-           then. again: what you see once you know her. opts: what you can say to either, so
+   spots   by holiday or place. corner: where you walk up to her before you know her (CORNERS). look: who
+           you see there, if another woman can be at the same corner. first: what you see then. again: what you see once you know her. opts: what you can say to either, so
            nothing only someone who knew her would say. topics: more to talk about there.
            note: what you learn by finding her there. who, end, bye: if hers don't fit there */
 /* What she says before she's told you her name can't say it for her. */

@@ -6,6 +6,7 @@ Newest first.
 
 - After a talk or an outing, the game says so if she told you something you can't remember (Acumen). It doesn't say what it was.
 - How she found a place you took her goes in your notebook after every outing, if you remember it. Before, places where she has scenes of her own never left that note.
+- On a holiday, two women you don't know at the same spot are one button instead of two with the same name. You go there, and then choose who to talk to. The library and the coal yard have button names of their own.
 - Something you'd forgotten and then heard again is on the "Added to your notebook" list. It used to go in without a word.
 
 ## King of the Court: Stack the pile (2026-12-30, live)

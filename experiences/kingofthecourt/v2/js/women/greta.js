@@ -838,13 +838,13 @@ AWAY.greta={where:()=>'Works her family\'s bakery on the North Side, mornings, M
    {line:'hello_catch_him',t:'“Shall I catch him?”',r:"“You'd never,” she says. “But thank you. Nobody offers.”"},
    {line:'hello_firm_hand',t:'“He wants a firm hand.”',r:"“He's got mine,” says Greta."}],
  spots:{
-  "Independence Day":{see:'Sit at the long table',first:"A band is playing something loud and patriotic in the beer garden. At the end of a long table sits a fair-haired young woman with a basket on her lap and flour still on one cuff, as if nobody had told her she could stop.",
+  "Independence Day":{corner:'longtable',first:"A band is playing something loud and patriotic in the beer garden. At the end of a long table sits a fair-haired young woman with a basket on her lap and flour still on one cuff, as if nobody had told her she could stop.",
    again:"Greta's at the end of the long table with a basket on her lap. She's keeping time to the band with one finger and would deny it.",
    opts:[
      {line:'away_no_bread',t:'“You’ve still got flour on your cuff.”',r:"She looks. “I baked until ten,” she says. “People eat on holidays. It's most of what they do.”"},
      {line:'away_carry_basket',t:'Offer to hold the basket.',r:"“It's empty,” says Greta. She lets you hold it anyway."},
      {line:'away_enjoy_yourself',t:'“You’re supposed to be enjoying yourself.”',r:"“I am,” she says. “This is what it looks like.”"}]},
-  Christmas:{see:'Watch the skaters',first:"The pond is thick with skaters. At the edge stands a fair-haired young woman with a basket on her arm, watching one small boy the way you'd watch a pot.",
+  Christmas:{corner:'skaters',look:'The fair-haired woman at the edge, with a basket',first:"The pond is thick with skaters. At the edge stands a fair-haired young woman with a basket on her arm, watching one small boy the way you'd watch a pot.",
    again:"Greta's at the edge of the pond with a basket on her arm, watching Fritz skate the way you'd watch a pot.",
    opts:[
      {line:'away_you_skate',t:'“I’ll hold the basket. You go and skate.”',r:"She looks at the ice for rather a long time. “Ten minutes,” says Greta. She takes twenty."},

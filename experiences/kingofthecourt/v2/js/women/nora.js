@@ -699,14 +699,14 @@ AWAY.nora={where:()=>'Works the glove counter at the State Street store, afterno
    {line:'hello_like_that',t:'“Is she really like that?”',r:"“She's worse,” says Nora. “I leave out the dog.”"},
    {line:'hello_not_kind',t:'“That’s not very kind.”',r:"“No,” says Nora. “She isn't.”"}],
  spots:{
-  "Independence Day":{see:'Find a spot for the fireworks',first:"Half the city's on the grass, waiting for the fireworks. The red-haired girl beside you is telling her sisters who everyone is, and she's giving each of them a voice.",
+  "Independence Day":{corner:'fireworks',look:'The red-haired woman, talking to her sisters',first:"Half the city's on the grass, waiting for the fireworks. The red-haired girl beside you is telling her sisters who everyone is, and she's giving each of them a voice.",
    again:"The whole park's waiting for the fireworks. Nora spots you, and moves over on the grass as if she'd been saving the place.",
    opts:[
      {line:'away_best_hat',t:'“That’s the best hat in the park.”',r:"“It's last year's,” she says. “I moved the ribbon. Don't tell anyone.” She's delighted."},
      {line:'away_big_family',t:'“Are all of those with you?”',r:"She follows your eye to a blanket covered in sisters. “I've never seen them before in my life,” says Nora."},
      {line:'away_see_much',t:'“You can’t see much from down here.”',r:"“You can see who's at the front,” says Nora. “That's half of it.”"}],
    bye:"“Mind yourself,” says Nora, and goes back to being a duchess."},
-  Thanksgiving:{see:'Walk with the crowd',first:"Everyone's walking off their dinner in their best coats. A red-haired girl is walking a little ahead of a large family, near enough to be polite and far enough to be alone.",
+  Thanksgiving:{corner:'crowd',first:"Everyone's walking off their dinner in their best coats. A red-haired girl is walking a little ahead of a large family, near enough to be polite and far enough to be alone.",
    again:"Nora's out walking off her dinner, some way ahead of the rest of the Quinns. She slows down when she sees you.",
    opts:[
      {line:'away_walk_faster',t:'“Let’s walk a bit faster.”',r:"She looks back, once. She picks up her skirt, and you do. In a minute you can't hear them at all. “Oh, that's lovely,” says Nora."},

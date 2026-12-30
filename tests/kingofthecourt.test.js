@@ -674,6 +674,7 @@ describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`
 describe("where each woman is", () => {
   const src = read("systems", "calendar.js");
   const { WHEREABOUTS: W, WHEN, HOL, spotAt } = new Function("S", `const WD=[],SEAS=[],BL=[];${src}; return {WHEREABOUTS, WHEN, HOL, spotAt};`)({ startYear: 1885, day: 0, blk: 0 });
+  const { CORNERS, WAYS } = new Function(`${read("data", "women.js")}; return {CORNERS, WAYS};`)();
   const own = (id) => read("women", `${id}.js`), holidays = HOL.map(([, n]) => n);
   test.each(Object.keys(W))("%s has her words for every place she goes, and for not being ready yet", (id) => {
     const A = {}, N = {}, rows = W[id].slice(1);
@@ -683,8 +684,28 @@ describe("where each woman is", () => {
     expect(Object.keys((A[id] || { spots: {} }).spots).sort()).toEqual(rows.map((r) => r.holiday || r.at).sort());
     for (const r of rows) {
       const P = A[id].spots[r.holiday || r.at];
-      expect([P.see, P.first, P.again || P.topics].every(Boolean)).toBe(true);
+      expect([CORNERS[P.corner], P.first, P.again || P.topics].every(Boolean)).toBe(true);
       if (r.holiday) expect(holidays).toContain(r.holiday);
+    }
+  });
+  test("a corner has a name of its own, is in one place, and says who's there if two women can be", () => {
+    const names = Object.values(CORNERS), at = {};
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+    for (const id in W) {
+      const A = {}, part = (own(id).match(new RegExp(`\\nAWAY\\.${id}=[\\s\\S]*?\\n\\};?(?=\\n|$)`)) || [""])[0];
+      new Function("AWAY", "season", "CLARA_LIBRARY", part)(A, () => 0, []);
+      W[id].forEach((r, i) => {
+        const spot = i ? A[id].spots[r.holiday || r.at] : { corner: ((WAYS[id] || {}).approach || [])[0] };
+        if (spot.corner) (at[spot.corner] = at[spot.corner] || []).push({ id, r, look: spot.look });
+      });
+    }
+    expect(Object.keys(at).sort()).toEqual(Object.keys(CORNERS).sort());
+    for (const c in at) {
+      expect([c, new Set(at[c].map((x) => x.r.at)).size]).toEqual([c, 1]);
+      for (const x of at[c]) for (const y of at[c]) {
+        if (x.id === y.id || x.r.holiday !== y.r.holiday || !x.r.blks.some((b) => y.r.blks.includes(b))) continue;
+        expect([c, x.id, !!x.look, x.look !== y.look]).toEqual([c, x.id, true, true]);
+      }
     }
   });
   test.each(Object.keys(W).filter((id) => W[id].length > 1))("%s: wherever you find her you have your own answers, and she tells you who she is before you talk", (id) => {
