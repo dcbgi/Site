@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: Courting by the 1880s rules (2026-12-30, live)
 
 - Courting follows the etiquette books of the 1880s. You can take out as many women as you like, and nobody minds. Three outings running with the same woman, and nobody else, and you're courting her: from then on she minds hearing you were out with somebody else.
 - You can end it, from her card in the notebook. If you're courting her, you stop calling on her, and your reputation is fine. If you've said you mean to ask for her hand and she's asked you to dinner, you write to her: the gifts go back, both ways, and it costs you reputation. So does being seen with somebody else by then, or leaving her waiting until she gives up.
