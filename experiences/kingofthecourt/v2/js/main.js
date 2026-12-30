@@ -6,6 +6,7 @@ $('#bMenu').onclick=()=>{if(!ovOpen&&S&&!S.over){save();title()}};
 $('#bBug').onclick=bugReport;
 $('#bNote').onclick=()=>{if(!ovOpen&&S)notebook()};
 $('#bWait').onclick=()=>{if(!ovOpen&&S&&!S.over){if(S.blk===3){toast('It is late. Go home and sleep.');return}advance(1);render()}};
+$('#bUndo').onclick=undo;
 $('#bHome').onclick=()=>{if(!ovOpen&&S&&!S.over)openHome()};
 buildMap();
 /* Saves from before it mattered who you'd been out with last: count the outings running that we can

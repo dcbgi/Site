@@ -128,7 +128,7 @@ function openHome(){
 function actionMenu(title,lines,A){
   openOv(`<h2>${title}</h2><p class="ui-muted">${today().name} ${BL[S.blk].toLowerCase()} · ${today().seasonName} ${year()}${holiday()?' · '+holiday():''}</p>${lines}
   <div class="ui-actions">${A.map((a,i)=>`<button class="ui-action" data-i="${i}" ${a.check.pass?'':'disabled'}>${a.label}<small>${a.check.pass?a.sub:a.check.why}</small></button>`).join('')}<button class="ui-action" id="cl">Back to the map</button></div>`);
-  $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const a=A[+el.dataset.i];attempt(a.needs,{pass:a.run})});
+  $('#ovc').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{const a=A[+el.dataset.i];beforeTap();attempt(a.needs,{pass:a.run})});
   $('#cl').onclick=closeOv;
 }
 /* Also called from inside other pop-ups (encounters, Back buttons), so it must

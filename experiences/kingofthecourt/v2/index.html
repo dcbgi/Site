@@ -13,7 +13,7 @@
 <div id="app">
   <div id="hud"><div><div class="hud-time" id="hTod">Morning</div><div class="hud-date" id="hDate">Spring 1885 · Monday</div></div><div><div class="hud-money" id="hMoney">$3.00</div><div class="hud-bank" id="hBank"></div></div><div class="hud-chips"><span class="hud-chip" id="hFood">Fed</span><span class="hud-chip" id="hCoal" hidden></span><span class="hud-chip" id="hHp">Health 100</span><span class="hud-chip" id="hCl">Clean</span><button class="hud-chip" id="hJob" style="min-height:0;color:inherit;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px" aria-label="My weekly schedule"></button><span class="hud-chip" id="hAge">Age 22</span><span class="hud-chip hud-holiday" id="hHol" hidden></span><button id="bBug" class="bug-button" aria-label="Report a bug" title="Report a bug">🐞</button></div></div>
   <div id="mapwrap"><svg id="map" viewBox="0 0 1062 1054" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Map of Chicago"></svg></div>
-  <div id="pills"><button id="bMenu">Menu</button><button id="obt" aria-pressed="false">Obligations</button></div>
+  <div id="pills"><button id="bMenu">Menu</button><button id="bUndo" disabled>Undo</button><button id="obt" aria-pressed="false">Obligations</button></div>
   <div id="bar"><button id="bNote">Notebook</button><button id="bWait">Wait</button><button id="bHome">Home</button></div>
 </div>
 <div id="toasts"></div>
@@ -73,6 +73,7 @@
 <script src="js/courting/scene-engine.js"></script>
 <script src="js/courting/own-moments.js"></script>
 <script src="js/systems/schedule.js"></script>
+<script src="js/systems/undo.js"></script>
 <script src="js/systems/time.js"></script>
 <script src="js/ui/map.js"></script>
 <script src="js/systems/money.js"></script>

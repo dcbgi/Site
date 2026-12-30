@@ -9,6 +9,8 @@ function render(){
   for(const x of S.dates)if(x.day===S.day&&x.blk>=S.blk)obLoc.add(HOME[x.who]);
   for(const id in LOC){const g=$('#m-'+id),A=actions(id),on=A.some(a=>a.check.pass&&a.known);g.classList.toggle('is-pointed-out',obOn&&obLoc.has(id));g.classList.toggle('is-closed',!on&&id!==homeAt());
     g.querySelector('.map-woman').innerHTML=womanAt(id).filter(w=>S.women[w].met).map((w,i)=>`<circle cx="${14+i*10}" cy="-22" r="6" fill="${WOMEN[w].hair}" style="stroke:var(--ink)" stroke-width="1.5"/>`).join('')}
+  $('#bUndo').disabled=!canUndo();
   if(ovOpen)return;
+  beforeTap();
   if(S.hook.gam&&S.blk===2&&S.flags.gamDay!==S.day&&can({holds:1})){S.flags.gamDay=S.day;tablesCall()}
 }

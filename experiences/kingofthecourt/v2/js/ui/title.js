@@ -15,7 +15,7 @@ function title(){
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);logEvent('Loaded','the saved game');closeOv();resumeAnswer()};
   $('#new').onclick=begin;$('#achievements').onclick=achievementsPage;
 }
-function begin(){S=newState();S.startYear=nextStart;save();closeOv();
+function begin(){forgetUndo();S=newState();S.startYear=nextStart;save();closeOv();
   const how=NEW_LIFE.money.find(([n])=>n===S.money)[2];
   choose(`Chicago, ${S.startYear}`,`You arrive with ${fmt(S.money)}. ${how[Math.floor(Math.random()*how.length)]}<br><br>You have 3 days of food and a room in a West Side boarding house. Rent is ${fmt(rentAmt())}, due every Sunday.`,[{t:'Continue',f:closeOv}])}
 

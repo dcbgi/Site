@@ -1,10 +1,12 @@
 /* ---------- time ---------- */
 function sleep(){endDay();checkMissed(true);save()}
 function advance(n){
+  if(n>0&&S.blk<3)timeMoves();
   for(let k=0;k<n&&!S.over;k++){if(S.blk<3)S.blk++}
   checkMissed();save();
 }
 function endDay(){
+  timeMoves();
   let wasHungry=false;
   if(S.board)S.unfed=0;else if(S.food>0){S.unfed=0;S.food--;if(S.food===0)quietly('Your food has run out. Buy bread or groceries.')}
   else{wasHungry=true;S.unfed=(S.unfed||0)+1;quietly('You went to bed hungry.')}
