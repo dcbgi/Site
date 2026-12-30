@@ -70,9 +70,11 @@ function bossOffer(id){
 const shiftPay=n=>todays(n*(holiday()?TUNING.jobs.holidayPay:1));
 /* What a step on the ladder pays for a score q, from 0 to 1 (perfect), before shiftPay. */
 const wageAt=(st,q)=>st.pay[0]+(st.pay[1]-st.pay[0])*q+(st.tips||0)*sk('cha');
-const wage=(k,q)=>wageAt(step(k),q);
-const payRange=st=>[0,1].map(q=>fmt(shiftPay(wageAt(st,q)))).join('–');
-const paysText=k=>`pays ${payRange(step(k))}${holiday()?', time and a half for the holiday':''}`;
+/* The same, for the shift you'd work today: a shorter one earns its share (SHIFTS pay). */
+const wage=(k,q)=>wageAt(step(k),q)*(shiftOf(k).pay||1);
+const range=at=>[0,1].map(q=>fmt(shiftPay(at(q)))).join('–');
+const payRange=st=>range(q=>wageAt(st,q));
+const paysText=k=>`pays ${range(q=>wage(k,q))}${holiday()?', time and a half for the holiday':''}`;
 const JNAME={dock:'the docks',smithy:'the forge',telegraph:'the telegraph office',bartend:'the saloon',clerk:'the State Street store'};
 /* Skill gains for one shift, from TUNING.jobGain. */
 const shiftGains=(job,q)=>Object.entries(TUNING.jobGain[job]).map(([k,[m,b]])=>[k,m*q+b]);

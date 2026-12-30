@@ -346,7 +346,15 @@ test("a promotion can change the hours and days you work, never to fewer", () =>
   expect(three("smithy", 7)).toEqual([10, 10, 10]);
   expect(three("telegraph", 7)).toEqual([5, 10, 10]);
   expect(three("clerk", 7)).toEqual([5, 10, 11]);
-  expect(three("bartend", 7)).toEqual([2, 3, 12]);
+  expect(three("bartend", 7)).toEqual([2, 3, 10]);
+});
+
+test("a saloon manager has Thursday evenings and Sunday afternoons off", () => {
+  const C = calendar(7, 0, { rung: { bartend: 2 } }), on = (d, b) => C.onShift("bartend", 7 + d, b);
+  for (const d of [0, 1, 4, 5]) expect([d, on(d, 1), on(d, 2)]).toEqual([d, true, true]);
+  expect([on(3, 1), on(3, 2)]).toEqual([true, false]);
+  expect([on(6, 1), on(6, 2)]).toEqual([false, true]);
+  expect([C.shiftOf("bartend", 10).pay, C.shiftOf("bartend", 13).pay, C.shiftOf("bartend", 7).pay]).toEqual([0.5, 0.5, undefined]);
 });
 
 test("shifts fall on the right days", () => {

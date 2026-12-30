@@ -6,7 +6,8 @@ const OTHER_WORK={
  trade:{is:['speculates'],week:30},
  brawl:{is:['fights_for_money'],week:20}
 };
-const shiftsAWeek=k=>(shiftOf(k).expect||MON_SAT).length;
+/* A shorter shift counts for its share of the pay. */
+const shiftsAWeek=k=>{const J=shiftOf(k);return (J.expect||MON_SAT).reduce((n,d)=>n+(((J.on||{})[d]||{}).pay||1),0)};
 /* Every line of work you can be seen in: the positions you hold, the trading floor if you've
    traded in the last two weeks, fighting if you've fought in the last two weeks. */
 function workSeen(){
