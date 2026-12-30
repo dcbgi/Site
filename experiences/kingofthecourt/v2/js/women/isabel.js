@@ -1,6 +1,6 @@
 /* ---------- Isabel ---------- */
 const I_TOPICS=[
- {out:1,about:['horses','you'],txt:"“How much do you weigh?” she asks, out of nowhere.",opts:[
+ {out:1,no:[],about:['horses','you'],txt:"“How much do you weigh?” she asks, out of nowhere.",opts:[
    {line:'answer_honestly',to:'a',t:'Answer honestly.',r:"She nods, as if filing it away."},
    {line:'thats_a_rude_question',to:'b',t:'“That’s a rude question.”',r:"“Is it?” She genuinely wants to know."},
    {line:'less_than_ezekiel',to:'a',t:'“Less than Ezekiel.”',chk:['hum',11],r:"A smile. A real one. Rare as a comet."},
@@ -14,7 +14,7 @@ const I_TOPICS=[
      {line:'peoplemind_ask',t:'“You can ask me anything.”',r:"She takes you at your word. She thinks. “Are you warm enough?” she says. “You always say that you are.”"},
      {line:'peoplemind_tell',t:'“Ezekiel’s mother’s name, then.”',r:"“Jezebel,” says Isabel. “She bit a judge.”"},
      {line:'peoplemind_rules',t:'“There are rules about it.”',r:"“I know,” she says. “I've read them. They don't say WHY.”"}]}}},
- {out:1,about:['words'],txt:"She hands you a folded note and looks the other way. Inside are two pages, sharp and very funny, about everyone she saw at a ball last night.",opts:[
+ {out:1,no:['watching','dance'],about:['words'],txt:"She hands you a folded note and looks the other way. Inside are two pages, sharp and very funny, about everyone she saw at a ball last night.",opts:[
    {line:'write_back_matching_her_wit',to:'a',t:'Write back, matching her wit.',chk:['hum',12],r:"You scribble it in the margin. She reads it twice, and then she gives it back, for you to keep."},
    {line:'tell_her_how_much_you',to:'a',t:'Tell her how much you loved it.',r:"She goes faintly pink and studies her gloves."},
    {line:'hand_it_back_without_a',to:'b',t:'Hand it back without a word.',r:"“Oh,” she says, and puts it away."},
@@ -28,7 +28,7 @@ const I_TOPICS=[
      {line:'isaidsalt_now',t:'“What was the joke?”',r:"She tells you. It takes some time, and she does the end before the middle. It's very, very funny. It's twice as funny for that."},
      {line:'isaidsalt_give',t:'“May I have it back?”',r:"You read it again: slowly, this time, and all of it, and you laugh in the places. She's watching your eyes go down the page. She knows just where you are."},
      {line:'isaidsalt_loud',t:'“You just have to speak up.”',r:"“Yes,” says Isabel. She puts away the note."}]}}},
- {out:1,when:w=>likes(w,'level6'),about:['family','quiet'],txt:"“Three men have proposed,” she says. “I said no to all three. Father gives me one more season.”",opts:[
+ {out:1,when:w=>likes(w,'level6'),no:[],about:['family','quiet'],txt:"“Three men have proposed,” she says. “I said no to all three. Father gives me one more season.”",opts:[
    {line:'why_no',to:'a',tags:['asks'],note:['three','Has refused three proposals. They talked too much. Her father has given her one more season.'],t:'“Why no?”',r:"“They talked too much.”"},
    {line:'im_sure_the_fourth_will',to:'b',t:'“I’m sure the fourth will be lucky.”',r:"“I'm not.”"},
    {line:'ill_try_not_to_talk',to:'a',t:'“I’ll try not to talk too much.”',chk:['cha',12],r:"She looks at you. “You're doing well so far.”"},
@@ -42,7 +42,7 @@ const I_TOPICS=[
      {line:'inthehall_shut',t:'“It’s easier when the door’s shut.”',r:"“Yes,” says Isabel. She's looked up. “It is. Everyone's all right in the hall.” She's never thought that they might have it, too."},
      {line:'inthehall_what',t:'“What did he say, in the hall?”',r:"“‘Isabel,’” she says. She does it softly. “That was all. He'd got it just right. Then he came in and he called me ‘Miss Crane,’ for twenty minutes.”"},
      {line:'inthehall_lucky',t:'“They had their chance.”',r:"“It wasn't a RAFFLE,” she says."}]}}},
- {out:1,about:['quiet'],txt:"“There's a ball tomorrow,” she says, as if announcing a funeral. “I will hide in the stables.”",opts:[
+ {out:1,no:['watching','alone'],about:['quiet'],txt:"“There's a ball tomorrow,” she says, as if announcing a funeral. “I will hide in the stables.”",opts:[
    {line:'ill_bring_sandwiches',to:'a',t:'“I’ll bring sandwiches.”',r:"She actually laughs. It startles both of you."},
    {line:'balls_are_fun',to:'b',t:'“Balls are fun.”',r:"“For whom.”"},
    {line:'save_me_a_stall',to:'a',t:'“Save me a stall.”',chk:['hum',11],r:"“The one next to Ezekiel. He snores.”"},
@@ -56,7 +56,7 @@ const I_TOPICS=[
      {line:'somethingbit_show',t:'“Let me see it.”',r:"She does it. It's terrible. You try to say something, and you can't, and then she catches sight of your face. What she does next isn't practiced at all. “THAT one,” you say. “That?” says Isabel. “That one just comes.”"},
      {line:'somethingbit_dont',t:'“Then don’t.”',r:"“Not at ALL?” she says. She lets her face go. It's grave, and it's tired, and it's a very fine face. “Is it all right like this?” “It’s all right like that,” you say."},
      {line:'somethingbit_try',t:'“You’d get used to it.”',r:"“That's what they said about the stone in Ezekiel's shoe,” says Isabel. “He went lame.”"}]}}},
- {out:1,when:w=>likes(w,'level10')&&!hasNote(w,'kentucky'),about:['away'],txt:"“Grandmother left me money,” she says suddenly. “At twenty-five. If I'm unmarried. Then: Kentucky. Horses. No balls.” She looks at you. “Twenty-five is in eight months.”",opts:[
+ {out:1,when:w=>likes(w,'level10')&&!hasNote(w,'kentucky'),no:['watching','dance'],about:['away'],txt:"“Grandmother left me money,” she says suddenly. “At twenty-five. If I'm unmarried. Then: Kentucky. Horses. No balls.” She looks at you. “Twenty-five is in eight months.”",opts:[
    {line:'then_wait',to:'a',t:'“Then wait.”',r:"Isabel looks at you as if you'd done something astonishing."},
    {line:'marry_me_and_you_wont',to:'b',t:'“Marry me and you won’t need it.”',r:"She looks away. It's a long time before she says another word."},
    {line:'take_me_to_kentucky',to:'a',t:'“Take me to Kentucky.”',chk:['ner',13],r:"A long silence. “Can you muck out a stall?”"},
@@ -71,7 +71,7 @@ const I_TOPICS=[
      {line:'adoor_what',t:'“What sort of door?”',r:"“One that I could shut,” she says. “She laughed. Then she stopped, and she wrote something down.” She breathes in through her nose. “I think that this is the door.”"},
      {line:'adoor_her',t:'“I’d like to have met her.”',r:"“She'd have asked what you weigh,” says Isabel."},
      {line:'adoor_alone',t:'“Wouldn’t you be lonely?”',r:"“I'm lonely at the Palmers',” she says."}]}}},
- {out:1,about:['words'],txt:"“There's a boy in our stable,” says Isabel. “Will. He's nine. He can't read.” A pause. “He couldn't.”",opts:[
+ {out:1,no:[],about:['words'],txt:"“There's a boy in our stable,” says Isabel. “Will. He's nine. He can't read.” A pause. “He couldn't.”",opts:[
    {line:'stableboy_you',to:'b',t:'“You’re teaching him.”',r:"“Before six,” she says. “Nobody's up. We use the feed sacks.”"},
    {line:'stableboy_what',to:'a',t:'“What does he read?”',r:"“‘OATS,’” says Isabel. “He's very good at ‘OATS.’”"},
    {line:'stableboy_ask',to:'b',tags:['asks'],note:['feedsacks','Is teaching the stable boy to read, off the feed sacks, before anyone’s up.'],t:'“Did he ask you to?”',r:"“He was pretending to read the sack,” she says. “He had it upside down. I turned it over. We didn't discuss it.”"},
@@ -95,7 +95,7 @@ const I_TOPICS=[
      {line:'molasses_bring',t:'“I’ll bring a newspaper.”',r:"“Not the front,” she says. “The bit at the back. With the lost dogs.”"},
      {line:'molasses_spell',t:'“How DO you spell it?”',r:"She opens her mouth. She shuts it. “It's on the sack,” says Isabel."},
      {line:'molasses_you',t:'“He’s lucky in his teacher.”',r:"“He brings me frogs,” she says. “I'm paid.”"}]}}},
- {out:1,about:['words','family'],txt:"“Mother makes a list,” says Isabel. “Before dinners. Things I'm to talk about.” She gives it to you. It says, ‘The weather. Mrs. Potter's roof. NOT HOOVES.’",opts:[
+ {out:1,no:['watching','dance','alone'],about:['words','family'],txt:"“Mother makes a list,” says Isabel. “Before dinners. Things I'm to talk about.” She gives it to you. It says, ‘The weather. Mrs. Potter's roof. NOT HOOVES.’",opts:[
    {line:'nothooves_what',to:'b',tags:['asks'],note:['nothooves','Her mother writes her lists of what to talk about at dinner. One says ‘NOT HOOVES.’'],t:'“What did you say about hooves?”',r:"“Quite a lot,” she says. “It was the most I've ever said. There was a bishop.”"},
    {line:'nothooves_roof',to:'a',t:'“What’s wrong with Mrs. Potter’s roof?”',r:"“I don't know,” says Isabel. “I've never got that far.”"},
    {line:'nothooves_mind',to:'b',t:'“Do you mind it?”',r:"“She stays up to write them,” she says. “She thinks if she could only find the right thing.” She takes it back. “I keep them all.”"},
@@ -119,7 +119,7 @@ const I_TOPICS=[
      {line:'yourlist_none',t:'“There’s nothing on it.”',r:"She lets go of a breath. “Good,” she says. You don't discuss anything, for some time."},
      {line:'yourlist_hooves',t:'“Hooves.”',r:"She stops dead. She looks to see if you mean it. You get twenty-five minutes. There's a diagram."},
      {line:'yourlist_weather',t:'“It’s been dry.”',r:"“Yes,” says Isabel gravely. “I like it wet.”"}]}}},
- {out:1,about:['horses'],txt:"“I bought a horse,” says Isabel. “On Friday. Father doesn't know.” She thinks that you should have the facts. “He's a cab horse. He's twenty-two. He was nine dollars. He has one eye.”",opts:[
+ {out:1,no:[],about:['horses'],txt:"“I bought a horse,” says Isabel. “On Friday. Father doesn't know.” She thinks that you should have the facts. “He's a cab horse. He's twenty-two. He was nine dollars. He has one eye.”",opts:[
    {line:'ninedollarcab_why',to:'b',tags:['asks'],note:['cabhorse','Bought an old one-eyed cab horse for nine dollars. Her father doesn’t know.'],t:'“Why him?”',r:"“He looked at me,” she says. “With the one.”"},
    {line:'ninedollarcab_where',to:'a',t:'“Where do you hide a horse?”',r:"“Behind another horse,” says Isabel."},
    {line:'ninedollarcab_name',to:'b',t:'“What’s his name?”',r:"“He didn't have one,” she says. “They called him ‘Four-Eleven.’ It was the cab.” She's cross about it all over again. “I gave him one.”"},
@@ -143,7 +143,7 @@ const I_TOPICS=[
      {line:'onleft_do',t:'“I’ll come up on the left.”',r:"“Stop a little way off,” says Isabel. “Let him find you. He's a long time deciding.” She looks at you. “You'll be good at it,” she says."},
      {line:'onleft_sugar',t:'“What does he like?”',r:"She turns out her pocket. It's got nine lumps of sugar in it. “He only used to get it on a Sunday,” she says. “It's been Sunday since Friday.”"},
      {line:'onleft_told',t:'“You told him about me?”',r:"“I tell him everything,” says Isabel. “He's only got the one eye. He doesn't pass it on.” She's very red."}]}}},
- {out:1,about:['quiet'],txt:"“I had a dress fitting,” says Isabel. “Four hours. She said to breathe in.” She thinks. “She never said to breathe out.”",opts:[
+ {out:1,no:['seated','alone'],about:['quiet'],txt:"“I had a dress fitting,” says Isabel. “Four hours. She said to breathe in.” She thinks. “She never said to breathe out.”",opts:[
    {line:'breatheout_now',to:'b',t:'“You can, now.”',r:"She does. It takes longer than you'd believe. “Oh,” says Isabel."},
    {line:'breatheout_color',to:'a',t:'“What color is it?”',r:"“‘Ashes of roses,’” she says. “It's pink. They'd burned it first.”"},
    {line:'breatheout_what',to:'b',tags:['asks'],note:['ninemiles','Rides round the park in her head when she’s stuck somewhere.'],t:'“What do you think about, for four hours?”',r:"“Gaits,” says Isabel. “Walk, trot, canter. I go round the park. I'd done nine miles when she finished the sleeve.”"},
@@ -167,7 +167,7 @@ const I_TOPICS=[
      {line:'thehem_out',t:'“Breathe out. She’ll have to let it out.”',r:"“It'd be three inches,” says Isabel. She's working out how much air that is. She starts practicing."},
      {line:'thehem_say',t:'“If there’s a pin, say ‘ow.’”',r:"“‘Ow,’” says Isabel. She tries it louder. “‘OW.’” Someone looks round. She nods to him. “It's quite easy,” she says."},
      {line:'thehem_gait',t:'“What’ll you do, while she pins it?”',r:"“Ride to Milwaukee,” says Isabel. “In my head. I don't stop.”"}]}}},
- {out:1,about:['family'],txt:"“Father and I have breakfast,” says Isabel. “At seven. He reads me the price of wheat. If it's up I say, ‘Hm.’ If it's down I pass him the jam.” She adds, “He doesn't read it to anyone else.”",opts:[
+ {out:1,no:['dawn'],about:['family'],txt:"“Father and I have breakfast,” says Isabel. “At seven. He reads me the price of wheat. If it's up I say, ‘Hm.’ If it's down I pass him the jam.” She adds, “He doesn't read it to anyone else.”",opts:[
    {line:'priceofwheat_say',to:'b',tags:['asks'],note:['passthejam','Her father reads her the price of wheat at breakfast. If it’s down, she passes the jam.'],t:'“Does he say anything back?”',r:"“He says ‘Hm,’” says Isabel. “If it's good jam.”"},
    {line:'priceofwheat_today',to:'a',t:'“What was it today?”',r:"“Seventy-nine and a half,” says Isabel. “There was jam.”"},
    {line:'priceofwheat_fond',to:'b',t:'“He’s fond of you.”',r:"She goes quiet. “It's never been said,” says Isabel. “I think that he'd be shocked.”"},
@@ -191,7 +191,7 @@ const I_TOPICS=[
      {line:'frombehind_hm',t:'“Say ‘hm.’”',r:"“That's for when it's UP,” she says. She hears herself. The pink goes all the way to her hat. “Hm,” says Isabel."},
      {line:'frombehind_jam',t:'“Is it going to be jam?”',r:"She looks you over, from boots to hat. “I'll leave the jam where it is,” says Isabel."},
      {line:'frombehind_what',t:'“What’ll you tell him?”',r:"“The truth,” she says. “It's seven in the morning. He doesn't like it long.” She doesn't tell you what it is. She tells you that it's short."}]}}},
- {out:1,about:['words'],txt:"“I collect words,” says Isabel. “I read them. I never get to say them. I don't know how they sound.” She's got one ready. You can see it. “‘Mis-led,’” she says. “I thought it was ‘mizzled.’ For YEARS.”",opts:[
+ {out:1,no:['watching','dance'],about:['words'],txt:"“I collect words,” says Isabel. “I read them. I never get to say them. I don't know how they sound.” She's got one ready. You can see it. “‘Mis-led,’” she says. “I thought it was ‘mizzled.’ For YEARS.”",opts:[
    {line:'mizzled_better',to:'a',t:'“‘Mizzled’ is better.”',r:"“It IS,” she says, with great feeling. “He mizzled her. You can see him doing it.”"},
    {line:'mizzled_next',to:'b',tags:['asks'],note:['mizzled','Collects words she’s only ever read. She thought ‘misled’ was ‘mizzled.’'],t:'“What’s the next one?”',r:"She looks round, to see who's near. “‘Hyperbole,’” says Isabel, very low. She says it to rhyme with ‘bowl.’ She knows that it's wrong."},
    {line:'mizzled_me',to:'b',t:'“I thought ‘awry’ was ‘aw-ree’ until I was twenty.”',r:"Isabel's come to a complete stop. “It isn't?” she says."},
@@ -215,7 +215,7 @@ const I_TOPICS=[
      {line:'inthecarriage_french',t:'“The French have a word for it.”',r:"“Don't tell me how to say it,” she says at once."},
      {line:'inthecarriage_note',t:'“I’d call it a letter.”',r:"She stares at you. “I could write it down,” says Isabel. “I could SEND it.” She thinks. “It'd be four pages,” she says. “I'd have to start with April.”"},
      {line:'inthecarriage_come',t:'“Come back and say it. I’ll still be here.”',r:"“It might be midnight,” says Isabel. “I’m up.” She's looking at her boots. She's smiling at them."}]}}},
- {out:1,no:["ice", "dawn", "lecture", "dance", "dig", "races", "show", "opera"],about:['horses','family'],txt:"“I left a gate open,” says Isabel. “When I was eight.” She says it as if it had been this morning.",opts:[
+ {out:1,no:['indoors','alone','races'],about:['horses','family'],txt:"“I left a gate open,” says Isabel. “When I was eight.” She says it as if it had been this morning.",opts:[
    {line:'agateopen_wait',to:'b',t:'Wait.',r:"It's a good while in coming. “There was a colt,” she says. “He got out on the road. There was a wagon.”"},
    {line:'agateopen_what',to:'b',tags:['asks'],note:['thegate','Left a gate open when she was eight, and a colt got out. She’s checked every gate since.'],t:'“What happened?”',r:"“There was a colt,” says Isabel. “He got to the road.” She thinks. “It was a wagon. It wasn't the wagon's fault.”"},
    {line:'agateopen_long',to:'a',t:'“That’s a long time to carry a gate.”',r:"“It's got lighter,” she says. “It's more of a latch.”"},
@@ -239,7 +239,7 @@ const I_TOPICS=[
      {line:'agate_go',t:'“I’ll get it.”',r:"You go back. You shut it. You give it a push, and another, and another. “Shut,” you say when you get back. She takes your arm. She doesn't look round, not even at the corner."},
      {line:'agate_both',t:'“Go on. I’ll come with you.”',r:"You do it together, three times over. Nobody hurries. “It’s shut,” you tell her. She gives it one more, for luck, and she looks at you to see if you mind."},
      {line:'agate_leave',t:'“It’s only a park.”',r:"“Yes,” says Isabel. She gets as far as the lamppost."}]}}},
- {out:1,about:['quiet'],txt:"“I went to a party,” says Isabel. “I stayed for an hour and ten minutes. It's my best.” She's quite serious. “I found out how. You stand by the piano. They think you're about to play.”",opts:[
+ {out:1,no:['dance','races','show','opera'],about:['quiet'],txt:"“I went to a party,” says Isabel. “I stayed for an hour and ten minutes. It's my best.” She's quite serious. “I found out how. You stand by the piano. They think you're about to play.”",opts:[
    {line:'bythepiano_do',to:'b',t:'“Do you play?”',r:"“No,” she says. “I turned a page. I looked at it sadly.”"},
    {line:'bythepiano_how',to:'a',t:'“An hour and ten’s good.”',r:"“It was fifty, at Christmas,” says Isabel. You can see that she's proud of it."},
    {line:'bythepiano_what',to:'b',tags:['asks'],note:['bestparty','Lasted an hour and ten minutes at a party. It’s her best.'],t:'“What’s it like for you, in there?”',r:"She's a long time looking for it. “Everyone's talking at once,” she says. “And they all think that they're the only one.”"},

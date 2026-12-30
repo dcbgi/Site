@@ -94,6 +94,11 @@ ends the same way. A branch has to follow from every answer that leads to it. Ea
 happen there (`THERE`, in her file); what only fits one lecture is marked with its subject (`on`, `data/lectures.js`). Each moment of a longer talk counts for `TUNING.talk.share` of its row, so
 talking longer isn't an easier way to win her. Every woman has them. No two branches are the same.
 
+**Where a talk fits.** Every subject that can come up away from her usual place (`out`) says where it doesn't fit (`no`):
+the place, or what it's like there (`SETTING`, `v2/js/courting/outings.js`: indoors, outdoors, watching, seated,
+alone). `no:[]` means it fits them all. Read all of it, every branch, before you decide: what she's holding, what she does, who else is
+there, how loud it is. A new place needs its row in `SETTING`.
+
 **From one subject to the next.** Every subject says what it's `about`, and so does a branch that ends up somewhere
 else. The next subject shares one of those words if it can, and she gets to it in her own words (`FLOW`, in her
 file). Every woman has one.
@@ -141,6 +146,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
 | Her hand is only asked for at a dinner with her family, on a later day; whoever says no has a reason in her own words | `tests/kingofthecourt.test.js` |
 | Every answer in a longer talk leads somewhere, subjects split and come back around, and every place has at least three things happen | `tests/kingofthecourt.test.js` |
+| Every place says what it's like; every talk that can come up away from her usual place says where it doesn't fit, and she has enough of them everywhere. Whether it's right is for whoever writes it | `tests/kingofthecourt.test.js` |
 | No two branches of a woman's talks are the same; every subject says what it's about and she has words to get to it | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
 | Every place she goes has her words for it, and your own answers; she says who she is before you talk; some women are out on every holiday | `tests/kingofthecourt.test.js` |

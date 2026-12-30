@@ -61,7 +61,7 @@ function answerAbout(id,g){
   (w.heard=w.heard||{})[g]=n+1;addNote(w,'gift_'+g,giftNote(howSheFinds(id,'gifts',g),g),!remembers());
   return all[n%all.length];
 }
-const conversationPoints=id=>POINTS.map(p=>({out:1,...FLOW[id].points[p.key],leads:1,
+const conversationPoints=id=>POINTS.map(p=>({out:1,no:[],...FLOW[id].points[p.key],leads:1,
   when:w=>S.day-(w.likesAt??-99)>=TUNING.notes.likesGap&&canAskAbout(id,p).length>0,
   get opts(){
     const g=canAskAbout(id,p)[0],F=FEELINGS[id],came=w=>{w.likesAt=S.day};   // came up today

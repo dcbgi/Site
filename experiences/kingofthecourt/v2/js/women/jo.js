@@ -29,7 +29,7 @@ const J_TOPICS=[
      {line:'whoeverinhere_porter',t:'“The porter’s your part.”',chk:['hum',10],r:"“The PORTER!” she says. “Yes! Drunk! With a lantern!” She does him on the spot. There's a stagehand has to be helped off the flies."},
      {line:'whoeverinhere_know',t:'“I never thought of it like that.”',r:"“Nobody does,” says Jo. “They think he was a statue.” She hunts through it with a licked thumb. “Here. Sit down. This bit's only there because a boy had to get out of a dress.”"},
      {line:'whoeverinhere_long',t:'“It still goes on a bit.”',r:"“So do you,” she says."}]}}},
- {out:"She's slipping most of a week's pay into an envelope addressed in careful handwriting.",when:w=>likes(w,'level6')&&!hasNote(w,'liesl'),about:['home'],txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
+ {out:"She's slipping most of a week's pay into an envelope addressed in careful handwriting.",when:w=>likes(w,'level6')&&!hasNote(w,'liesl'),no:['watching','dance','races','alone'],about:['home'],txt:"She's counting her pay envelope, slipping most of it into another envelope addressed in careful handwriting.",opts:[
    {line:'ask_who_its_for',to:'a',tags:['asks'],note:['liesl','Pays for her little sister Liesl’s convent school in Milwaukee. Nobody knows.'],t:'Ask who it’s for.',chk:['cha',13],r:"A long pause. “My sister. Liesl. Convent school. She's going to be a lady.” She says it fiercely."},
    {line:'say_nothing',to:'b',t:'Say nothing.',r:"She notices you not asking. She likes it."},
    {line:'saving_for_a_rainy_day',to:'b',t:'“Saving for a rainy day?”',r:"“Something like that.”"},
@@ -58,7 +58,7 @@ const J_TOPICS=[
      {line:'fourorchids_give',t:'“Give them to the scrubwoman.”',r:"You do it together. She's called Mrs. Dolan, and she's sixty. She puts one behind each ear, and does the whole of the back stairs like that. “Now THEY'VE had a night out,” says Jo."},
      {line:'fourorchids_pickle',t:'“I’ve got eleven cents. How do you feel about a pretzel?”',r:"Jo puts her hand over her heart. “Take me,” she says, to the gods. A window goes up. “Take me AWAY from all this!”"},
      {line:'fourorchids_polite',t:'“He seemed polite enough.”',r:"“He was,” says Jo. “They are. They're as polite as you like until you've sat down.”"}]}}},
- {out:"She's in a strange quiet mood today, humming a German lullaby to herself.",about:['home'],txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
+ {out:"She's in a strange quiet mood today, humming a German lullaby to herself.",no:['indoors','races','beer'],about:['home'],txt:"She's in a strange quiet mood tonight, humming a German lullaby to herself.",opts:[
    {line:'ask_about_home',to:'a',tags:['asks'],note:['milwaukee','From Milwaukee. German family. Hasn’t been home in six years.'],t:'Ask about home.',r:"“Milwaukee. Beer, Lutherans, and my mother's disappointment.”"},
    {line:'hum_along',to:'a',t:'Hum along.',chk:['acu',11],r:"She stops, startled, then sings the second verse softly, just for you."},
    {line:'homesick',to:'b',t:'“Homesick?”',r:"“Always. Never.”"},
@@ -72,7 +72,7 @@ const J_TOPICS=[
      {line:'earsringing_sit',t:'“Stay here till it stops.”',r:"It takes a good while. “There,” says Jo. “Do you hear that? That's nothing. That's lovely, that is.”"},
      {line:'earsringing_hum',t:'“What does it sound like?”',r:"She listens. “A very big kettle,” she says, “that's proud of me.”"},
      {line:'earsringing_all',t:'“But you get them on their feet!”',r:"“I do,” says Jo. She straightens up. She's stopped leaning. “Aren't they grand?”"}]}}},
- {out:1,about:['home'],txt:"“Four years in the same room,” says Jo, “and I've never unpacked the trunk. I tripped over it this morning. I said, ‘Excuse me.’”",opts:[
+ {out:1,no:[],about:['home'],txt:"“Four years in the same room,” says Jo, “and I've never unpacked the trunk. I tripped over it this morning. I said, ‘Excuse me.’”",opts:[
    {line:'nevertrunk_why',to:'b',tags:['asks'],note:['trunk','Has had the same room for four years and never unpacked her trunk.'],t:'“Why not unpack it?”',r:"“You never know,” she says. She waits, as if there might be more to it than that. There isn't."},
    {line:'nevertrunk_said',to:'a',t:'“What did the trunk say?”',r:"“‘Mind where you're going,’” says Jo. “I said, ‘You first.’”"},
    {line:'nevertrunk_lift',to:'b',t:'“I’ll help you carry it out of the way.”',r:"“Out of the way of WHAT?” she says. “It's a bed and a hook.” But she looks at you twice."},
@@ -96,7 +96,7 @@ const J_TOPICS=[
      {line:'onedress_not',t:'“Make a thing of what?”',r:"“Good man,” says Jo."},
      {line:'onedress_color',t:'“Which dress?”',r:"“The gray one,” she says. “It's the one I'd wear if I was only going out for bread.”"},
      {line:'onedress_applaud',t:'Applaud.',r:"She takes the bow. She does the whole thing, right down to the roses. “You ass,” says Jo, delighted."}]}}},
- {out:1,about:['stage','older'],txt:"“They've put up the new bills,” says Jo. “I'm still on them. I had to get down on my knees to find me. I'm under the seals.”",opts:[
+ {out:1,no:[],about:['stage','older'],txt:"“They've put up the new bills,” says Jo. “I'm still on them. I had to get down on my knees to find me. I'm under the seals.”",opts:[
    {line:'theseals_good',to:'a',t:'“Are they good seals?”',r:"“They're MARVELOUS,” she says bitterly. “One of them plays the horn.”"},
    {line:'theseals_size',to:'b',tags:['asks'],note:['elevenred','Her name used to be eleven inches high, in red. Now it’s under the seals.'],t:'“How big did you use to be?”',r:"“Eleven inches,” says Jo. “In red. You could read me from a tram.” She shows you, between her hands. She leaves them there for a second."},
    {line:'theseals_fools',to:'b',t:'“Then they’re fools.”',r:"“They're not, you know,” she says. “They can count.”"},
@@ -120,7 +120,7 @@ const J_TOPICS=[
      {line:'plumbing_loud',t:'“They’d hear you from under the river.”',r:"“They would,” she says. “They'd say, ‘Who's THAT?’” She's cheered up no end."},
      {line:'plumbing_read',t:'“I’d read the plumbing.”',r:"“You'd come in on your knees with a candle,” says Jo. She thinks about it. “You would, too.”"},
      {line:'plumbing_pipe',t:'“You could marry the plumber.”',r:"“I've met him,” she says. “He drips.”"}]}}},
- {out:1,no:["park", "ice", "dawn", "lecture", "dance", "dig", "races", "show", "opera"],about:['stage'],txt:"“I'll show you something disgusting,” says Jo. She's got a tin bucket. It has a face painted on it, and a small mustache. “This is Edwin. I'm sick in him every night at ten to eight.”",opts:[
+ {out:1,no:['indoors','outdoors'],about:['stage'],txt:"“I'll show you something disgusting,” says Jo. She's got a tin bucket. It has a face painted on it, and a small mustache. “This is Edwin. I'm sick in him every night at ten to eight.”",opts:[
    {line:'edwin_every',to:'b',tags:['asks'],note:['edwin','Is sick in a bucket called Edwin before every show.'],t:'“Every night?”',r:"“Eleven years,” she says. “I've missed two. I was dreadful both times.”"},
    {line:'edwin_how',to:'a',t:'“How do you do, Edwin.”',chk:['hum',9],r:"“He won't shake hands,” says Jo. “You'd be glad of it, if you knew.”"},
    {line:'edwin_ugh',to:'a',t:'“You were right. That’s disgusting.”',r:"“ISN'T it?” she says fondly."},
@@ -144,7 +144,7 @@ const J_TOPICS=[
      {line:'telltribune_bill',t:'“Edwin ought to be on the bill.”',r:"“He'd be over ME,” she says, “the way things are going.”"},
      {line:'telltribune_never',t:'“Not a word.”',r:"She nods. She puts him away, under the shelf, with his face to the wall. “It's so he won't see me change,” says Jo."},
      {line:'telltribune_brave',t:'“I think that’s the bravest bucket in Chicago.”',r:"“Get out,” says Jo. She's got something in her eye. “Or I'll name one after you.”"}]}}},
- {out:1,about:['older','stage'],txt:"“I've lost a note,” says Jo. She says it to the lid of the pickle jar. “It's the top one. I had it on Thursday. I've looked everywhere.”",opts:[
+ {out:1,no:['indoors'],about:['older','stage'],txt:"“I've lost a note,” says Jo. She says it to the lid of the pickle jar. “It's the top one. I had it on Thursday. I've looked everywhere.”",opts:[
    {line:'topnote_know',to:'b',tags:['asks'],note:['topnote','Has lost her top note, and hasn’t told the theater.'],t:'“Does anyone know?”',r:"“You,” she says. “And a cat.”"},
    {line:'topnote_pocket',to:'a',t:'“Have you tried your other coat?”',chk:['hum',10],r:"“I've had the LINING out,” says Jo. There's a wobble in it, but it's a laugh."},
    {line:'topnote_rest',to:'b',t:'“You’re only tired.”',r:"“I've been tired since 1874,” she says. “I had the note.”"},
@@ -168,7 +168,7 @@ const J_TOPICS=[
      {line:'lasthalf_eat',t:'Take your half. Say nothing.',r:"You sit there and crunch. It's a very loud thing to do, and it's about the most peaceful you've ever seen her."},
      {line:'lasthalf_all',t:'“You have it. You’re in mourning.”',r:"“I am,” says Jo with her mouth full. “I'm a widow. I'd like it noted.”"},
      {line:'lasthalf_toast',t:'“To the note.”',r:"You knock the two bits together. “To the note, the old cow,” says Jo."}]}}},
- {out:1,no:["park", "ice", "dawn", "lecture", "dance", "dig", "races", "show", "opera"],about:['men','you'],txt:"“You see this?” says Jo. It's a hatbox. It's full of gloves. There are nineteen of them, and they're all men's, and they're all lefts. “They leave them. So as to have to come back.”",opts:[
+ {out:1,no:['indoors','outdoors'],about:['men','you'],txt:"“You see this?” says Jo. It's a hatbox. It's full of gloves. There are nineteen of them, and they're all men's, and they're all lefts. “They leave them. So as to have to come back.”",opts:[
    {line:'nineteenlefts_did',to:'b',tags:['asks'],note:['lefts','Has a hatbox of nineteen left-hand gloves. Men leave them so as to have to come back. None did.'],t:'“Did they? Come back?”',r:"“Count the gloves,” she says."},
    {line:'nineteenlefts_hand',to:'a',t:'“You could start a shop, for one-handed men.”',chk:['hum',10],r:"“I've had an offer,” says Jo. “He'd only fifteen cents. He couldn't clap, either.”"},
    {line:'nineteenlefts_keep',to:'b',t:'“Why do you keep them?”',r:"“They're good gloves,” she says. She picks one up and puts it down. “I use them for the stove.”"},
@@ -192,7 +192,7 @@ const J_TOPICS=[
      {line:'showme_both',t:'Hold up both hands, gloves on.',r:"“All present,” says Jo. She inspects them, back and front. She takes rather longer over the left."},
      {line:'showme_right',t:'Leave the right one.',r:"She stares at it. “That's the wrong HAND,” says Jo. She sits down on the trunk, and she laughs until the stage manager comes. It's got a box of its own."},
      {line:'showme_wed',t:'“I’ll see you Wednesday.”',r:"“You will, will you?” says Jo. She's furious. She's already thinking about the kettle."}]}}},
- {out:1,about:['stage'],txt:"“I've written a song,” says Jo. “It's got no jokes. Nobody dies in it. The manager says, ‘Where's the TURN, Jo?’ I said that there isn't one. She just goes home.”",opts:[
+ {out:1,no:['outdoors','watching','dance'],about:['stage'],txt:"“I've written a song,” says Jo. “It's got no jokes. Nobody dies in it. The manager says, ‘Where's the TURN, Jo?’ I said that there isn't one. She just goes home.”",opts:[
    {line:'justhome_hear',to:'b',tags:['asks'],note:['ownsong','Has written a song of her own. It’s got no jokes in it.'],t:'“Can I hear it?”',r:"“No,” says Jo, very fast."},
    {line:'justhome_turn',to:'a',t:'“You could have her trip on the step.”',r:"“He's OFFERED me that,” she says. “He offered me a dog.”"},
    {line:'justhome_what',to:'b',t:'“What happens when she gets there?”',r:"She blinks. “She lights the lamp,” says Jo. “How did you know that there's another verse?”"},
@@ -216,7 +216,7 @@ const J_TOPICS=[
      {line:'yousay_deny',t:'“No one would believe it of me.”',r:"“That's not flattery, is it?” says Jo. She checks it for a false bottom. “No,” she says. “It's an insult to you. That's all right, then.”"},
      {line:'yousay_tuesday',t:'“Sing it to them. All of it. Standing up.”',r:"She says a short word in German. “Second house, on Tuesday,” says Jo. “You sit in row F. There's one line in it about chops, and I'm going to sing it at you.”"},
      {line:'yousay_again',t:'“Sing me the last verse.”',r:"“You get it once,” she says. She's halfway through before she's finished saying so."}]}}},
- {out:1,about:['off'],txt:"“I had yesterday off,” says Jo, “so I went shopping. I told the grocer that I was a schoolteacher. I bought a cabbage. I'd no idea what to do with it. I took it for a walk.”",opts:[
+ {out:1,no:[],about:['off'],txt:"“I had yesterday off,” says Jo, “so I went shopping. I told the grocer that I was a schoolteacher. I bought a cabbage. I'd no idea what to do with it. I took it for a walk.”",opts:[
    {line:'cabbagewalk_name',to:'a',t:'“Did it behave?”',r:"“It was no trouble at all,” she says. “An old man tipped his hat to us.”"},
    {line:'cabbagewalk_why',to:'b',tags:['asks'],note:['schoolteacher','On her day off, tells shopkeepers she’s a schoolteacher.'],t:'“Why a schoolteacher?”',r:"“I wanted to see what they'd do,” says Jo. “He said, ‘Mind the step, ma'am.’” She does him: the hat, the voice. She does it twice. “‘Ma'am.’”"},
    {line:'cabbagewalk_what',to:'b',t:'“What would you teach?”',r:"“Falling,” she says. “And deportment.”"},
@@ -240,7 +240,7 @@ const J_TOPICS=[
      {line:'bookkeeper_know',t:'“I’d know you in a sack.”',r:"“I've WORN a sack,” she says. “In Toledo. You'd have been the only one.”"},
      {line:'bookkeeper_not',t:'“No. I’ll have to introduce myself.”',r:"She likes that extremely. She puts out her hand. “Miss Kessler,” she says, primly. “I do the sums.” “How do you do, ma’am,” you say."},
      {line:'bookkeeper_shake',t:'“I’ll need my accounts looked at.”',r:"“That'll be extra,” says the bookkeeper, in a voice that you never heard out of any bookkeeper."}]}}},
- {out:1,no:["ice", "dawn", "lecture", "dance", "dig", "show", "opera"],about:['older'],txt:"There's an old woman selling oranges on the corner, and Jo's bought eleven. She doesn't like oranges. “That's Lottie Vane,” she says when you're out of hearing. “She was the biggest thing in Cincinnati.”",opts:[
+ {out:1,no:['indoors','alone','beer'],about:['older'],txt:"There's an old woman selling oranges on the corner, and Jo's bought eleven. She doesn't like oranges. “That's Lottie Vane,” she says when you're out of hearing. “She was the biggest thing in Cincinnati.”",opts:[
    {line:'lottievane_know',to:'b',tags:['asks'],note:['oranges','Buys oranges she doesn’t like, from an old woman who used to be a star.'],t:'“Does she know that you know?”',r:"“God, no,” says Jo. “I say, ‘Lovely oranges.’ She says, ‘Two cents, dearie.’ We've both got it off by heart.”"},
    {line:'lottievane_what',to:'b',t:'“What did she sing?”',r:"Jo tells you. She does a line of it. She does it perfectly straight. “They unhitched the horses,” she says. “They pulled her carriage themselves. I've seen the picture.”"},
    {line:'lottievane_eleven',to:'a',t:'“What’ll you do with eleven oranges?”',r:"“I've been teaching the juggler,” says Jo. “He's up to nine.”"},

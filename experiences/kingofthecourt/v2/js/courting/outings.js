@@ -8,6 +8,12 @@ const VENUES={park:{place:'park',open:'park',l:'a walk in Lincoln Park',days:[6]
  races:{place:'races',open:'races',l:'the races at Washington Park',days:[5],blks:[1],c:.5},
  show:{place:'theater',open:'theater',l:'vaudeville on State Street',days:[5],blks:[2],c:.5},
  opera:{place:'opera',open:'operashow',l:'the opera',days:[5],blks:[2],c:1.5}};
+/* What it's like at each outing, and at every other place she can be (WHEREABOUTS, systems/calendar.js):
+   indoors or outdoors; watching: something's on, so you keep your voice down; seated: you can't be on
+   your feet; alone: there's nobody else about. A subject says which of these it doesn't fit (`no`, see pickTopic). */
+const SETTING={park:['outdoors'],ice:['indoors','seated'],dawn:['outdoors','alone'],lecture:['indoors','seated','watching'],
+ dance:['indoors'],dig:['outdoors','alone'],races:['outdoors'],show:['indoors','seated','watching'],opera:['indoors','seated','watching'],
+ beer:['outdoors','seated'],library:['indoors','seated']};
 /* Outings start at her door: you call for her, then travel and arrive together. */
 const CALL_FOR={greta:'above the bakery',nora:'at the Quinns’ in Bridgeport',clara:'at Mrs. Abernathy’s',eleanor:'at the Price house',
  vivienne:'at the Ashford mansion',hannah:'at her uncle’s house in Bridgeport',maggie:'at the Keane house in Bridgeport',lillian:'at the Shaw house',

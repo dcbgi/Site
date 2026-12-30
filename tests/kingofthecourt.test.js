@@ -525,6 +525,16 @@ describe("public lectures", () => {
     expect(run({ n: "first", on: "own", learn: ["f"] }, "b")).toEqual(["first", [["any", "own"]]]);
   });
 });
+/* What each place is like, and whether a talk fits it: the game's own table and its own check. */
+const PLACES = new Function(`${read("courting", "outings.js").match(/const SETTING=\{[\s\S]*?\};/)[0]}${read("women", "greta.js").match(/const fitsAt=.*/)[0]} return {SETTING,fitsAt};`)();
+/* Everywhere else you can come across her: holidays, and a second place she goes. */
+const elsewhere = (id) => [...new Set([...read("systems", "calendar.js").match(new RegExp(`^ ${id}:\\[\\{at:.*`, "m"))[0].matchAll(/\bat:'(\w+)'/g)].map((m) => m[1]).slice(1))];
+const MEMORIES = new Function(`${read("women", "memory.js").match(/const MEM=[\s\S]*?\n\};/)[0]} return MEMORY;`)();
+test("every place you can talk to a woman says what it's like: indoors or outdoors, and the rest", () => {
+  expect(Object.keys(PLACES.SETTING).sort()).toEqual([...new Set([...allVenues, ...Object.keys(DATA.FEELINGS).flatMap(elsewhere)])].sort());
+  for (const [v, is] of Object.entries(PLACES.SETTING)) expect([v, is.filter((x) => ["indoors", "outdoors"].includes(x)).length, is.filter((x) => !["indoors", "outdoors", "watching", "seated", "alone"].includes(x))]).toEqual([v, 1, []]);
+  expect(read("courting", "gifts.js")).toMatch(/conversationPoints=id=>POINTS\.map\(p=>\(\{out:1,no:\[\],/);
+});
 describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`).includes(`THERE.${id}={`)))("longer talks: %s", (id) => {
   /* her own file, run by itself: only what it says, none of the game around it */
   const load = (season) => {
@@ -534,6 +544,12 @@ describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`
   };
   const { topics: every, there, flow } = load(0), topics = every.filter((t) => t.tree);
   const paths = (t, m, seen = []) => m.opts.flatMap((o) => o.to ? (seen.includes(o.to) ? ["loop"] : paths(t, t.tree[o.to], [...seen, o.to])) : [seen]);
+  test("every talk that can come up away from her usual place says where it doesn't fit, and there are enough of them everywhere", () => {
+    const out = [...every, ...MEMORIES[id]].filter((t) => t.out), known = Object.entries(PLACES.SETTING).flatMap(([v, is]) => [v, ...is]);
+    expect(out.filter((t) => !Array.isArray(t.no)).map((t) => t.txt)).toEqual([]);
+    expect(out.flatMap((t) => t.no).filter((x) => !known.includes(x))).toEqual([]);
+    for (const v of [...allVenues, ...elsewhere(id)]) expect([v, out.filter((t) => PLACES.fitsAt(t, v)).length > 3]).toEqual([v, true]);
+  });
   test("every answer leads to a branch that exists, every branch can be reached, and none goes in circles", () => {
     expect(topics.length).toBeGreaterThan(12);
     for (const t of topics) {

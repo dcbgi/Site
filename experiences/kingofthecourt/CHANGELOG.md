@@ -5,6 +5,7 @@ Newest first.
 ## Not merged yet
 
 - Achievements, on the main menu: who you've married, eloping, and reaching the top position of each job. Each is done or it isn't, and they last from one life to the next. Weddings from before this count if your phone still has them in its log.
+- On an outing, talks only come up where they fit: nobody reads a book at the opera. All 11 women. The talks themselves are the same.
 
 ## King of the Court: Saloon manager hours and a clearer week (2026-12-30, live)
 
