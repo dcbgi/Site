@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: conversations that follow, new lectures, winning her back (2026-12-30, live)
 
 - How long a woman waits for you before she says yes to somebody else is her own now. It depends on how much she wants to marry. She never leaves while you have a date planned.
 - Women who aren't looking for a husband don't marry somebody else. They stop seeing you, and you can win them back: once she likes you enough again she'll go out with you. Being seen with somebody else costs nothing while you aren't seeing each other.
