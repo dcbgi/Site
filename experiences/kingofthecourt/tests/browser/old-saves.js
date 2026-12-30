@@ -3,6 +3,7 @@
      before-paychecks  wages were owed, not kept as checks (2026-12-26)
      before-homes      the last version without other homes, positions or dinners (2026-12-27)
      before-courtship  who you'd been out with last didn't matter: seeing several women, and only one (2026-12-30)
+     before-trading-days  gambling alone could become a habit, and only the last day of trading was kept (2026-12-30)
    Changed what a save holds? Add one from the version before. */
 const fs = require("fs"), path = require("path"), { open } = require("./lib");
 const SAVES = path.join(__dirname, "saves");
@@ -27,6 +28,8 @@ module.exports = async (browser) => Promise.all(fs.readdirSync(SAVES).map(async 
       if (!(S.women[id].row >= 0 && S.women[id].row <= S.women[id].dates)) bad.push(`${id}: ${S.women[id].row} outings running, of ${S.women[id].dates}`);
       if (!isFinite(liking(id))) bad.push(`${id}: liking is ${liking(id)}`);
     }
+    if (!was.tradeDays && S.hook.gam) bad.push("the gambling habit from before is still there");
+    if (was.lastTrade != null && was.day - was.lastTrade < 14 && !workLabels().includes("speculates")) bad.push("nobody remembers you trading");
     // only one woman you've ever been out with, three times or more: you're courting her
     const been = was.counted ? [] : Object.keys(was.women).filter((k) => was.women[k].dates), one = been.length === 1 && S.women[been[0]];
     if (one && one.dates >= 3 && !one.gone && !one.apart && stageWith(been[0]) === "seeing") bad.push(`${been[0]}: you aren't courting her any more`);

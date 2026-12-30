@@ -8,12 +8,12 @@ const OTHER_WORK={
 };
 /* A shorter shift counts for its share of the pay. */
 const shiftsAWeek=k=>{const J=shiftOf(k);return (J.expect||MON_SAT).reduce((n,d)=>n+(((J.on||{})[d]||{}).pay||1),0)};
+const lately=d=>d!=null&&S.day-d<=14;
 /* Every line of work you can be seen in: the positions you hold, the trading floor if you've
    traded in the last two weeks, fighting if you've fought in the last two weeks. */
 function workSeen(){
-  const lately=d=>d!=null&&S.day-d<=14;
   return [...Object.keys(S.hired).filter(k=>S.word[k]!=='fired').map(k=>({is:step(k).is,week:step(k).pay[1]*shiftsAWeek(k)})),
-    ...(S.jobs.trade&&lately(S.lastTrade)?[OTHER_WORK.trade]:[]),...(lately(S.lastBrawl)?[OTHER_WORK.brawl]:[])];
+    ...(S.tradeDays.some(lately)?[OTHER_WORK.trade]:[]),...(lately(S.lastBrawl)?[OTHER_WORK.brawl]:[])];
 }
 /* The labels that go with them, each once. */
 function workLabels(){const w=workSeen();return w.length?[...new Set(w.flatMap(x=>x.is))]:['no_work']}

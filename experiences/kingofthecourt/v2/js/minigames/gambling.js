@@ -1,17 +1,18 @@
 /* Shared by the saloon gambling games: picking a game, and leaving the table.
-   Gambling builds Nerve and can become a habit. */
+   Gambling builds Nerve. On its own it's never a habit. */
 function gambleMenu(){
   choose('The back tables','Three games running tonight.',[
     {t:'Faro',f:mgFaro},{t:'Chuck-a-luck',f:mgChuck},{t:'Draw poker',needs:ITEMS.poker_hand,f:mgPoker},{t:'Not tonight',f:()=>openLoc('saloon')}]);
 }
-/* THE HABIT. Every bet makes it likelier (S.gamN counts them; after you break one, the count starts
-   over from S.gamFrom). With it, the tables call each evening: walk past enough times in a row
-   (S.gamPast) and it's broken; any gambling starts that over. */
-function madeBet(){S.gamN++;S.gamPast=0}
+/* THE HABIT. It only comes to a man who gambles while he's trading heavily. Then every bet makes it likelier
+   (S.gamN counts them all; the ones that matter start from S.gamFrom). With it, the tables call each evening:
+   walk past enough times in a row (S.gamPast) and it's broken; any gambling starts that over. */
+const tradingHeavily=()=>S.tradeDays.filter(d=>S.day-d<7).length>=TUNING.gambling.tradeDays;
+function madeBet(){S.gamN++;S.gamPast=0;if(!tradingHeavily())S.gamFrom=S.gamN}
 /* A night's gambling is over: you may have picked up the habit, and if so you're told before moving on. */
 function nightOver(next){
   const G=TUNING.gambling;gain('ner',G.nerveGain);
-  if(S.hook.gam||rnd()>=G.habitPerGame*(S.gamN-(S.gamFrom||0)))return next();
+  if(S.hook.gam||!tradingHeavily()||rnd()>=G.habitPerGame*(S.gamN-(S.gamFrom||0)))return next();
   S.hook.gam=true;
   choose('You’ve picked up a gambling habit','You’re halfway home before you notice you’re planning tomorrow night’s bets. From now on, the tables will call to you in the evenings.',[{t:'Continue',f:next}]);
 }

@@ -9,7 +9,7 @@ function tradeOn(stake){
   mgShell('The Board of Trade',`You stake ${fmt(stake)} on three pieces of news. For each one, buy (bet the price rises), sell short (bet it falls), or pass. Not every source tells the truth. You have a few seconds per headline.`,()=>{
     let i=0,pl=0,right=0,raf;
     const round=()=>{
-      if(i>=3)return maybeEncounter('work','trade',()=>{S.bank=cents(S.bank+pl);S.jobs.trade=(S.jobs.trade||0)+1;S.lastTrade=S.day;{const g=TUNING.jobGain.trade.acu;gain('acu',g[0]*right+g[1])};advance(1);openOv(`<h2>The closing bell</h2><p class="ui-large">${pl>=0?'Up':'Down'} ${fmt(Math.abs(pl))}</p><div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);$('#cont').onclick=closeOv});
+      if(i>=3)return maybeEncounter('work','trade',()=>{S.bank=cents(S.bank+pl);S.jobs.trade=(S.jobs.trade||0)+1;S.tradeDays=[...S.tradeDays.filter(lately),S.day];{const g=TUNING.jobGain.trade.acu;gain('acu',g[0]*right+g[1])};advance(1);openOv(`<h2>The closing bell</h2><p class="ui-large">${pl>=0?'Up':'Down'} ${fmt(Math.abs(pl))}</p><div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);$('#cont').onclick=closeOv});
       const nw=NEWS[Math.floor(Math.random()*3)],src=SRC[Math.floor(Math.random()*4)],truthUp=Math.random()<.5,saysUp=Math.random()<src[1]?truthUp:!truthUp,mv=.1+Math.random()*.15;
       const hint='';
       const T=7+sk('acu'),t0=performance.now();

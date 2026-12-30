@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- Gambling on its own never becomes a habit. It only can while you're trading heavily too: three or more days on the trading floor in the last seven. A habit from before this is gone.
+
 ## King of the Court: Achievements (2026-12-30, live)
 
 - Achievements, on the main menu: who you've married, eloping, and reaching the top position of each job. Each is done or it isn't, and they last from one life to the next. Weddings from before this count if your phone still has them in its log.

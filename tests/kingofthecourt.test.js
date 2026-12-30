@@ -224,13 +224,27 @@ test("the gambling habit is kept in one place, and three walks past in a row bre
   const elsewhere = files(JS).filter((f) => !f.endsWith("gambling.js") && /S\.gamN\+\+|S\.hook\.gam\s*=[^=]/.test(code(f)));
   expect(elsewhere).toEqual([]);
   const src = fs.readFileSync(path.join(JS, "minigames", "gambling.js"), "utf8");
-  const S = { hook: { gam: true }, gamN: 12, money: 9 }; let pass, screen;
+  const S = { hook: { gam: true }, gamN: 12, money: 9, day: 0, tradeDays: [] }; let pass, screen;
   const call = new Function("S", "choose", "skillCheck", "follow", "reveal", "gain", "spend", "TUNING", "closeOv", `${src}; return tablesCall;`)(
     S, (h, t, o) => { screen = [h, o]; }, () => ({ pass }), (c, r) => (c.pass ? r.pass() : r.fail()), (el, ok, x, next) => next(),
     () => {}, () => {}, { gambling: { breakAfter: 3 } }, () => {});
   const evening = (ok) => { pass = ok; call(); screen[1][0].f(); return [screen[0], S.hook.gam]; };
   expect([true, true, false, true, true].map((ok) => evening(ok)[1])).toEqual([true, true, true, true, true]);
   expect(evening(true)).toEqual(["You’ve broken the habit", false]);
+});
+
+test("gambling is only ever a habit for someone who's trading heavily at the same time", () => {
+  const src = fs.readFileSync(path.join(JS, "minigames", "gambling.js"), "utf8");
+  const { gambling } = new Function(`${fs.readFileSync(path.join(JS, "data", "tuning.js"), "utf8")}; return TUNING;`)();
+  const life = (trades, nights = 60) => {
+    const S = { hook: { gam: false }, gamN: 0, day: 0, tradeDays: [] };
+    const night = new Function("S", "TUNING", "rnd", "gain", "choose", `${src}; return () => { madeBet(); nightOver(() => {}); };`)(S, { gambling }, () => 0, () => {}, () => {});
+    for (; S.day < nights && !S.hook.gam; S.day++) { if (trades(S.day)) S.tradeDays.push(S.day); night(); }
+    return S.hook.gam ? S.day - 1 : "never";
+  };
+  expect(life(() => false)).toBe("never");
+  expect(life((d) => d % 7 < gambling.tradeDays - 1)).toBe("never");
+  expect(life((d) => d >= 35 && d % 7 < gambling.tradeDays)).toBe(37);   // nights before he traded don't count
 });
 
 test("the laudanum habit is kept in one place, and days in bed in a row break it", () => {
