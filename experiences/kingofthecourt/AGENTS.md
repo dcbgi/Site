@@ -166,6 +166,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every home can be taken, furnished and lived in, in order | `tests/browser/homes.js` |
 | Every wedding and ending page fits its box | `tests/browser/endings.js` |
 | Every achievement is done by doing it, lasts into the next life, and is on its page | `tests/browser/achievements.js` |
+| After an outing, how she found the place and everything she told you is in the notebook, or it says something slipped | `tests/browser/notebook.js` |
 | Being out with several women, and calling it off, costs what its stage says and nothing else | `tests/browser/courtship.js` |
 | What comes up on the screen is the version that fits where you really are | `tests/browser/places.js` |
 | No life runs into errors, screens you can't leave, broken text or a page that scrolls | `tests/browser/lives.js` |
