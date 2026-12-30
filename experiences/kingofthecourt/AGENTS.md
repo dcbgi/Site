@@ -77,6 +77,10 @@ means "where you live" asks `homeAt()`, never the boarding house by name.
 **Jobs.** Titles, pay, what a promotion takes and how each minigame plays are rows in `v2/js/data/ladder.js`, one for
 each step of each job. Code asks `jobTitle(job)`, `wage(job,score)` and `step(job).game`; it never writes them itself.
 
+**Achievements.** Each is a row in `v2/js/data/achievements.js`, with a `done` that looks at a life. It's done or it isn't:
+no counts. They're checked whenever a life is saved and when it ends, and kept apart from the save, so they last. Don't
+add code where the thing happens.
+
 **Encounters.** A row in `v2/js/data/encounters.js`. One at a place never plays when the place is closed; `on` is a
 calendar rule for anything the opening hours don't settle. `gives` is what it changes for the shift or fight
 it happens in.
@@ -149,6 +153,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every answer to a proposal, and its reason, is the one the tables give | `tests/browser/dinners.js` |
 | Every home can be taken, furnished and lived in, in order | `tests/browser/homes.js` |
 | Every wedding and ending page fits its box | `tests/browser/endings.js` |
+| Every achievement is done by doing it, lasts into the next life, and is on its page | `tests/browser/achievements.js` |
 | Being out with several women, and calling it off, costs what its stage says and nothing else | `tests/browser/courtship.js` |
 | No life runs into errors, screens you can't leave, broken text or a page that scrolls | `tests/browser/lives.js` |
 

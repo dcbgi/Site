@@ -1,7 +1,7 @@
 /* Plays the game in a real browser: npm run test:browser. GitHub runs it on every change to `release`.
    One check: npm run test:browser -- homes */
 const { chromium } = require("playwright");
-const ALL = ["old-saves", "dinners", "courtship", "homes", "endings", "lives"], asked = process.argv.slice(2);
+const ALL = ["old-saves", "dinners", "courtship", "homes", "endings", "achievements", "lives"], asked = process.argv.slice(2);
 
 (async () => {
   const wrong = asked.filter((k) => !ALL.includes(k));

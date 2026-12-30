@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- Achievements, on the main menu: who you've married, eloping, and reaching the top position of each job. Each is done or it isn't, and they last from one life to the next. Weddings from before this count if your phone still has them in its log.
+
 ## King of the Court: Saloon manager hours and a clearer week (2026-12-30, live)
 
 - A saloon manager only opens on Thursdays and only works the evening on Sundays, so there's time to call on somebody. Those two shifts pay half.

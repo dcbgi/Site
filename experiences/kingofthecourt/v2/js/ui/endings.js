@@ -19,7 +19,8 @@ function lifeStats(kind,id,died){
     +part('Everything else',fact('Home',HOMES[myHome()].name),fact('Money',fmt(S.money+S.bank)),fact('Books read',Object.keys(S.read||{}).length),fact('Women you met',`${S.roster.filter(k=>S.women[k].met).length} of ${S.roster.length}`))+'</div>';
 }
 function ending(kind,id){
-  S.over=true;try{localStorage.removeItem(SAVEKEY)}catch(e){}
+  if(kind==='married')S.married=id;
+  noteAchievements(S);S.over=true;try{localStorage.removeItem(SAVEKEY)}catch(e){}
   const a0=age(),y0=year(),deathAge=Math.max(a0+3,Math.min(88,Math.round(64+gauss()*9))),dy=y0+(deathAge-a0);
   const sl=[];
   if(kind==='evicted'){sl.push({y:y0,h:'Turned out',x:`${HOMES[myHome()].out} Chicago does not wait for anyone.`})}

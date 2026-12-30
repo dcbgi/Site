@@ -9,10 +9,11 @@ function title(){
   if(!S){const d=sv&&!sv.over?sv.day:0;$('#hDate').textContent=`${dayOf(d).name} · ${dayOf(d).seasonName} ${yr}`}
   openOv(`<div class="title-page"><h1>King of the Court</h1><p class="title-subtitle">Chicago, ${yr}</p>
    <div class="ui-actions">${sv&&!sv.over?`<button class="ui-action ui-primary" id="cont">Continue<small style="color:var(--ink)">${dayOf(sv.day).seasonName} ${yr}, ${fmt(sv.money)}</small></button>`:''}
-   <button class="ui-action" id="new">New life</button></div>
+   <button class="ui-action" id="new">New life</button>
+   <button class="ui-action" id="achievements">Achievements</button></div>
    <p class="ui-muted">1880s dating simulation. Tap places on the map to work, shop and court. Rent is due every Sunday. Food runs out.</p><p class="ui-muted">Latest release: ${RELEASE.name}<br>${releaseDate()}</p><p><a href="../../../index.html" style="color:var(--mut)">← Back to Home</a></p></div>`);
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);logEvent('Loaded','the saved game');closeOv();resumeAnswer()};
-  $('#new').onclick=begin;
+  $('#new').onclick=begin;$('#achievements').onclick=achievementsPage;
 }
 function begin(){S=newState();S.startYear=nextStart;save();closeOv();
   const how=NEW_LIFE.money.find(([n])=>n===S.money)[2];

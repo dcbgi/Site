@@ -71,7 +71,8 @@ SCHOOL (left out of v2 by the designer)
 OTHER
 - Amateur night: the comedy act's word game (design TBD; better than a pun).
 - Sickness: designed separately; not designed yet.
-- Achievements: the game needs them. Design TBD.
+- Achievements: done or not done (designer, 2026-12-30). So far: marrying each woman, eloping, and the top
+  position of each job. Which others: not decided. Counts would be something separate.
 - Saves: cross-device saving (e.g. a sign-in like the site's Bookmarks page)
   or export/import.
 - People you aren't courting each have a base view of you, which may feed

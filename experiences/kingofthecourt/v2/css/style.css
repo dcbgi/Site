@@ -105,6 +105,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .ending-fact{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:5px 0}.ending-fact span{color:var(--mut)}.ending-fact b{font-weight:400;text-align:right}
 .ending-fade{animation:fd 3s forwards}
 @keyframes fd{to{background:#000;color:#000}}
+.achievements-heading{margin:20px 0 8px}
+.achievements-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.achievements-frame{text-align:center;font-size:14px;line-height:1.3}
+.achievements-frame .scene-portrait{display:block;width:100%;height:auto}
+.achievements-list{margin-top:8px}
+.achievements-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;color:var(--mut)}
+.achievements-row b{color:var(--brass)}
+.achievements-row.is-done{color:var(--ink)}
 .title-page{text-align:center;padding:28px 8px}
 .title-page h1{font-size:46px;font-weight:900}
 .title-page .title-subtitle{color:var(--mut);margin:6px 0 22px}

@@ -15,7 +15,7 @@ const dirtPen=()=>S.clean<25?2:S.clean<50?1:0;
 const eat=(d,what)=>{S.food=Math.min(42,S.food+d);S.unfed=0;toast(`${what}. Food for ${S.food} day${S.food>1?'s':''}.`)};
 function rnd(){let a=(S.seed+S.day*7919+(S.rc++)*104729)|0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
 const d20=()=>1+Math.floor(rnd()*20);
-function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify(S))}catch(e){}}
+function save(){noteAchievements(S);try{localStorage.setItem(SAVEKEY,JSON.stringify(S))}catch(e){}}
 /* Saves whenever you're back on the map or at a place, and when the page is
    hidden. Never in the middle of a conversation or a job: a refresh there goes
    back to just before it, instead of leaving it half done. */

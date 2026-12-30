@@ -839,7 +839,7 @@ test("the page never scrolls; only what's inside a pop-up does", () => {
 });
 
 // Where a style can belong: the first word of its name. A new screen or game adds its own.
-const STYLE_AREAS = ["ui", "game", "hud", "map", "scene", "title", "ending", "notebook", "week", "library", "bug", "reveal",
+const STYLE_AREAS = ["ui", "game", "hud", "map", "scene", "title", "achievements", "ending", "notebook", "week", "library", "bug", "reveal",
   "fight", "lumber", "barrow", "hiring", "ship", "irons", "anvil", "telegraph", "till", "cards"];
 
 test("every style is named for where it belongs, is used, and means one thing", () => {

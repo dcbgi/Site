@@ -36,14 +36,15 @@ const setUp = (seed) => {
   window.choices = () => [...document.querySelectorAll("#ovc button")].filter((b) => !b.disabled && !b.classList.contains("bugb") && b.id !== "ovBug");
 };
 
-/* save: a saved life to find there. It's put in place before the game loads: with every check running at
+/* save: a saved life to find there; more: anything else the game keeps, by its key. They're put in place before the game loads: with every check running at
    once, the browser can lose what a page stored just before a reload. */
-async function open(browser, seed = 1, save) {
+async function open(browser, seed = 1, save, more = {}) {
   const context = await browser.newContext({ viewport: { width: 402, height: 670 } });
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (e) => errors.push("error on the page: " + e.message.slice(0, 300)));
   await page.addInitScript(setUp, seed);
-  if (save) await page.addInitScript((s) => localStorage.setItem("chi1885v2", s), save);
+  const kept = { ...(save ? { chi1885v2: save } : {}), ...more };
+  if (Object.keys(kept).length) await page.addInitScript((k) => { for (const key in k) localStorage.setItem(key, k[key]); }, kept);
   await page.goto("file://" + GAME);
   return { page, errors, close: () => context.close() };
 }
