@@ -9,9 +9,7 @@ const SAVES = path.join(__dirname, "saves");
 
 module.exports = async (browser) => Promise.all(fs.readdirSync(SAVES).map(async (file) => {
   const raw = fs.readFileSync(path.join(SAVES, file), "utf8");
-  const { page, errors, close } = await open(browser);
-  await page.evaluate((s) => localStorage.setItem("chi1885v2", s), raw);
-  await page.reload();
+  const { page, errors, close } = await open(browser, 1, raw);
   await page.click("#cont");
   const problems = await page.evaluate(async (was) => {
     const bad = [], same = (what, now, then) => { if (now !== then) bad.push(`${what} was ${then}, now ${now}`); };
