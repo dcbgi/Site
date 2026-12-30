@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: Undo (2026-12-30, live)
 
 - Undo, at the bottom of the screen: back to just before the last thing that moved the time, a shift, a date, waiting or a night's sleep, with everything as it was. You can do it twice in a life.
 - After a talk or an outing, the game says so if she told you something you can't remember (Acumen). It doesn't say what it was.
