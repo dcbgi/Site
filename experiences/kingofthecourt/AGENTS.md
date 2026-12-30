@@ -90,7 +90,8 @@ a line to the end of another answer. If she has something to tell, give it a top
 
 **Longer talks.** A subject is a tree. Each answer can lead to a branch (`to`, in the topic's own `tree`), branches
 split again, and they all come back around, so a talk is short or long depending on what you say and always
-ends the same way. A branch has to follow from every answer that leads to it. Each place has several things that can
+ends the same way. A branch has to follow from every answer that leads to it: it can carry on, or be a
+natural break and turn to something else, as long as it makes sense. Never let it mention what only another path has said. Each place has several things that can
 happen there (`THERE`, in her file); what only fits one lecture is marked with its subject (`on`, `data/lectures.js`). Each moment of a longer talk counts for `TUNING.talk.share` of its row, so
 talking longer isn't an easier way to win her. Every woman has them. No two branches are the same.
 

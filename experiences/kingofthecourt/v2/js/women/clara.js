@@ -63,7 +63,7 @@ const C_TOPICS=[
    {line:'then_ill_be_discreet',to:'a',t:'“Then I’ll be discreet.”',r:"“Discreet.” She considers you. “Yes. All right.”"},
    {line:'would_losing_it_be_so',to:'b',t:'“Would losing it be so bad?”',r:"“It's everything I have.” Ice."},
    {line:'what_would_you_do_if',to:'b',tags:['asks'],note:['dismiss','Married women can’t teach. If she couldn’t teach, she’d write.'],t:'“What would you do, if you couldn’t teach?”',r:"A long pause. “Write,” she says at last, as if confessing."},
-   {line:'promise_shed_never_have_to',to:'a',t:'Promise she’d never have to give up her work for you.',chk:['cha',12],r:"She looks away for a long time. “People promise that.” But she doesn't say she disbelieves you."}],
+   {line:'promise_shed_never_have_to',to:'b',t:'Promise she’d never have to give up her work for you.',chk:['cha',12],r:"She looks away for a long time. “People promise that.” But she doesn't say she disbelieves you."}],
   tree:{
    a:{about:['school'],txt:"“It's written down, you know,” says Clara. “No keeping company. No ice cream after eight. There's a clause about ribbons.”",opts:[
      {line:'clause_ribbon',t:'“What have they got against ribbons?”',r:"“Not more than two inches wide,” she says. “Someone sat down and measured that. A grown man.”"},
@@ -76,7 +76,7 @@ const C_TOPICS=[
  {no:[],about:['school'],txt:"“A boy in my class asked me where the dark goes when I light the lamp,” says Clara. “I've been thinking about it since Wednesday.”",opts:[
    {line:'dark_what_say',to:'a',t:'“What did you tell him?”',r:"“That it was an excellent question,” she says. “Which is what one says when one hasn't an answer.”"},
    {line:'dark_guess',to:'a',t:'“Under the desks.”',chk:['hum',10],r:"“That was his theory as well,” says Clara. “He'd looked.”"},
-   {line:'dark_nowhere',to:'b',t:'“It doesn’t go anywhere. It’s only where the light isn’t.”',chk:['acu',11],r:"She stops. “That's very good,” she says. “That's better than what I had.”"},
+   {line:'dark_nowhere',to:'c',t:'“It doesn’t go anywhere. It’s only where the light isn’t.”',chk:['acu',11],r:"She stops. “That's very good,” she says. “That's better than what I had.”"},
    {line:'dark_who',to:'b',tags:['asks'],note:['samuel','Has a pupil called Samuel Beck, who is six and asks very good questions.'],t:'“Which boy was it?”',r:"“Samuel Beck,” says Clara. “He's six. He delivers coal with his father before school.”"}],
   tree:{
    a:{txt:"“The others laughed at him,” she says. “I had them all stay in and write down a question of their own. It was very quiet. Hardly anyone had one.”",opts:[
@@ -85,8 +85,16 @@ const C_TOPICS=[
      {line:'others_hard',to:'z',t:'“They’re only children.”',r:"“They're only children now,” says Clara. “That's when you have to do it.”"}]},
    b:{txt:"“He'll leave at twelve,” says Clara. “They all leave at twelve. There isn't a thing the matter with their heads. It's the rent.”",opts:[
      {line:'twelve_you',to:'b2',t:'“Can you do anything?”',r:"“I lend them books,” she says. “I've lost thirty-one. I don't ask for them back.”"},
-     {line:'twelve_later',to:'b2',t:'“He’ll have had you till then.”',chk:['cha',11],r:"Clara doesn't say anything for a moment. “Yes,” she says. “I suppose that's what I'm for.”"},
+     {line:'twelve_later',to:'z',t:'“He’ll have had you till then.”',chk:['cha',11],r:"Clara doesn't say anything for a moment. “Yes,” she says. “I suppose that's what I'm for.”"},
      {line:'twelve_way',to:'z',t:'“That’s the way of the world.”',r:"“It's the way of Illinois,” she says. “One could write to them.”"}]},
+   c:{txt:"“So it was never there,” says Clara. “I was afraid of it till I was nine. I had a candle, and a list of everything in the room.”",opts:[
+     {line:'neverthere_list',to:'c2',t:'“What was on the list?”',r:"“One chair. One wardrobe. One coat,” she says. “It was generally the coat.”"},
+     {line:'neverthere_still',to:'c2',t:'“Are you still afraid of it?”',r:"“No,” says Clara. Then: “I've kept the candle.”"},
+     {line:'neverthere_you',to:'z',t:'“You? Afraid of the dark?”',r:"“I was small,” she says. “It was a very large wardrobe.”"}]},
+   c2:{txt:"“It's a good answer for me,” she says. “I'm not sure it is for a small boy. He'll say, ‘Then what was I looking at?’”",opts:[
+     {line:'smallboy_say',to:'z',t:'“What would you say to that?”',r:"“I haven't the least idea,” says Clara. She looks thoroughly pleased about it."},
+     {line:'smallboy_nothing',to:'z',t:'“Nothing. That’s the answer.”',r:"“‘Nothing, Miss Whitfield,’” she says, in a small boy's voice. “They say that all day long.”"},
+     {line:'smallboy_only',to:'z',t:'“He’s only a boy.”',r:"“He's a boy who ASKED,” says Clara."}]},
    a2:{txt:"“Go on, then,” says Clara. “It isn't fair unless you do it too. One question you'd really like answered.”",opts:[
      {line:'yourq_you',to:'z',t:'“What do you think about when you’re walking home?”',r:"“Supper,” she says promptly. Then: “That isn't all of it.” She doesn't tell you the rest, but she's smiling."},
      {line:'yourq_birds',to:'z',t:'“How do birds know when to leave?”',r:"“Nobody knows,” says Clara, with great satisfaction. “Isn't that marvelous? Nobody has the least idea.”"}]},
@@ -145,7 +153,7 @@ const C_TOPICS=[
      {line:'friday_dull',t:'“I wish you the dullest Friday in Illinois.”',r:"“Thank you,” she says. “That's the nicest thing anyone's wished me this week.”"},
      {line:'friday_him',t:'“I hope he learns something.”',r:"“Oh,” says Clara. “Oh, I'd like that.”"},
      {line:'friday_ask',t:'“Tell me how it goes.”',r:"“You'll get the full account,” she says. “With figures.”"}]}}},
- {no:['indoors'],about:['house'],txt:"“Mrs. Abernathy has a new lodger,” says Clara. “A Mr. Tibbs. He's in hymnals. He thinks I need looking after.”",opts:[
+ {no:['indoors'],about:['house'],txt:"“Mrs. Abernathy has a new lodger,” says Clara. “A Mr. Tibbs. He's in hymnals, and he's in my chair. He thinks I need looking after.”",opts:[
    {line:'tibbs_do',to:'a',t:'“Do you?”',r:"“I need my chair back,” she says. “He's been sitting in it since Monday.”"},
    {line:'tibbs_jealous',to:'b',t:'“Should I be worried about Mr. Tibbs?”',r:"“He hums,” says Clara. “I think you're safe.”"},
    {line:'tibbs_how',to:'a',tags:['asks'],note:['tibbs','There’s a lodger called Mr. Tibbs who tries to look after her. She hates it.'],t:'“What does he do?”',r:"“He cuts up my meat,” she says. “He reached over and did it. I was reading.”"},
@@ -153,7 +161,7 @@ const C_TOPICS=[
   tree:{
    a:{txt:"“He told me the lamp was bad for me,” she says. “So I explained the lamp to him. It took an hour. He's gone rather quiet.”",opts:[
      {line:'lamphour_poor',to:'a2',t:'“Poor Mr. Tibbs.”',r:"“He asked!” says Clara. Then, fairly: “He didn't ask.”"},
-     {line:'lamphour_me',to:'a2',t:'“Explain it to me.”',r:"She does. It takes some time. You know a great deal about wicks. She's shining."},
+     {line:'lamphour_me',to:'a3',t:'“Explain it to me.”',r:"She does. It takes some time. You know a great deal about wicks. She's shining."},
      {line:'lamphour_right',to:'z',t:'“He’s got a point about your eyes.”',r:"“They're my eyes,” she says."}]},
    b:{txt:"“He proposed on Tuesday,” says Clara. “Over the soup. I'd said it wanted salt, and I think he took it as encouragement.”",opts:[
      {line:'soup_said',to:'b2',t:'“What did you say?”',r:"“I passed him the salt,” she says. “I couldn't think of anything else to do.”"},
@@ -162,6 +170,9 @@ const C_TOPICS=[
    a2:{txt:"“People keep offering to take things off me,” says Clara. “My bag. My work. My arm. I'd only like to be asked if it's heavy.”",opts:[
      {line:'heavy_is',to:'z',t:'“Is it heavy?”',r:"She looks down at the bag. “It is, actually,” she says. She lets you have one handle, and keeps the other."},
      {line:'heavy_noted',to:'z',t:'“I’ll ask.”',r:"“Thank you,” says Clara. “That's all there is to it. You'd be surprised how few people can manage it.”"}]},
+   a3:{txt:"“Nobody asks about the wick,” says Clara. “They ask me if I'm tired.”",opts:[
+     {line:'wick_tired',to:'z',t:'“Are you tired?”',r:"“I was,” she says."},
+     {line:'wick_oil',to:'z',t:'“You never said what happens when the oil runs low.”',r:"“I was hoping you'd ask,” says Clara. It takes another ten minutes."}]},
    b2:{txt:"“I told him no as kindly as I could,” she says. “I gave him three reasons. He's asked if he may have them in writing.”",opts:[
      {line:'reasons_first',to:'z',t:'“What was the first reason?”',r:"“That I don't like him,” says Clara. “I put it better than that.”"},
      {line:'reasons_kind',to:'z',t:'“It’s good of you to give him reasons.”',r:"“I'd want them,” she says simply."}]},
@@ -203,7 +214,7 @@ const C_TOPICS=[
      {line:'heroine_letter',to:'a2',t:'“Where’s the letter?”',r:"“In the CLOCK,” she says. “Anyone could see it was in the clock.”"},
      {line:'heroine_shout',to:'a2',t:'“You were shouting at a book.”',chk:['hum',10],r:"“I was advising it,” says Clara."},
      {line:'heroine_mock',to:'z',t:'“And you a teacher.”',r:"“Yes,” she says. “It's a disease, I believe. It wears off.”"}]},
-   b:{txt:"“There's something in how this one's done,” says Clara, frowning. “She tells you almost nothing about the man, and I'd know him if he came in. I can't see where she's put it.”",opts:[
+   b:{txt:"“There's something in how this novel's done,” says Clara, frowning. “She tells you almost nothing about the man, and I'd know him if he came in. I can't see where she's put it.”",opts:[
      {line:'how_done_look',to:'b2',t:'“It’s in what he doesn’t say.”',chk:['acu',11],r:"She stops on the spot. “Say that again,” says Clara. She's looking for her pencil."},
      {line:'how_done_read',to:'b2',t:'“Read me the bit.”',r:"She reads you a page. She does it very flatly, and then, about halfway down, she doesn't."},
      {line:'how_done_only',to:'z',t:'“It’s only a story.”',r:"“That's what I'd have said,” she says. “Last week.”"}]},
@@ -228,7 +239,7 @@ const C_TOPICS=[
      {line:'believe_far',to:'a2',t:'“Look where you’re going, not at the wheel.”',chk:['acu',11],r:"“That's not in either book,” she says. She's already seeing it. “That's VERY good.”"},
      {line:'believe_stop',to:'z',t:'“You could always take the cable car.”',r:"“It doesn't go to the quarry,” says Clara patiently."}]},
    b:{txt:"“There was a man at the corner who shouted that I'd never be able to have children,” she says. “From a bicycle. I'd gone eight feet.”",opts:[
-     {line:'eightfeet_what',to:'b2',t:'“What did you say?”',r:"“I had nothing to say,” says Clara. “I was going into a hedge.”"},
+     {line:'eightfeet_what',to:'b2',t:'“What did you say?”',r:"“I had nothing to say,” says Clara. “I was steering.”"},
      {line:'eightfeet_good',to:'b2',t:'“Eight feet’s good.”',r:"“It IS good,” she says. “It's the farthest I'd been.” No one else had said that."},
      {line:'eightfeet_look',to:'z',t:'“You must have looked a sight.”',r:"“I expect I did,” says Clara. She changes her bag to the other arm."}]},
    a2:{txt:"“You haven't told me what you think of it,” she says. “A teacher, on a bicycle.” She's watching your face.",opts:[
@@ -244,17 +255,21 @@ const C_TOPICS=[
  {no:['watching','dance','races','dig'],about:['mind','you'],txt:"“I have a free hour on Thursdays,” says Clara. “A whole one. I've had it for a month, and I still don't know what to do with it.”",opts:[
    {line:'freehour_what',to:'a',t:'“What have you tried?”',r:"“Resting,” she says. “I lay down. I was up again in four minutes. I'd thought of something.”"},
    {line:'freehour_nothing',to:'b',t:'“Do nothing with it.”',r:"“What, exactly?” says Clara. She has her pencil out."},
-   {line:'freehour_me',to:'b',t:'“Spend it with me.”',chk:['ner',10],r:"“I'd thought of that,” she says. “I was waiting to see if you would.”"},
+   {line:'freehour_me',to:'c',t:'“Spend it with me.”',chk:['ner',10],r:"“I'd thought of that,” she says. “I was waiting to see if you would.”"},
    {line:'freehour_when_small',to:'a',tags:['asks'],note:['field','Was happiest as a child lying in a field, counting things.'],t:'“What did you do with an hour when you were small?”',r:"“I lay in a field and counted things,” says Clara. “I was a very happy child. I don't think anyone knew.”"}],
   tree:{
-   a:{txt:"“It feels like stealing,” she says. “If I'm not doing something, I think someone will come in and ask me what I'm for.”",opts:[
+   a:{txt:"“An empty hour feels like stealing,” she says. “If I'm not doing something, I think someone will come in and ask me what I'm for.”",opts:[
      {line:'whatfor_me_too',to:'a2',t:'“I know that feeling.”',r:"“Do you?” says Clara. “I thought it was only teachers.”"},
      {line:'whatfor_answer',to:'a2',t:'“What would you tell them?”',r:"“That I'm on my way somewhere,” she says. “It's what I always say. I'm generally not.”"},
      {line:'whatfor_busy',to:'z',t:'“It’s good to keep busy.”',r:"“So they say,” says Clara. She looks rather tired."}]},
    b:{txt:"“When I stop,” says Clara, “it all comes in at once. Everything I've put off thinking about. It's like opening the hall cupboard.”",opts:[
      {line:'cupboard_what',to:'b2',t:'“What’s in the cupboard?”',r:"“An umbrella,” she says. “My father's voice. Whether I left the stove on.” She tries to smile."},
-     {line:'cupboard_shut',to:'b2',t:'“Lean on the door.”',chk:['hum',11],r:"“I DO lean on it,” says Clara. “I've been leaning on it since 1881.”"},
+     {line:'cupboard_shut',to:'b2',t:'“Lean on the door.”',chk:['hum',11],r:"“I DO lean on it,” says Clara. “I've been leaning on it since 1881. There's an umbrella sticking out.”"},
      {line:'cupboard_tidy',to:'z',t:'“You think too much.”',r:"“Yes,” she says. “I'd hoped you wouldn't say that.”"}]},
+   c:{txt:"“I ought to warn you,” says Clara. “I'm no good at doing nothing. I've had no practice.”",opts:[
+     {line:'nopractice_now',to:'a2',t:'“We could practice now.”',r:"“Now?” she says. She folds her hands, and waits for it to start."},
+     {line:'nopractice_walk',to:'a2',t:'“We could walk, and not go anywhere.”',r:"“Where to?” says Clara. Then: “Oh. I see. Nowhere.”"},
+     {line:'nopractice_work',to:'z',t:'“Bring your work with you.”',r:"“I would, too,” she says. “I'd bring forty slates.” She doesn't sound as if she wants to."}]},
    a2:{txt:"Clara looks at her watch. “I've done four minutes of nothing at all,” she says. “That's my record. Shall we see?”",opts:[
      {line:'wall_sit',to:'z',t:'Sit, and don’t say anything.',r:"She lasts nine. You know, because she tells you. She hadn't thought of anything at all."},
      {line:'wall_count',to:'z',t:'“You can count things, if it helps.”',r:"She picks something, and won't tell you what. She gets to twenty-six, and doesn't look at her watch once."}]},

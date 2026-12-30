@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- Clara's talks: every answer checked against what she says next, all the way to the end. Where it didn't follow, or she mentioned something only another answer brings up, she has a line that fits (#46).
+
 ## King of the Court: Undo (2026-12-30, live)
 
 - Undo, at the bottom of the screen: back to just before the last thing that moved the time, a shift, a date, waiting or a night's sleep, with everything as it was. You can do it twice in a life.
