@@ -4,6 +4,7 @@
      before-homes      the last version without other homes, positions or dinners (2026-12-27)
      before-courtship  who you'd been out with last didn't matter: seeing several women, and only one (2026-12-30)
      before-trading-days  gambling alone could become a habit, and only the last day of trading was kept (2026-12-30)
+     before-undo       nothing said something had slipped your mind, and there was no undo (2026-12-30)
    Changed what a save holds? Add one from the version before. */
 const fs = require("fs"), path = require("path"), { open } = require("./lib");
 const SAVES = path.join(__dirname, "saves");
@@ -29,6 +30,7 @@ module.exports = async (browser) => Promise.all(fs.readdirSync(SAVES).map(async 
       if (!isFinite(liking(id))) bad.push(`${id}: liking is ${liking(id)}`);
     }
     if (!was.tradeDays && S.hook.gam) bad.push("the gambling habit from before is still there");
+    for (const id in was.women) for (const n of was.women[id].notes) if (!!n.hide !== !!S.women[id].notes.find((x) => x.k === n.k)?.hide) bad.push(`${id}: a note was forgotten, or remembered, by loading`);
     if (was.lastTrade != null && was.day - was.lastTrade < 14 && !workLabels().includes("speculates")) bad.push("nobody remembers you trading");
     // only one woman you've ever been out with, three times or more: you're courting her
     const been = was.counted ? [] : Object.keys(was.women).filter((k) => was.women[k].dates), one = been.length === 1 && S.women[been[0]];

@@ -74,6 +74,7 @@ const TUNING={
   luck:{faroVoid:24, racesWin:26, tradeHalve:24},   // (draft) d20 + Nerve + Odds die
   gambling:{nerveGain:.15, habitPerGame:.05, breakAfter:3, tradeDays:3},   // (existing) per night at the tables; (designer) breakAfter: times in a row you walk past to end the habit; (draft) tradeDays: days on the trading floor in the last seven that count as trading heavily
   means:{working:1, pay:1},               // (draft) the life you can offer: working + pay × √(a week's pay), + your home
+  undo:{perLife:2},   // (designer)
   notes:{low:.5, mid:.7, midFrom:3, allFrom:5, giftsFrom:8, likesGap:7},   // (designer) Acumen: chance a fact reaches your notebook; 8+ also lists all gifts she'd like. likesGap: days before the talk gets round to what she likes again
   /* What happens between you and a woman: see data/outcomes.js and data/feelings.js. */
   firstImpression:{charismaDivisor:10},   // (spec) +Charisma/10

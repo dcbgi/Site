@@ -1,5 +1,6 @@
 /* Undo, on the real screens: everything you can press, at every place and at home, played to the end by whatever
-   choices come up. If it moved the time, one undo puts everything back exactly as it was before that press. */
+   choices come up. If it moved the time, one undo puts everything back exactly as it was before that press, except
+   that it's used up one of the undos you get in a life. */
 const { open } = require("./lib");
 
 const inPage = async () => {
@@ -11,6 +12,7 @@ const inPage = async () => {
   /* what differs, by name, so a failure says something */
   const differs = (a, b) => { const x = JSON.parse(a), y = JSON.parse(b); return [...new Set([...Object.keys(x), ...Object.keys(y)])].filter((k) => JSON.stringify(x[k]) !== JSON.stringify(y[k])).join(", "); };
   const title = () => document.querySelector("#ovc h2")?.textContent;
+  const PER_LIFE = 2, used = (s, n = 1) => { const x = JSON.parse(s); x.undone = (x.undone || 0) + n; return JSON.stringify(x); };
   const finish = async (menu) => {
     for (let n = 0; n < 400 && ovOpen && !S.over; n++) {
       if ([...document.querySelectorAll("#ovc .ui-actions .ui-action")].some((b) => b.innerText === "Back to the map") && (n || title() === menu)) return closeOv(); // back at the menu it began in
@@ -43,8 +45,8 @@ const inPage = async () => {
     if (localStorage.getItem(UNDOKEY) !== before) bug(`${name}: the wrong moment is kept (${differs(before, localStorage.getItem(UNDOKEY) || "{}")})`);
     $id("bUndo").click(); await tick();
     const now = JSON.stringify(S), late = ovOpen; if (late) closeOv(); // the tables can call again
-    if (!late && now !== before) bug(`${name}: not put back: ${differs(before, now)}`);
-    if (!late && localStorage.getItem(SAVEKEY) !== before) bug(`${name}: the save isn't put back`);
+    if (!late && now !== used(before)) bug(`${name}: not put back: ${differs(used(before), now)}`);
+    if (!late && localStorage.getItem(SAVEKEY) !== used(before)) bug(`${name}: the save isn't put back`);
     if (canUndo() || !$id("bUndo").disabled) bug(`${name}: it can be undone twice`);
     if (!late && ($id("hTod").textContent !== BL[blk])) bug(`${name}: the top bar still says ${$id("hTod").textContent}`);
     return true;
@@ -60,14 +62,21 @@ const inPage = async () => {
   S = JSON.parse(life); S.day = 1; S.blk = 0; forgetUndo(); render();
   $id("bWait").click(); const noon = JSON.stringify(S); $id("bWait").click();
   if (S.blk !== 2) bug("waiting twice isn't evening");
-  $id("bUndo").click(); if (JSON.stringify(S) !== noon) bug(`waiting: not put back: ${differs(noon, JSON.stringify(S))}`);
+  $id("bUndo").click(); if (JSON.stringify(S) !== used(noon)) bug(`waiting: not put back: ${differs(used(noon), JSON.stringify(S))}`);
   // what you do without moving the time stays in: it's the last tap that goes
   S.money -= 1; closeOv(); $id("bWait").click(); $id("bUndo").click();
   if (S.money !== JSON.parse(noon).money - 1) bug("undoing the wait undid more than the wait");
+  // that was two, so there are no more in this life, whatever you do
+  if (S.undone !== PER_LIFE) bug(`${S.undone} undos used, not ${PER_LIFE}`);
+  for (let n = 0; n < 3; n++) { S.blk < 3 ? $id("bWait").click() : sleep(); render(); if (ovOpen) closeOv(); const at = JSON.stringify(S); if (canUndo() || !$id("bUndo").disabled) bug("there's a third undo"); undo(); if (JSON.stringify(S) !== at) bug("a third undo did something"); }
+  // a life from before there was a count has all of them
+  S = JSON.parse(life); delete S.undone; S.day = 1; S.blk = 0; forgetUndo(); render();
+  for (let n = 1; n <= PER_LIFE; n++) { $id("bWait").click(); if (!canUndo()) bug(`an old life can't undo ${n} times`); $id("bUndo").click(); if (S.undone !== n || S.blk) bug("an old life doesn't count its undos"); }
   // not from inside a pop-up, and not into another life
-  $id("bWait").click(); notebook(); undo(); if (S.blk !== 2) bug("it undid behind a pop-up"); closeOv();
-  const kept = { save: localStorage.getItem(SAVEKEY), undo: localStorage.getItem(UNDOKEY), key: UNDOKEY, was: undoTo };
-  begin(); closeOv(); if (canUndo()) bug("a new life can be undone into the last one");
+  S.undone = 0; $id("bWait").click(); $id("bWait").click(); notebook(); if (!canUndo()) bug("nothing to undo behind the pop-up"); undo(); if (S.blk !== 2) bug("it undid behind a pop-up"); closeOv();
+  const kept = { save: localStorage.getItem(SAVEKEY), undo: localStorage.getItem(UNDOKEY), key: UNDOKEY, was: used(undoTo) };
+  S.undone = PER_LIFE; begin(); closeOv(); if (canUndo()) bug("a new life can be undone into the last one");
+  $id("bWait").click(); if (!canUndo()) bug("a new life doesn't have its own undos");
   return { problems, kept };
 };
 

@@ -126,7 +126,7 @@ other place or holiday. A name on a button never means two different things. Whe
 don't know is a corner (`CORNERS`, `v2/js/data/women.js`), and a corner is one button: with two women there, you go, and then
 you choose. Each of her other places needs her words for it, and your own answers to them, in `AWAY`, in her own file.
 
-**Undo.** One step: back to just before the tap that moved the time on (`v2/js/systems/undo.js`). It's a copy of `S`, so anything
+**Undo.** Two in a life (`TUNING.undo`), one step each: back to just before the tap that moved the time on (`v2/js/systems/undo.js`). It's a copy of `S`, so anything
 that matters to a life has to be in `S`. Only `advance` and `endDay` (`v2/js/systems/time.js`) may move the time.
 
 **Numbers.** Tuning numbers live in `v2/js/data/tuning.js`, each marked as the designer's or a draft.
@@ -172,7 +172,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every wedding and ending page fits its box | `tests/browser/endings.js` |
 | Every achievement is done by doing it, lasts into the next life, and is on its page | `tests/browser/achievements.js` |
 | Two buttons in a menu never have the same name; two women at one corner are one button, and you choose there | `tests/browser/menus.js` |
-| Undo puts back whatever moved the time, exactly, and only that | `tests/browser/undo.js` |
+| Undo puts back whatever moved the time, exactly, and only that; two in a life | `tests/browser/undo.js` |
 | After an outing, how she found the place and everything she told you is in the notebook, or it says something slipped | `tests/browser/notebook.js` |
 | Being out with several women, and calling it off, costs what its stage says and nothing else | `tests/browser/courtship.js` |
 | What comes up on the screen is the version that fits where you really are | `tests/browser/places.js` |
