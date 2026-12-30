@@ -4,7 +4,7 @@ Newest first.
 
 ## Not merged yet
 
-- The main menu is shorter: it says what the game is, and the name and date of the latest release.
+- The paragraph on the main menu is shorter, and the name and date of the latest release are under it.
 
 ## King of the Court: New conversations and lectures (2026-12-30, live)
 
