@@ -45,7 +45,7 @@ const J_TOPICS=[
      {line:'twoheaps_which',t:'“Which are the pickles in?”',r:"“That's not food,” she says, shocked. “That's CHURCH.”"},
      {line:'twoheaps_lend',t:'“I can lend you something.”',r:"The heaps are gone. You didn't even see her hand. “I'm all right, thanks,” says Jo."}]}}},
  {about:['men'],no:['away'],txt:"A rich man with a gold-topped cane is waiting at the stage door with orchids. Jo groans.",opts:[
-   {line:'tell_him_shes_already_gone',to:'a',t:'Tell him she’s already gone home.',chk:['ner',12],r:"He leaves. Jo, hiding behind a flat, blows you a kiss."},
+   {line:'tell_him_shes_already_gone',to:'a',t:'Tell him she’s already gone home.',chk:['ner',12],r:"He says he'll wait. Jo, hiding behind a flat, blows you a kiss."},
    {line:'show_her_the_back_way',to:'a',t:'Show her the back way out.',r:"“A man who knows the back way. Dangerous.”"},
    {line:'lucky_girl',to:'b',t:'“Lucky girl.”',r:"She looks at you like you're one of them."},
    {line:'stand_back_and_see_what',to:'b',t:'Stand back and see what she does.',r:"She sends him off with three words. You don't hear them. He does."},

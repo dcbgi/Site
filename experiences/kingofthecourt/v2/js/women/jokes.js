@@ -130,7 +130,7 @@ const JOKES={
     {line:'hes_the_only_honest_critic',to:'a',t:'“He’s the only honest critic in the house.”',chk:['hum',12],r:"The corner of her mouth moves. For her, that's a roar."},
     {line:'hum_along_with_the_snore',to:'a',t:'Hum along with the snore, softly.',chk:['hum',14],r:"She covers her mouth with a glove. Her shoulders shake."},
     {line:'how_rude',to:'b',t:'“How rude.”',r:"“Quite.”"},
-    {line:'laugh_loudly',to:'b',t:'Laugh loudly.',r:"Heads turn. She looks straight ahead."},
+    {line:'laugh_loudly',to:'b',t:'Laugh loudly.',r:"A few heads turn, and then turn back to him. She looks straight ahead."},
     {line:'ever_asleep',to:'a',tags:['asks'],note:['envysleep','Has never once been allowed to fall asleep at the opera. Envies the people who do.'],t:'“Have you ever fallen asleep here?”',r:"“I've never been permitted to,” says Vivienne. She watches him with something very like envy."}],
   tree:{
    a:{txt:"The man's wife digs him in the ribs. He sits up and shouts “BRAVO!” It's in the middle of a prayer. Vivienne has shut her eyes, and there are tears on her cheeks.",opts:[

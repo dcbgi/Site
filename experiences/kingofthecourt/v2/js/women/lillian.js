@@ -246,7 +246,7 @@ const L_TOPICS=[
      {no:[],txt:"“You would NOT,” she says. She looks you over from one side, and then from the other. “You're Choice,” says Lillian. She hears it. She has gone the whole length of scarlet."}]},
    {line:'heavymixed_who',to:'b',tags:['asks'],note:['forsale','Knows a sale yard when she’s in one. She says that’s what the dances are.'],t:'“Who’s been putting a price on you?”',r:"She'd thought it was a joke. She stops. “Well, everyone,” she says. “That's what the dances ARE.”"},
    {line:'heavymixed_top',to:'a',t:'“You’d top the market.”',r:"“At four-ten?” says Lillian. It's out of her mouth like a shot. Then she honks so hard that you have to hit her on the back."},
-   {line:'heavymixed_odd',to:'b',t:'“That’s an odd thing to think about.”',r:"“Is it?” she says. “I thought about it all through the fish.”"}],
+   {line:'heavymixed_odd',to:'a',t:'“That’s an odd thing to think about.”',r:"“Is it?” she says. “I thought about it all through the fish.”"}],
   tree:{
    a:{about:['yards'],txt:"“Papa can tell just by looking,” she says. “He walks down the pens, and he says, ‘That one's sad.’ He won't buy a sad one. They all think he's hard. He's got a pig he's kept nine years, because it LIKES him.”",opts:[
      {line:'sadpig_name',to:'a2',t:'“What’s it called?”',r:"“Mr. Swift,” says Lillian. “After the competition.”"},

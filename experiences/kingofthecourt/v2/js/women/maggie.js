@@ -35,7 +35,7 @@ const M_TOPICS=[
    {line:'pretend_you_didnt_see',to:'b',t:'Pretend you didn’t see.',r:"She notices you pretending."},
    {line:'want_to_leave',to:'b',t:'“Want to leave?”',r:"“Yes. No. Dance with me so I don't have to look at him.”"}],
   tree:{
-   a:{txt:"“It's him I owe the money to,” says Maggie. “He's very polite, always. That's what I can't stand. He asks after Tommy. By name.” She hasn't taken her eyes off the door.",opts:[
+   a:{txt:"“It's him my husband owed the money to,” says Maggie. “So now I do. He's very polite, always. That's what I can't stand. He asks after Tommy. By name.” She hasn't taken her eyes off the door.",opts:[
      {line:'byname_stand',t:'Stand so that she can’t see the door.',r:"She has to look at your shirt front instead. It takes a while, but her shoulders come down."},
      {line:'byname_owe',t:'“You didn’t borrow it. You don’t have to be sorry.”',r:"“That's a thing I know in the daytime,” she says. She nods. “Say it again, some night.”"},
      {line:'byname_hat',t:'“That’s a terrible hat, for a man with money.”',chk:['hum',11],r:"It gets a laugh out of her, too loud and a bit cracked. “It IS,” says Maggie. “God, it is. Thank you.”"}]},
@@ -145,7 +145,7 @@ const M_TOPICS=[
      {line:'parish_all',t:'“I hope they all cry.”',r:"“They did last year,” says Maggie, well satisfied."}]}}},
  {no:[],about:['family','you'],txt:"“Mam says I'm to be careful of you,” says Maggie. “I said, ‘What's he done?’ She said, ‘Nothing. That's what I don't like.’”",opts:[
    {line:'careful_do',to:'a',t:'“What would she like me to do?”',r:"“Something small,” she says. “So she could be right, and get it over with.”"},
-   {line:'careful_right',to:'b',t:'“She’s looking out for you.”',r:"“She's been looking out so long her eyes are bad,” says Maggie. But she's not annoyed with you for it."},
+   {line:'careful_right',to:'a',t:'“She’s looking out for you.”',r:"“She's been looking out so long her eyes are bad,” says Maggie. But she's not annoyed with you for it."},
    {line:'careful_you',to:'b',tags:['asks'],note:['alist','Had a list of what she wanted in a husband. The last one had everything on it.'],t:'“Are you being careful?”',r:"“I'm always careful,” she says. “I was careful last time, too.”"},
    {line:'careful_rude',to:'a',t:'“She doesn’t like anybody.”',r:"“She likes Father Quinn,” says Maggie. “And there was a coal man, once, in 1869.”"}],
   tree:{

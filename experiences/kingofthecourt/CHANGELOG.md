@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- The other ten women's talks: every answer checked against what she says next, all the way to the end, the way Clara's were. The answers that didn't follow now lead somewhere that does, or have a small wording change.
+
 ## King of the Court: Clara's talks (2026-12-30, live)
 
 - The main menu shows a second save if there is one, and you can go back and forth between the two. One life has one: the Tuesday night from report #46.

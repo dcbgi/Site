@@ -3,7 +3,7 @@ const E_TOPICS=[
  {no:['watching','dance'],about:['away'],txt:[{no:['away'],txt:"She's on a bench with a dog-eared travel book."},
    {no:[],txt:"A dog-eared travel book is sticking out of Eleanor's bag. She sees you looking. “I was up half the night with it.”"}],opts:[
    {line:'where_would_you_go_first',to:'a',tags:['asks'],note:['travel','Reads travel books constantly. Cairo first, then Constantinople, then everywhere.'],t:'“Where would you go first?”',r:"“Cairo. Then Constantinople. Then everywhere.”"},
-   {line:'talk_about_the_pyramids_as',to:'a',t:'Talk about the pyramids as if you’d read everything.',chk:['acu',12],r:"She forgets the book entirely. “Go on.”"},
+   {line:'talk_about_the_pyramids_as',to:'a',t:'Talk about the pyramids as if you’d read everything.',chk:['acu',12],r:"She forgets everything else. “Go on.”"},
    {line:'travels_dangerous_for_a_woman',to:'b',t:'“Travel’s dangerous for a woman.”',r:"“So is boredom.” She turns away."},
    {line:'ive_never_left_illinois',to:'b',t:'“I’ve never left Illinois.”',r:"“Then we're both prisoners.”"}],
   tree:{
@@ -221,7 +221,7 @@ const E_TOPICS=[
      {line:'mylist_sea',t:'“I’ve never seen the sea.”',r:"“NEITHER HAVE I!” she says. She writes it down for both of you, with a ring round it."}]}}},
  {no:['seated','dawn'],about:['mother'],txt:"“I've done something dreadful,” says Eleanor. “I broke Mother's Chinese vase. I said it was the cat.”",opts:[
    {line:'vase_cat',to:'a',t:'“That was quick thinking.”',r:"“We haven't got a cat,” she says."},
-   {line:'vase_how',to:'b',tags:['asks'],note:['vase','Got her head stuck in her mother’s Chinese vase.'],t:'“How did it break?”',r:"“I was seeing if I could get my head in,” says Eleanor. “I could.”"},
+   {line:'vase_how',to:'a',tags:['asks'],note:['vase','Got her head stuck in her mother’s Chinese vase.'],t:'“How did it break?”',r:"“I was seeing if I could get my head in,” says Eleanor. “I could.”"},
    {line:'vase_worth',to:'a',t:'“Was it worth a lot?”',r:"“It was worth a HORSE,” she says. “I looked it up. I've never felt so ill.”"},
    {line:'vase_tell',to:'b',t:'“You’ll have to tell her.”',r:"“I know I will,” says Eleanor. “Don't be right yet. I'm enjoying being out.”"}],
   tree:{
@@ -240,7 +240,7 @@ const E_TOPICS=[
      {line:'mendit_help',to:'z',t:'“Bring them. I’ve got glue.”',r:"“It'll take HOURS,” says Eleanor, delighted. It does. One bit goes in upside down. She likes it better that way."},
      {line:'mendit_show',to:'z',t:'“Tell her, and give her the stocking.”',r:"“And say I'm sorry, and mean it,” she says. She shuts her eyes. “All right. All RIGHT.”"}]},
    z:{about:['mother','you'],txt:"“You won't think I'm awful, will you?” says Eleanor. “I do things. And then afterward I find out I've done them.”",opts:[
-     {line:'notawful_no',t:'“I think you’re the least awful person I know.”',chk:['cha',10],r:"“I've got a dead vase in my hatbox,” she says. But she's holding on to your hand."},
+     {line:'notawful_no',t:'“I think you’re the least awful person I know.”',chk:['cha',10],r:"“I broke a vase and blamed a cat,” she says. But she's holding on to your hand."},
      {line:'notawful_cat',t:'“I blame the cat.”',r:"“So do I,” says Eleanor gratefully."},
      {line:'notawful_after',t:'“Everybody finds out afterward.”',r:"“Do they?” she says. “Father says he knew beforehand.”"}]}}},
  {no:[],about:['mother'],txt:"“The banker's son came again,” says Eleanor. “Percy. I was all ready to be horrid. And he was NICE. It's put me out completely.”",opts:[

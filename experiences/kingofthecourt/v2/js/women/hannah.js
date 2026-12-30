@@ -40,7 +40,7 @@ const H_TOPICS=[
      {line:'octbread_make',t:'“Could we make it here?”',r:"“We?” says Hannah. She's got the hole measured between her finger and thumb already. “You need a very hot oven. And somebody to lift me up to the roof.”"},
      {line:'octbread_stale',t:'“So it’s stale.”',r:"“It's READY,” she says."}]},
    b:{txt:"She presses the rest of her roll flat between her hands. It stays flat. “You see?” says Hannah. “It doesn't fight.”",opts:[
-     {line:'nofight_birds',t:'““It’d sink a duck.””',r:"“It would,” she says, with grim satisfaction. “He'd come up again. He'd be angry.”"},
+     {line:'nofight_birds',t:'“It’d sink a duck.”',r:"“It would,” she says, with grim satisfaction. “He'd come up again. He'd be angry.”"},
      {line:'nofight_buy',t:'“I’ll bring you a rye loaf from the German’s.”',r:"“You're a good man,” says Hannah. “Knock on it first. It should sound like a door.”"},
      {line:'nofight_eat',t:'“You still finished it.”',r:"“It was paid for,” she says."}]}}},
  {when:w=>likes(w,'level6')&&!hasNote(w,'minnesota'),no:['watching','dance','races'],about:['home'],txt:[{no:['away'],txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast."},
@@ -191,7 +191,7 @@ const H_TOPICS=[
    z:{txt:"Hannah's got the letter in her hand still. It's been folded so often that it's coming apart. She smooths it on her knee. “She's drawn the baby's foot,” she says. “Look. It's this big.”",opts:[
      {line:'babyfoot_look',t:'Put your thumb beside it.',r:"It's just the size. You both look at it. “It'll have grown now,” says Hannah. But she leaves your thumb where it is."},
      {line:'babyfoot_boots',t:'“She’ll need boots.”',r:"“She'll need GOOD boots,” she says. “I know a man on the way to the post.”"},
-     {line:'babyfoot_cold',t:'“Is it cold?”',r:"“It's my sister's,” says Hannah. “It's ice.”"}]}}},
+     {line:'babyfoot_cold',t:'“Is that your foot, or your sister’s?”',r:"“It's my sister's,” says Hannah. “It's ice.”"}]}}},
  {no:[],about:['build'],txt:"“I'm building a pig house for the Kowalskis,” says Hannah. “It's a good one. It has a window. Mr. Kowalski said, ‘What does a pig want with a window?’”",opts:[
    {line:'pigwindow_look',to:'a',t:'“To look out of.”',r:"“THANK you,” she says. She hits you on the arm. It goes numb."},
    {line:'pigwindow_said',to:'a',t:'“What did you tell him?”',r:"“I told him, ‘What do YOU want with one?’” says Hannah. “He's still thinking.”"},
@@ -219,7 +219,7 @@ const H_TOPICS=[
  {no:['seated'],about:['you'],txt:"“A man asked me to dance on Saturday,” says Hannah. “In Swedish Hall. He came up to here.” She shows you where. It's not very far up.",opts:[
    {line:'uptohere_did',to:'a',t:'“Did you dance with him?”',r:"“Of course,” she says. “He'd crossed the whole floor. That's a long way, for a man like that.”"},
    {line:'uptohere_top',to:'a',t:'“What could you see?”',r:"“A very clean parting,” says Hannah."},
-   {line:'uptohere_worry',to:'b',t:'“Should I be jealous?”',r:"She studies you for some time. “You could try,” she says. “I'd like to see how it looks.”"},
+   {line:'uptohere_worry',to:'a',t:'“Should I be jealous?”',r:"She studies you for some time. “You could try,” she says. “I'd like to see how it looks.”"},
    {line:'uptohere_tall',to:'b',tags:['asks'],note:['tall','Was the tallest in her village by fourteen. She’s been told about it every day since.'],t:'“You are very tall.”',r:"“Yes,” says Hannah. “It was the first thing they found out.”"}],
   tree:{
    a:{txt:"“He counted,” she says. “Out loud. One, two, three. He was so afraid that he'd lose it. So I counted too. We went round the whole hall like that. ‘One, two, three.’ We were the best ones there.”",opts:[

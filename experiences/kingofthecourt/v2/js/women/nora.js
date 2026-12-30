@@ -204,7 +204,7 @@ const N_TOPICS=[
      {line:'curtains_yours',to:'b2',t:'“What would yours be like?”',r:"“Yellow,” says Nora, before you've finished asking. “So it looks like the sun's out, even when it isn't.”"},
      {line:'curtains_dust',to:'z',t:'“They’ll be black by Easter.”',chk:['hum',10],r:"She laughs in spite of herself. “God forgive you,” she says. “They will.”"}]},
    a2:{txt:"“I'd want to do her proud,” says Nora. “She covered for me when I was late, the whole of February. She never told me until after.”",opts:[
-     {line:'proud_you_will',to:'z',t:'“You will.”',r:"“I will,” she says. She's already moving the sleeves about in her head."},
+     {line:'proud_you_will',to:'z',t:'“You will.”',r:"“I will,” she says. She's already working on the dress in her head."},
      {line:'proud_late',to:'z',t:'“Why were you late?”',r:"“Kitty was sick,” says Nora. “My sister. I'd wait till the fever went down, and then I'd run.”"}]},
    b2:{txt:"“You know what I'd like best?” she says. “A key. My own front door, and a key that nobody else has a copy of.”",opts:[
      {line:'key_give',to:'z',t:'“Who would you give the second one to?”',chk:['cha',11],r:"She doesn't answer. She looks at you, and then she gets very interested in her glove."},
@@ -250,7 +250,7 @@ const N_TOPICS=[
    b:{txt:"“There's a place by the store does a hot lunch,” says Nora. “Fifteen cents. The floorwalkers go. You can smell it from my counter.”",opts:[
      {line:'hot_take',to:'b2',t:'“Let me take you there.”',r:"“At noon?” she says. “With everyone looking?” She sounds as if that's the best part."},
      {line:'hot_smell',to:'b2',t:'“What does it smell of?”',r:"“Onions and money,” says Nora."},
-     {line:'hot_egg',to:'z',t:'“An egg’s better for you.”',r:"“I'll remember that,” she says. She won't."}]},
+     {line:'hot_egg',to:'z',t:'“A lunch from home’s better for you.”',r:"“I'll remember that,” she says. She won't."}]},
    a2:{txt:"“I shouldn't laugh,” says Nora. “He'd a nice face. He told me I'd a kind heart.”",opts:[
      {line:'heart_he_right',to:'z',t:'“He was right.”',r:"“Don't you put it about,” she says. She's gone pink."},
      {line:'heart_egg',to:'z',t:'“He was sitting on it.”',chk:['hum',11],r:"It takes her a moment. Then she has to stop and hold on to something."}]},
@@ -330,7 +330,7 @@ const N_TOPICS=[
      {line:'dog_name',to:'z',t:'“What’s the dog called?”',r:"She sees what you're doing. “Bernadette,” she says, very low. “It's a terrible dog.”"},
      {line:'dog_help',to:'z',t:'“Is there anything I can do?”',r:"“No,” says Nora. “But you're the first who's ever asked.”"}]},
    z:{about:['family','you'],txt:"“She'll ask what you said,” says Nora. “About all of it. What'll I tell her?”",opts:[
-     {line:'tell_kitty_teeth',t:'“All my teeth, and a horse on order.”',r:"“She'll want to see the receipt,” she says."},
+     {line:'tell_kitty_teeth',t:'“That the horse is on order.”',r:"“She'll want to see the receipt,” she says."},
      {line:'tell_kitty_meet',t:'“Tell her I’d like to meet her.”',r:"“Would you?” says Nora. She looks away for a moment. “She'd like that. God help you.”"},
      {line:'tell_kitty_you',t:'“That her sister’s worth the walk.”',chk:['cha',11],r:"“I'm not telling her that,” she says. She's scarlet. “She'd never let me forget it.”"}]}}},
  {no:[],about:['store'],txt:"“They've put electric light in the store's front windows,” says Nora. “People were standing in the street. Just looking at it.”",opts:[

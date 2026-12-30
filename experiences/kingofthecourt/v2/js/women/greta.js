@@ -165,7 +165,7 @@ const G_TOPICS=[
  {no:[],about:['papa'],txt:"“Papa is trying to grow a beard,” says Greta. “We've all agreed not to say anything.”",opts:[
    {line:'beard_how_bad',to:'a',t:'“How bad is it?”',r:"“Karl asked if he was ill,” she says."},
    {line:'beard_should_i',to:'a',t:'“Should I try one?”',r:"She looks at your face for longer than she needs to. “No,” she says."},
-   {line:'beard_leave',to:'b',t:'“Let the man have his beard.”',r:"“You haven't seen it,” says Greta."},
+   {line:'beard_leave',to:'a',t:'“Let the man have his beard.”',r:"“You haven't seen it,” says Greta."},
    {line:'beard_why',to:'b',tags:['asks'],note:['papafifty','Her father turns fifty this year, and she thinks it’s bothering him.'],t:'“Why now?”',r:"“He turns fifty this year,” she says. “I think he's worried about it.”"}],
   tree:{
    a:{txt:"“He asked me if it makes him look distinguished,” says Greta. “I said it makes him look warm.”",opts:[
@@ -173,8 +173,8 @@ const G_TOPICS=[
      {line:'beard_true',to:'a2',t:'“Is it true, at least?”',r:"“He says his chin itches,” says Greta. “So it's doing something.”"},
      {line:'beard_tell_him',to:'a2',t:'“Somebody should tell him.”',r:"“You're welcome to,” she says. You both know you won't."}]},
    b:{txt:"“He was looking at an old photograph last week,” says Greta. “He's got a beard in it. I think he's trying to get back to that one.”",opts:[
-     {line:'fifty_party',to:'b2',t:'“Do something for his birthday.”',r:"“He'll say he doesn't want anything,” she says. “He'll mean it until he sees the cake.”"},
-     {line:'fifty_young',to:'z',t:'“Fifty’s not old.”',r:"“It is if you've carried flour for thirty-five years of it,” says Greta."},
+     {line:'fifty_party',to:'z',t:'“Do something for his birthday.”',r:"“He'll say he doesn't want anything,” she says. “He'll mean it until he sees the cake.”"},
+     {line:'fifty_young',to:'b2',t:'“Fifty’s not old.”',r:"“It is if you've carried flour for thirty-five years of it,” says Greta."},
      {line:'fifty_slow',to:'b2',t:'“Is he slowing down?”',r:"“He sits on the stairs now, halfway,” she says. “He says he's thinking.”"}]},
    a2:{about:['brothers'],txt:"“Fritz and Karl have a bet,” says Greta. “Karl says he'll shave it off by Sunday. Fritz says it'll fall off.”",opts:[
      {line:'bet_when',to:'z',t:'“Put me down for Saturday.”',r:"“What are you betting?” she says. “They only take buttons.”"},
@@ -260,7 +260,7 @@ const G_TOPICS=[
      {line:'chin_you_flour',t:'“You’ve got flour on yours.”',r:"“I've always got flour on mine,” she says. She checks anyway."}]}}},
  {no:[],about:['papa'],txt:"“Papa and Herr Vogel aren't speaking,” says Greta. “It's about a chair.”",opts:[
    {line:'chair_whose',to:'a',t:'“Whose chair was it?”',r:"“That's what they're not speaking about,” she says."},
-   {line:'chair_talk',to:'b',t:'“Somebody should make them talk.”',r:"“I've put them next to each other at the society on Sunday,” says Greta. “We'll see.”"},
+   {line:'chair_talk',to:'b',t:'“Somebody should make them talk.”',r:"“I've tried,” says Greta. “It didn't go the way I meant.”"},
    {line:'chair_silly',to:'a',t:'“Over a chair?”',r:"“It's a good chair,” she says, a little stiffly."},
    {line:'chair_long',to:'b',tags:['asks'],note:['vogel','Her father and Herr Vogel came over on the same boat from Bremen.'],t:'“How long have they been friends?”',r:"“Since the boat,” she says. “They shared a bunk for two weeks. They've been arguing since Bremen.”"}],
   tree:{

@@ -32,7 +32,7 @@ const V_TOPICS=[
  {when:w=>!hasNote(w,'rossetti'),no:['watching','dance','races','dig'],about:['own'],txt:[{no:['away'],txt:"She has a slim book of poetry in her lap, closed, held like a secret."},
    {no:[],txt:"She's carrying a slim book of poetry, closed, held like a secret."}],opts:[
    {line:'what_are_you_reading',to:'b',t:'“What are you reading?”',r:"“Nothing.”"},
-   {line:'name_the_poet_from_the',to:'a',tags:['asks'],note:['rossetti','Loves Christina Rossetti. Nobody else knows.'],t:'Name the poet from the cover’s tooling.',chk:['acu',13],r:"Her hand closes over the book. “Rossetti. How did you—” She stops. For the first time, she looks at you like a person."},
+   {line:'name_the_poet_from_the',to:'a',tags:['asks'],note:['rossetti','Loves Christina Rossetti. Nobody else knows.'],t:'Name the poet from the cover’s tooling.',chk:['acu',13],r:"Her hand closes over the book. “Rossetti. How did you—” She stops. For the first time, she looks at you like a person. Then she opens it where you can see."},
    {line:'poetrys_for_schoolgirls',to:'b',t:'“Poetry’s for schoolgirls.”',r:"“Then I'm a schoolgirl.” Ice."},
    {line:'say_nothing_let_her_read',to:'a',t:'Say nothing. Let her read.',r:"After a while she opens it, and tilts it so you can see the page too."}],
   tree:{
@@ -48,7 +48,7 @@ const V_TOPICS=[
    {line:'tell_vivienne_quietly_what_you',to:'a',t:'Tell Vivienne quietly what you know.',chk:['ner',13],r:"She doesn't look surprised. She looks relieved that someone finally said it out loud."},
    {line:'say_nothing',to:'b',t:'Say nothing.',r:"You keep it to yourself. For now."},
    {line:'use_it_to_impress_her',to:'b',t:'Use it to impress her mother.',r:"Mrs. Ashford goes white. Vivienne will not look at you again tonight."},
-   {line:'ask_if_everything_is_all',to:'a',tags:['asks'],note:['failing','The Ashford money is in railroad stock that’s been falling all season. Her family is in trouble.'],t:'Ask if everything is all right at home.',r:"“Of course,” she says. Too quickly."}],
+   {line:'ask_if_everything_is_all',to:'a',tags:['asks'],note:['failing','The Ashford money is in railroad stock that’s been falling all season. Her family is in trouble.'],t:'Ask if everything is all right at home.',r:"“Of course,” she says. Too quickly. Then, very low: “No.”"}],
   tree:{
    a:{txt:"“He's not a bad man,” says Vivienne. She's watching the door to the corridor. “He'd sooner lose everything twice over than be the one to say so at dinner.”",opts:[
      {line:'notbad_you',t:'“Is there anyone you can say it to?”',r:"“I've just said it,” she says. She seems to be finding out what that's like."},
@@ -116,7 +116,7 @@ const V_TOPICS=[
      {line:'counted_break',to:'a2',t:'“What if you spoke first?”',r:"“And said what?” says Vivienne. It's a real question. She's never got any further than that."},
      {line:'counted_easter',to:'a2',t:'“What happened at Easter?”',r:"“I'd taken my hat off,” she says. “It was thought to be a statement.”"},
      {line:'counted_dont',to:'z',t:'“You shouldn’t let it trouble you.”',r:"“How simple,” says Vivienne."}]},
-   b:{txt:"“You didn't stop,” says Vivienne. “When I first came up to you. You finished your sentence. I've thought about that.”",opts:[
+   b:{txt:"“You didn't stop,” says Vivienne. “When I came up to you, once. You finished your sentence. I've thought about that.”",opts:[
      {line:'finished_what',to:'b2',t:'“What was the sentence?”',r:"She knows it word for word. It was about cab fares."},
      {line:'finished_manners',to:'b2',t:'“I thought it was a good sentence.”',r:"“It was an adequate sentence,” she says. “It was the finishing it.”"},
      {line:'finished_nervous',to:'z',t:'“I was too scared to stop.”',r:"“Oh,” says Vivienne. She's a little disappointed, and a little touched. “Well. That's honest.”"}]},
@@ -243,7 +243,7 @@ const V_TOPICS=[
    a2:{txt:"“If I'd to choose three subjects,” says Vivienne. “For myself. I've thought about it. Bread, and what people are like when they think they're alone, and the sea.”",opts:[
      {line:'three_bread',to:'z',t:'“Start with bread.”',r:"She's got a good deal to say about bread. She's been wrong about it until this year, and it's made her humble."},
      {line:'three_alone',to:'z',t:'“What are you like when you’re alone?”',r:"“Taller,” she says. She laughs a little. “And I talk. You'd be astonished.”"}]},
-   b2:{txt:"“That was three whole sentences,” says Vivienne. “None of them about hats. Do I look any different?”",opts:[
+   b2:{txt:"“That was two whole sentences,” says Vivienne. “Neither of them about hats. Do I look any different?”",opts:[
      {line:'different_yes',to:'z',t:'“You look as if you’d taken your hat off.”',chk:['cha',11],r:"She puts her hand up to check. It's still on. “How strange,” she says. “It feels like that.”"},
      {line:'different_hair',to:'z',t:'“Your hair’s gone green.”',r:"“Has it?” says Vivienne calmly. “My mother will say that it's the sentences.”"}]},
    z:{about:['company'],txt:"“I'll have to go back to my list on Thursday,” she says. “There's a dinner. If you should hear someone say ‘Lausanne’ in a dreadful voice, that will be me.”",opts:[

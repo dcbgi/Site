@@ -17,7 +17,7 @@ const I_TOPICS=[
  {no:['watching','dance'],about:['words'],txt:"She hands you a folded note and looks the other way. Inside are two pages, sharp and very funny, about everyone she saw at a ball last night.",opts:[
    {line:'write_back_matching_her_wit',to:'a',t:'Write back, matching her wit.',chk:['hum',12],r:"You scribble it in the margin. She reads it twice, and then she gives it back, for you to keep."},
    {line:'tell_her_how_much_you',to:'a',t:'Tell her how much you loved it.',r:"She goes faintly pink and studies her gloves."},
-   {line:'hand_it_back_without_a',to:'b',t:'Hand it back without a word.',r:"“Oh,” she says, and puts it away."},
+   {line:'hand_it_back_without_a',to:'b',t:'Hand it back without a word.',r:"“Oh,” she says. “I can't say these things. I can only write them.”"},
    {line:'why_not_just_say_it',to:'b',tags:['asks'],note:['letters','Says ten words in person, then writes long, funny letters.'],t:'“Why not just say it?”',r:"“Saying is hard. Writing is easy.”"}],
   tree:{
    a:{txt:"There's something on the back of the second page. She'd hoped you wouldn't turn it over. It's a list of everybody at the ball, and beside each there's a horse. The hostess is ‘a hackney, overfed.’ There's one line that's been crossed out so hard that it's gone through.",opts:[

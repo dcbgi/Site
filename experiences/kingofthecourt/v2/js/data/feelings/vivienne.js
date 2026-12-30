@@ -371,7 +371,7 @@ FEELINGS.vivienne={
   tell_vivienne_quietly_what_you:[.5,.25,0,"Someone finally said it"],
   say_nothing:[.1,0,0,"A silence she can live with"],
   use_it_to_impress_her:[-.5,-.5,0,"You spent her family for a laugh"],
-  ask_if_everything_is_all:[.15,.15,0,"You asked. She couldn't answer"],
+  ask_if_everything_is_all:[.15,.15,0,"You asked, and nobody else had"],
   a_pleasure_miss_ashford:[0,0,0,"Is it"],
   you_are_the_loveliest_thing:[-.15,-.25,0,"The line from the cheap seats"],
   you_dont_seem_to_be:[.5,.25,0,"No one has ever noticed"],
