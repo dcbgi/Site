@@ -62,7 +62,7 @@ const canAskAbout=(id,p)=>Object.keys(p.asks).filter(g=>FEELINGS[id].answers[g]&
 /* Her answer, one you haven't heard if there is one, and the note if you remember it. */
 function answerAbout(id,g){
   const w=S.women[id],all=FEELINGS[id].answers[g],n=timesTold(id,g);
-  (w.heard=w.heard||{})[g]=n+1;addNote(w,'gift_'+g,giftNote(howSheFinds(id,'gifts',g),g),!remembers());
+  (w.heard=w.heard||{})[g]=n+1;learnt(w,['gift_'+g,giftNote(howSheFinds(id,'gifts',g),g)]);
   return inTurn(all,n);
 }
 const conversationPoints=id=>POINTS.map(p=>({...FLOW[id].points[p.key],leads:1,

@@ -2,6 +2,12 @@
 
 Newest first.
 
+## Not merged yet
+
+- After a talk or an outing, the game says so if she told you something you can't remember (Acumen). It doesn't say what it was.
+- How she found a place you took her goes in your notebook after every outing, if you remember it. Before, places where she has scenes of her own never left that note.
+- Something you'd forgotten and then heard again is on the "Added to your notebook" list. It used to go in without a word.
+
 ## King of the Court: Stack the pile (2026-12-30, live)
 
 - The docks have a new lumber game in place of the old one: boards swing over a pile on a rope and you tap to drop them. Whatever hangs over the edge snaps off, so the next board is narrower. Sixteen boards is full pay.

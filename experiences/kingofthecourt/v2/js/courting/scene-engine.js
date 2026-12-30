@@ -2,6 +2,10 @@
 /* Does a fact she tells you make it into your notebook? (designer, Acumen):
    1–2 → 50%, 3–4 → 70%, 5+ → always. The game always knows it either way. */
 function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()<(a>=N.midFrom?N.mid:N.low)}
+/* She tells you something, or you see it for yourself: [key, what it says]. The one way a fact is learned. */
+const learnt=(w,[k,t])=>addNote(w,k,t,!remembers());
+/* What you know about her now, by key: 0 if it's in your notebook, or how many times it hasn't stuck. */
+const notesOn=w=>Object.fromEntries(w.notes.map(n=>[n.k,Number(n.hide||0)]));
 /* CHOICE TAGS. Rules about choices look at their tags, never at what's inside them.
      lasting: changes the story, your money, or where things stand between you, beyond
               what she feels about the line. The game never picks one for you.
@@ -21,12 +25,13 @@ const hasTag=(o,t)=>(o.tags||[]).includes(t);
 /* start: what she already felt before a word was said (you couldn't pay, say).
    quiet: no "How it went" at the end (a proposal's answer speaks for itself), or a
    function that says so as things stand.
+   learn: something being there with her tells you, whatever's said: a note like any other.
    at: where you are (a row of SETTING, courting/outings.js), or nothing at her usual place. A step can be somewhere
    else (its own at). What she says comes out in the version that fits there (wordsAt). */
-function runScene(id,plan,onEnd,{quiet=false,start=0,at}={}){
+function runScene(id,plan,onEnd,{quiet=false,start=0,at,learn}={}){
   const stages=[...plan];   // a subject adds its branches as you go
   logEvent('Talk',`with ${WOMEN[id].name}`);
-  const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start,asked=false;
+  const w=S.women[id];firstImpression(w);const notesBefore=notesOn(w);let total=start,asked=false;
   const isQuiet=()=>typeof quiet==='function'?quiet():quiet;
   let i=0;const before={about:[],any:false,said:[],at};   // what's gone before, and where you are (own-moments.js)
   const step=()=>{
@@ -43,7 +48,7 @@ function runScene(id,plan,onEnd,{quiet=false,start=0,at}={}){
     if($('#leave'))$('#leave').onclick=()=>finish(true);
     $('#ovc').querySelectorAll('[data-j]').forEach(el=>el.onclick=()=>pick(opts,+el.dataset.j,pen,el));
   };
-  const apply=o=>{payFor(o.needs);favor(id,familyFeels(id,o));if(o.note)addNote(w,o.note[0],o.note[1],!remembers());if(o.fx)o.fx(w)};
+  const apply=o=>{payFor(o.needs);favor(id,familyFeels(id,o));if(o.note)learnt(w,o.note);if(o.fx)o.fx(w)};
   const pick=(opts,j,pen,el)=>{
     if($('#leave'))$('#leave').disabled=true;   // no leaving while an answer is being settled
     const o=opts[j];let use=o,ok=true,picked=null;
@@ -66,7 +71,7 @@ function runScene(id,plan,onEnd,{quiet=false,start=0,at}={}){
   };
   const respond=(use,html)=>{
     use=shown(use);if(hasTag(use,'asks'))asked=true;
-    apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
+    apply(use);if(cur&&cur.learn)learnt(w,cur.learn);
     const r=wordsAt(typeof use.r==='function'?use.r(w):use.r,id,where());if(use.goes)before.at=use.goes;
     const felt=answered(id,use,cur.share);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
     /* What you said leads to a branch of the same subject. */
@@ -75,11 +80,11 @@ function runScene(id,plan,onEnd,{quiet=false,start=0,at}={}){
     openOv(`<div class="scene-layout">${portrait(id)}<div>${html}${r?`<p class="scene-reaction">${r}</p>`:''}</div></div><div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>{i++;step()};
   };
-  const finish=left=>{w.named=true;
+  const finish=left=>{w.named=true;if(learn)learnt(w,learn);
     if(isQuiet())return onEnd&&onEnd(total,left===true);
     const H=TUNING.howItWent,d=total,mood=d>=H.delighted?'She seemed delighted with you.':d>=H.warmly?'It went warmly.':d>=H.pleasant?'It was pleasant enough.':d>H.polite?'Polite. Hard to read.':d>=H.cooled?'Things cooled a little.':'That went badly.';
-    const nn=w.notes.slice(notesBefore).filter(n=>!n.hide);
-    openOv(`<h2>How it went</h2><p class="ui-story">${mood}</p>${nn.length?`<p class="ui-muted">Added to your notebook:</p><ul class="ui-list">${nn.map(n=>`<li>${n.t}</li>`).join('')}</ul>`:''}<div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
+    const nn=w.notes.filter(n=>!n.hide&&notesBefore[n.k]!==0),forgot=w.notes.some(n=>n.hide>(notesBefore[n.k]||0));
+    openOv(`<h2>How it went</h2><p class="ui-story">${mood}</p>${nn.length?`<p class="ui-muted">Added to your notebook:</p><ul class="ui-list">${nn.map(n=>`<li>${n.t}</li>`).join('')}</ul>`:''}${forgot?`<p class="ui-muted">She told you something${nn.length?' else':''}, but you can’t remember what.</p>`:''}<div class="ui-row"><button class="ui-primary" id="cont">Continue</button></div>`);
     $('#cont').onclick=()=>onEnd&&onEnd(d,left===true);
   };
   step();

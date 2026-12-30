@@ -30,8 +30,8 @@ function toast(t){logEvent('Note',t);const d=document.createElement('div');d.cla
 const quietly=t=>logEvent('Overnight',t);
 /* A note is something you know about her. hide = you heard it but it didn't
    make it into your notebook (Acumen; see remembers()). The game still knows it. */
-/* hide: you heard it but it didn't reach your notebook. Hearing it again is another chance. */
+/* hide: how many times you've heard it without it reaching your notebook. Hearing it again is another chance. */
 function addNote(w,k,t,hide){const n=w.notes.find(x=>x.k===k);
-  if(n){if(n.hide&&!hide){delete n.hide;w.notes=[...w.notes.filter(x=>x!==n),n];return true}return false}
+  if(n){if(n.hide&&!hide){delete n.hide;w.notes=[...w.notes.filter(x=>x!==n),n];return true}if(n.hide)n.hide=Number(n.hide)+1;return false}
   w.notes.push(hide?{k,t,hide:1}:{k,t});return true}
 const hasNote=(w,k)=>w.notes.some(n=>n.k===k);

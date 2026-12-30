@@ -60,7 +60,8 @@ function outingTalk(id,venue,first,{gone,between=()=>null}={}){
 function atThePlace(id,venue,first,gone=()=>false){
   const w=S.women[id],all=THERE[id][venue];let on=VENUES[venue].on&&VENUES[venue].on();
   const fits=m=>!m.on||m.on===on;
-  const begin=()=>first&&!hasNote(w,first.learn[0])?first:pickTopic(id,[...(first?[first]:[]),...all.filter(m=>!m.late&&fits(m))]);
+  const been=first&&(first.learn||placeNote(id,venue))[0];
+  const begin=()=>first&&!hasNote(w,been)?first:pickTopic(id,[...(first?[first]:[]),...all.filter(m=>!m.late&&fits(m))]);
   return [()=>{const m=begin();if(m&&m.on)on=m.on;return shareOf(m)},()=>gone()?null:shareOf(pickTopic(id,all.filter(m=>!m.early&&fits(m))))];
 }
 /* What you've got going for you with her, best first: only what's worth remarking on. */

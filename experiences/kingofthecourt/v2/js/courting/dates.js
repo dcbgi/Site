@@ -24,7 +24,7 @@ function goOnDate(d,start){
   if(d.kind==='call')w.called=true;
   const scene=()=>runScene(id,stages,()=>{
     afterDate(id);
-  },{start,at:d.kind==='out'?d.venue:d.kind});
+  },{start,at:d.kind==='out'?d.venue:d.kind,learn:d.kind==='out'&&placeNote(id,d.venue)});
   const begin=()=>maybeEncounter('date',id,scene,[id,d]);
   if(d.kind==='out'&&VENUES[d.venue])choose(`Out with ${WOMEN[id].first}`,travelText(id,d.venue),[{t:'Continue',f:begin}]);else begin();
 }
