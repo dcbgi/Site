@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: Saloon manager hours and a clearer week (2026-12-30, live)
 
 - A saloon manager only opens on Thursdays and only works the evening on Sundays, so there's time to call on somebody. Those two shifts pay half.
 - This week: a shift that takes two parts of the day is one long tag across both. The telegraph operator's shift, which can go in any one part of the day, is on it now too, as a long faded tag with a dotted border.
