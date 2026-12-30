@@ -15,7 +15,7 @@ function notebook(tab='life',who){
   /* A section that opens and closes; pass 1 to start it open. */
   const fold=(h,open)=>h&&h.replace(/^<h3 class="notebook-heading">(.*?)<\/h3>/,`<details${open?' open':''}><summary>$1</summary>`)+'</details>';
   const DID={dock:'the docks',smithy:'the forge',telegraph:'the telegraph',clerk:'the store counter',trade:'the trading floor',bartend:'behind the bar'};
-  const status=w=>w.gone?'Lost to another man.':w.apart?'Not seeing each other':w.dates?`Courting · ${w.dates} outing${w.dates>1?'s':''}`:'Acquaintance';
+  const status=(id,w=S.women[id])=>w.gone?'Lost to another man.':w.apart?'Not seeing each other':seeing(id)?`${STAGES[stageWith(id)].status} · ${w.dates} outing${w.dates>1?'s':''}`:'Acquaintance';
   const TABS={
    life:['My life',()=>'<div class="notebook-skills">'+Object.keys(SK).map(k=>statBar(SK[k],S.sk[k],sk(k))).join('')+'</div>'
     +fold(sec('Dates',[...S.dates].sort((a,b)=>a.day-b.day||a.blk-b.blk).map(d=>`<b>${WOMEN[d.who].first}</b>: ${d.label} (${dayOf(d.day).name} ${BL[d.blk].toLowerCase()}${d.day===S.day?', today':''}). Starts at <b>${startPlace(d)}</b>: call for her there.`),'None set.'),1)
@@ -31,9 +31,9 @@ function notebook(tab='life',who){
      +sec('Heard around town',(S.heard||[]).filter(h=>stillNews(h.day)).map(h=>`${h.t} <small class="ui-muted">${h.day===S.day?'Today':`${dayOf(h.day).name}, ${dayOf(h.day).seasonName} ${dayOf(h.day).year}`}</small>`),'Nothing new.')
      +(has?`<p class="notebook-newspaper">${today?'In today’s paper':'In your last paper'}<small>${dayOf(S.paper).name} · ${SEAS[P.s]} ${P.y}</small></p>`+sec('News',P.head)+sec('Talk of the town',P.talk):'')}],
    cards:['Cards',()=>{const k=who,w=S.women[k];
-    if(w)return `<button id="allc">← All cards</button><div class="notebook-woman">${portrait(k)}<div><h3>${WOMEN[k].name}</h3><p class="ui-muted">${status(w)}</p></div></div><ul class="ui-list">${w.notes.filter(n=>!n.hide).map(n=>`<li>${n.t}</li>`).join('')}</ul>`+(sk('acu')>=TUNING.notes.giftsFrom?sec("Gifts she'd like",giveable().filter(g=>wouldLike(k,g)).map(g=>GIFTS[g].n),'None that I know of.'):'');
+    if(w)return `<button id="allc">← All cards</button><div class="notebook-woman">${portrait(k)}<div><h3>${WOMEN[k].name}</h3><p class="ui-muted">${status(k)}</p></div></div><ul class="ui-list">${w.notes.filter(n=>!n.hide).map(n=>`<li>${n.t}</li>`).join('')}</ul>`+(sk('acu')>=TUNING.notes.giftsFrom?sec("Gifts she'd like",giveable().filter(g=>wouldLike(k,g)).map(g=>GIFTS[g].n),'None that I know of.'):'')+((STAGES[stageWith(k)]||{}).end?`<div class="ui-row"><button id="callOff">${STAGES[stageWith(k)].end.t}</button></div>`:'');
     const met=Object.keys(S.women).filter(x=>S.women[x].met&&S.women[x].gone!=='refused');   // a refusal takes her out of the game
-    return met.length?`<div class="notebook-women">${met.map(x=>`<button data-w="${x}" class="${S.women[x].gone?'is-gone':''}">${portrait(x)}<b>${WOMEN[x].name}</b><small>${status(S.women[x])}</small></button>`).join('')}</div>`:'<p class="ui-muted">You haven’t met anyone yet.</p>'}],
+    return met.length?`<div class="notebook-women">${met.map(x=>`<button data-w="${x}" class="${S.women[x].gone?'is-gone':''}">${portrait(x)}<b>${WOMEN[x].name}</b><small>${status(x)}</small></button>`).join('')}</div>`:'<p class="ui-muted">You haven’t met anyone yet.</p>'}],
    city:['City directory',()=>{const seen=DIRECTORY.map(([h,ids])=>sec(h,ids.filter(k=>S.visited[k]).map(k=>`<b>${LOC[k].n}</b> — ${placeHours(k)}`))).join('');
     return `<p class="ui-muted">Fills in as you visit. Morning 7–12 · Afternoon 12–6 · Evening 6–10.</p>${seen||'<ul class="ui-list"><li>Nowhere yet.</li></ul>'}`}]
   };
@@ -41,5 +41,6 @@ function notebook(tab='life',who){
   $('#ovc').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>notebook(b.dataset.t));
   $('#ovc').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>notebook('cards',b.dataset.w));
   if($('#allc'))$('#allc').onclick=()=>notebook('cards');
+  if($('#callOff'))$('#callOff').onclick=()=>callItOff(who);
   $('#cl').onclick=closeOv;
 }

@@ -1,7 +1,7 @@
 /* Giving gifts, and learning what she'd like. What each woman loves, likes and hates
    is in FEELINGS; what that's worth is in OUTCOMES. */
 const giveable=()=>Object.keys(GIFTS).filter(g=>!GIFTS[g].nogift);
-const gave=(id,g)=>!!(S.women[id].given||{})[g];
+const gave=(id,g)=>(S.women[id].given||{})[g]!=null;   // the day you gave it: 0 on a life's first day
 const wouldLike=(id,g)=>['loved','liked'].includes(howSheFinds(id,'gifts',g));
 
 /* One option for each gift you're carrying. */

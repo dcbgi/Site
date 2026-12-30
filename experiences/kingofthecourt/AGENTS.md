@@ -54,6 +54,10 @@ When a choice fails, the game says the line she'd care least about, and never a 
 
 To add a woman or a line, fill in the same tables. The tests say what's missing.
 
+**How far things have gone.** `v2/js/courting/courtship.js` alone decides it: `seeing`, `serious` or `promised`, from what
+you've done, and each stage's row in `STAGES` says what follows from it (whether she minds you being seen with
+somebody else, and how you call it off). Ask `stageWith(id)`; never work it out from outings or invitations.
+
 **Checks.** There are two kinds. Both give back a named result, `{pass, outcome}`, and `follow(check,{pass,fail})`
 runs what comes next.
 - *Circumstance checks* (`v2/js/systems/circumstances.js`): can you do this, as things stand? Money, opening hours,
@@ -145,6 +149,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every answer to a proposal, and its reason, is the one the tables give | `tests/browser/dinners.js` |
 | Every home can be taken, furnished and lived in, in order | `tests/browser/homes.js` |
 | Every wedding and ending page fits its box | `tests/browser/endings.js` |
+| Being out with several women, and calling it off, costs what its stage says and nothing else | `tests/browser/courtship.js` |
 | No life runs into errors, screens you can't leave, broken text or a page that scrolls | `tests/browser/lives.js` |
 
 Run `npm test` from the repo root. GitHub runs it on every change to `release` and `main`.

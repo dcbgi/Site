@@ -2,6 +2,7 @@
    The saves in saves/ were made by playing those older versions; nobody's real life is in here.
      before-paychecks  wages were owed, not kept as checks (2026-12-26)
      before-homes      the last version without other homes, positions or dinners (2026-12-27)
+     before-courtship  who you'd been out with last didn't matter: seeing several women, and only one (2026-12-30)
    Changed what a save holds? Add one from the version before. */
 const fs = require("fs"), path = require("path"), { open } = require("./lib");
 const SAVES = path.join(__dirname, "saves");
@@ -25,8 +26,12 @@ module.exports = async (browser) => Promise.all(fs.readdirSync(SAVES).map(async 
     for (const id in was.women) {
       for (const k of ["met", "gone", "dates", "fam", "court", "charm", "funny"]) if (was.women[id][k] != null) same(`${id}: ${k}`, S.women[id][k], was.women[id][k]);
       if (was.women[id].notes.some((n) => !hasNote(S.women[id], n.k))) bad.push(`${id}: notes are gone`);
+      if (!(S.women[id].row >= 0 && S.women[id].row <= S.women[id].dates)) bad.push(`${id}: ${S.women[id].row} outings running, of ${S.women[id].dates}`);
       if (!isFinite(liking(id))) bad.push(`${id}: liking is ${liking(id)}`);
     }
+    // only one woman you've ever been out with, three times or more: you're courting her
+    const been = was.counted ? [] : Object.keys(was.women).filter((k) => was.women[k].dates), one = been.length === 1 && S.women[been[0]];
+    if (one && one.dates >= 3 && !one.gone && !one.apart && stageWith(been[0]) === "seeing") bad.push(`${been[0]}: you aren't courting her any more`);
     const places = () => { for (const id in LOC) { closeOv(); openLoc(id); if (badText()) bad.push(`day ${S.day}, ${id}: ${words().slice(0, 200)}`); closeOv(); } };
     places();
     // two and a half weeks more: over two Sundays, two rents and a payday

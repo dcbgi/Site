@@ -789,6 +789,17 @@ test("every encounter happens somewhere the game knows", () => {
   expect(wrong.map((l) => l.slice(0, 40))).toEqual([]);
 });
 
+test("only a promise costs you your reputation, and seeing several women costs nothing", () => {
+  const src = read("courting", "courtship.js"), S = new Function(`${src.slice(src.indexOf("const STAGES"), src.indexOf("const listed"))}; return STAGES;`)(), O = DATA.OUTCOMES;
+  expect(Object.keys(S)).toEqual(["seeing", "serious", "promised"]);
+  const costs = ({ seen, left, end }) => [seen, left, end && end.outcome].filter(Boolean);
+  expect(costs(S.seeing)).toEqual([]);
+  for (const s of [S.serious, S.promised]) expect(costs(s).filter((n) => !O[n])).toEqual([]);
+  expect(costs(S.serious).filter((n) => O[n].rep)).toEqual([]);
+  expect(costs(S.promised).filter((n) => !(O[n].rep < 0))).toEqual([]);
+  expect(new Function(`${read("data", "tuning.js")}; return TUNING;`)().courtship.seriousAfter).toBe(3);
+});
+
 test("outcomes are named, never given amounts where they happen", () => {
   const all = files(JS).filter((f) => !f.endsWith("words.js")).map((f) => [path.basename(f), code(f)]);
   const named = all.flatMap(([, c]) => [...c.matchAll(/'((?:date|gift|seen|rumor)_\w+)'/g)].map((m) => m[1])).filter((n) => /^date_(circ|showed|missed)|^seen_|^rumor_/.test(n));

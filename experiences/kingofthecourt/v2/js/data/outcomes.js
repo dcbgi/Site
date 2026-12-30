@@ -16,7 +16,11 @@ const OUTCOMES={
  gift_repeat:{},                                   // she already has one from you
  date_missed:{court:-1.5},                         // (draft)
  dinner_missed:{court:-1.5,family:-2},              // (draft)
- seen_with_another:{court:-1,rep:-1},              // (draft)
+ seen_with_another:{court:-1},                     // (draft) you're courting her, and out with somebody else (see STAGES)
+ seen_after_promise:{court:-1,rep:-1},             // (draft) the same, once you've said you mean to marry her
+ stopped_calling:{court:-3},                       // (draft) you stopped courting her
+ promise_broken:{court:-5,rep:-2},                 // (draft) you wrote to break it off
+ promise_left:{rep:-2},                            // (draft) you left it too long, after saying you meant to marry her
  rumor_of_another:{court:-.5},                     // (draft)
  seen_kissing:{family:-3,rep:-1},   // (draft)
  helped_her_father:{family:1},                     // (draft) you met him by chance and did him a good turn

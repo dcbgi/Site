@@ -1,19 +1,8 @@
 /* ---------- dates ---------- */
-/* Are you seeing her? You've been out together, and neither of you has let it go. */
-const seeing=id=>{const w=S.women[id];return w.met&&w.dates>=1&&!w.gone&&!w.apart};
-/* You left it too long (TRAITS waits). If she wants to marry, she's marrying somebody else. If she
-   isn't looking for a husband (notLooking), she only stops seeing you: ask her out again once she
-   likes you enough, and going out together makes it up. */
-function doneWaiting(id){
-  const w=S.women[id];
-  if(TRAITS[id].notLooking){w.apart=true;w.invited=false;outcome(id,'stopped_seeing_you');addNote(w,'apart'+S.day,'She’s stopped seeing me. I left it too long.');return}
-  w.gone=true;dropDates(id);addNote(w,'gone',`She accepted another man's proposal. I waited too long.`);hear(`${WOMEN[id].name} is engaged to another man.`);
-}
 function startDate(d){
   S.dates=S.dates.filter(x=>x!==d);
-  const id=d.who,w=S.women[id];
-  for(const o in S.women){const ow=S.women[o];if(o!==id&&seeing(o)&&rnd()<.3){outcome(o,'seen_with_another');addNote(ow,'jeal'+S.day,`Heard I was seen courting ${WOMEN[id].first}.`);toast(`Word travels: ${WOMEN[o].first} heard you were out with ${WOMEN[id].first}.`)}}
-  if(Object.keys(S.women).some(o=>o!==id&&seeing(o))&&rnd()<.15){outcome(id,'rumor_of_another');addNote(w,'jealB'+S.day,'She\'s heard rumors I\'m courting someone else.')}
+  const id=d.who;
+  wordTravels(id);
   const go=start=>goOnDate(d,start);
   follow(circumstanceCheck(dateNeeds(d),d.kind==='dinner'?'dinner_':'date_'),{
     pass:()=>{payFor(dateNeeds(d));go(0)},
@@ -41,8 +30,7 @@ function goOnDate(d,start){
 }
 /* A date is over: time passes, and you may see her again. */
 function afterDate(id){
-  const w=S.women[id];
-  w.dates++;w.last=S.day;w.apart=false;gain('cha',.15);advance(1);schedule(id);
+  countOuting(id);gain('cha',.15);advance(1);schedule(id);
 }
 function vows(id){
   const w=S.women[id],her=S.flags.eloped===id&&VOW[id].herEloped||VOW[id].her,mine=VOW[id].mine(w);

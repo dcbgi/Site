@@ -86,6 +86,7 @@ const TUNING={
   talk:{share:.25},                                        // (draft) what each moment of a longer talk counts for
   howItWent:{delighted:1, warmly:.5, pleasant:.1, polite:-.05, cooled:-.5},     // (draft) all she felt in one conversation, added up
   heart:{looksWeight:.5, remarks:{looks:6, charm:1.5, funny:1.5}},                                          // (draft) your looks count this much when she says what she likes about you
+  courtship:{seriousAfter:3, seen:.3, rumor:.15},          // (designer) outings running, with nobody else, before you're courting her; (existing) chances that word gets around
   reputation:{start:5, poor:3, good:6,  // (designer) 0–10; below poor = poor, good and up = good
     fired:-2, seenWithActress:-1, bribe:-.5,
     promoted:1, firstHomeBought:1, fullWeek:.25, goodShow:.25, volunteered:.25},   // (designer, 2026-12-28) ways to earn it
