@@ -1,6 +1,7 @@
 /* ---------- Eleanor ---------- */
 const E_TOPICS=[
- {out:"A dog-eared travel book is sticking out of Eleanor's bag. She sees you looking. “I was up half the night with it.”",no:['watching','dance'],about:['away'],txt:"She's on a bench with a dog-eared travel book.",opts:[
+ {no:['watching','dance'],about:['away'],txt:[{no:['away'],txt:"She's on a bench with a dog-eared travel book."},
+   {no:[],txt:"A dog-eared travel book is sticking out of Eleanor's bag. She sees you looking. “I was up half the night with it.”"}],opts:[
    {line:'where_would_you_go_first',to:'a',tags:['asks'],note:['travel','Reads travel books constantly. Cairo first, then Constantinople, then everywhere.'],t:'“Where would you go first?”',r:"“Cairo. Then Constantinople. Then everywhere.”"},
    {line:'talk_about_the_pyramids_as',to:'a',t:'Talk about the pyramids as if you’d read everything.',chk:['acu',12],r:"She forgets the book entirely. “Go on.”"},
    {line:'travels_dangerous_for_a_woman',to:'b',t:'“Travel’s dangerous for a woman.”',r:"“So is boredom.” She turns away."},
@@ -14,7 +15,7 @@ const E_TOPICS=[
      {line:'collars_write',t:'“Write your own.”',r:"“With no collars in it at all,” she says. She's stopped being cross."},
      {line:'collars_fair',t:'“They might have been good collars.”',r:"“He mentions them on forty-one PAGES,” says Eleanor."},
      {line:'collars_sense',t:'“You’d need to plan, going that far.”',r:"“That's what HE thought,” she says."}]}}},
- {when:w=>season()!==3,about:['dares'],txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
+ {when:w=>season()!==3,about:['dares'],no:['away'],txt:"She's wrestling a slipped chain back onto her bicycle, grease to the wrists.",opts:[
    {line:'help_her_get_it_back',to:'a',t:'Help her get it back on.',chk:['mig',10],r:"It goes on with a clank. She high-fives you with a greasy hand."},
    {line:'take_it_from_her_and',to:'b',t:'Take it from her and fix it yourself.',r:"“I was doing that.” She takes it back, and gets it on herself."},
    {line:'hand_her_your_handkerchief',to:'a',t:'Hand her your handkerchief.',r:"She gets the chain on, and ruins the handkerchief cheerfully."},
@@ -29,7 +30,7 @@ const E_TOPICS=[
      {line:'onemore_hold',t:'Hold the back wheel, and let her do it.',r:"It goes on. It stays on. “WE did it,” says Eleanor. She says it with great emphasis."},
      {line:'onemore_cheer',t:'“Three cheers for the chain.”',r:"“It's not getting any cheers from ME,” she says. But she's grinning."},
      {line:'onemore_shop',t:'“There’s a man on Clark Street who fixes these.”',r:"“He charges me double, and he calls me ‘missy,’” says Eleanor."}]}}},
- {out:1,no:['seated'],about:['mother'],txt:"“Mother's planning another dinner,” she groans. “Six courses and a banker's son.”",opts:[
+ {no:['seated'],about:['mother'],txt:"“Mother's planning another dinner,” she groans. “Six courses and a banker's son.”",opts:[
    {line:'sounds_dreadful',to:'a',t:'“Sounds dreadful.”',r:"“You have no idea.”"},
    {line:'a_bankers_son_sounds_like',to:'b',t:'“A banker’s son sounds like a good catch.”',r:"“Then you marry him.”"},
    {line:'ill_send_a_telegram_bankers',to:'a',t:'“I’ll send a telegram: banker’s son fallen in a hedge.”',chk:['hum',11],r:"She laughs so hard she has to sit down."},
@@ -44,7 +45,7 @@ const E_TOPICS=[
      {line:'longgloves_off',t:'“Take them off.”',r:"“At TABLE?” she says. She looks down at her bare hands and wiggles them. “I might. I just might.”"},
      {line:'longgloves_pea',t:'“How do you eat a pea?”',r:"“You don't,” says Eleanor. “You admire it.”"},
      {line:'longgloves_nice',t:'“I’ll bet you look very fine in them.”',r:"“I look like a CANDLE,” she says."}]}}},
- {out:1,when:w=>!hasNote(w,'bold'),no:['watching','dance','races','alone'],about:['dares'],txt:"“Have you ever been to the races at Washington Park?” Her eyes are very bright.",opts:[
+ {when:w=>!hasNote(w,'bold'),no:['watching','dance','races','alone'],about:['dares'],txt:"“Have you ever been to the races at Washington Park?” Her eyes are very bright.",opts:[
    {line:'never_take_me',to:'a',t:'“Never. Take me.”',r:"“I might.”"},
    {line:'ive_a_tip_on_a',to:'a',t:'“I’ve a tip on a horse for Saturday.”',chk:['ner',11],r:"“Tell me EVERYTHING.”"},
    {line:'gamblings_a_fools_game',to:'b',t:'“Gambling’s a fool’s game.”',r:"“Then I'm a fool. A happy one.”"},
@@ -59,7 +60,7 @@ const E_TOPICS=[
      {line:'chosen_see',t:'“I do see.”',r:"“I thought you might,” says Eleanor. She sounds quite shy about it."},
      {line:'chosen_horse',t:'“What was the horse called?”',r:"“Prudence,” she says."},
      {line:'chosen_four',t:'“Four dollars is four dollars.”',r:"“It isn't, though,” says Eleanor. “Not when it's the first four.”"}]}}},
- {when:()=>liking('eleanor')>=TUNING.unlock.level8&&S.roster.includes('vivienne')&&!S.women.vivienne.met&&!S.flags.vivIntro,about:['mother'],txt:"“You'd hate my friend Vivienne Ashford,” she says. “Or she'd hate you. She hates everyone. Prairie Avenue royalty. Sits in the family box at the opera every Wednesday and Saturday like a marble statue.”",opts:[
+ {when:()=>liking('eleanor')>=TUNING.unlock.level8&&S.roster.includes('vivienne')&&!S.women.vivienne.met&&!S.flags.vivIntro,about:['mother'],no:['away'],txt:"“You'd hate my friend Vivienne Ashford,” she says. “Or she'd hate you. She hates everyone. Prairie Avenue royalty. Sits in the family box at the opera every Wednesday and Saturday like a marble statue.”",opts:[
    {line:'introduce_me_sometime',to:'a',t:'“Introduce me sometime.”',tags:['lasting'],fx:()=>{S.flags.vivIntro=1},r:"“If you're brave. I'll tell her you're harmless.”"},
    {line:'she_sounds_lonely',to:'b',t:'“She sounds lonely.”',tags:['lasting'],fx:()=>{S.flags.vivIntro=1},r:"Eleanor looks at you, surprised. “...She is, rather. I'll introduce you. Mention my name at the opera.”"},
    {line:'im_only_interested_in_you',to:'a',t:'“I’m only interested in you.”',chk:['cha',12],r:"She goes pink and looks away."},
@@ -74,7 +75,7 @@ const E_TOPICS=[
      {line:'pond_her',t:'“You’re good for her.”',r:"“Do you think so?” she says. “I always think I must be exhausting.”"},
      {line:'pond_push',t:'“Push her.”',r:"“I've THOUGHT of it,” says Eleanor. “There's one at the opera house. With a nymph.”"},
      {line:'pond_grown',t:'“People grow up.”',r:"“That's what's the matter with them,” she says."}]}}},
- {out:1,no:[],about:['dares'],txt:"“I climbed out of the window last night,” says Eleanor. “And then I couldn't get back in. I sat in the pear tree till six.”",opts:[
+ {no:[],about:['dares'],txt:"“I climbed out of the window last night,” says Eleanor. “And then I couldn't get back in. I sat in the pear tree till six.”",opts:[
    {line:'pear_why',to:'a',t:'“What did you go out for?”',r:"“A cat was singing,” she says. “I wanted to see who to.”"},
    {line:'pear_view',to:'a',t:'“How was the view?”',r:"“SPLENDID,” says Eleanor. “I could see into the Hendersons'. He sleeps in a hat.”"},
    {line:'pear_cold',to:'b',t:'“You must have frozen.”',r:"“I put my feet up my own sleeves,” she says. “You wouldn't think they'd fit.”"},
@@ -98,7 +99,7 @@ const E_TOPICS=[
      {line:'goodtree_room',t:'“Is there room for two?”',r:"“If you don't mind being tied on,” she says. “I've got a sash.”"},
      {line:'goodtree_hat',t:'“I’ll wear a hat. So Mr. Henderson won’t feel odd.”',r:"“He'd never know!” says Eleanor. “We'd know, though.”"},
      {line:'goodtree_ladder',t:'“I’ll bring a ladder.”',r:"“You could leave it there,” she says. She's thinking about it hard."}]}}},
- {out:1,no:[],about:['away','mother'],txt:"“We've a great-aunt nobody mentions,” says Eleanor. “Great-Aunt Hester. There's a gap on the wall where her picture used to be. It's in the attic, behind the bath. I've been asking the cook.”",opts:[
+ {no:[],about:['away','mother'],txt:"“We've a great-aunt nobody mentions,” says Eleanor. “Great-Aunt Hester. There's a gap on the wall where her picture used to be. It's in the attic, behind the bath. I've been asking the cook.”",opts:[
    {line:'hester_do',to:'a',t:'“What did she do?”',r:"“She went to Egypt,” she says. “With a GEOLOGIST. She wasn't even married to him.”"},
    {line:'hester_alive',to:'b',t:'“Is she still alive?”',r:"“That's just it!” says Eleanor. “I think she MUST be. They stop talking when I come in.”"},
    {line:'hester_you',to:'a',t:'“You take after her.”',r:"“That's what the cook said,” she says. “She said it as if she'd burned something.”"},
@@ -122,7 +123,7 @@ const E_TOPICS=[
      {line:'hangup_regards',t:'“Give her my regards.”',r:"“I've told her about you already,” she says. “She approved. She raised an eyebrow. It's paint, so it's always up.”"},
      {line:'hangup_wall',t:'“One day you’ll put her back in the hall.”',r:"“On a day when there's a dinner,” says Eleanor. She shuts her eyes to see it better."},
      {line:'hangup_say',t:'“What does she say?”',r:"“‘Go on, then,’” says Eleanor."}]}}},
- {out:1,no:['watching','alone'],about:['dares'],txt:"“I got a job for a day,” says Eleanor. “At Father's own store! In a cap! He walked right by me and asked me to straighten the thread.”",opts:[
+ {no:['watching','alone'],about:['dares'],txt:"“I got a job for a day,” says Eleanor. “At Father's own store! In a cap! He walked right by me and asked me to straighten the thread.”",opts:[
    {line:'cap_did',to:'a',t:'“Did you straighten it?”',r:"“BEAUTIFULLY,” she says. “He said, ‘That's better.’ He's never said that to me at home.”"},
    {line:'cap_why',to:'b',tags:['asks'],note:['capday','Worked a day in her father’s store in disguise. He didn’t know her.'],t:'“What made you do it?”',r:"“I wanted to know what he looks at all day,” says Eleanor. “It isn't us.”"},
    {line:'cap_fired',to:'a',t:'“Were you any good?”',r:"“I sold a man eleven yards of ticking,” she says. “He'd come in for a button.”"},
@@ -146,7 +147,7 @@ const E_TOPICS=[
      {line:'thurs_buy',t:'“I’ll come in for a button.”',r:"“You'll leave with a MATTRESS,” she says."},
      {line:'thurs_proud',t:'“I’m proud of you.”',r:"“Oh,” says Eleanor. She stops with her mouth open. “Nobody's — oh. Thank you.”"},
      {line:'thurs_french',t:'“How’s your French?”',r:"“Getting worse,” she says. “I only know the word for thread.”"}]}}},
- {out:1,no:['watching','dance','alone'],about:['away'],txt:"“Say something to me in Arabic,” says Eleanor. “No, all right, I'll go first. I've got a phrase book. I can say ‘Where is my camel?’”",opts:[
+ {no:['watching','dance','alone'],about:['away'],txt:"“Say something to me in Arabic,” says Eleanor. “No, all right, I'll go first. I've got a phrase book. I can say ‘Where is my camel?’”",opts:[
    {line:'arabic_say',to:'a',t:'“Go on, then.”',r:"She says it. A man behind you turns round. “He KNOWS,” whispers Eleanor."},
    {line:'arabic_answer',to:'a',t:'“It’s behind you.”',chk:['hum',10],r:"She looks. She does, she looks. Then she hits you with the phrase book."},
    {line:'arabic_else',to:'b',tags:['asks'],note:['arabic','Is learning Arabic from a phrase book.'],t:'“What else can you say?”',r:"“‘These eggs are not fresh,’” she says, turning pages. “‘I am the cousin of the consul.’ ‘Do not shoot.’”"},
@@ -170,7 +171,7 @@ const E_TOPICS=[
      {line:'trains_us',t:'“Learn ‘two tickets.’”',chk:['ner',11],r:"She gets the book straight back out. “T,” says Eleanor. “T, T, T...” She has gone very pink."},
      {line:'trains_late',t:'“‘The train is late.’ You’ll need that one.”',r:"“Oh, you've TRAVELED,” she says."},
      {line:'trains_test',t:'“I’ll test you.”',r:"“Will you be strict?” says Eleanor. “Be strict. No one ever is.”"}]}}},
- {out:1,no:['indoors'],about:['you','dares'],txt:"“What are you afraid of?” says Eleanor. “Not spiders. A real one. I'll do it if you will.”",opts:[
+ {no:['indoors'],about:['you','dares'],txt:"“What are you afraid of?” says Eleanor. “Not spiders. A real one. I'll do it if you will.”",opts:[
    {line:'afraid_go_home',to:'a',t:'“Having to go home with nothing.”',r:"She doesn't make a joke. “No,” says Eleanor. “That's a real one. All right.”"},
    {line:'afraid_you_first',to:'a',tags:['asks'],note:['greenchair','Is afraid of ending up like her mother, in the same chair for thirty years.'],t:'“You first.”',r:"“A chair,” she says at once. “Don't laugh. It's a real one.”"},
    {line:'afraid_spiders',to:'b',t:'“It’s spiders, actually.”',r:"“Oh, no!” says Eleanor. “I've put my foot in it. I won't say the word again.”"},
@@ -194,7 +195,7 @@ const E_TOPICS=[
      {line:'letsrun_run',t:'Run.',r:"You run. Neither of you wins, because she won't stop holding on to your sleeve."},
      {line:'letsrun_where',t:'“Where to?”',r:"“I don't KNOW,” she says, already ten yards off."},
      {line:'letsrun_walk',t:'“Let’s walk. I like it like this.”',r:"“Do you?” says Eleanor. She thinks about it with her head on one side. “All right. It's quite nice.”"}]}}},
- {out:1,no:['indoors','alone','races'],about:['dares','you'],txt:"“I've a list,” says Eleanor. She shows you a page with a great many blots. “Things I've never done. We could do one. We could do one NOW.”",opts:[
+ {no:['indoors','alone','races'],about:['dares','you'],txt:"“I've a list,” says Eleanor. She shows you a page with a great many blots. “Things I've never done. We could do one. We could do one NOW.”",opts:[
    {line:'list_top',to:'a',t:'“What’s at the top?”',r:"“‘Eat something from a cart with my hands,’” she reads. “Mother says you die.”"},
    {line:'list_any',to:'a',t:'“Shut your eyes and point.”',r:"She does it. She opens one eye. “‘Eat something from a cart,’” she says. “It's FATE.” She may have looked."},
    {line:'list_hard',to:'b',tags:['asks'],note:['nevlist','Keeps a list of things she’s never done. The hardest is saying no at dinner.'],t:'“What’s the hardest one?”',r:"“This one,” says Eleanor. She puts her finger on it. It says ‘Say no at dinner.’"},
@@ -218,7 +219,7 @@ const E_TOPICS=[
      {line:'mylist_you',t:'“I did one just now.”',r:"“Which?” she says. You won't tell her. She guesses for ten minutes. She doesn't guess it."},
      {line:'mylist_start',t:'“I’ll start one tonight.”',r:"“I'll give you nine of mine,” says Eleanor generously."},
      {line:'mylist_sea',t:'“I’ve never seen the sea.”',r:"“NEITHER HAVE I!” she says. She writes it down for both of you, with a ring round it."}]}}},
- {out:1,no:['seated','dawn'],about:['mother'],txt:"“I've done something dreadful,” says Eleanor. “I broke Mother's Chinese vase. I said it was the cat.”",opts:[
+ {no:['seated','dawn'],about:['mother'],txt:"“I've done something dreadful,” says Eleanor. “I broke Mother's Chinese vase. I said it was the cat.”",opts:[
    {line:'vase_cat',to:'a',t:'“That was quick thinking.”',r:"“We haven't got a cat,” she says."},
    {line:'vase_how',to:'b',tags:['asks'],note:['vase','Got her head stuck in her mother’s Chinese vase.'],t:'“How did it break?”',r:"“I was seeing if I could get my head in,” says Eleanor. “I could.”"},
    {line:'vase_worth',to:'a',t:'“Was it worth a lot?”',r:"“It was worth a HORSE,” she says. “I looked it up. I've never felt so ill.”"},
@@ -242,7 +243,7 @@ const E_TOPICS=[
      {line:'notawful_no',t:'“I think you’re the least awful person I know.”',chk:['cha',10],r:"“I've got a dead vase in my hatbox,” she says. But she's holding on to your hand."},
      {line:'notawful_cat',t:'“I blame the cat.”',r:"“So do I,” says Eleanor gratefully."},
      {line:'notawful_after',t:'“Everybody finds out afterward.”',r:"“Do they?” she says. “Father says he knew beforehand.”"}]}}},
- {out:1,no:[],about:['mother'],txt:"“The banker's son came again,” says Eleanor. “Percy. I was all ready to be horrid. And he was NICE. It's put me out completely.”",opts:[
+ {no:[],about:['mother'],txt:"“The banker's son came again,” says Eleanor. “Percy. I was all ready to be horrid. And he was NICE. It's put me out completely.”",opts:[
    {line:'percy_how',to:'a',t:'“How nice?”',r:"“He didn't want to be there EITHER,” she says. “He told me so. Over the soup.”"},
    {line:'percy_worry',to:'b',t:'“Should I worry?”',r:"“About PERCY?” says Eleanor. She looks at you very closely. “Are you worrying? Oh, do a bit more.”"},
    {line:'percy_wants',to:'b',tags:['asks'],note:['percy','The banker’s son is called Percy. He doesn’t want to marry her either. He wants bees.'],t:'“What does he want, if it isn’t you?”',r:"“Nobody had ever asked him,” she says. “I did. He went pink to the ears.”"},
@@ -320,39 +321,44 @@ function eleanorDate(d){
      {line:'your_father_would_be_furious',t:'“Your father would be furious.”',r:"“That's rather the point.”"},
      {line:'dont_go',t:'“Don’t go.”',r:"“Give me a reason.”"},
      {line:'thats_wonderful',t:'“That’s wonderful.”',r:"“You don't think I'm mad?”"}]}:null}),
-   giftStage('eleanor'),heartStage('eleanor','races'),partStage('eleanor')];
+   giftStage('eleanor'),heartStage('eleanor'),partStage('eleanor')];
 }
 
 /* What she's looking for, what she likes about you, turning you away, and how she takes
    an outing she has no scenes of her own for (see own-moments.js). */
 HEARTS.eleanor={
- looking:{learn:['lookingfor',"Wants someone to run away with, not someone to be kept safe by."],txt:"“Mother's got a list,” Eleanor says. “For my husband. Income, church, teeth. I told her I'd got one too.” She counts on her fingers. “He has to laugh when it goes wrong. That's the first. I haven't needed a second.”",opts:[
-  {line:'look_whats_going_to_go_wrong',t:"“What’s going to go wrong?”",r:"“Everything!” says Eleanor radiantly. “Boats! Camels! I can't WAIT.”"},
-  {line:'look_im_excellent_when_it_goes',t:"“I’m excellent when it goes wrong. I’ve had practice.”",r:"She looks delighted. “Then you'll be very useful,” she says."},
-  {line:'look_how_are_your_mothers_views',t:"“How are your mother’s views on teeth?”",r:"“Firm,” says Eleanor. “Like the teeth.”"},
-  {line:'look_youll_want_someone_steady',t:"“You’ll want someone steady.”",r:"“I've had steady,” she says. “It came with a banker.”"}]},
- h:{note:"Likes the look of me, and says so.",txt:"“I may as well tell you,” Eleanor says. “When you come round a corner I think, oh GOOD. Before you've said a word. It's a very satisfactory face.”"},
- c:{note:"Likes that I never talk down to her or tell her no.",txt:"“Do you know you've never once told me to be careful?” Eleanor says. “I noticed on Tuesday. I nearly fell off.”"},
- f:{note:"Likes that we laugh at the same things.",txt:"“I got the giggles at Mother's dinner,” Eleanor says. “Over the fish. It was what you said about — well. I had to be excused. It was heaven.”"},
- answers:{more:"“Your ears,” says Eleanor. “No, truly! Your ears are ridiculous. I'm very fond of them.”",back:"You tell her. She walks backwards in front of you the whole time so that she won't miss any, and backs into somebody's aunt.",head:"“Then we'll both be impossible,” says Eleanor. “Nobody will have us. We'll have to go to sea.”",shrug:"“Don't be modest, it's so slow,” says Eleanor."}
+ looking:{learn:['lookingfor',"Wants someone to run away with, not someone to be kept safe by."],txt:[{no:[],txt:"“Mother's got a list,” Eleanor says. “For my husband. Income, church, teeth. I told her I'd got one too.” She counts on her fingers. “He has to laugh when it goes wrong. That's the first. I haven't needed a second.”"}],opts:[
+  {line:'look_whats_going_to_go_wrong',t:"“What’s going to go wrong?”",r:[{no:[],txt:"“Everything!” says Eleanor radiantly. “Boats! Camels! I can't WAIT.”"}]},
+  {line:'look_im_excellent_when_it_goes',t:"“I’m excellent when it goes wrong. I’ve had practice.”",r:[{no:[],txt:"She looks delighted. “Then you'll be very useful,” she says."}]},
+  {line:'look_how_are_your_mothers_views',t:"“How are your mother’s views on teeth?”",r:[{no:[],txt:"“Firm,” says Eleanor. “Like the teeth.”"}]},
+  {line:'look_youll_want_someone_steady',t:"“You’ll want someone steady.”",r:[{no:[],txt:"“I've had steady,” she says. “It came with a banker.”"}]}]},
+ h:{note:"Likes the look of me, and says so.",txt:[{no:[],txt:"“I may as well tell you,” Eleanor says. “When you come round a corner I think, oh GOOD. Before you've said a word. It's a very satisfactory face.”"}]},
+ c:{note:"Likes that I never talk down to her or tell her no.",txt:[{no:[],txt:"“Do you know you've never once told me to be careful?” Eleanor says. “I noticed on Tuesday. I nearly fell off.”"}]},
+ f:{note:"Likes that we laugh at the same things.",txt:[{no:[],txt:"“I got the giggles at Mother's dinner,” Eleanor says. “Over the fish. It was what you said about — well. I had to be excused. It was heaven.”"}]},
+ answers:{more:[{no:[],txt:"“Your ears,” says Eleanor. “No, truly! Your ears are ridiculous. I'm very fond of them.”"}],back:[{no:['seated','alone'],txt:"You tell her. She walks backwards in front of you the whole time so that she won't miss any, and backs into somebody's aunt."},
+   {no:[],txt:"You tell her. She turns all the way round to face you so that she won't miss any, and says “Go ON” whenever you stop."}],head:[{no:[],txt:"“Then we'll both be impossible,” says Eleanor. “Nobody will have us. We'll have to go to sea.”"}],shrug:[{no:[],txt:"“Don't be modest, it's so slow,” says Eleanor."}]}
 };
 /* How she gets from one subject to the next. away: where she'd go. mother: her mother, and home. dares: what she isn't supposed to do. you: you. */
 FLOW.eleanor={
  links:{
-  away:["She's miles off for a moment.","She looks down the road, as far as it goes."],
-  mother:["She makes a face, the way she does about home.","She's still thinking about home."],
-  dares:["She's got that look again.","She's bouncing on her toes."],
-  you:["She looks you straight in the face.","She's looking at you with great interest."]},
- pauses:{
-  here:["She rings her bicycle bell, for no reason.","She watches a carriage go all the way past.","She's quiet for nearly a minute."],
-  out:["She waves to somebody she doesn't know.","She's quiet for nearly a minute. She seems to notice it, too.","She looks round at everything at once."]},
+  away:[{no:[],txt:"She's miles off for a moment."},{no:['indoors','dawn','dig'],txt:"She looks down the road, as far as it goes."}],
+  mother:[{no:[],txt:"She makes a face, the way she does about home."},{no:[],txt:"She's still thinking about home."}],
+  dares:[{no:[],txt:"She's got that look again."},{no:['seated'],txt:"She's bouncing on her toes."}],
+  you:[{no:[],txt:"She looks you straight in the face."},{no:[],txt:"She's looking at you with great interest."}]},
+ pauses:[
+  {no:['away'],txt:"She rings her bicycle bell, for no reason."},
+  {no:['away'],txt:"She watches a carriage go all the way past."},
+  {no:['away'],txt:"She's quiet for nearly a minute."},
+  {no:['here','alone','watching'],txt:"She waves to somebody she doesn't know."},
+  {no:['here'],txt:"She's quiet for nearly a minute. She seems to notice it, too."},
+  {no:['here'],txt:"She looks round at everything at once."}],
  points:{
-  books:{about:['away'],txt:"“I read until somebody comes and takes it AWAY from me,” says Eleanor. You get to talking about books."},
-  clothes:{about:['mother'],txt:"“Mother has my clothes put out on the bed,” says Eleanor. “I've never once been ASKED.” You get to talking about clothes, and what people wear in this town."},
-  food:{about:['mother'],txt:"“I'm not allowed seconds,” says Eleanor. “In case somebody SEES.” You get to talking about food."},
-  home:{about:['mother','you'],txt:"“You can't hear a THING in our house,” says Eleanor. “It's the carpets.” You get to talking about home."},
-  evenings:{about:['dares'],txt:"“If nobody could ever find out,” says Eleanor, “I'd be out every night there IS.” You get to talking about evenings out."},
-  parks:{about:['away','dares'],txt:"“I can't stay indoors all day,” says Eleanor. “I've TRIED.” You get to talking about the city’s parks."}}
+  books:{no:[],about:['away'],txt:"“I read until somebody comes and takes it AWAY from me,” says Eleanor. You get to talking about books."},
+  clothes:{no:[],about:['mother'],txt:"“Mother has my clothes put out on the bed,” says Eleanor. “I've never once been ASKED.” You get to talking about clothes, and what people wear in this town."},
+  food:{no:[],about:['mother'],txt:"“I'm not allowed seconds,” says Eleanor. “In case somebody SEES.” You get to talking about food."},
+  home:{no:[],about:['mother','you'],txt:"“You can't hear a THING in our house,” says Eleanor. “It's the carpets.” You get to talking about home."},
+  evenings:{no:[],about:['dares'],txt:"“If nobody could ever find out,” says Eleanor, “I'd be out every night there IS.” You get to talking about evenings out."},
+  parks:{no:[],about:['away','dares'],txt:"“I can't stay indoors all day,” says Eleanor. “I've TRIED.” You get to talking about the city’s parks."}}
 };
 /* What happens at each place she might go with you. */
 THERE.eleanor={
@@ -564,10 +570,10 @@ VIEWS.eleanor={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.eleanor={
- h:["“You're awfully good-looking,” says Eleanor cheerfully. “So was the banker. I need to know you're not secretly a banker.”","“If it were only faces I'd say yes,” Eleanor says. “But you might be dull! You might be hiding it!”"],
- c:["“You're so nice to me,” says Eleanor. She sounds worried. “You wouldn't turn out to be careful, would you?”","“I do like how you talk,” Eleanor says. “I just don't know if you'd DO any of it.”"],
- f:["“You're the funniest person I know,” says Eleanor. “But you've never got into any trouble with me. I don't know what you're like in trouble.”","“Oh, don't make me laugh, I'm trying to decide,” says Eleanor, and doesn't."],
- none:["“I hardly know you!” says Eleanor. “We haven't broken a single thing yet.”"]
+ h:[{no:[],txt:"“You're awfully good-looking,” says Eleanor cheerfully. “So was the banker. I need to know you're not secretly a banker.”"},{no:[],txt:"“If it were only faces I'd say yes,” Eleanor says. “But you might be dull! You might be hiding it!”"}],
+ c:[{no:[],txt:"“You're so nice to me,” says Eleanor. She sounds worried. “You wouldn't turn out to be careful, would you?”"},{no:[],txt:"“I do like how you talk,” Eleanor says. “I just don't know if you'd DO any of it.”"}],
+ f:[{no:[],txt:"“You're the funniest person I know,” says Eleanor. “But you've never got into any trouble with me. I don't know what you're like in trouble.”"},{no:[],txt:"“Oh, don't make me laugh, I'm trying to decide,” says Eleanor, and doesn't."}],
+ none:[{no:[],txt:"“I hardly know you!” says Eleanor. “We haven't broken a single thing yet.”"}]
 };
 AWAY.eleanor={where:()=>(season()===3?'Skates':'Rides her bicycle')+' in Lincoln Park on Monday, Wednesday and Friday mornings.',
  learn:["father", "Her father Walter Price owns a dry-goods business and disapproves of everything fun."],

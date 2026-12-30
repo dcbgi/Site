@@ -479,7 +479,8 @@ describe.each(Object.keys(DATA.FEELINGS))("how %s feels", (id) => {
    brings up something you already learned (women/memory.js) have nothing new to ask. */
 describe("getting to know her", () => {
   // A subject's branches (a:{txt:...) belong to the subject: it asks once, at the top.
-  const moments = (src) => src.split(/(?=(?<!\w:\{(?:about:\[[^\]]*\],)?)\btxt:)/).slice(1).filter((m) => m.includes("opts:[")).map((m) => [m.slice(0, 60), (m.match(/tags:\['asks'\]/g) || []).length, (m.match(/\bnote:\[/g) || []).length]);
+  // {no:[...],txt:...} is a version of a line, not a moment of its own.
+  const moments = (src) => src.split(/(?=(?<!\w:\{(?:about:\[[^\]]*\],)?)(?<!\{no:\[[^\]]*\],)\btxt:)/).slice(1).filter((m) => m.includes("opts:[")).map((m) => [m.slice(0, 60), (m.match(/tags:\['asks'\]/g) || []).length, (m.match(/\bnote:\[/g) || []).length]);
   test.each(Object.keys(DATA.FEELINGS))("every topic %s brings up has exactly one", (id) => {
     const topics = read("women", `${id}.js`).match(/_TOPICS=\[[\s\S]*?\n\];/)[0];
     expect(topics).not.toMatch(/learn:\[/);
@@ -525,30 +526,64 @@ describe("public lectures", () => {
     expect(run({ n: "first", on: "own", learn: ["f"] }, "b")).toEqual(["first", [["any", "own"]]]);
   });
 });
-/* What each place is like, and whether a talk fits it: the game's own table and its own check. */
-const PLACES = new Function(`${read("courting", "outings.js").match(/const SETTING=\{[\s\S]*?\};/)[0]}${read("women", "greta.js").match(/const fitsAt=.*/)[0]} return {SETTING,fitsAt};`)();
+/* What each place is like, and whether something fits it: the game's own tables and its own check. */
+const PLACES = new Function(`const S={blk:0};${read("courting", "outings.js").match(/const SETTING=[\s\S]*?const wordsAt=.*/)[0]} return {SETTING,USUAL,placeIs,fitsAt,wordsAt,blk:(b)=>{S.blk=b}};`)();
+const PLACE_WORDS = [...new Set(["here", "away", "home", "out", "morning", "afternoon", "evening", ...Object.entries(PLACES.SETTING).flatMap(([v, is]) => [v, ...is]), ...Object.values(PLACES.USUAL).flat()])];
+/* Every place and part of the day a line could come up, and whether it fits there. */
+const wherever = (places, f) => places.flatMap((at) => [0, 1, 2].map((b) => { PLACES.blk(b); return [at || "her usual place", ["morning", "afternoon", "evening"][b], f(at)]; }));
 /* Everywhere else you can come across her: holidays, and a second place she goes. */
 const elsewhere = (id) => [...new Set([...read("systems", "calendar.js").match(new RegExp(`^ ${id}:\\[\\{at:.*`, "m"))[0].matchAll(/\bat:'(\w+)'/g)].map((m) => m[1]).slice(1))];
 const MEMORIES = new Function(`${read("women", "memory.js").match(/const MEM=[\s\S]*?\n\};/)[0]} return MEMORY;`)();
-test("every place you can talk to a woman says what it's like: indoors or outdoors, and the rest", () => {
-  expect(Object.keys(PLACES.SETTING).sort()).toEqual([...new Set([...allVenues, ...Object.keys(DATA.FEELINGS).flatMap(elsewhere)])].sort());
-  for (const [v, is] of Object.entries(PLACES.SETTING)) expect([v, is.filter((x) => ["indoors", "outdoors"].includes(x)).length, is.filter((x) => !["indoors", "outdoors", "watching", "seated", "alone"].includes(x))]).toEqual([v, 1, []]);
-  expect(read("courting", "gifts.js")).toMatch(/conversationPoints=id=>POINTS\.map\(p=>\(\{out:1,no:\[\],/);
+test("every place you can talk to a woman says what it's like: indoors or outdoors, seated or standing, and the rest", () => {
+  const goingOut = ["call", "dinner", "door", "street"], pairs = [["indoors", "outdoors"], ["seated", "standing"]];
+  expect(Object.keys(PLACES.SETTING).sort()).toEqual([...new Set([...allVenues, ...Object.keys(DATA.FEELINGS).flatMap(elsewhere), ...goingOut])].sort());
+  expect(Object.keys(PLACES.USUAL).sort()).toEqual(Object.keys(DATA.FEELINGS).sort());
+  for (const [v, is] of [...Object.entries(PLACES.SETTING), ...Object.entries(PLACES.USUAL)]) {
+    expect([v, pairs.map((two) => is.filter((x) => two.includes(x)).length)]).toEqual([v, [1, 1]]);
+    expect([v, is.filter((x) => ![...pairs.flat(), "watching", "alone", "home", "coal", ...Object.keys(PLACES.SETTING)].includes(x))]).toEqual([v, []]);
+  }
+});
+test("there is one rule for what fits where, and everything she says goes through it", () => {
+  const files = ["women", "courting"].flatMap((d) => fs.readdirSync(path.join(JS, d)).map((f) => [f, read(d, f)]));
+  expect(files.filter(([, src]) => /\bout:(?:1|"|')|\bhere:1/.test(src)).map(([f]) => f)).toEqual([]); // the old way of saying it
+  expect(files.flatMap(([f, src]) => [...src.matchAll(/(?<!\bD)\.no\b/g)].map(() => f)).filter((f) => f !== "outings.js" && f !== "own-moments.js")).toEqual([]);
+  const engine = read("courting", "scene-engine.js");
+  expect(engine).toMatch(/wordsAt\(st\.txt,/); expect(engine).toMatch(/r=wordsAt\(/); expect(engine).toMatch(/fitsAt\(o,/);
+  for (const [f, says] of [["dates.js", /at:d\.kind==='out'\?d\.venue:d\.kind/], ["out-and-about.js", /\{at\}\)/], ["family-dinner.js", /at:'dinner'/]]) expect([f, says.test(read("courting", f))]).toEqual([f, true]);
 });
 describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`).includes(`THERE.${id}={`)))("longer talks: %s", (id) => {
   /* her own file, run by itself: only what it says, none of the game around it */
   const load = (season) => {
     const src = read("women", `${id}.js`), G = src.match(/const (\w_TOPICS)=\[/)[1], tables = Object.fromEntries(["FLOW", "HEARTS", "SENT_AWAY", "VIEWS", "NOT_YET", "AWAY", "THERE", "HOLIDAY_FAMILY", "PROP", "RES", "VOW", "MEMO", "ADAY", "SPOTS"].map((k) => [k, {}]));
     const topics = new Function(...Object.keys(tables), "season", `${src}; return ${G}.concat({${block(read("women", "jokes.js"), id).replace(/,\s*$/, "")}}.${id});`)(...Object.values(tables), () => season);
-    return { topics, there: tables.THERE[id], flow: tables.FLOW[id], views: tables.VIEWS[id] };
+    return { topics, there: tables.THERE[id], flow: tables.FLOW[id], views: tables.VIEWS[id], hearts: tables.HEARTS[id], notYet: tables.NOT_YET[id] };
   };
-  const { topics: every, there, flow } = load(0), topics = every.filter((t) => t.tree);
+  const { topics: every, there, flow, hearts, notYet } = load(0), topics = every.filter((t) => t.tree);
   const paths = (t, m, seen = []) => m.opts.flatMap((o) => o.to ? (seen.includes(o.to) ? ["loop"] : paths(t, t.tree[o.to], [...seen, o.to])) : [seen]);
-  test("every talk that can come up away from her usual place says where it doesn't fit, and there are enough of them everywhere", () => {
-    const out = [...every, ...MEMORIES[id]].filter((t) => t.out), known = Object.entries(PLACES.SETTING).flatMap(([v, is]) => [v, ...is]);
-    expect(out.filter((t) => !Array.isArray(t.no)).map((t) => t.txt)).toEqual([]);
-    expect(out.flatMap((t) => t.no).filter((x) => !known.includes(x))).toEqual([]);
-    for (const v of [...allVenues, ...elsewhere(id)]) expect([v, out.filter((t) => PLACES.fitsAt(t, v)).length > 3]).toEqual([v, true]);
+  const awayFrom = [...allVenues, ...elsewhere(id)], anywhere = [undefined, ...awayFrom, "call", "dinner"];
+  const marked = (x) => Array.isArray(x.no) && x.no.every((w) => PLACE_WORDS.includes(w)) && (typeof x.txt === "string" || (Array.isArray(x.txt) && x.txt.length > 1 && x.txt.every(marked)));
+  const fitsSomewhereOnly = (rows) => rows.filter(([, , ok]) => !ok).map(([at, when]) => `${at}, ${when}`);
+  test("every subject says where it doesn't fit, and there are enough of them everywhere", () => {
+    const all = [...every, ...MEMORIES[id]];
+    expect(all.filter((t) => !marked(t)).map((t) => t.txt)).toEqual([]);
+    expect(fitsSomewhereOnly(wherever([undefined, ...awayFrom], (at) => all.filter((t) => PLACES.fitsAt(t, id, at)).length > 3))).toEqual([]);
+    expect(all.filter((t) => !wherever([undefined, ...awayFrom], (at) => PLACES.fitsAt(t, id, at)).some(([, , ok]) => ok)).map((t) => t.txt)).toEqual([]); // none that never comes up
+    expect(Object.values(flow.points).filter((p) => !marked(p))).toEqual([]);
+  });
+  test("whatever else she says or does in more than one place says where it doesn't fit, and something fits everywhere", () => {
+    const F = DATA.FEELINGS[id], D = new Function(`${read("courting", "family-dinner.js").match(/const DINNERS=\{[\s\S]*?\n\};/)[0]} return DINNERS;`)()[id], { h, c, f, looking, answers } = hearts;
+    const says = new Function("FLOW", `${read("courting", "gifts.js").match(/const POINTS=[\s\S]*?\n\];/)[0]} return POINTS;`)({}).flatMap((p) => p.says.flatMap((x) => [[`${x.line} warm`, x.warm], [`${x.line} cool`, x.cool]]));
+    const of = (name, o) => Object.entries(o).map(([k, v]) => [`${name} ${k}`, v]);
+    const lists = [
+      [anywhere, 1, [...of("thanks for", F.thanks), ...of("answers about", F.answers), ...of("after", flow.links), ...says, ...of("likes you", { h: h.txt, c: c.txt, f: f.txt, looking: looking.txt, ...answers }), ...looking.opts.map((o) => [o.line, o.r]), ...of("not yet", notYet)]],
+      [anywhere, 2, [["pauses", flow.pauses]]],
+      [["door", "street"], 1, [...of("asking", { glad: D.glad, far: D.far }), ...of("asking, wait", D.wait)]],
+    ];
+    for (const [places, enough, all] of lists) for (const [name, list] of all) {
+      expect([name, Array.isArray(list) && list.every(marked)]).toEqual([name, true]);
+      expect([name, fitsSomewhereOnly(wherever(places, (at) => list.filter((x) => PLACES.fitsAt(x, id, at)).length >= enough))]).toEqual([name, []]);
+      expect([name, new Set(list.map((x) => x.txt)).size]).toEqual([name, list.length]);
+    }
   });
   test("every answer leads to a branch that exists, every branch can be reached, and none goes in circles", () => {
     expect(topics.length).toBeGreaterThan(12);
@@ -571,7 +606,6 @@ describe.each(Object.keys(DATA.FEELINGS).filter((id) => read("women", `${id}.js`
     expect(all.flatMap((m) => m.about || []).filter((a) => !words.includes(a))).toEqual([]);
     for (const w of words) expect([w, every.concat(Object.values(flow.points)).filter((t) => (t.about || []).includes(w)).length > 1]).toEqual([w, true]);
     expect(Object.keys(flow.points).sort()).toEqual([...read("courting", "gifts.js").matchAll(/\{key:'(\w+)'/g)].map((m) => m[1]).sort());
-    expect([flow.pauses.here.length > 1, flow.pauses.out.length > 1]).toEqual([true, true]);
     for (const s of [0, 3]) for (const [v, ms] of Object.entries(load(s).there)) expect([v, ms.filter((m) => !m.early && (!m.when || m.when())).length > 1]).toEqual([v, true]);
   });
   test("no two branches are the same", () => {

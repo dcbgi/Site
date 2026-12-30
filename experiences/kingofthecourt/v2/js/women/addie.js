@@ -1,6 +1,6 @@
 /* ---------- Addie ---------- */
 const A_TOPICS=[
- {out:1,no:['watching','alone'],about:['heard'],txt:"She's writing in a small red book, smiling grimly. “The Book of Fools,” she says. “Today's entry: a man told me I was ‘very well-spoken.’ He meant it as a compliment.”",opts:[
+ {no:['watching','alone'],about:['heard'],txt:"She's writing in a small red book, smiling grimly. “The Book of Fools,” she says. “Today's entry: a man told me I was ‘very well-spoken.’ He meant it as a compliment.”",opts:[
    {line:'laugh',to:'a',t:'Laugh.',r:"“It's the only way to survive them.”"},
    {line:'whats_wrong_with_that',to:'b',t:'“What’s wrong with that?”',r:"She writes something down. You suspect it's you."},
    {line:'please_tell_me_im_not',to:'a',t:'“Please tell me I’m not in there.”',chk:['hum',12],r:"“Not yet,” she says sweetly. “The day is young.”"},
@@ -14,7 +14,8 @@ const A_TOPICS=[
      {line:'thevery_see',t:'“I see it now.”',r:"“Do you?” she says. She looks you over. She crosses something out. “Most people take until ‘spoken.’”"},
      {line:'thevery_in',t:'“Did I just go in?”',chk:['hum',10],r:"“In pencil,” says Addie. “You may appeal.”"},
      {line:'thevery_meant',t:'“But he meant it kindly.”',r:"“They do,” she says. “I've a separate column for it.”"}]}}},
- {out:"A child trips and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",when:w=>likes(w,'level6')&&!hasNote(w,'medicine'),no:['watching','dance','dawn'],about:['learning'],txt:"A child falls on the bank steps and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief.",opts:[
+ {when:w=>likes(w,'level6')&&!hasNote(w,'medicine'),no:['watching','dance','dawn'],about:['learning'],txt:[{no:['away'],txt:"A child falls on the bank steps and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief."},
+   {no:[],txt:"A child trips and splits her lip. Addie is there before anyone else, calm and quick, pressing a handkerchief."}],opts:[
    {line:'help_hold_the_child_still',to:'a',t:'Help hold the child still.',r:"“Good. Gentle. Just like that.”"},
    {line:'youve_done_that_before',to:'a',t:'“You’ve done that before.”',r:"“Once or twice.” She doesn't look up."},
    {line:'ask_where_she_learned_that',to:'a',tags:['asks'],note:['medicine','Wants to be a doctor. Reads her late brother’s anatomy books at night. Her father doesn’t know.'],t:'Ask where she learned that.',chk:['acu',12],r:"A pause. “My brother's old anatomy books. I want to be a doctor.” She looks at you like she's daring you to laugh."},
@@ -28,7 +29,7 @@ const A_TOPICS=[
      {line:'comeback_cuff',t:'“Give me the cuff. I’ll find some water.”',r:"You find it. You do it properly, cold, from the back. “Who taught you that?” says Addie. She's looking at you with fresh interest."},
      {line:'comeback_next',t:'“Tell me what to do, next time.”',r:"“Hold the head,” she says at once. “Talk about a dog. Any dog.” She nods. “You'll be good at it.”"},
      {line:'comeback_didnt',t:'“You seemed to have it in hand.”',r:"“I did,” says Addie. “It would've been nice to have two.”"}]}}},
- {out:1,when:w=>!hasNote(w,'croquetdate'),no:[],about:['heard'],txt:"“Do you play croquet?” she asks. “Be honest. I've broken a mallet.”",opts:[
+ {when:w=>!hasNote(w,'croquetdate'),no:[],about:['heard'],txt:"“Do you play croquet?” she asks. “Be honest. I've broken a mallet.”",opts:[
    {line:'im_unbeatable',to:'a',t:'“I’m unbeatable.”',chk:['ner',11],r:"“We'll see about that.” A dangerous smile."},
    {line:'never_played',to:'b',t:'“Never played.”',r:"“Good. You'll lose with dignity.”"},
    {line:'croquet_is_for_children',to:'a',t:'“Croquet is for children.”',r:"“Then you'll have no trouble beating me.”"},
@@ -43,7 +44,8 @@ const A_TOPICS=[
      {line:'through_fair',t:'“That’d be worth breaking a mallet for.”',r:"“That's what I told the vicar,” she says. She's pleased with you. “It was his mallet.”"},
      {line:'through_teach',t:'“Teach me. Properly. No mercy.”',r:"“You'll cry,” says Addie. Her whole face is lit up. “I'll bring a handkerchief. I'll beat you by eleven.”"},
      {line:'through_serious',t:'“You take it very seriously.”',r:"“I take everything seriously,” she says. “It's how I can tell what's funny.”"}]}}},
- {out:"She's humming something intricate under her breath without noticing. Church music, maybe.",no:['watching','dance'],about:['music'],txt:"She's humming something intricate under her breath while she waits. Church music, maybe.",opts:[
+ {no:['watching','dance'],about:['music'],txt:[{no:['away'],txt:"She's humming something intricate under her breath while she waits. Church music, maybe."},
+   {no:[],txt:"She's humming something intricate under her breath without noticing. Church music, maybe."}],opts:[
    {line:'hum_along',to:'a',t:'Hum along.',r:"She glances at you, amused, and harmonizes."},
    {line:'ask_what_it_is',to:'b',tags:['asks'],note:['music','Sings in her church choir. Hums constantly without noticing.'],t:'Ask what it is.',r:"“Bach. We're doing it on Sunday. Our tenors are a disgrace.”"},
    {line:'name_the_piece',to:'a',t:'Name the piece.',chk:['acu',12],r:"She stops. “Well. Aren't you full of surprises.”"},
@@ -57,7 +59,8 @@ const A_TOPICS=[
      {line:'tellerjoined_tenor',t:'“Is he any good?”',r:"“He's a tenor,” says Addie. “We need a TENOR.” She'd not thought of it. You can see her having to choose between her choir and her pride. “I'll have to be civil to him,” she says bitterly."},
      {line:'tellerjoined_go',t:'“Go on. Don’t stop for me.”',r:"She looks around. She starts again, very low, at just the place where she'd left off."},
      {line:'tellerjoined_bank',t:'“That’s hardly the place for it.”',r:"“No,” she says. “It never is.”"}]}}},
- {out:"As the two of you walk, a man on the sidewalk stares and mutters something ugly.",when:w=>likes(w,'level5'),no:['indoors','alone','races'],about:['heard','you'],txt:"As you walk her to the corner, a man on the sidewalk stares at the two of you and mutters something ugly.",opts:[
+ {when:w=>likes(w,'level5'),no:[],about:['heard','you'],txt:[{no:['away'],txt:"As you walk her to the corner, a man on the sidewalk stares at the two of you and mutters something ugly."},
+   {no:['indoors','alone','races'],txt:"As the two of you walk, a man on the sidewalk stares and mutters something ugly."}],opts:[
    {line:'say_something_back_to_him',to:'a',t:'Say something back to him.',chk:['ner',12],r:"She puts a hand on your arm. “Not worth it. But thank you.”"},
    {line:'keep_walking_keep_talking_to',to:'b',t:'Keep walking. Keep talking to her.',r:"She lets out a breath. “Good. That's exactly right.”"},
    {line:'let_go_of_her_arm',to:'b',t:'Let go of her arm.',r:"She notices. She says nothing at all."},
@@ -71,7 +74,7 @@ const A_TOPICS=[
      {line:'goodones_on',t:'“Then we’ll have had a good one.”',chk:['cha',11],r:"She walks ten or twelve steps before she can say anything. “I'm going to write that down,” says Addie."},
      {line:'goodones_know',t:'“I know.”',r:"That's all. She lets go of the breath. She'd wanted it short."},
      {line:'goodones_people',t:'“People will come around.”',r:"“Around what?” she says."}]}}},
- {out:1,no:[],about:['sums','family'],txt:"“We own a hundred and forty-four spoons,” says Addie. “On Saturday I counted a hundred and forty-three.” She lets that sit. “I haven't slept.”",opts:[
+ {no:[],about:['sums','family'],txt:"“We own a hundred and forty-four spoons,” says Addie. “On Saturday I counted a hundred and forty-three.” She lets that sit. “I haven't slept.”",opts:[
    {line:'onespoon_where',to:'a',t:'“Where did you see it last?”',r:"“In the hand of a judge,” she says. “He was eating trifle.”"},
    {line:'onespoon_one',to:'b',t:'“It’s one spoon.”',r:"“That's what whoever has it is counting on,” says Addie."},
    {line:'onespoon_count',to:'a',t:'“Did you count again?”',r:"“Four times,” she says. “Then I had Mother count. Then I counted Mother.”"},
@@ -95,7 +98,7 @@ const A_TOPICS=[
      {line:'shortpeople_look',t:'“I’ll check every spoon I’m given.”',r:"“Look at the back of the handle,” she says. “There's an M.” She's quite serious."},
      {line:'shortpeople_were',t:'“Were you short with me?”',r:"“I was brief,” says Addie. “You'd know if I was short.”"},
      {line:'shortpeople_sleep',t:'“Sleep tonight. It’ll be just as lost in the morning.”',r:"“That's sound,” she says. She sounds surprised. “That's perfectly sound.”"}]}}},
- {out:1,no:[],about:['heard','family'],txt:"“We did the Whitlock wedding,” says Addie. “Four hundred covers. The bride's mother told me I'd been ‘a treasure.’ Then she showed me out through the coal cellar.”",opts:[
+ {no:[],about:['heard','family'],txt:"“We did the Whitlock wedding,” says Addie. “Four hundred covers. The bride's mother told me I'd been ‘a treasure.’ Then she showed me out through the coal cellar.”",opts:[
    {line:'coalcellar_say',to:'b',t:'“What did you say?”',r:"“I said, ‘Thank you, the invoice is on the piano,’” she says."},
    {line:'coalcellar_angry',to:'a',t:'“You must have been furious.”',r:"“I was busy,” says Addie. “I was furious on Sunday. I'd set aside the afternoon.”"},
    {line:'coalcellar_know',to:'a',t:'“She may not have thought.”',r:"“No,” she says. “She didn't. That's the trouble with it.”"},
@@ -119,7 +122,7 @@ const A_TOPICS=[
      {line:'forthehelp_swan',t:'“Was the swan good?”',r:"“It was magnificent,” she says. “It had a better evening than I did.”"},
      {line:'forthehelp_cash',t:'“Did it clear?”',r:"“By ten o'clock Monday,” says Addie. She's smiling in spite of herself. “I stood there.”"},
      {line:'forthehelp_name',t:'“It should have said ‘Miss Monroe.’”',r:"“Yes,” she says. She doesn't make anything clever out of it. “It should.”"}]}}},
- {out:1,no:['watching','dance'],about:['music'],txt:"“I sing alto,” says Addie. “No one leaves a church humming the alto. But take us out, and you'd all go home feeling that something was wrong, and blame the sermon.”",opts:[
+ {no:['watching','dance'],about:['music'],txt:"“I sing alto,” says Addie. “No one leaves a church humming the alto. But take us out, and you'd all go home feeling that something was wrong, and blame the sermon.”",opts:[
    {line:'singalto_hear',to:'a',t:'“I’d know it was you who’d gone.”',r:"“You would not,” she says. She gives you a sharp look, to see if you might."},
    {line:'singalto_solo',to:'b',tags:['asks'],note:['altosolo','Sings alto. Had the solo once, and doesn’t speak of the high note.'],t:'“Don’t you ever want the solo?”',r:"“I've had it,” says Addie. “I was nineteen. I was very good.” She adds, in fairness: “I was very good up to the high note.”"},
    {line:'singalto_sermon',to:'a',t:'“I’ve always blamed the sermon.”',r:"“So does Mother,” she says. “She brings a peppermint for every ten minutes. Last week she ran out.”"},
@@ -143,7 +146,7 @@ const A_TOPICS=[
      {line:'linemissing_tune',t:'Take the tune.',chk:['ner',10],r:"You get most of it. She fits herself in under you, wherever you wander. “You're flat,” she says at the end. “You're a nice kind of flat.”"},
      {line:'linemissing_drum',t:'Beat time with your foot.',r:"She has to go faster to keep up. Bach has never been so brisk. “He'd have had you arrested,” says Addie, out of breath."},
      {line:'linemissing_listen',t:'Just listen.',r:"She raises the other eyebrow, and goes on alone. She shuts her eyes at the good part."}]}}},
- {out:1,no:['dawn'],about:['you','family'],txt:"“My aunt has found me a dentist,” says Addie. “That makes five. There was a minister, a minister, a widower with a farm, and a man who'd invented a hat.”",opts:[
+ {no:['dawn'],about:['you','family'],txt:"“My aunt has found me a dentist,” says Addie. “That makes five. There was a minister, a minister, a widower with a farm, and a man who'd invented a hat.”",opts:[
    {line:'adentist_hat',to:'a',t:'“What did the hat do?”',r:"“It opened,” she says. “It was meant to keep an umbrella in. It opened during grace.”"},
    {line:'adentist_what',to:'b',t:'“What’s wrong with the dentist?”',r:"“Nothing whatever,” says Addie. “I've been through him twice.”"},
    {line:'adentist_you',to:'b',tags:['asks'],note:['fivemen','Her aunt has found her five suitors so far. One had invented a hat.'],t:'“And what are you looking for?”',r:"“My aunt has never asked that,” she says. “She asks what I'm waiting for. It isn't the same thing at all.”"},
@@ -167,7 +170,7 @@ const A_TOPICS=[
      {line:'haveanswers_yes',t:'“Tell her there’s someone, and he’s never invented a hat.”',r:"“She'll want that in writing,” says Addie. She writes it in very small letters, and shuts the book on it."},
      {line:'haveanswers_teeth',t:'“Tell her yes.”',r:"“She'd have the banns read,” says Addie. “She'd do it herself, from the back.”"},
      {line:'haveanswers_time',t:'“Tell her you’re still doing the sums.”',r:"“I am,” she says. She sounds relieved to be able to say so. “I'm being very careful with them.”"}]}}},
- {out:1,no:['watching','dance'],about:['heard'],txt:"Addie unfolds a very small piece of newspaper. “I write to the Tribune,” she says. “Fourteen letters. They've printed one. It's signed ‘A. Monroe.’ They addressed the reply to ‘Dear Sir.’”",opts:[
+ {no:['watching','dance'],about:['heard'],txt:"Addie unfolds a very small piece of newspaper. “I write to the Tribune,” she says. “Fourteen letters. They've printed one. It's signed ‘A. Monroe.’ They addressed the reply to ‘Dear Sir.’”",opts:[
    {line:'dearsir_about',to:'b',tags:['asks'],note:['dearsir','Writes letters to the Tribune about streetlamps. They answered ‘Dear Sir.’'],t:'“What was it about?”',r:"“Streetlamps,” says Addie. “There are nine on Prairie Avenue.”"},
    {line:'dearsir_sir',to:'a',t:'“Did you put them right?”',r:"“I did not,” she says. “They'd listened to him. I didn't want to get him in trouble.”"},
    {line:'dearsir_proud',to:'b',t:'“You’re in the Tribune!”',r:"“Page eleven,” says Addie. “Beneath a corset.” She folds it up along the same creases, very exactly."},
@@ -191,7 +194,7 @@ const A_TOPICS=[
      {line:'numberfifteen_true',t:'“The second paragraph’s better than the first. Start there.”',chk:['acu',11],r:"She snatches it back. She reads it. She draws one line, straight through paragraph one. “I hate that you're right,” says Addie, delighted."},
      {line:'numberfifteen_good',t:'“I’d put up a lamp.”',r:"“You'd put it in the right STREET,” she says. That seems to settle something for her."},
      {line:'numberfifteen_nice',t:'“It’s very good.”',r:"“Is it?” says Addie. She'd been hoping for a mistake."}]}}},
- {out:1,no:[],about:['family'],txt:"“Do you know what I did yesterday?” says Addie. “Nothing. Mother made me. I took an afternoon off.” She sits very straight. “It was extremely difficult.”",opts:[
+ {no:[],about:['family'],txt:"“Do you know what I did yesterday?” says Addie. “Nothing. Mother made me. I took an afternoon off.” She sits very straight. “It was extremely difficult.”",opts:[
    {line:'tookafternoon_how',to:'a',t:'“How long did you last?”',r:"“Forty minutes,” she says. “Then I found something that needed doing.”"},
    {line:'tookafternoon_why',to:'b',tags:['asks'],note:['afternoonoff','Was made to take an afternoon off. She alphabetized the spices.'],t:'“What’s hard about it?”',r:"“I kept hearing things not get done,” says Addie."},
    {line:'tookafternoon_earn',to:'b',t:'“You’d earned it.”',r:"“That's what I told myself,” she says. “I asked to see the figures.”"},
@@ -215,7 +218,7 @@ const A_TOPICS=[
      {line:'inink_with',t:'“Do it with me. I’m very good at nothing.”',r:"“Do you have references?” says Addie. But she's got her own calendar out."},
      {line:'inink_spices',t:'“You’ll find something to put in order.”',r:"“Not the hymnbooks,” she says, too quickly. “Don't tell her.”"},
      {line:'inink_good',t:'“Good. She’s right to.”',r:"Addie lets out a breath. “I know she is,” she says. “I'll need a cushion.”"}]}}},
- {out:1,no:['dawn'],about:['heard'],txt:"“I rode the State Street car today,” says Addie. “It was full. There was one seat empty, and it was next to me. Six people stood.” She turns a page. “I put my hat on it. It had a lovely ride.”",opts:[
+ {no:['dawn'],about:['heard'],txt:"“I rode the State Street car today,” says Addie. “It was full. There was one seat empty, and it was next to me. Six people stood.” She turns a page. “I put my hat on it. It had a lovely ride.”",opts:[
    {line:'hatride_hat',to:'a',t:'“Did it pay a fare?”',chk:['hum',10],r:"“It offered,” she says. “The conductor wouldn't take it.” Her mouth has gone in at one corner."},
    {line:'hatride_often',to:'b',tags:['asks'],note:['emptyseat','People will stand on a streetcar sooner than sit next to her. She puts her hat on the seat.'],t:'“How often does that happen?”',r:"“I stopped counting,” says Addie. You look at her. “Four times a week,” she says."},
    {line:'hatride_sure',to:'a',t:'“Maybe they liked to stand.”',r:"“For nineteen blocks,” she says pleasantly. “In the rain.”"},
@@ -239,7 +242,7 @@ const A_TOPICS=[
      {line:'wenod_ride',t:'“I’m going that way.”',r:"“You are not,” she says. “You live west.” She looks at you hard. “It's the front car,” says Addie. “I like the window.”"},
      {line:'wenod_hat',t:'“Give my regards to the hat.”',r:"“He'll be flattered,” she says. “He doesn't meet many people.”"},
      {line:'wenod_nod',t:'“What does the nod say?”',r:"“‘You again,’” says Addie. She considers. “I think that lately it's been, ‘Good evening.’”"}]}}},
- {out:1,no:['watching','dance','races','alone'],about:['family','sums'],txt:"“Father's handwriting,” says Addie. She has a bill of sale up against the light. “This is either ‘forty hams’ or ‘pray for us.’”",opts:[
+ {no:['watching','dance','races','alone'],about:['family','sums'],txt:"“Father's handwriting,” says Addie. She has a bill of sale up against the light. “This is either ‘forty hams’ or ‘pray for us.’”",opts:[
    {line:'fortyhams_look',to:'a',t:'“Let me try.”',r:"You try. “‘Party in May,’” you say. She takes it back and looks. “Oh, no,” says Addie. “It might be. It's JUNE.”"},
    {line:'fortyhams_both',to:'a',t:'“With forty hams, it could be both.”',chk:['hum',10],r:"She puts the paper over her face. “Don't,” she says, from behind it. “I'm doing the QUARTER.”"},
    {line:'fortyhams_say',to:'b',tags:['asks'],note:['father_hand','Her father taught himself to write at thirty. She’s the only one who can read it.'],t:'“Can’t you ask him?”',r:"“I could,” says Addie. “He'd say, ‘What does it look like?’ And he'd be hurt.”"},
@@ -312,42 +315,44 @@ function addieDate(d){
      {line:'ill_help_you_with_the',t:'“I’ll help you with the money.”',tags:['lasting'],fx:()=>{S.flags.aMed=1},r:"“I didn't ask you for that.” But she's smiling."},
      {line:'doctoring_is_hard_work_for',t:'“Doctoring is hard work for a wife.”',tags:['lasting'],fx:()=>{S.flags.aMed=1},r:w=>hasNote(w,'foolsbook')?"She takes out the red book. She doesn't even pretend to hide it.":"She takes out a little red book and writes that down. “I collect foolish remarks,” she says."},
      {line:'talk_to_your_father_ill',t:'“Talk to your father. I’ll stand with you.”',chk:['cha',12],tags:['lasting'],fx:()=>{S.flags.aMed=1},r:"She takes your hand on a public path, and doesn't care who sees."}]}:null}),
-   giftStage('addie'),heartStage('addie','park'),partStage('addie')];
+   giftStage('addie'),heartStage('addie'),partStage('addie')];
 }
 
 /* What she's looking for, what she likes about you, turning you away, and how she takes
    an outing she has no scenes of her own for (see own-moments.js). */
 HEARTS.addie={
- looking:{learn:['lookingfor',"Wants a man who’ll stand still when the world pushes."],txt:"“I've been asked what I'm waiting for,” Addie says. “My aunt asks it weekly. Like a bill.” She closes the ledger, or the program, or whatever she's holding. “I want somebody who won't be surprised. When it gets hard. Everybody's so SURPRISED. I'd like one man to look at it coming and say, ‘Yes, I thought it would,’ and take my arm.”",opts:[
-  {line:'look_yes_i_thought_it_would',t:"“Yes. I thought it would.”",r:"She looks down at her arm, and then up at you. “You're quick,” says Addie. She doesn't write that down."},
-  {line:'look_what_does_your_aunt_say',t:"“What does your aunt say to that?”",r:"“That I'll die alone, with excellent records,” says Addie."},
-  {line:'look_how_hard_does_it_get',t:"“How hard does it get?”",r:"She tells you. She doesn't dress it up, and it takes a while, and you don't interrupt her."},
-  {line:'look_maybe_it_wont_be_as',t:"“Maybe it won’t be as bad as you think.”",r:"“There it is,” says Addie. “Surprised already.”"}]},
- h:{note:"Has it on record that I’m good-looking.",txt:"“I make it a rule to write things down as I see them,” Addie says. She clears her throat. “‘Tuesday. He came in out of the rain. No improvement possible.’ I've underlined it. I can't think why I'm telling you.”"},
- c:{note:"Likes that I listen before I answer.",txt:"“You wait,” Addie says. “I get to the end of a sentence with you. Do you know how few of my sentences have got ends?”"},
- f:{note:"Likes that I get her laughing at the hard things.",txt:"“I've started a second book,” Addie says. “It's things you've said that made me laugh. The first one's gone very quiet lately. I think it's jealous.”"},
- answers:{more:"“You may apply in writing,” says Addie.",back:"You number them. She makes you go back to four and give an example.",head:"“You were already,” says Addie. “I'd made an allowance for it.”",shrug:"“It isn't nothing,” she says. “I audited it.”"}
+ looking:{learn:['lookingfor',"Wants a man who’ll stand still when the world pushes."],txt:[{no:[],txt:"“I've been asked what I'm waiting for,” Addie says. “My aunt asks it weekly. Like a bill.” She closes the ledger, or the program, or whatever she's holding. “I want somebody who won't be surprised. When it gets hard. Everybody's so SURPRISED. I'd like one man to look at it coming and say, ‘Yes, I thought it would,’ and take my arm.”"}],opts:[
+  {line:'look_yes_i_thought_it_would',t:"“Yes. I thought it would.”",r:[{no:[],txt:"She looks down at her arm, and then up at you. “You're quick,” says Addie. She doesn't write that down."}]},
+  {line:'look_what_does_your_aunt_say',t:"“What does your aunt say to that?”",r:[{no:[],txt:"“That I'll die alone, with excellent records,” says Addie."}]},
+  {line:'look_how_hard_does_it_get',t:"“How hard does it get?”",r:[{no:[],txt:"She tells you. She doesn't dress it up, and it takes a while, and you don't interrupt her."}]},
+  {line:'look_maybe_it_wont_be_as',t:"“Maybe it won’t be as bad as you think.”",r:[{no:[],txt:"“There it is,” says Addie. “Surprised already.”"}]}]},
+ h:{note:"Has it on record that I’m good-looking.",txt:[{no:[],txt:"“I make it a rule to write things down as I see them,” Addie says. She clears her throat. “‘Tuesday. He came in out of the rain. No improvement possible.’ I've underlined it. I can't think why I'm telling you.”"}]},
+ c:{note:"Likes that I listen before I answer.",txt:[{no:[],txt:"“You wait,” Addie says. “I get to the end of a sentence with you. Do you know how few of my sentences have got ends?”"}]},
+ f:{note:"Likes that I get her laughing at the hard things.",txt:[{no:[],txt:"“I've started a second book,” Addie says. “It's things you've said that made me laugh. The first one's gone very quiet lately. I think it's jealous.”"}]},
+ answers:{more:[{no:[],txt:"“You may apply in writing,” says Addie."}],back:[{no:[],txt:"You number them. She makes you go back to four and give an example."}],head:[{no:[],txt:"“You were already,” says Addie. “I'd made an allowance for it.”"}],shrug:[{no:[],txt:"“It isn't nothing,” she says. “I audited it.”"}]}
 };
 /* How she gets from one subject to the next. heard: how people speak to her. learning: medicine, and what she reads. sums: the ledgers.
    family: home. music: the choir. you: you. */
 FLOW.addie={
  links:{
-  heard:["She breathes in, and lets it go.","She's got the red book in her hand. She puts it away."],
-  learning:["She's making a note of something.","She's still turning something over."],
-  sums:["She counts something off on her fingers.","She's adding something up. You wait until she gets there."],
-  family:["She's still thinking about home.","She shakes her head about something at home."],
-  music:["She's humming, very quietly.","She taps out four bars with one finger."],
-  you:["She looks you over, quite openly.","She looks at you a moment longer than she needs to."]},
- pauses:{
-  here:["The line moves up one. So do you.","She checks the clock over the counter."],
-  out:["She doesn't rush. She never starts until she knows the end of the sentence.","She nods to herself. That's finished with."]},
+  heard:[{no:[],txt:"She breathes in, and lets it go."},{no:[],txt:"She's got the red book in her hand. She puts it away."}],
+  learning:[{no:[],txt:"She's making a note of something."},{no:[],txt:"She's still turning something over."}],
+  sums:[{no:[],txt:"She counts something off on her fingers."},{no:[],txt:"She's adding something up. You wait until she gets there."}],
+  family:[{no:[],txt:"She's still thinking about home."},{no:[],txt:"She shakes her head about something at home."}],
+  music:[{no:['watching'],txt:"She's humming, very quietly."},{no:[],txt:"She taps out four bars with one finger."}],
+  you:[{no:[],txt:"She looks you over, quite openly."},{no:[],txt:"She looks at you a moment longer than she needs to."}]},
+ pauses:[
+  {no:['away'],txt:"The line moves up one. So do you."},
+  {no:['away'],txt:"She checks the clock over the counter."},
+  {no:['here'],txt:"She doesn't rush. She never starts until she knows the end of the sentence."},
+  {no:['here'],txt:"She nods to herself. That's finished with."}],
  points:{
-  books:{about:['learning'],txt:"“I read at breakfast,” says Addie. “Father reads the bills. We don't compare.” You get to talking about books."},
-  clothes:{about:['heard'],txt:"“People look at the hat before they look at me,” says Addie. “So I choose it carefully.” You get to talking about clothes, and what people wear in this town."},
-  food:{about:['family'],txt:"“I grew up under a kitchen table,” says Addie. “I know what's good.” You get to talking about food."},
-  home:{about:['family'],txt:"“Mother moves the furniture when she's worried,” says Addie. “I came home to a new parlor.” You get to talking about home."},
-  evenings:{about:['music','you'],txt:"“Choir's on Wednesday,” says Addie. “The other evenings I'm open to argument.” You get to talking about evenings out."},
-  parks:{about:['you','heard'],txt:"“I like somewhere with room to walk,” says Addie. “Nobody has to stand aside.” You get to talking about the city’s parks."}}
+  books:{no:[],about:['learning'],txt:"“I read at breakfast,” says Addie. “Father reads the bills. We don't compare.” You get to talking about books."},
+  clothes:{no:[],about:['heard'],txt:"“People look at the hat before they look at me,” says Addie. “So I choose it carefully.” You get to talking about clothes, and what people wear in this town."},
+  food:{no:[],about:['family'],txt:"“I grew up under a kitchen table,” says Addie. “I know what's good.” You get to talking about food."},
+  home:{no:[],about:['family'],txt:"“Mother moves the furniture when she's worried,” says Addie. “I came home to a new parlor.” You get to talking about home."},
+  evenings:{no:[],about:['music','you'],txt:"“Choir's on Wednesday,” says Addie. “The other evenings I'm open to argument.” You get to talking about evenings out."},
+  parks:{no:[],about:['you','heard'],txt:"“I like somewhere with room to walk,” says Addie. “Nobody has to stand aside.” You get to talking about the city’s parks."}}
 };
 /* What happens at each place she might go with you. */
 THERE.addie={
@@ -557,10 +562,10 @@ VIEWS.addie={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.addie={
- h:["“You're good-looking. I've noted it,” says Addie. “It doesn't tell me if I can rely on you.”","“You'd look very well in our parlor,” Addie says. “I'm trying to work out what you'd do when somebody on the street had something to say about it.”"],
- c:["“You say good things,” says Addie. “I've a whole book of things men say. I'd like to see one hold up.”","“I like the way you talk to me,” she says. “It's cost you nothing so far. That's all I'm waiting on.”"],
- f:["“You make me laugh and I resent it,” says Addie. “A man can joke his way right past a question. I've got questions.”","“That's very funny,” says Addie, who is trying not to show it. “Now say something you'd have to stand behind.”"],
- none:["“On what grounds?” says Addie. She'd honestly like to know. “I've nothing in the ledger under your name.”"]
+ h:[{no:[],txt:"“You're good-looking. I've noted it,” says Addie. “It doesn't tell me if I can rely on you.”"},{no:[],txt:"“You'd look very well in our parlor,” Addie says. “I'm trying to work out what you'd do when somebody on the street had something to say about it.”"}],
+ c:[{no:[],txt:"“You say good things,” says Addie. “I've a whole book of things men say. I'd like to see one hold up.”"},{no:[],txt:"“I like the way you talk to me,” she says. “It's cost you nothing so far. That's all I'm waiting on.”"}],
+ f:[{no:[],txt:"“You make me laugh and I resent it,” says Addie. “A man can joke his way right past a question. I've got questions.”"},{no:[],txt:"“That's very funny,” says Addie, who is trying not to show it. “Now say something you'd have to stand behind.”"}],
+ none:[{no:[],txt:"“On what grounds?” says Addie. She'd honestly like to know. “I've nothing in the ledger under your name.”"}]
 };
 AWAY.addie={where:()=>'Does her father’s banking on Monday and Wednesday mornings.',
  learn:["monroe", "Her father runs Monroe Catering, one of the finest in the city."],

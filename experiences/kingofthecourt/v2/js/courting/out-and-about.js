@@ -20,10 +20,10 @@ function awayTalk(id,key){
   runScene(id,[
     met&&!P.again?null:{txt:met?P.again:P.first,opts:met?P.opts:P.opts.map(o=>({...o,r:unnamed(o.r,WOMEN[id].first)}))},
     met?null:{learn:A.learn,txt:P.who||A.who,opts:A.hello},
-    (sofar,before)=>nextSubject(id,topics,at,before),
+    (sofar,before)=>nextSubject(id,topics,before),
     met?giftStage(id):null,
     {txt:P.end||A.end,opts:[
       {t:askLine(id,A.ask||'“May I call on you?”'),tags:['lasting'],fx:w=>{if(likes(w,'call'))w.canAsk=true},r:w=>w.called?askReply(w):w.canAsk?A.yes||ASKN[id]:notSure(id)},
       {t:`Wish her a good ${S.blk>1?'night':'day'} and go.`,r:P.bye||A.bye}]}
-  ],()=>afterCasual(id));
+  ],()=>afterCasual(id),{at});
 }

@@ -1,6 +1,6 @@
 /* ---------- Vivienne ---------- */
 const V_TOPICS=[
- {out:1,no:['outdoors','ice','lecture','dance','show'],about:['music'],txt:"The soprano cracks a high note. Vivienne's mouth twitches. “I play piano,” she says. “One hears these things.”",opts:[
+ {no:['outdoors','ice','lecture','dance','show'],about:['music'],txt:"The soprano cracks a high note. Vivienne's mouth twitches. “I play piano,” she says. “One hears these things.”",opts:[
    {line:'painful',to:'a',t:'“Painful.”',r:"“Mm.”"},
    {line:'shes_been_flat_since_the',to:'a',t:'“She’s been flat since the second act.”',chk:['acu',12],r:"Vivienne turns her head a fraction. “...Yes. She has.”"},
    {line:'i_thought_it_was_lovely',to:'b',t:'“I thought it was lovely.”',r:"“Did you.”"},
@@ -14,7 +14,7 @@ const V_TOPICS=[
      {line:'floor_best',t:'“It’d still sound better from there.”',r:"She looks at the floor. She looks at her dress. “It would,” she says, with real regret."},
      {line:'floor_what',t:'“What did it sound like?”',r:"“Like something enormous being sad in another room,” says Vivienne. “I thought it was wonderful. I wasn't sad at all.”"},
      {line:'floor_grown',t:'“Children do odd things.”',r:"“Yes,” she says. “They're soon stopped.”"}]}}},
- {about:['house'],txt:"In the box behind her, Mrs. Ashford is holding court, loudly, on a rival family's ruin.",opts:[
+ {about:['house'],no:['away'],txt:"In the box behind her, Mrs. Ashford is holding court, loudly, on a rival family's ruin.",opts:[
    {line:'your_mother_is_formidable',to:'a',t:'“Your mother is... formidable.”',r:"“That's the kind word for it.”"},
    {line:'laugh_along_with_mrs_ashfords',to:'b',t:'Laugh along with Mrs. Ashford’s story.',r:"Vivienne's face goes perfectly blank."},
    {line:'quietly_change_the_subject_for',to:'a',t:'Quietly change the subject for her.',chk:['acu',12],r:"She lets out a breath she seems to have been holding all evening."},
@@ -29,7 +29,8 @@ const V_TOPICS=[
      {line:'folded_take',t:'Hold out your hand for the program.',r:"She gives it to you. You make a bird out of it. It isn't a good bird. She keeps it on the rail in front of her for the whole of the last act."},
      {line:'folded_low',t:'“Shall we walk in the corridor?”',r:"“Yes,” she says, before you've got to the end. She's up without waiting for her wrap."},
      {line:'folded_ask',t:'“Is something wrong?”',r:"“Nothing is ever wrong,” says Vivienne. “It's the first thing we're taught.”"}]}}},
- {out:"She's carrying a slim book of poetry, closed, held like a secret.",when:w=>!hasNote(w,'rossetti'),no:['watching','dance','races','dig'],about:['own'],txt:"She has a slim book of poetry in her lap, closed, held like a secret.",opts:[
+ {when:w=>!hasNote(w,'rossetti'),no:['watching','dance','races','dig'],about:['own'],txt:[{no:['away'],txt:"She has a slim book of poetry in her lap, closed, held like a secret."},
+   {no:[],txt:"She's carrying a slim book of poetry, closed, held like a secret."}],opts:[
    {line:'what_are_you_reading',to:'b',t:'“What are you reading?”',r:"“Nothing.”"},
    {line:'name_the_poet_from_the',to:'a',tags:['asks'],note:['rossetti','Loves Christina Rossetti. Nobody else knows.'],t:'Name the poet from the cover’s tooling.',chk:['acu',13],r:"Her hand closes over the book. “Rossetti. How did you—” She stops. For the first time, she looks at you like a person."},
    {line:'poetrys_for_schoolgirls',to:'b',t:'“Poetry’s for schoolgirls.”',r:"“Then I'm a schoolgirl.” Ice."},
@@ -43,7 +44,7 @@ const V_TOPICS=[
      {line:'feelings_are',t:'“And are there?”',r:"“It's riddled with them,” she says."},
      {line:'feelings_cover',t:'“Put it inside something on Switzerland.”',r:"“It IS inside something on Switzerland,” says Vivienne. She shows you. She's not sorry at all."},
      {line:'feelings_mind',t:'“Mothers worry.”',r:"“Not about that,” she says. She puts the book away."}]}}},
- {when:()=>liking('vivienne')>=TUNING.unlock.level8&&S.jobs.trade>0,about:['house'],txt:"Her father is talking railroads in the corridor. The stock he names is one you know: Lake Shore, falling all season.",opts:[
+ {when:()=>liking('vivienne')>=TUNING.unlock.level8&&S.jobs.trade>0,about:['house'],no:['away'],txt:"Her father is talking railroads in the corridor. The stock he names is one you know: Lake Shore, falling all season.",opts:[
    {line:'tell_vivienne_quietly_what_you',to:'a',t:'Tell Vivienne quietly what you know.',chk:['ner',13],r:"She doesn't look surprised. She looks relieved that someone finally said it out loud."},
    {line:'say_nothing',to:'b',t:'Say nothing.',r:"You keep it to yourself. For now."},
    {line:'use_it_to_impress_her',to:'b',t:'Use it to impress her mother.',r:"Mrs. Ashford goes white. Vivienne will not look at you again tonight."},
@@ -57,7 +58,7 @@ const V_TOPICS=[
      {line:'drop_stay',t:'Move your chair a little nearer to hers.',r:"It's an inch, at most. She doesn't look round. She breathes out."},
      {line:'drop_talk',t:'“Tell me about the second act.”',r:"She tells you all about it, very clearly, until the corridor's empty. “Thank you,” she says then. “It's a dreadful second act.”"},
      {line:'drop_ask',t:'“Tell what?”',r:"“Nothing,” says Vivienne."}]}}},
- {out:1,no:[],about:['own'],txt:"“I went into a shop on Tuesday,” says Vivienne. “By myself. I bought a bun.”",opts:[
+ {no:[],about:['own'],txt:"“I went into a shop on Tuesday,” says Vivienne. “By myself. I bought a bun.”",opts:[
    {line:'bun_how',to:'a',t:'“How was it?”',r:"“It had a currant in it,” she says. “Only one. I felt I'd been singled out.”"},
    {line:'bun_first',to:'b',tags:['asks'],note:['bun','Had never bought anything by herself in a shop until this year. It was a bun.'],t:'“Was that the first time?”',r:"“I am twenty-three,” says Vivienne. She waits to see what you'll do with that."},
    {line:'bun_brave',to:'b',t:'“That took nerve.”',r:"She looks at you sharply, to see if you're laughing. You're not. “Yes,” she says. “It did, rather.”"},
@@ -81,7 +82,7 @@ const V_TOPICS=[
      {line:'everyday_never',t:'“Never that well.”',r:"“You're kind,” says Vivienne. Then: “I'm getting used to it.”"},
      {line:'everyday_buns',t:'“Most days. I’ve never once enjoyed it that much.”',r:"“You'd have to wait twenty-three years for it,” she says."},
      {line:'everyday_yes',t:'“I do. I’d stopped noticing.”',r:"“Don't,” says Vivienne. She's quite serious. “Don't stop.”"}]}}},
- {out:1,no:[],about:['company'],txt:"“I'm being painted,” says Vivienne. “I've been sitting still for eleven days. He says I have a gift for it.”",opts:[
+ {no:[],about:['company'],txt:"“I'm being painted,” says Vivienne. “I've been sitting still for eleven days. He says I have a gift for it.”",opts:[
    {line:'painted_like',to:'a',t:'“Is it like you?”',r:"“It's like my mother's idea of me,” she says. “It's an excellent likeness of that.”"},
    {line:'painted_beautiful',to:'b',t:'“It must be beautiful.”',r:"“It is,” says Vivienne. “It's got my dress on.”"},
    {line:'painted_think',to:'b',tags:['asks'],note:['portrait','Is having her portrait painted, and spends it imagining she’ll fall off the chair.'],t:'“What do you think about, for eleven days?”',r:"“Falling off the chair,” she says. “I haven't. I've thought of nothing else.”"},
@@ -105,7 +106,7 @@ const V_TOPICS=[
      {line:'threedays_free',t:'“Then you can go out, and it can stay in.”',r:"She stops where she is. “I wonder if they'd notice,” she says. She's thinking about it a great deal more than she's letting you see."},
      {line:'threedays_feed',t:'“I’d still sooner have dinner with this one.”',r:"“She doesn't talk as much,” says Vivienne. “I'm told that's an advantage.”"},
      {line:'threedays_mustache',t:'“I’ll bring a pencil, and give it a mustache.”',r:"“A small one,” she says at once. She's thought about this before."}]}}},
- {out:1,no:[],about:['company'],txt:"“They stop talking when I come into a room,” says Vivienne. “I've been trying to decide what they were saying. I've narrowed it down to four things.”",opts:[
+ {no:[],about:['company'],txt:"“They stop talking when I come into a room,” says Vivienne. “I've been trying to decide what they were saying. I've narrowed it down to four things.”",opts:[
    {line:'four_what',to:'a',t:'“What are the four?”',r:"“My dress, my mother, my age, and whether I can hear,” she says. “I can. I've always been able to.”"},
    {line:'four_fifth',to:'b',t:'“It might be something nice.”',r:"“That would make five,” says Vivienne. She thinks it over. “No. They'd have gone on talking.”"},
    {line:'four_worse',to:'a',tags:['asks'],note:['goesquiet','Rooms go quiet when she comes in, and she’s stopped expecting them not to.'],t:'“Does it bother you?”',r:"“It did when I was fifteen,” she says. “Now I just notice that my shoes are very loud.”"},
@@ -129,7 +130,7 @@ const V_TOPICS=[
      {line:'ohitsyou_say',t:'“Oh, it’s you.”',chk:['ner',12],r:"You say it as if it were good. She has to look away. “Yes,” says Vivienne, after a while. “Like that.”"},
      {line:'ohitsyou_will',t:'“I’ll remember.”',r:"“People do say that,” she says. She looks at you. “I think you may.”"},
      {line:'ohitsyou_dog',t:'“You need a dog.”',r:"“I had one,” says Vivienne. “He preferred the footman.”"}]}}},
- {out:1,no:[],about:['house','own'],txt:"“I made toast,” says Vivienne. “Last night, at two o'clock. I went down to the kitchen in my bare feet. I'd never been in it before.”",opts:[
+ {no:[],about:['house','own'],txt:"“I made toast,” says Vivienne. “Last night, at two o'clock. I went down to the kitchen in my bare feet. I'd never been in it before.”",opts:[
    {line:'toast_good',to:'a',t:'“Was it any good?”',r:"“It was black,” she says. “On one side. I ate the other.”"},
    {line:'toast_never',to:'b',t:'“You’d never been in your own kitchen?”',r:"“I knew that there was one,” says Vivienne. “Things came out of it.”"},
    {line:'toast_hungry',to:'a',tags:['asks'],note:['hungry','Is always hungry. She’s been taught to leave half of everything.'],t:'“Were you hungry?”',r:"“I'm always hungry,” she says. “One leaves half. I've never seen what happens to the half.”"},
@@ -153,7 +154,7 @@ const V_TOPICS=[
      {line:'loaf_never',t:'“They’ll never get it out of me.”',r:"“I believe you'd actually hold out,” she says. She's looking at you as if that were rather rare."},
      {line:'loaf_paper',t:'“I’d read that paper.”',r:"“So should I,” says Vivienne. “It's the only time I'd have done anything.”"},
      {line:'loaf_bring',t:'“Next time, bring me a slice.”',r:"She does. It's wrapped in a very good handkerchief with a crest on. It's hardly black at all."}]}}},
- {out:1,no:['watching','dance'],about:['music','own'],txt:"“Do you know what I do when my parents are out?” says Vivienne. “I play the piano very badly. On purpose. With my elbows.”",opts:[
+ {no:['watching','dance'],about:['music','own'],txt:"“Do you know what I do when my parents are out?” says Vivienne. “I play the piano very badly. On purpose. With my elbows.”",opts:[
    {line:'badly_what',to:'a',t:'“What do you play?”',r:"“Whatever I've been told to,” she says. “As loud as I can.”"},
    {line:'badly_hear',to:'b',t:'“I’d like to hear that.”',r:"“No, you wouldn't,” says Vivienne. Then: “Would you?”"},
    {line:'badly_feel',to:'a',tags:['asks'],note:['elbows','Plays the piano with her elbows when the house is empty.'],t:'“How does it feel?”',r:"She considers. “Like taking off a shoe,” she says."},
@@ -177,7 +178,7 @@ const V_TOPICS=[
      {line:'thursday_encore',t:'“I’ll stand under the window and applaud.”',r:"“You'll frighten the horses,” she says. On Thursday the window is open, about an inch."},
      {line:'thursday_note',t:'“Put the wrong notes in, too.”',r:"“I always do,” says Vivienne. “When it's just me.”"},
      {line:'thursday_neighbors',t:'“What do the neighbors think?”',r:"“That we've bought a second piano,” she says, “and fallen out over it.”"}]}}},
- {out:1,no:[],about:['house','you'],txt:"“I was named after a set of spoons,” says Vivienne. “I'm quite serious. My mother had just been left them. They'd a V on.”",opts:[
+ {no:[],about:['house','you'],txt:"“I was named after a set of spoons,” says Vivienne. “I'm quite serious. My mother had just been left them. They'd a V on.”",opts:[
    {line:'spoons_no',to:'a',t:'“What if it had been a Q?”',chk:['hum',11],r:"“I try not to think about it,” she says."},
    {line:'spoons_like',to:'b',tags:['asks'],note:['spoons','Was named to match a set of spoons.'],t:'“Do you like it? The name?”',r:"“It's well made,” says Vivienne. “I've never felt that it was talking to me.”"},
    {line:'spoons_pretty',to:'a',t:'“It’s a lovely name.”',r:"“They're lovely spoons,” she says."},
@@ -201,7 +202,7 @@ const V_TOPICS=[
      {line:'aunt_safe',t:'“I’ll say I met the aunt.”',r:"“She'd have liked you,” says Vivienne. “She was plated.”"},
      {line:'aunt_glad',t:'“I’m glad you told me.”',r:"“I can't think why I did,” she says. She can."},
      {line:'aunt_count',t:'“I’ll never look at a spoon the same way.”',r:"“Be civil to them,” says Vivienne. “They may be relations.”"}]}}},
- {out:1,no:['dawn'],about:['own','you'],txt:"“There's something that I do,” says Vivienne. “I write down one thing a day. Only one. It has to have been true.”",opts:[
+ {no:['dawn'],about:['own','you'],txt:"“There's something that I do,” says Vivienne. “I write down one thing a day. Only one. It has to have been true.”",opts:[
    {line:'onething_today',to:'a',t:'“What’s today’s?”',r:"“I haven't chosen,” she says. “It's been a good day. It's between three.”"},
    {line:'onething_why',to:'b',tags:['asks'],note:['onetrue','Writes down one true thing every day.'],t:'“Why only one?”',r:"“Because some days there's only one,” says Vivienne."},
    {line:'onething_read',to:'a',t:'“Would you read me one?”',r:"She thinks for so long that you're about to take it back. “‘The cab horse on Astor Street has a new hat,’” says Vivienne."},
@@ -225,7 +226,7 @@ const V_TOPICS=[
      {line:'which_tell',t:'“Which?”',r:"“It wouldn't be mine if I told you,” she says. “It's a nice one. It has you in it.”"},
      {line:'which_ladder',t:'“And it’s true?”',r:"“It has to be,” says Vivienne. “That's the only rule. There are days when I don't believe it either.”"},
      {line:'which_start',t:'“I think I’ll start one.”',r:"“Do,” she says. “Don't show me.” She waits. “You may show me one.”"}]}}},
- {out:1,no:[],about:['company','house'],txt:"“My mother has given me a list of subjects,” says Vivienne. “For conversation. I'm not to go beyond the weather, Switzerland and hats.”",opts:[
+ {no:[],about:['company','house'],txt:"“My mother has given me a list of subjects,” says Vivienne. “For conversation. I'm not to go beyond the weather, Switzerland and hats.”",opts:[
    {line:'subj_swiss',to:'a',t:'“How’s Switzerland?”',chk:['hum',10],r:"“High,” she says. “I'm told that it's very clean.”"},
    {line:'subj_off',to:'b',tags:['asks'],note:['threesubjects','Is only allowed three subjects of conversation: the weather, Switzerland and hats.'],t:'“What isn’t on the list?”',r:"“Everything I think about,” says Vivienne."},
    {line:'subj_hats',to:'a',t:'“I’ve very strong views on hats.”',r:"“Have you?” she says. “Nobody ever does. They just say that they're becoming.”"},
@@ -298,40 +299,43 @@ function vivDate(d){
      {line:'im_not_here_for_money',t:'“I’m not here for money. I never was.”',chk:['cha',12],tags:['lasting'],fx:()=>{S.flags.vivTold=1},r:"She searches your face for the lie. She doesn't find one."},
      {line:'then_let_me_help',t:'“Then let me help.”',tags:['lasting'],fx:()=>{S.flags.vivTold=1},r:"“How?” says Vivienne. But she takes your hand."},
      {line:'that_changes_things',t:'“That changes things.”',tags:['lasting'],fx:()=>{S.flags.vivTold=1},r:"“Yes,” she says. “I thought it might.”"}]}:null}),
-   giftStage('vivienne'),heartStage('vivienne','dawn'),partStage('vivienne')];
+   giftStage('vivienne'),heartStage('vivienne'),partStage('vivienne')];
 }
 
 /* What she's looking for, what she likes about you, turning you away, and how she takes
    an outing she has no scenes of her own for (see own-moments.js). */
 HEARTS.vivienne={
- looking:{learn:['lookingfor',"Wants to be known, not collected. Someone who’d want her with nothing."],txt:"“Do you know what they ask about me?” Vivienne says. “They ask my mother what I come with.” She's looking at the water, or the wall, or wherever it is she goes. “I've wondered who'd come if the answer were ‘nothing.’ I've never got as far as a face.”",opts:[
-  {line:'look_i_would',t:"“I would.”",r:"She turns and looks at you for what must be a full minute. She's looking for it. The catch. “You're either honest or extremely good,” she says at last."},
-  {line:'look_what_would_you_want_him',t:"“What would you want him to come with?”",r:"“Time,” she says at once. It surprises her. “I'd want him to have time.”"},
-  {line:'look_you_could_never_have_nothing',t:"“You could never have nothing. You’d still be you.”",r:"“That's a pretty thing to say,” says Vivienne. You've lost her a little."}]},
- h:{note:"Finds me good to look at, and distrusts it.",txt:"“I look at beautiful things all day,” Vivienne says. “It's what the house is for. I don't generally want to go on looking.” She does, for a moment. “It's inconvenient.”"},
- c:{note:"Likes that I tell her the truth.",txt:"“I've begun saving things up,” Vivienne says. “During the week. I think, I'll ask what he makes of that. I don't believe I ever thought anyone's opinion was worth waiting for.”"},
- f:{note:"Likes that I can make her laugh when she’s being a statue.",txt:"“I laughed at breakfast,” Vivienne says. “Aloud. I'd thought of something you said. Father put down his newspaper. I told him I had choked.”"},
- answers:{more:"“No,” says Vivienne. “I've been quite reckless enough.”",back:"You don't say one word about her face. She notices somewhere around the third thing. After that she stops walking altogether.",head:"“I live with several impossible people,” says Vivienne. “You'd hardly be noticed.”",shrug:"“Thank you,” she says, for not making more of it."}
+ looking:{learn:['lookingfor',"Wants to be known, not collected. Someone who’d want her with nothing."],txt:[{no:[],txt:"“Do you know what they ask about me?” Vivienne says. “They ask my mother what I come with.” She's looking at the water, or the wall, or wherever it is she goes. “I've wondered who'd come if the answer were ‘nothing.’ I've never got as far as a face.”"}],opts:[
+  {line:'look_i_would',t:"“I would.”",r:[{no:[],txt:"She turns and looks at you for what must be a full minute. She's looking for it. The catch. “You're either honest or extremely good,” she says at last."}]},
+  {line:'look_what_would_you_want_him',t:"“What would you want him to come with?”",r:[{no:[],txt:"“Time,” she says at once. It surprises her. “I'd want him to have time.”"}]},
+  {line:'look_you_could_never_have_nothing',t:"“You could never have nothing. You’d still be you.”",r:[{no:[],txt:"“That's a pretty thing to say,” says Vivienne. You've lost her a little."}]}]},
+ h:{note:"Finds me good to look at, and distrusts it.",txt:[{no:[],txt:"“I look at beautiful things all day,” Vivienne says. “It's what the house is for. I don't generally want to go on looking.” She does, for a moment. “It's inconvenient.”"}]},
+ c:{note:"Likes that I tell her the truth.",txt:[{no:[],txt:"“I've begun saving things up,” Vivienne says. “During the week. I think, I'll ask what he makes of that. I don't believe I ever thought anyone's opinion was worth waiting for.”"}]},
+ f:{note:"Likes that I can make her laugh when she’s being a statue.",txt:[{no:[],txt:"“I laughed at breakfast,” Vivienne says. “Aloud. I'd thought of something you said. Father put down his newspaper. I told him I had choked.”"}]},
+ answers:{more:[{no:[],txt:"“No,” says Vivienne. “I've been quite reckless enough.”"}],back:[{no:['seated','dance'],txt:"You don't say one word about her face. She notices somewhere around the third thing. After that she stops walking altogether."},
+   {no:[],txt:"You don't say one word about her face. She notices somewhere around the third thing. After that she keeps perfectly still."}],head:[{no:[],txt:"“I live with several impossible people,” says Vivienne. “You'd hardly be noticed.”"}],shrug:[{no:[],txt:"“Thank you,” she says, for not making more of it."}]}
 };
 /* How she gets from one subject to the next. music: the piano, and the opera. house: her home. company: callers and dinners. own: what she
    keeps to herself. you: you. */
 FLOW.vivienne={
  links:{
-  music:["She hums a few notes, and stops.","Her fingers move on her glove, as if there were keys under it."],
-  house:["She's still thinking about home.","She glances over her shoulder, the way she does when her mother comes up."],
-  company:["Her back goes a little straighter.","She nods to somebody she plainly doesn't know."],
-  own:["She looks about, to see that nobody's near.","She lowers her voice."],
-  you:["She looks at you sideways.","She looks at you for a moment, and away."]},
- pauses:{
-  here:["She looks down at the stage for a while.","She turns over a page of her program."],
-  out:["Neither of you says anything for a while. She seems to like it.","She smooths the back of her glove."]},
+  music:[{no:['watching'],txt:"She hums a few notes, and stops."},{no:[],txt:"Her fingers move on her glove, as if there were keys under it."}],
+  house:[{no:[],txt:"She's still thinking about home."},{no:[],txt:"She glances over her shoulder, the way she does when her mother comes up."}],
+  company:[{no:[],txt:"Her back goes a little straighter."},{no:['alone'],txt:"She nods to somebody she plainly doesn't know."}],
+  own:[{no:[],txt:"She looks about, to see that nobody's near."},{no:[],txt:"She lowers her voice."}],
+  you:[{no:[],txt:"She looks at you sideways."},{no:[],txt:"She looks at you for a moment, and away."}]},
+ pauses:[
+  {no:['away'],txt:"She looks down at the stage for a while."},
+  {no:['away'],txt:"She turns over a page of her program."},
+  {no:['here'],txt:"Neither of you says anything for a while. She seems to like it."},
+  {no:['here'],txt:"She smooths the back of her glove."}],
  points:{
-  books:{about:['own'],txt:"“One isn't supposed to have read anything,” says Vivienne. “It alarms people.” You get to talking about books."},
-  clothes:{about:['company'],txt:"“I'm changed five times a day,” says Vivienne. “I've never been told why.” You get to talking about clothes, and what people wear in this town."},
-  food:{about:['own','house'],txt:"“I've begun to notice what I eat,” says Vivienne. You get to talking about food."},
-  home:{about:['you','house'],txt:"“There are rooms at home that I've only been shown,” says Vivienne. You get to talking about home."},
-  evenings:{about:['company'],txt:"“I'm asked everywhere,” says Vivienne. “Nobody ever asks if I enjoyed it.” You get to talking about evenings out."},
-  parks:{about:['own'],txt:"“I like to be out early, before anybody's about,” says Vivienne. You get to talking about the city’s parks."}}
+  books:{no:[],about:['own'],txt:"“One isn't supposed to have read anything,” says Vivienne. “It alarms people.” You get to talking about books."},
+  clothes:{no:[],about:['company'],txt:"“I'm changed five times a day,” says Vivienne. “I've never been told why.” You get to talking about clothes, and what people wear in this town."},
+  food:{no:[],about:['own','house'],txt:"“I've begun to notice what I eat,” says Vivienne. You get to talking about food."},
+  home:{no:[],about:['you','house'],txt:"“There are rooms at home that I've only been shown,” says Vivienne. You get to talking about home."},
+  evenings:{no:[],about:['company'],txt:"“I'm asked everywhere,” says Vivienne. “Nobody ever asks if I enjoyed it.” You get to talking about evenings out."},
+  parks:{no:[],about:['own'],txt:"“I like to be out early, before anybody's about,” says Vivienne. You get to talking about the city’s parks."}}
 };
 /* What happens at each place she might go with you. */
 THERE.vivienne={
@@ -541,8 +545,8 @@ VIEWS.vivienne={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.vivienne={
- h:["“You are very decorative,” says Vivienne. “I'm surrounded by decorative things. I'm not certain what else you are.”","“I've no objection to your face,” she says. “It's that I can't tell what it wants.”"],
- c:["“You speak well,” says Vivienne. “Everyone who comes to our house speaks well. I listen for the place where it stops being true. I haven't found yours. I'm still listening.”","“I find I like what you say,” she says slowly. “I don't yet know why you say it to me.”"],
- f:["“You amuse me,” says Vivienne. From her that's a great deal. “I'd like to know if you can also be quiet.”","“I nearly laughed just then,” she says. “I don't know you well enough to do it in public.”"],
- none:["“I don't know you,” says Vivienne. It isn't unkind. It's only true."]
+ h:[{no:[],txt:"“You are very decorative,” says Vivienne. “I'm surrounded by decorative things. I'm not certain what else you are.”"},{no:[],txt:"“I've no objection to your face,” she says. “It's that I can't tell what it wants.”"}],
+ c:[{no:[],txt:"“You speak well,” says Vivienne. “Everyone who comes to our house speaks well. I listen for the place where it stops being true. I haven't found yours. I'm still listening.”"},{no:[],txt:"“I find I like what you say,” she says slowly. “I don't yet know why you say it to me.”"}],
+ f:[{no:[],txt:"“You amuse me,” says Vivienne. From her that's a great deal. “I'd like to know if you can also be quiet.”"},{no:[],txt:"“I nearly laughed just then,” she says. “I don't know you well enough to do it in public.”"}],
+ none:[{no:[],txt:"“I don't know you,” says Vivienne. It isn't unkind. It's only true."}]
 };

@@ -14,27 +14,30 @@ function remembers(){const N=TUNING.notes,a=sk('acu');return a>=N.allFrom||rnd()
    A choice can depend on how things stand (kinds of need are in NEEDS):
      needs: only offered if you meet them; choosing it pays whatever they cost
      to:    the branch of the subject this answer leads to (a topic's tree, courting/own-moments.js)
+     no:    where it isn't offered (fitsAt, courting/outings.js) · goes: where the two of you are after it
      shows: something about you comes out, like your savings. enough or short says how it goes. */
 const shown=o=>{while(o.shows)o={...o,shows:null,...(can(o.shows)?o.enough:o.short)};return o};
 const hasTag=(o,t)=>(o.tags||[]).includes(t);
 /* start: what she already felt before a word was said (you couldn't pay, say).
    quiet: no "How it went" at the end (a proposal's answer speaks for itself), or a
-   function that says so as things stand. */
-function runScene(id,plan,onEnd,{quiet=false,start=0}={}){
+   function that says so as things stand.
+   at: where you are (a row of SETTING, courting/outings.js), or nothing at her usual place. A step can be somewhere
+   else (its own at). What she says comes out in the version that fits there (wordsAt). */
+function runScene(id,plan,onEnd,{quiet=false,start=0,at}={}){
   const stages=[...plan];   // a subject adds its branches as you go
   logEvent('Talk',`with ${WOMEN[id].name}`);
   const w=S.women[id];firstImpression(w);const notesBefore=w.notes.length;let total=start,asked=false;
   const isQuiet=()=>typeof quiet==='function'?quiet():quiet;
-  let i=0;const before={about:[],any:false,said:[]};   // what's gone before (own-moments.js)
+  let i=0;const before={about:[],any:false,said:[],at};   // what's gone before, and where you are (own-moments.js)
   const step=()=>{
     while(i<stages.length){const st=typeof stages[i]==='function'?stages[i](total,before):stages[i];if(st){show(st);return}i++}
     finish();
   };
-  let cur=null;
+  let cur=null;const where=()=>cur.at||before.at;
   const show=st=>{cur=st;before.about=st.about||[];before.any=true;
-    const opts=(st.opts||[]).filter(o=>(!o.req||o.req())&&can(o.needs)&&!(asked&&hasTag(o,'asks')));
+    const opts=(st.opts||[]).filter(o=>(!o.req||o.req())&&can(o.needs)&&fitsAt(o,id,where())&&!(asked&&hasTag(o,'asks')));
     const pen=Math.max(0,age()-25);
-    openOv(`<div class="scene-layout">${portrait(id)}<div><p class="ui-muted">${w.named?WOMEN[id].name:"A stranger"}</p><p class="ui-story">${st.txt}</p></div></div>
+    openOv(`<div class="scene-layout">${portrait(id)}<div><p class="ui-muted">${w.named?WOMEN[id].name:"A stranger"}</p><p class="ui-story">${wordsAt(st.txt,id,where())}</p></div></div>
       <div class="ui-options">${opts.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join('')}</div>${i<stages.length-1?'<div class="ui-row"><button id="leave" class="scene-leave">Say goodbye and go</button></div>':''}`);
     /* You can always leave. The last step has its own ways to say goodbye. */
     if($('#leave'))$('#leave').onclick=()=>finish(true);
@@ -64,7 +67,7 @@ function runScene(id,plan,onEnd,{quiet=false,start=0}={}){
   const respond=(use,html)=>{
     use=shown(use);if(hasTag(use,'asks'))asked=true;
     apply(use);if(cur&&cur.learn)addNote(w,cur.learn[0],cur.learn[1],!remembers());
-    const r=typeof use.r==='function'?use.r(w):use.r;
+    const r=wordsAt(typeof use.r==='function'?use.r(w):use.r,id,where());if(use.goes)before.at=use.goes;
     const felt=answered(id,use,cur.share);total+=felt+(use.mood||0);   // mood: what the choice itself was worth to her (a gift)
     /* What you said leads to a branch of the same subject. */
     const branch=use.to&&cur.tree[use.to];if(branch)stages.splice(i+1,0,{about:cur.about,...branch,tree:cur.tree,share:cur.share});

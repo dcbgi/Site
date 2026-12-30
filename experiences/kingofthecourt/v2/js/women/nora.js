@@ -28,7 +28,7 @@ function noraRepeat(){
   ],()=>afterCasual('nora'));
 }
 const N_TOPICS=[
- {about:['store','you'],txt:"Nora is restacking gloves that don't need restacking. “Back again? People will talk.”",opts:[
+ {about:['store','you'],no:['away'],txt:"Nora is restacking gloves that don't need restacking. “Back again? People will talk.”",opts:[
    {line:'let_them',to:'a',t:'“Let them.”',r:"“Ooh.” She likes that."},
    {line:'needed_gloves',to:'b',t:'“I needed gloves.”',r:"“You have gloves on.”"},
    {line:'omnibus_gossip',to:'a',t:'Tell her the gossip you overheard on the omnibus.',chk:['cha',11],r:"She leans right over the counter. “Tell me everything.”"},
@@ -42,7 +42,7 @@ const N_TOPICS=[
      {line:'tryon_let',t:'Let her.',r:"She does up each button as if it mattered. There are only two. It takes her a while."},
      {line:'tryon_price',t:'“What are they?”',r:"“Four dollars,” she says. “On you, five.”"},
      {line:'tryon_buy_more',t:'“You’re good at this.”',r:"“I'm VERY good at this,” says Nora."}]}}},
- {about:['dream'],txt:"She's reading a penny romance under the counter. She slaps it shut when she sees you.",opts:[
+ {about:['dream'],no:['away'],txt:"She's reading a penny romance under the counter. She slaps it shut when she sees you.",opts:[
    {line:'novel_about',to:'a',tags:['asks'],note:['novels','Reads penny romance novels under the counter.'],t:'“What’s it about?”',r:"“A governess and a duke. He's very rude. She's very brave.” She sighs happily."},
    {line:'caught_you',to:'b',t:'“Caught you.”',r:"“You saw nothing.” She tucks it in her apron."},
    {line:'rot_brain',to:'b',t:'“Those books rot your brain.”',r:"“Then mine's rotted. Good day.”"},
@@ -56,7 +56,7 @@ const N_TOPICS=[
      {line:'badback_cover',t:'Stand where the floorwalker can’t see her.',r:"She gets it out and under the counter in one go. “You've done this before,” says Nora."},
      {line:'badback_ask',t:'“How bad?”',chk:['hum',10],r:"“About two hundred pages,” she says."},
      {line:'badback_lend',t:'“You could lend it to me after.”',r:"“You'd read it?” says Nora. “You'd tell me what you thought? Honestly?”"}]}}},
- {about:['store','money'],txt:"A grand lady sweeps out after making Nora fetch eleven pairs of gloves. Nora's smile drops like a stone.",opts:[
+ {about:['store','money'],no:['away'],txt:"A grand lady sweeps out after making Nora fetch eleven pairs of gloves. Nora's smile drops like a stone.",opts:[
    {line:'husbands_money',to:'a',t:'“She’d be nothing without her husband’s money.”',r:"“Exactly!” Then, guiltily: “Don't tell anyone I said exactly.”"},
    {line:'dont_let_her',to:'b',t:'“Don’t let her get to you.”',r:"“She doesn't. Much.”"},
    {line:'impress_lady',to:'a',t:'Do your own impression of the lady.',chk:['cha',12],r:"Nora has to hide behind a display of muffs."},
@@ -71,7 +71,8 @@ const N_TOPICS=[
      {line:'eleven_help',t:'Hold the boxes for her.',r:"It goes quicker with two. “She'd a hole in her stocking,” Nora says, near the end. She feels a good deal better."},
      {line:'eleven_pair',t:'“Which are the best ones?”',r:"She shows you without having to look. “Feel that,” she says. “That's French.” She's forgotten the lady."},
      {line:'eleven_hurry',t:'“Somebody’s waiting, over there.”',r:"“They can wait,” says Nora. She goes, though."}]}}},
- {out:"“You know the feathered hat in the front window at the store?” Nora says. “I'm saving for it. Don't laugh.”",no:['watching','alone'],about:['dream'],txt:"She catches you looking at the front window. “The feathered hat? I'm saving for it. Don't laugh.”",opts:[
+ {no:['watching','alone'],about:['dream'],txt:[{no:['away'],txt:"She catches you looking at the front window. “The feathered hat? I'm saving for it. Don't laugh.”"},
+   {no:[],txt:"“You know the feathered hat in the front window at the store?” Nora says. “I'm saving for it. Don't laugh.”"}],opts:[
    {line:'made_for_you',to:'a',t:'“It was made for you.”',r:"She glows. “Was it? I think so too.”"},
    {line:'how_long_saving',to:'a',tags:['asks'],note:['hat','Saving for the feathered hat in the front window.'],t:'“How long have you been saving?”',r:"“Since Easter. Two more months, if Mam doesn't need it.”"},
    {line:'lot_of_feathers',to:'b',t:'“That’s a lot of feathers.”',r:"“It's exactly the right amount of feathers.”"},
@@ -85,7 +86,7 @@ const N_TOPICS=[
      {line:'pump_yes',t:'“Yes. Every morning.”',r:"She pictures it. She does the walk, with an invisible bucket. It's a wonderful walk."},
      {line:'pump_out',t:'“Out. With me.”',r:"“With a hat like that,” she says, “you'd have to walk behind.”"},
      {line:'pump_sense',t:'“You could buy something useful.”',r:"“I buy something useful every week of my life,” says Nora."}]}}},
- {about:['store'],txt:"She's showing a new girl how to fold gloves, bossing her kindly but completely.",opts:[
+ {about:['store'],no:['away'],txt:"She's showing a new girl how to fold gloves, bossing her kindly but completely.",opts:[
    {line:'running_place',to:'a',t:'“You’ll be running this place in a year.”',r:"She blinks. “...Do you think so?” She stands a little straighter."},
    {line:'teach_me',to:'a',t:'“Teach me too.”',r:"She does. You are hopeless at it."},
    {line:'wait_quietly',to:'b',t:'Wait quietly until she’s done.',r:"“Sorry. Training.” She seems pleased you waited."},
@@ -100,7 +101,7 @@ const N_TOPICS=[
      {line:'agnes_gentle',t:'Catch Nora’s eye, and shake your head a little.',r:"“Nearly,” says Nora to the girl, quite gently. Later, to you: “Thank you. I was about to be Mr. Pratt.”"},
      {line:'agnes_clap',t:'“Beautiful.”',r:"The girl beams. Nora kicks you under the counter. “They're INSIDE OUT,” she hisses."},
      {line:'agnes_tell',t:'“They’re inside out.”',r:"The girl's lip trembles. “Thank you,” says Nora to you. “I'd have got to it.”"}]}}},
- {about:['store'],txt:"The afternoon rush. She's run off her feet, three customers at once.",opts:[
+ {about:['store'],no:['away'],txt:"The afternoon rush. She's run off her feet, three customers at once.",opts:[
    {line:'carry_boxes',to:'a',t:'Carry a stack of boxes to the wrapping desk for her.',chk:['mig',10],r:"“My hero,” she says, mostly joking."},
    {line:'come_back',to:'a',t:'“I’ll come back when it’s quieter.”',r:"She mouths <i>thank you</i> over a customer's shoulder."},
    {line:'keep_chatting',to:'b',t:'Keep chatting anyway.',r:"The floorwalker glares. So does Nora."},
@@ -115,7 +116,7 @@ const N_TOPICS=[
      {line:'shoe_lookout',t:'Stand in front, so she can do the other one.',r:"“You're a saint,” she says, eyes still shut. “I'll have you put in a window.”"},
      {line:'shoe_box',t:'Slide an empty box over for her to rest it on.',r:"Nobody can see it. She looks at you as if you'd handed her the store."},
      {line:'shoe_bear',t:'“Not long now.”',r:"“Three hours,” says Nora pleasantly."}]}}},
- {out:1,no:['dawn'],about:['money'],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
+ {no:['dawn'],about:['money'],txt:"“Did you read about the Ashford ball?” she whispers. “In the paper this morning?”",opts:[
    {line:'tell_me',to:'a',tags:['asks'],note:['society','Reads the society pages every day. Knows every rich family in Chicago.'],t:'“Tell me.”',r:"She does, in thrilling detail, down to the color of the punch."},
    {line:'detail_missed',to:'a',t:'Mention a detail she missed.',chk:['acu',11],r:"“No! The SECOND daughter?” She grabs your sleeve."},
    {line:'dont_read',to:'b',t:'“I don’t read the society pages.”',r:"“Then what DO you read?”"},
@@ -129,7 +130,7 @@ const N_TOPICS=[
      {line:'teams_who',t:'“Who are you hoping will lose?”',r:"“The Prices,” she says at once. “She sent back a pair of gloves with GRAVY on.”"},
      {line:'teams_see',t:'“I hadn’t thought of it like that.”',r:"“No,” says Nora. “They never do.” She's forgiven you, more or less."},
      {line:'teams_play',t:'“And when do you get to play?”',chk:['cha',11],r:"She opens her mouth, and doesn't say anything. “I'm in training,” she says, after a bit."}]}}},
- {about:['money','store'],txt:"“Forty dollars,” Nora murmurs as a woman in green sails by. “Boots, eleven. The coat alone is twenty.”",opts:[
+ {about:['money','store'],no:['away'],txt:"“Forty dollars,” Nora murmurs as a woman in green sails by. “Boots, eleven. The coat alone is twenty.”",opts:[
    {line:'price_me',to:'a',tags:['asks'],note:['counts','Adds up what every customer is wearing, to the dollar.'],t:'“And me? What do I come to?”',r:w=>S.clothes===2?"She looks you over, slowly. “Now you, I'd put in the window.”":S.clothes===1?"She looks you over. “Eleven dollars. But you wear it like fifteen.”":"She looks you over. “I'll not say it to your face.” But she's smiling."},
    {line:'sharp_eye',to:'a',t:'“You should be buying for the store, not selling.”',r:"“That's what I told Mr. Pratt! He told me to dust the muffs.”"},
    {line:'you_wear_it',to:'b',t:'“It would look better on you.”',chk:['cha',11],r:"“Everything in this store would look better on me,” she says. “It's my cross to bear.”"},
@@ -143,7 +144,7 @@ const N_TOPICS=[
      {line:'green_run',t:'“I’ll catch her.”',r:"You do, at the corner. When you get back Nora says, “Did she say thank you?” She didn't. “No,” says Nora. “They never do.”"},
      {line:'green_one',t:'“One’s no use to anybody.”',r:"“That's what's wrong with being honest,” she says. “There's always only the one.” She calls the boy to take it down."},
      {line:'green_wait',t:'Say nothing.',r:"She folds it, writes a ticket and puts it in the drawer. “There,” says Nora, to nobody."}]}}},
- {about:['dream','money'],txt:"“I rode the elevator on my break,” Nora says. “All the way up to the furs and back down. The operator thinks I'm cracked.”",opts:[
+ {about:['dream','money'],no:['away'],txt:"“I rode the elevator on my break,” Nora says. “All the way up to the furs and back down. The operator thinks I'm cracked.”",opts:[
    {line:'whats_up_there',to:'a',tags:['asks'],note:['elevator','Rides the store elevator on her break, just to see the top floor.'],t:'“What’s up there?”',r:"“Carpet you sink into. And quiet. You wouldn't believe how quiet it is where the money is.”"},
    {line:'going_up',to:'a',t:'“Going up suits you.”',r:"She presses her lips together, very pleased."},
    {line:'ride_along',to:'a',t:'“Next time, I’ll be your rich uncle and we’ll try on the furs.”',chk:['hum',11],r:"“You'd need a cigar.” She thinks about it. “And a cough.”"},
@@ -157,7 +158,7 @@ const N_TOPICS=[
      {line:'whichfloor_ask',t:'Tip your hat. “Which floor, madam?”',r:"Nora draws herself up. “All of them,” she says."},
      {line:'whichfloor_see',t:'“I see what you mean now.”',r:"“Do you?” she says. “Good. I'd hate to have to explain it twice.”"},
      {line:'whichfloor_same',t:'“They all sell the same sort of thing.”',r:"“They do not,” says Nora."}]}}},
- {about:['you'],txt:"“You ask me plenty,” Nora says. “My turn. What is it you do all day, and does it lead anywhere?”",opts:[
+ {about:['you'],no:['away'],txt:"“You ask me plenty,” Nora says. “My turn. What is it you do all day, and does it lead anywhere?”",opts:[
    {line:'leads_up',to:'a',t:'“Up. I just haven’t found all the stairs yet.”',r:"“Well, when you find them,” she says, “leave the door open behind you.”"},
    {line:'leads_supper',to:'b',t:'“It leads to supper.”',chk:['hum',10],r:"“That's further than some of them get.”"},
    {line:'honest_work',to:'a',t:'“It’s honest work, and I’m good at it.”',r:"She nods slowly. “Being good at it's half of it.” She doesn't say what the other half is."},
@@ -173,7 +174,7 @@ const N_TOPICS=[
      {line:'mamask_grandmother',t:'“My grandmother kept bees.”',r:"“Bees!” she says. “She'll love bees. Were they good bees?”"},
      {line:'mamask_ready',t:'“Then give me the whole list.”',r:"She does. It takes some time. You're allowed to practice twice."},
      {line:'mamask_why',t:'“Does she need to know?”',r:"“She'll know by Sunday, whether she needs to or not,” says Nora."}]}}},
- {when:w=>hasNote(w,'novels'),about:['dream'],txt:"“I finished it,” Nora says. “The governess and the duke. She marries him.” She doesn't sound satisfied.",opts:[
+ {when:w=>hasNote(w,'novels'),about:['dream'],no:['away'],txt:"“I finished it,” Nora says. “The governess and the duke. She marries him.” She doesn't sound satisfied.",opts:[
    {line:'not_happy',to:'a',t:'“You don’t sound pleased.”',r:"“She never once asked what he owed! A house that size, with the roof going? I'd have asked.”"},
    {line:'you_duke',to:'a',t:'“You’d have had that duke sorted by chapter three.”',chk:['cha',11],r:"“Chapter two,” says Nora. “And the roof by chapter four.”"},
    {line:'love_story',to:'b',t:'“But she loves him.”',r:"“I know.” She sighs, and forgets to be practical for a moment. “I did cry a little.”"},
@@ -188,7 +189,7 @@ const N_TOPICS=[
      {line:'rain_say',t:'“What did he say?”',r:"She tells you, word for word. She doesn't do a voice. “Well,” says Nora. “It's better with the rain.”"},
      {line:'rain_would',t:'“Maybe they do. Maybe nobody writes it down.”',chk:['cha',11],r:"She thinks about that for a while. “That's nice,” she says. “That's better than the book.”"},
      {line:'rain_wet',t:'“He’d catch his death.”',r:"“They never do,” says Nora. “I've noticed that.”"}]}}},
- {out:1,no:[],about:['store','dream'],txt:"“Bridget from hats is getting married,” says Nora. “To a man with a coal yard. She's shown everybody the ring twice.”",opts:[
+ {no:[],about:['store','dream'],txt:"“Bridget from hats is getting married,” says Nora. “To a man with a coal yard. She's shown everybody the ring twice.”",opts:[
    {line:'ring_size',to:'a',t:'“Is it a good ring?”',r:"“It's a fair ring,” she says. “It's a very good coal yard.”"},
    {line:'ring_happy',to:'a',t:'“Is she happy?”',r:"“She's walking into doors,” says Nora. “So, yes.”"},
    {line:'ring_coal',to:'b',t:'“She’ll never be cold, at least.”',r:"“That's what I said to her!” says Nora. “She didn't laugh. You'd have thought I'd said it in church.”"},
@@ -212,7 +213,7 @@ const N_TOPICS=[
      {line:'glad_both',t:'“You can be both.”',r:"“Can I?” she says. “Good. Because I am.”"},
      {line:'glad_dance',t:'“Save me a dance at the wedding.”',r:"“You'll have to be asked first,” says Nora. She's smiling. “I'll see what I can do.”"},
      {line:'glad_no_harm',t:'“No harm in saying it.”',r:"“Not to you,” she says."}]}}},
- {out:1,no:[],about:['store','dream'],txt:"“Mr. Pratt stopped at my counter,” says Nora. “The buyer. He asked what the ladies are asking for. ME.”",opts:[
+ {no:[],about:['store','dream'],txt:"“Mr. Pratt stopped at my counter,” says Nora. “The buyer. He asked what the ladies are asking for. ME.”",opts:[
    {line:'pratt_what_said',to:'a',t:'“What did you tell him?”',r:"“Gray,” she says. “They all want gray, and we've eleven drawers of brown. He wrote it down.”"},
    {line:'pratt_about_time',to:'a',t:'“About time he did.”',r:"“That's what I said to Bridget,” says Nora. “I said ‘thank you, sir’ to him.”"},
    {line:'pratt_careful',to:'b',t:'“He’ll say it was his idea.”',r:"Her face changes. “He will,” she says. “Oh, he will, won't he.”"},
@@ -236,7 +237,7 @@ const N_TOPICS=[
      {line:'luck_none',t:'“It wasn’t luck.”',r:"She looks at you quickly. “No,” she says. “It wasn't, was it?”"},
      {line:'luck_swear',t:'Swear on your hat.',r:"“It's not much of a hat,” says Nora. “Swear on mine.” You do."},
      {line:'luck_tell_mam',t:'“Not even your mother?”',r:"“She'd light a candle,” she says. “Then she'd ask what it pays.”"}]}}},
- {out:1,no:[],about:['you'],txt:"“I gave my seat on the omnibus to an old man,” says Nora, “and he sat on my lunch.”",opts:[
+ {no:[],about:['you'],txt:"“I gave my seat on the omnibus to an old man,” says Nora, “and he sat on my lunch.”",opts:[
    {line:'lunch_what',to:'a',t:'“What was it?”',r:"“An egg,” she says. “It was the good egg.”"},
    {line:'lunch_kind',to:'b',t:'“That was kind of you.”',r:"“It was expensive of me,” says Nora."},
    {line:'lunch_he_knew',to:'a',t:'“Did he notice?”',r:"“Not a thing,” she says. “He took his hat off to me when he got down. It was all down the back of him.”"},
@@ -260,7 +261,7 @@ const N_TOPICS=[
      {line:'deed_count',t:'“I’ll keep count for you.”',r:"“Do,” she says. “I'll want it in writing, for Father Doyle.”"},
      {line:'deed_do_it',t:'“You’ll do another tomorrow.”',r:"“I won't,” says Nora. You both know she will."},
      {line:'deed_me',t:'“You could do me one.”',r:"“I'm talking to you, aren't I?” she says."}]}}},
- {out:1,no:[],about:['store'],txt:"“There's a girl at the lace counter saying I've notions,” says Nora. “She said it so I'd hear.”",opts:[
+ {no:[],about:['store'],txt:"“There's a girl at the lace counter saying I've notions,” says Nora. “She said it so I'd hear.”",opts:[
    {line:'notions_have',to:'a',t:'“Have you?”',r:"“I've loads,” she says. “That's not the point. It's how she said it.”"},
    {line:'notions_jealous',to:'a',t:'“She’s jealous.”',r:"“Of what?” says Nora. She'd like you to tell her."},
    {line:'notions_forget',to:'a',t:'“Don’t mind her.”',r:"“I don't,” she says. She's minded it since Tuesday."},
@@ -284,7 +285,7 @@ const N_TOPICS=[
      {line:'think_yes',t:'“Yes. Good ones.”',r:"“Good ones,” she says. She gives your arm a squeeze."},
      {line:'think_expect',t:'“I’d be worried if you didn’t.”',r:"“So would I,” says Nora."},
      {line:'think_dodge',t:'“I’d better not say.”',r:"“That's a yes,” she says. She can't decide whether to be cross."}]}}},
- {out:1,no:[],about:['money'],txt:"“If I'd a hundred dollars,” says Nora, “I know what I'd do with every cent of it. Ask me.”",opts:[
+ {no:[],about:['money'],txt:"“If I'd a hundred dollars,” says Nora, “I know what I'd do with every cent of it. Ask me.”",opts:[
    {line:'hundred_go',to:'a',t:'“Go on, then.”',r:"“Forty for Mam. Twenty for shoes, all round. Ten for a coat,” she says. She's counting on your fingers, not hers."},
    {line:'hundred_save',to:'b',t:'“I’d put it in the bank.”',r:"“All of it?” says Nora. “And just look at the little book?” She thinks about it. “I'd like the little book.”"},
    {line:'hundred_double',to:'b',t:'“I’d turn it into two hundred.”',chk:['acu',11],r:"“That's what Da said,” says Nora."},
@@ -308,7 +309,7 @@ const N_TOPICS=[
      {line:'turn_door',t:'“A door of my own, and what goes behind it.”',r:"“That's not stupid at all,” she says. She was hoping you'd be stupid. She likes it better this way."},
      {line:'turn_give',t:'“I’d give it to you.”',r:"“I KNEW it,” says Nora. She's delighted, and she hits you."},
      {line:'turn_suit',t:'“A suit that fits.”',r:"She looks you up and down like a buyer. “Eighteen dollars,” she says. “I know a man.”"}]}}},
- {out:1,no:[],about:['family'],txt:"“My sister Kitty wants to know if you've got a horse,” says Nora. “She's asked me three times now.”",opts:[
+ {no:[],about:['family'],txt:"“My sister Kitty wants to know if you've got a horse,” says Nora. “She's asked me three times now.”",opts:[
    {line:'horse_no',to:'a',t:'“Tell her not yet.”',r:"“She'll want to know when,” she says."},
    {line:'horse_say_yes',to:'a',t:'“Tell her it’s at the tailor’s.”',chk:['hum',11],r:"“At the tailor's,” says Nora. “She'll believe that. She'll tell the whole street.”"},
    {line:'horse_told_her',to:'b',t:'“You’ve told her about me?”',r:"“She goes through my pockets,” she says. “I didn't have to tell her anything.” She won't quite look at you."},
@@ -332,7 +333,7 @@ const N_TOPICS=[
      {line:'tell_kitty_teeth',t:'“All my teeth, and a horse on order.”',r:"“She'll want to see the receipt,” she says."},
      {line:'tell_kitty_meet',t:'“Tell her I’d like to meet her.”',r:"“Would you?” says Nora. She looks away for a moment. “She'd like that. God help you.”"},
      {line:'tell_kitty_you',t:'“That her sister’s worth the walk.”',chk:['cha',11],r:"“I'm not telling her that,” she says. She's scarlet. “She'd never let me forget it.”"}]}}},
- {out:1,no:[],about:['store'],txt:"“They've put electric light in the store's front windows,” says Nora. “People were standing in the street. Just looking at it.”",opts:[
+ {no:[],about:['store'],txt:"“They've put electric light in the store's front windows,” says Nora. “People were standing in the street. Just looking at it.”",opts:[
    {line:'light_you',to:'a',t:'“Were you?”',r:"“I was late home,” she says. “So, yes.”"},
    {line:'light_bright',to:'a',t:'“What’s it like?”',r:"“Like noon,” says Nora. “But at night, and on hats.”"},
    {line:'light_cost',to:'b',t:'“I wonder what it costs to run.”',r:"“I ASKED,” she says. “Nobody could tell me. You'd think somebody would want to know.”"},
@@ -356,7 +357,7 @@ const N_TOPICS=[
      {line:'see_it_yes',t:'“When?”',r:"“You don't waste time,” she says, pleased."},
      {line:'see_it_you',t:'“I’ll be looking at the people looking.”',r:"“That's the best part,” says Nora. “How did you know that?”"},
      {line:'see_it_hats',t:'“To look at hats?”',r:"“To look at LIGHT,” she says. “And hats.”"}]}}},
- {out:1,no:['alone'],about:['family','you'],txt:"“Mam says never tell a man what you're thinking,” says Nora. “I'd be dead in a week.”",opts:[
+ {no:['alone'],about:['family','you'],txt:"“Mam says never tell a man what you're thinking,” says Nora. “I'd be dead in a week.”",opts:[
    {line:'tellman_glad',to:'a',t:'“I’m glad you don’t listen to her.”',r:"“I listen,” she says. “I just can't do it.”"},
    {line:'tellman_now',to:'b',t:'“What are you thinking now?”',chk:['ner',10],r:"“That you've nice ears,” says Nora. She looks horrified. “You see? You see what happens?”"},
    {line:'tellman_mam_right',to:'a',t:'“She might be right, with some men.”',r:"“With most of them,” she says. “She wasn't talking about you. She's not met you.”"},
@@ -598,71 +599,76 @@ THERE.nora={
 /* Something closer to the heart. What she's looking for, and what she's come to like about
    you, come up by themselves as you get to know her. */
 HEARTS.nora={
- looking:{learn:['lookingfor','Looking for a man who’s going somewhere, and who’d take her along instead of leaving her to wait at home.'],about:['dream','you'],txt:"“The girls ask me what I'm holding out for,” Nora says. “They think it's a duke.” She turns her cuff over, where it's been mended. “It's not. I want somebody who's going somewhere. And I don't want to be waving him off. I want to be on the train.”",opts:[
-     {line:'on_the_train',t:'“I’d want you on the train.”',r:"She doesn't answer right away. “You say things,” she says at last, “and I go home and think about them.”"},
-     {line:'where_going',t:'“Where’s it going, this train?”',r:"“Up,” she says. Then, more quietly: “Somewhere Mam could put her feet on a cushion.”"},
-     {line:'drive_it',t:'“You’d be driving it by the second stop.”',chk:['hum',11],r:"“First stop,” says Nora. “I'd have had words with the engineer.”"},
-     {line:'and_love',t:'“And if you loved a man who wasn’t going anywhere?”',r:"“Then I'd have to push,” she says. She isn't entirely joking."},
-     {line:'stay_put',t:'“What’s wrong with staying put?”',r:"“You've never shared a bed with three sisters,” says Nora."}]},
- h:{note:'She likes the look of me.',about:['you'],txt:"“I'll tell you what it is,” Nora says out of nowhere, looking straight ahead. “I like walking in somewhere with you. People look, and then they look at me to see how I managed it.”"},
- c:{note:'She likes the way I talk to her.',about:['you'],txt:"“I'll tell you what it is,” Nora says out of nowhere. “You talk to me as if I were already somebody. Do you know how few people do that?”"},
- f:{note:'She likes that I make her laugh.',about:['you'],txt:"“I'll tell you what it is,” Nora says out of nowhere. “I was laughing at something you said on Tuesday, with a customer standing right there. I had to pretend it was a cough.”"},
- answers:{more:"“That's all you're getting,” she says. “I've my pride.”",back:"You tell her. It takes until the next corner. She doesn't interrupt once, which is not like her.",head:"“Now?” says Nora.",shrug:"“It isn't nothing. I just said it out loud.”"}
+ looking:{learn:['lookingfor','Looking for a man who’s going somewhere, and who’d take her along instead of leaving her to wait at home.'],about:['dream','you'],txt:[{no:[],txt:"“The girls ask me what I'm holding out for,” Nora says. “They think it's a duke.” She turns her cuff over, where it's been mended. “It's not. I want somebody who's going somewhere. And I don't want to be waving him off. I want to be on the train.”"}],opts:[
+     {line:'on_the_train',t:'“I’d want you on the train.”',r:[{no:[],txt:"She doesn't answer right away. “You say things,” she says at last, “and I go home and think about them.”"}]},
+     {line:'where_going',t:'“Where’s it going, this train?”',r:[{no:[],txt:"“Up,” she says. Then, more quietly: “Somewhere Mam could put her feet on a cushion.”"}]},
+     {line:'drive_it',t:'“You’d be driving it by the second stop.”',chk:['hum',11],r:[{no:[],txt:"“First stop,” says Nora. “I'd have had words with the engineer.”"}]},
+     {line:'and_love',t:'“And if you loved a man who wasn’t going anywhere?”',r:[{no:[],txt:"“Then I'd have to push,” she says. She isn't entirely joking."}]},
+     {line:'stay_put',t:'“What’s wrong with staying put?”',r:[{no:[],txt:"“You've never shared a bed with three sisters,” says Nora."}]}]},
+ h:{note:'She likes the look of me.',about:['you'],txt:[{no:[],txt:"“I'll tell you what it is,” Nora says out of nowhere, looking straight ahead. “I like walking in somewhere with you. People look, and then they look at me to see how I managed it.”"}]},
+ c:{note:'She likes the way I talk to her.',about:['you'],txt:[{no:[],txt:"“I'll tell you what it is,” Nora says out of nowhere. “You talk to me as if I were already somebody. Do you know how few people do that?”"}]},
+ f:{note:'She likes that I make her laugh.',about:['you'],txt:[{no:[],txt:"“I'll tell you what it is,” Nora says out of nowhere. “I was laughing at something you said on Tuesday, with a customer standing right there. I had to pretend it was a cough.”"}]},
+ answers:{more:[{no:[],txt:"“That's all you're getting,” she says. “I've my pride.”"}],back:[{no:['seated','dance','races','dawn','dig'],txt:"You tell her. It takes until the next corner. She doesn't interrupt once, which is not like her."},
+   {no:[],txt:"You tell her. It takes a while. She doesn't interrupt once, which is not like her."}],head:[{no:[],txt:"“Now?” says Nora."}],shrug:[{no:[],txt:"“It isn't nothing. I just said it out loud.”"}]}
 };
-function noraHeart(v,about=[]){
+function noraHeart(v,before){
   const w=S.women.nora;
   if(!hasNote(w,'family'))return {about:['family'],txt:"“Mam's taking in laundry again,” she says, then catches herself. “Never mind. That's nothing.”",opts:[
      {line:'your_family',tags:['asks'],t:'“Tell me about your family.”',note:['family','Irish family in Bridgeport, eight in three rooms. She sends half her wages home and is ashamed of it.'],r:"Slowly, it comes out: Bridgeport, eight in three rooms, half her wages sent home. She watches your face the whole time."},
      {line:'not_spoil',t:v.eve?'“Let’s not spoil the evening.”':'“Let’s not spoil the day.”',r:"“No. Let's not.” She's quieter after."},
      {line:'never_guess',t:'“You’d never guess it to look at you.”',r:"She hears the pity in it. Her chin comes up. “Wouldn't you.”"},
      {line:'grew_up_less',t:'“I grew up with less.”',r:"She studies you. “Truly?” Something in her shoulders lets go."}]};
-  return heartScene('nora')||pickTopic('nora',[{about:['dream'],txt:"“One day,” she says dreamily, “I'll live in a house with a ballroom.”",opts:[
+  return heartScene('nora')||pickTopic('nora',[{no:[],about:['dream'],txt:"“One day,” she says dreamily, “I'll live in a house with a ballroom.”",opts:[
      {line:'you_will',t:'“You will.”',r:"“You sound so sure.”"},
      {line:'drafty',t:'“Ballrooms are drafty.”',r:"“You have no romance in you at all.”"},
      {line:'build_you_one',t:'“I’ll build you one. Small — but with a chandelier.”',chk:['hum',11],r:"She laughs, but her eyes are shining."},
      {line:'money_isnt',t:'“Money isn’t everything.”',r:"“People only say that when they've got some.”"},
      {line:'rest_of_house',tags:['asks'],note:['ballroom','Dreams of a house with a ballroom, and a room for her mother with a door on it.'],t:'“What’s in the rest of the house?”',r:"“A room for Mam, with a door on it.” She thinks. “After that I've not decided.”"}]},
-   {about:['dream','money'],txt:"“Do you think it's wicked,” Nora asks, “to want things? Father Doyle does. He's a gold cup, mind you.”",opts:[
+   {no:[],about:['dream','money'],txt:"“Do you think it's wicked,” Nora asks, “to want things? Father Doyle does. He's a gold cup, mind you.”",opts:[
      {line:'not_wicked',t:'“I think it’s how anybody gets anywhere.”',r:"She lets out a breath. “That's what I think. I just never heard it from anyone else.”"},
      {line:'gold_cup',t:'“I’d ask him what the cup cost.”',chk:['hum',11],r:"“I'd be struck down.” She considers it. “It'd be worth it.”"},
      {line:'depends_things',tags:['asks'],note:['envy','Feels guilty for wanting more than her family has.'],t:'“What things?”',r:"“A door that shuts. A coat nobody wore before me. A bit more than enough.” She shrugs, as if it were nothing."},
      {line:'little_wicked',t:'“A little, maybe.”',r:"“Well,” she says, cooler. “Then I'll have company.”"}]},
-   {about:['family'],txt:"“I'm teaching the little ones to talk like customers,” Nora says. “Kitty's got it. ‘I simply couldn't, it's far too dear.’ She's seven.”",opts:[
+   {no:[],about:['family'],txt:"“I'm teaching the little ones to talk like customers,” Nora says. “Kitty's got it. ‘I simply couldn't, it's far too dear.’ She's seven.”",opts:[
      {line:'kitty_job',t:'“She’ll own the store before you do.”',r:"“Over my dead body,” says Nora, glowing with pride."},
      {line:'say_it_too',t:'“I simply couldn’t. It’s far too dear.”',chk:['hum',10],r:"“Worse than Kitty,” she says, wiping her eyes. “Do it again.”"},
      {line:'good_sister',t:'“They’re lucky to have you.”',r:"She looks away. “Somebody has to show them there's a door.”"},
      {line:'why_teach',tags:['asks'],note:['sisters','Is teaching her little sisters to talk like the ladies at the store.'],t:'“What’s wrong with how they talk?”',r:"“Nothing,” she says. “That's not who decides, though, is it?”"}]},
-   {about:['you'],txt:"“You've gone quiet,” Nora says. “What are you thinking? The truth. I'll know.”",opts:[
+   {no:[],about:['you'],txt:"“You've gone quiet,” Nora says. “What are you thinking? The truth. I'll know.”",opts:[
      {line:'think_you',t:'“That I’d like to do this for a long time.”',chk:['ner',11],r:"For once in her life, Nora Quinn can't think of a thing to say. She holds your arm with both hands."},
      {line:'think_money',t:'“How to get rich.”',r:"“Good,” she says. “Think out loud, then. Two heads.”"},
      {line:'think_supper',t:'“Supper.”',chk:['hum',9],r:"“God be praised, an honest man.”"},
      {line:'think_nothing',t:'“Nothing.”',r:"“I said I'd know,” says Nora."},
-     {line:'thought_i_was',tags:['asks'],note:['noticed','Worries, now and then, that I’d sooner be somewhere else.'],t:'“What did you think I was thinking?”',r:"“That you'd like to be getting home,” says Nora. She looks relieved, and then cross about it."}]}],undefined,about);
+     {line:'thought_i_was',tags:['asks'],note:['noticed','Worries, now and then, that I’d sooner be somewhere else.'],t:'“What did you think I was thinking?”',r:"“That you'd like to be getting home,” says Nora. She looks relieved, and then cross about it."}]}],before);
 }
 /* How her talk gets from one subject to the next (courting/own-moments.js). */
 FLOW.nora={
  links:{
-  store:["She's still thinking about the store.","Her mind's still on the counter."],
-  money:["She's still thinking about money.","She's adding something up. You can see her lips move."],
-  dream:["She's looking at something a long way off.","She's gone a bit dreamy."],
-  family:["She's still thinking about home.","She's quiet for a second."],
-  you:["She tips her head and looks at you.","She looks at you sideways."]},
- pauses:{
-  here:["She squares up a stack of boxes.","She looks to see where the floorwalker is.","She shuts a drawer with her hip."],
-  out:["Neither of you says anything for a bit. Nora doesn't last long at it.","She fixes a hatpin.","She takes a breath and lets it out."]},
+  store:[{no:[],txt:"She's still thinking about the store."},{no:[],txt:"Her mind's still on the counter."}],
+  money:[{no:[],txt:"She's still thinking about money."},{no:[],txt:"She's adding something up. You can see her lips move."}],
+  dream:[{no:[],txt:"She's looking at something a long way off."},{no:[],txt:"She's gone a bit dreamy."}],
+  family:[{no:[],txt:"She's still thinking about home."},{no:[],txt:"She's quiet for a second."}],
+  you:[{no:[],txt:"She tips her head and looks at you."},{no:[],txt:"She looks at you sideways."}]},
+ pauses:[
+  {no:['away'],txt:"She squares up a stack of boxes."},
+  {no:['away'],txt:"She looks to see where the floorwalker is."},
+  {no:['away'],txt:"She shuts a drawer with her hip."},
+  {no:['here'],txt:"Neither of you says anything for a bit. Nora doesn't last long at it."},
+  {no:['here'],txt:"She fixes a hatpin."},
+  {no:['here'],txt:"She takes a breath and lets it out."}],
  points:{
-  books:{about:['dream'],txt:"“I've nothing to read after tonight,” says Nora. You get to talking about books."},
-  clothes:{about:['store','money'],txt:"Nora looks at your cuffs. She can't help it. You get to talking about clothes, and what people wear in this town."},
-  food:{about:['family'],txt:"“Mam'll have kept me a plate,” says Nora. You get to talking about food."},
-  home:{about:['family','you'],txt:"“There's eight of us at home, and the one looking glass,” says Nora. You get to talking about home."},
-  evenings:{about:['dream'],txt:"“I hate going straight home,” says Nora. You get to talking about evenings out."},
-  parks:{about:['you'],txt:"“I'm never out of doors,” says Nora. You get to talking about the city’s parks."}}
+  books:{no:[],about:['dream'],txt:"“I've nothing to read after tonight,” says Nora. You get to talking about books."},
+  clothes:{no:[],about:['store','money'],txt:"Nora looks at your cuffs. She can't help it. You get to talking about clothes, and what people wear in this town."},
+  food:{no:[],about:['family'],txt:"“Mam'll have kept me a plate,” says Nora. You get to talking about food."},
+  home:{no:[],about:['family','you'],txt:"“There's eight of us at home, and the one looking glass,” says Nora. You get to talking about home."},
+  evenings:{no:[],about:['dream'],txt:"“I hate going straight home,” says Nora. You get to talking about evenings out."},
+  parks:{no:[],about:['you'],txt:"“I'm never out of doors,” says Nora. You get to talking about the city’s parks."}}
 };
 function noraOut(venue){
   const v=NORA_AT[venue];
   return [
    ()=>shareOf(noraStart(v,venue)),
-   ...outingTalk('nora',venue,null,{between:(sofar,before)=>noraHeart(v,before.about)}),
+   ...outingTalk('nora',venue,null,{between:(sofar,before)=>noraHeart(v,before)}),
    giftStage('nora'),
    partStage('nora')
   ];
@@ -676,10 +682,10 @@ SENT_AWAY.nora={txt:how=>how==='filthy'
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.nora={
- h:["“You're very nice to look at,” Nora says, looking. “So's the window on State Street. I'd want to know what's inside.”","“Handsome's a start,” says Nora. “I've known handsome to be standing on the same corner ten years later.”"],
- c:["“You've lovely manners,” Nora says. “I just can't tell where you're headed. Do you know, yourself?”","“You say all the right things,” says Nora. “I say the right things all day long. I sell gloves.”"],
- f:["“You're a tonic,” says Nora, wiping her eyes. “But I can't tell if you're ever serious. I am, you know. About some things.”","“If laughing paid the rent I'd say yes this minute,” Nora says. She's only half joking."],
- none:["“And who'd I be going with?” says Nora. “I couldn't tell the girls the first thing about you.”"]
+ h:[{no:[],txt:"“You're very nice to look at,” Nora says, looking. “So's the window on State Street. I'd want to know what's inside.”"},{no:[],txt:"“Handsome's a start,” says Nora. “I've known handsome to be standing on the same corner ten years later.”"}],
+ c:[{no:[],txt:"“You've lovely manners,” Nora says. “I just can't tell where you're headed. Do you know, yourself?”"},{no:[],txt:"“You say all the right things,” says Nora. “I say the right things all day long. I sell gloves.”"}],
+ f:[{no:[],txt:"“You're a tonic,” says Nora, wiping her eyes. “But I can't tell if you're ever serious. I am, you know. About some things.”"},{no:[],txt:"“If laughing paid the rent I'd say yes this minute,” Nora says. She's only half joking."}],
+ none:[{no:[],txt:"“And who'd I be going with?” says Nora. “I couldn't tell the girls the first thing about you.”"}]
 };
 AWAY.nora={where:()=>'Works the glove counter at the State Street store, afternoons, Monday to Saturday.',
  learn:["mimic", "Does wicked impressions of the customers."],

@@ -1,6 +1,6 @@
 /* ---------- Clara ---------- */
 const C_TOPICS=[
- {about:['rocks'],txt:"She's on her knees by the water again, arguing with herself over a shell fragment, notebook open on a rock.",opts:[
+ {about:['rocks'],no:['away'],txt:"She's on her knees by the water again, arguing with herself over a shell fragment, notebook open on a rock.",opts:[
    {line:'what_do_you_think_it',to:'a',tags:['asks'],note:['notebook','Writes everything down in a little notebook. Her handwriting is tiny.'],t:'“What do you think it is?”',r:"Ten minutes later you know more about Devonian seas than you ever expected to."},
    {line:'hold_her_notebook_out_of',to:'b',t:'Hold her notebook out of the spray.',r:"“Thank you.” She doesn't look up, but she means it."},
    {line:'identify_it_before_she_does',to:'a',t:'Identify it before she does.',chk:['acu',12],r:"She stares at you. “That's... correct. Annoyingly.”"},
@@ -14,7 +14,8 @@ const C_TOPICS=[
      {line:'wave_pull',t:'Give her your arm up the stones.',r:"“I had it,” she says. She means the shell. She keeps hold of your arm till you're well up the beach."},
      {line:'wave_boots',t:'“Your boots are full.”',r:"She tips one out. There's something in it. She has to sit down and look at that, too."},
      {line:'wave_told',t:'“You might have seen that coming.”',r:"“I'm aware how waves work,” says Clara."}]}}},
- {out:"“There was a professor in the paper this morning,” Clara says, frowning. “He says women's brains are too small for mathematics.”",no:['dawn'],about:['words','mind'],txt:"She's reading a newspaper, frowning. “Listen to this. A professor says women's brains are too small for mathematics.”",opts:[
+ {no:['dawn'],about:['words','mind'],txt:[{no:['away'],txt:"She's reading a newspaper, frowning. “Listen to this. A professor says women's brains are too small for mathematics.”"},
+   {no:[],txt:"“There was a professor in the paper this morning,” Clara says, frowning. “He says women's brains are too small for mathematics.”"}],opts:[
    {line:'hes_an_idiot',to:'a',t:'“He’s an idiot.”',r:"“A tenured idiot. The worst kind.”"},
    {line:'so_prove_him_wrong',to:'b',t:'“So prove him wrong.”',r:"“I intend to.” Her chin goes up."},
    {line:'argue_the_professors_side_just',to:'a',t:'Argue the professor’s side, just to see what she does.',chk:['acu',12],r:"She demolishes you in four sentences, and she's grinning the whole time."},
@@ -29,7 +30,7 @@ const C_TOPICS=[
      {line:'thirdrow_show',t:'“Give her something hard on Monday, in front of everyone.”',r:"“Seventeen times forty-three,” says Clara, with a gleam. “Let him weigh THAT.”"},
      {line:'thirdrow_name',t:'“What’s her name?”',r:"“Ida,” she says. “Remember it. I expect you'll hear it again.”"},
      {line:'thirdrow_father',t:'“Maybe he’ll only read the ball scores.”',r:"“I've been praying for the ball scores,” says Clara."}]}}},
- {out:1,when:w=>!hasNote(w,'secret'),no:['dawn'],about:['words'],txt:"She mentions an article in the morning paper on the new electric lights, by a C. W. Hale. She knows it nearly word for word.",opts:[
+ {when:w=>!hasNote(w,'secret'),no:['dawn'],about:['words'],txt:"She mentions an article in the morning paper on the new electric lights, by a C. W. Hale. She knows it nearly word for word.",opts:[
    {line:'you_wrote_that_didnt_you',to:'a',tags:['asks'],note:['secret','She writes newspaper articles under the pen name C. W. Hale. I must keep it secret.'],t:'“You wrote that, didn’t you.”',chk:['acu',13],r:"She goes white, then pink. “If you tell a soul, I will drown you in the lake.” She is almost smiling."},
    {line:'sounds_like_a_clever_man',to:'b',t:'“Sounds like a clever man.”',r:"Her mouth twitches strangely. “Yes. Very clever.”"},
    {line:'i_skip_the_science_pages',to:'b',t:'“I skip the science pages.”',r:"“Of course you do.”"},
@@ -43,7 +44,7 @@ const C_TOPICS=[
      {line:'onemistake_ask',t:'“What is it?”',r:"She tells you. It's about a decimal point. She looks as if she hasn't slept for it."},
      {line:'onemistake_forgive',t:'“I’d forgive him that.”',r:"“Would you?” she says. Her shoulders come down about an inch. “That's generous of you.”"},
      {line:'onemistake_careless',t:'“Careless of him.”',r:"“Yes,” says Clara. “It was.” She looks quite ill."}]}}},
- {about:['you'],txt:"A gust takes her hat clean off and drops it in the shallows.",opts:[
+ {about:['you'],no:['away'],txt:"A gust takes her hat clean off and drops it in the shallows.",opts:[
    {line:'wade_in_after_it',to:'a',t:'Wade in after it.',chk:['mig',10],r:"You come back soaked to the knee. She laughs, then thanks you properly."},
    {line:'laugh',to:'b',t:'Laugh.',r:"“Thank you. Very helpful.” She's already wading in."},
    {line:'hold_her_notebook_while_she',to:'b',t:'Hold her notebook while she fetches it.',r:"She hands it to you without hesitation. That seems to mean something."},
@@ -58,7 +59,7 @@ const C_TOPICS=[
      {line:'pencil_good',t:'“I like it like that.”',chk:['ner',10],r:"“It's a number two,” she says. She goes slightly pink. She doesn't take it out."},
      {line:'pencil_write',t:'“What will you write with?”',r:"She reaches up, stops, and has to think. “I hadn't got that far,” says Clara."},
      {line:'pencil_help',t:'Find the pin for her.',r:"It was in your own cuff. Neither of you can account for it. “I'd have to see it happen again,” she says."}]}}},
- {out:1,no:['indoors'],about:['school','house'],txt:"She's quiet today. “Mrs. Abernathy says a teacher who keeps company with a man is courting dismissal.”",opts:[
+ {no:['indoors'],about:['school','house'],txt:"She's quiet today. “Mrs. Abernathy says a teacher who keeps company with a man is courting dismissal.”",opts:[
    {line:'then_ill_be_discreet',to:'a',t:'“Then I’ll be discreet.”',r:"“Discreet.” She considers you. “Yes. All right.”"},
    {line:'would_losing_it_be_so',to:'b',t:'“Would losing it be so bad?”',r:"“It's everything I have.” Ice."},
    {line:'what_would_you_do_if',to:'b',tags:['asks'],note:['dismiss','Married women can’t teach. If she couldn’t teach, she’d write.'],t:'“What would you do, if you couldn’t teach?”',r:"A long pause. “Write,” she says at last, as if confessing."},
@@ -72,7 +73,7 @@ const C_TOPICS=[
      {line:'elevendollars_same',t:'“I came here with less.”',r:"“And here you are,” says Clara. She thinks it over. “Yes. That's useful. Thank you.”"},
      {line:'elevendollars_coat',t:'“How good is the coat?”',r:"“Four days,” she says. “Five, if I hold my nerve with the pawnbroker.” She's smiling a little."},
      {line:'elevendollars_fine',t:'“It won’t come to that.”',r:"“You can't know that,” says Clara. She sounds more tired than cross."}]}}},
- {out:1,no:[],about:['school'],txt:"“A boy in my class asked me where the dark goes when I light the lamp,” says Clara. “I've been thinking about it since Wednesday.”",opts:[
+ {no:[],about:['school'],txt:"“A boy in my class asked me where the dark goes when I light the lamp,” says Clara. “I've been thinking about it since Wednesday.”",opts:[
    {line:'dark_what_say',to:'a',t:'“What did you tell him?”',r:"“That it was an excellent question,” she says. “Which is what one says when one hasn't an answer.”"},
    {line:'dark_guess',to:'a',t:'“Under the desks.”',chk:['hum',10],r:"“That was his theory as well,” says Clara. “He'd looked.”"},
    {line:'dark_nowhere',to:'b',t:'“It doesn’t go anywhere. It’s only where the light isn’t.”',chk:['acu',11],r:"She stops. “That's very good,” she says. “That's better than what I had.”"},
@@ -96,7 +97,7 @@ const C_TOPICS=[
      {line:'monday_show',t:'“Blow out the lamp and let him look.”',r:"“Let him look,” she says slowly. “Yes. Why should I be the one to tell him?”"},
      {line:'monday_dontknow',t:'“Tell him you don’t know.”',r:"“In front of forty children,” says Clara. She thinks about it. “It would do them good.”"},
      {line:'monday_desks',t:'“Tell him it goes under the desks.”',r:"“I'm paid to discourage that sort of thing,” she says. You don't think she will."}]}}},
- {out:1,no:['watching','dance'],about:['words'],txt:"“My brother has written,” says Clara. “He's finished college. He wants to know if I think he should sell the books.”",opts:[
+ {no:['watching','dance'],about:['words'],txt:"“My brother has written,” says Clara. “He's finished college. He wants to know if I think he should sell the books.”",opts:[
    {line:'books_yours',to:'a',t:'“Were they yours too?”',r:"“I read them first,” she says. “He'd bring them home, and I'd have them until he noticed.”"},
    {line:'books_buy',to:'b',t:'“Tell him to send them to you.”',r:"“I have,” says Clara. “I've told him I'll pay for the crate. I've told him twice.”"},
    {line:'books_what_study',to:'b',tags:['asks'],note:['brother','Has a brother in Massachusetts who went to college. She did his Greek for him.'],t:'“What did he study?”',r:"“Greek,” she says. “He hated every hour of it. I used to do his verbs.”"},
@@ -120,7 +121,7 @@ const C_TOPICS=[
      {line:'letter_second',t:'“Send him only the second page.”',r:"“That's rather wise,” she says. She's going to do it."},
      {line:'letter_first',t:'“Send the first one. It sounds better.”',chk:['hum',11],r:"“It's MUCH better,” says Clara. “It has footnotes.”"},
      {line:'letter_miss',t:'“You miss him.”',r:"“Don't be ridiculous,” she says. A moment later: “A little. On Sundays.”"}]}}},
- {out:1,no:[],about:['school'],txt:"“I'm being inspected on Friday,” says Clara. “A man from the school board will sit at the back and count how many times I smile.”",opts:[
+ {no:[],about:['school'],txt:"“I'm being inspected on Friday,” says Clara. “A man from the school board will sit at the back and count how many times I smile.”",opts:[
    {line:'inspect_how_many',to:'a',t:'“How many is right?”',r:"“Four,” she says. “I've read the form. More than four is ‘familiar.’”"},
    {line:'inspect_worried',to:'b',t:'“Are you worried?”',r:"“No,” says Clara. Then: “I've had my dress pressed. Make of that what you like.”"},
    {line:'inspect_know_job',to:'a',t:'“Has he ever taught?”',r:"“He's in lumber,” she says."},
@@ -144,7 +145,7 @@ const C_TOPICS=[
      {line:'friday_dull',t:'“I wish you the dullest Friday in Illinois.”',r:"“Thank you,” she says. “That's the nicest thing anyone's wished me this week.”"},
      {line:'friday_him',t:'“I hope he learns something.”',r:"“Oh,” says Clara. “Oh, I'd like that.”"},
      {line:'friday_ask',t:'“Tell me how it goes.”',r:"“You'll get the full account,” she says. “With figures.”"}]}}},
- {out:1,no:['indoors'],about:['house'],txt:"“Mrs. Abernathy has a new lodger,” says Clara. “A Mr. Tibbs. He's in hymnals. He thinks I need looking after.”",opts:[
+ {no:['indoors'],about:['house'],txt:"“Mrs. Abernathy has a new lodger,” says Clara. “A Mr. Tibbs. He's in hymnals. He thinks I need looking after.”",opts:[
    {line:'tibbs_do',to:'a',t:'“Do you?”',r:"“I need my chair back,” she says. “He's been sitting in it since Monday.”"},
    {line:'tibbs_jealous',to:'b',t:'“Should I be worried about Mr. Tibbs?”',r:"“He hums,” says Clara. “I think you're safe.”"},
    {line:'tibbs_how',to:'a',tags:['asks'],note:['tibbs','There’s a lodger called Mr. Tibbs who tries to look after her. She hates it.'],t:'“What does he do?”',r:"“He cuts up my meat,” she says. “He reached over and did it. I was reading.”"},
@@ -168,7 +169,7 @@ const C_TOPICS=[
      {line:'chair_fight',t:'“Get there first tomorrow.”',r:"“At six,” she says. “With the atlas.” Mr. Tibbs doesn't know what's coming."},
      {line:'chair_share',t:'“Come and sit with me instead.”',chk:['cha',10],r:"“That,” says Clara, “is a much better chair.” She hears what she's said, and looks at something else."},
      {line:'chair_like',t:'“What’s wrong with the other one?”',r:"“It faces Mr. Tibbs,” she says."}]}}},
- {out:1,no:['alone'],about:['mind','you'],txt:"“Do you change your mind?” says Clara. “I ask everyone. Most people say yes, and then can't think of a time.”",opts:[
+ {no:['alone'],about:['mind','you'],txt:"“Do you change your mind?” says Clara. “I ask everyone. Most people say yes, and then can't think of a time.”",opts:[
    {line:'mind_chicago',to:'a',t:'“About this city. I hated it for a month.”',r:"“And what did it?” she says. She really wants to know."},
    {line:'mind_no',to:'b',t:'“No.”',r:"“That's honest,” says Clara. “It's alarming. But it's honest.”"},
    {line:'mind_you',to:'b',tags:['asks'],note:['glaciers','Enjoys finding out she was wrong. She was wrong about glaciers for six years.'],t:'“When did you last do it?”',r:"“Tuesday,” she says. “It was wonderful.”"},
@@ -192,7 +193,7 @@ const C_TOPICS=[
      {line:'minds_try',t:'“I’ll work on it.”',r:"“You've made a start,” she says."},
      {line:'minds_wrong',t:'“And if I change it about that?”',chk:['acu',11],r:"“That's circular,” says Clara, with real admiration."},
      {line:'minds_weather',t:'“What did it, the last time you changed somebody’s?”',r:"“It was raining,” says Clara. She laughs. “I had the umbrella.”"}]}}},
- {out:1,no:['indoors','races'],about:['words'],txt:"“I'm reading a novel,” says Clara, as if it were a cold. “It was the only thing left in the house. I'm trying not to get attached.”",opts:[
+ {no:['indoors','races'],about:['words'],txt:"“I'm reading a novel,” says Clara, as if it were a cold. “It was the only thing left in the house. I'm trying not to get attached.”",opts:[
    {line:'clanovel_too_late',to:'a',t:'“Is it too late?”',r:"“There's a dog in it,” she says. “I've read ahead to see that it's all right.”"},
    {line:'clanovel_why_not',to:'a',t:'“What’s wrong with being attached?”',r:"“They're not TRUE,” says Clara. “I was up till one over a person who doesn't exist.”"},
    {line:'clanovel_borrow',to:'b',t:'“I’ll lend you something with facts in it.”',r:"“Would you?” she says. “Not yet. I've forty pages to go.”"},
@@ -216,7 +217,7 @@ const C_TOPICS=[
      {line:'rocks_miss',t:'“You’ll miss them all.”',r:"“I shan't,” says Clara. She shall."},
      {line:'rocks_talk',t:'“Tell me how it ends.”',r:"“Would you like to be surprised, or informed?” she says. You can see she hopes you'll say informed."},
      {line:'rocks_another',t:'“I’ll find you another.”',r:"“Don't you dare,” says Clara. Then: “Is there one with a railway in it?”"}]}}},
- {out:1,no:[],about:['mind'],txt:"“I'm learning to ride a bicycle,” says Clara. “I've read two books about it. I understand it perfectly. I can't do it at all.”",opts:[
+ {no:[],about:['mind'],txt:"“I'm learning to ride a bicycle,” says Clara. “I've read two books about it. I understand it perfectly. I can't do it at all.”",opts:[
    {line:'bicycle_hold',to:'a',t:'“Shall I hold the seat?”',r:"“You'd have to promise not to let go,” she says. “And then you'd have to let go. That's how it's done. I've read about it.”"},
    {line:'bicycle_fell',to:'a',t:'“How many times have you fallen off?”',r:"“Eleven,” says Clara. “I'm keeping a chart. It's not improving, but it's very clear.”"},
    {line:'bicycle_ladies',to:'b',t:'“Is it allowed, for a teacher?”',r:"“It isn't mentioned,” she says. “I looked. I didn't draw their attention to it.”"},
@@ -240,7 +241,7 @@ const C_TOPICS=[
      {line:'bruises_chess',t:'“From chess? And she believed that?”',r:"“She said it didn't surprise her,” says Clara."},
      {line:'bruises_quiet',t:'“I won’t say a word.”',r:"“I know you won't,” she says. She sounds as if she's only just noticed that she knew it."},
      {line:'bruises_careful',t:'“Mind yourself, all the same.”',r:"“I'm using a pillow,” says Clara. “Don't ask where.”"}]}}},
- {out:1,no:['watching','dance','races','dig'],about:['mind','you'],txt:"“I have a free hour on Thursdays,” says Clara. “A whole one. I've had it for a month, and I still don't know what to do with it.”",opts:[
+ {no:['watching','dance','races','dig'],about:['mind','you'],txt:"“I have a free hour on Thursdays,” says Clara. “A whole one. I've had it for a month, and I still don't know what to do with it.”",opts:[
    {line:'freehour_what',to:'a',t:'“What have you tried?”',r:"“Resting,” she says. “I lay down. I was up again in four minutes. I'd thought of something.”"},
    {line:'freehour_nothing',to:'b',t:'“Do nothing with it.”',r:"“What, exactly?” says Clara. She has her pencil out."},
    {line:'freehour_me',to:'b',t:'“Spend it with me.”',chk:['ner',10],r:"“I'd thought of that,” she says. “I was waiting to see if you would.”"},
@@ -317,47 +318,51 @@ function claraDate(d){
      {line:'complain_about_the_cold',t:'Complain about the cold.',r:"“Then go home.”"},
      {line:'ask_her_how_she_learned',t:'Ask her how she learned all this.',r:"Library books, alone, by lamplight, in a boarding house in Worcester. She tells it without self-pity."}]};
   return [
-   ...outingTalk('clara',d.venue,first,{between:()=>!hasNote(w,'secret')?shareOf(pickTopic('clara',[C_TOPICS[2]])):{about:['words'],txt:"“Do you know what C. W. Hale earns for an article?” she says. “Half what a man would. And no one knows she exists.”",opts:[
+   ...outingTalk('clara',d.venue,first,{between:(sofar,before)=>!hasNote(w,'secret')?shareOf(pickTopic('clara',[C_TOPICS[2]],before)):{about:['words'],txt:"“Do you know what C. W. Hale earns for an article?” she says. “Half what a man would. And no one knows she exists.”",opts:[
      {line:'one_day_sign_them_with',t:'“One day, sign them with your own name.”',r:"“One day.” She says it like trying a word in a foreign language."},
      {line:'isnt_the_pen_name_enough',t:'“Isn’t the pen name enough?”',r:"“Would it be enough for you?”"},
      {line:'i_know_she_exists',t:'“I know she exists.”',chk:['cha',12],r:"She doesn't answer. She just takes your arm, and keeps it."},
      {line:'change_the_subject',t:'Change the subject.',r:"She lets you. She notices."}]}}),
-   giftStage('clara'),heartStage('clara',d.venue),partStage('clara')];
+   giftStage('clara'),heartStage('clara'),partStage('clara')];
 }
 
 /* What she's looking for, what she likes about you, turning you away, and how she takes
    an outing she has no scenes of her own for (see own-moments.js). */
 HEARTS.clara={
- looking:{learn:['lookingfor',"Wants someone who’ll argue with her for fifty years and never once tell her to stop working."],txt:"“I've been asked what I require in a husband,” Clara says. “By Mrs. Abernathy, over the turnips. I said I'd never drawn up a specification.” She takes off her spectacles. “I've thought about it since. I require someone who'd be sorry if I stopped.”",opts:[
-  {line:'look_stopped_what',t:"“Stopped what?”",r:"“Working. Arguing. Any of it.” She puts the spectacles back on to look at you properly."},
-  {line:'look_id_be_sorry_in_the',t:"“I’d be sorry in the first ten minutes.”",r:"“You'd have the washing-up to distract you,” says Clara. But she has gone quite pink."},
-  {line:'look_turnips',t:"“Turnips?”",r:"“Every Thursday,” says Clara. “It's a form of theology.”"},
-  {line:'look_youll_feel_differently_once_youve',t:"“You’ll feel differently once you’ve children.”",r:"“People do say so,” she says. “It's generally people who haven't asked.”"}]},
- h:{note:"Notices how I look, against her better judgment.",txt:"“I've been trying to work out why I look at you so much,” Clara says. “I had several theories. I'm afraid it's only the obvious one.”"},
- c:{note:"Likes that I talk to her as an equal.",txt:"“You don't lower your voice when you explain a thing to me,” Clara says. “You don't raise it, either. You've no idea how rare the specimen is.”"},
- f:{note:"Likes that I make her laugh in the middle of being serious.",txt:"“I laughed in front of the fourth grade,” Clara says. “I'd remembered something you said. They were terrified.”"},
- answers:{more:"“I haven't finished collecting,” says Clara. “I'll let you know when I publish.”",back:"You give her three reasons, with examples. She takes them very seriously. She writes one down.",head:"“That can't be measured,” says Clara, “but I'd support the hypothesis.”",shrug:"“It's a result,” says Clara. “One doesn't argue with a result.”"}
+ looking:{learn:['lookingfor',"Wants someone who’ll argue with her for fifty years and never once tell her to stop working."],txt:[{no:[],txt:"“I've been asked what I require in a husband,” Clara says. “By Mrs. Abernathy, over the turnips. I said I'd never drawn up a specification.” She takes off her spectacles. “I've thought about it since. I require someone who'd be sorry if I stopped.”"}],opts:[
+  {line:'look_stopped_what',t:"“Stopped what?”",r:[{no:[],txt:"“Working. Arguing. Any of it.” She puts the spectacles back on to look at you properly."}]},
+  {line:'look_id_be_sorry_in_the',t:"“I’d be sorry in the first ten minutes.”",r:[{no:[],txt:"“You'd have the washing-up to distract you,” says Clara. But she has gone quite pink."}]},
+  {line:'look_turnips',t:"“Turnips?”",r:[{no:[],txt:"“Every Thursday,” says Clara. “It's a form of theology.”"}]},
+  {line:'look_youll_feel_differently_once_youve',t:"“You’ll feel differently once you’ve children.”",r:[{no:[],txt:"“People do say so,” she says. “It's generally people who haven't asked.”"}]}]},
+ h:{note:"Notices how I look, against her better judgment.",txt:[{no:[],txt:"“I've been trying to work out why I look at you so much,” Clara says. “I had several theories. I'm afraid it's only the obvious one.”"}]},
+ c:{note:"Likes that I talk to her as an equal.",txt:[{no:[],txt:"“You don't lower your voice when you explain a thing to me,” Clara says. “You don't raise it, either. You've no idea how rare the specimen is.”"}]},
+ f:{note:"Likes that I make her laugh in the middle of being serious.",txt:[{no:[],txt:"“I laughed in front of the fourth grade,” Clara says. “I'd remembered something you said. They were terrified.”"}]},
+ answers:{more:[{no:[],txt:"“I haven't finished collecting,” says Clara. “I'll let you know when I publish.”"}],back:[{no:[],txt:"You give her three reasons, with examples. She takes them very seriously. She writes one down."}],head:[{no:[],txt:"“That can't be measured,” says Clara, “but I'd support the hypothesis.”"}],shrug:[{no:[],txt:"“It's a result,” says Clara. “One doesn't argue with a result.”"}]}
 };
 /* How she gets from one subject to the next. school: her class. rocks: what she digs up. words: what she reads and writes. house: Mrs.
    Abernathy's. mind: what people know, and how. you: you. */
 FLOW.clara={
  links:{
-  school:["She's still thinking about school.","Her mind's on her class."],
-  rocks:["She's picked up a stone. She looks at both sides of it.","She's still thinking about rocks."],
-  words:["She's got her pencil out again.","She's thinking about something she's read."],
-  house:["She's still thinking about Mrs. Abernathy's.","She sighs, the way she does about the boarding house."],
-  mind:["She's quiet for a moment. You can see her working something out.","She thinks about that with her head on one side."],
-  you:["She looks at you over her spectacles.","She considers you."]},
- pauses:{
-  here:["She writes something down.","She dries her hands on her skirt.","She looks out at the lake."],
-  out:["Neither of you says anything for a minute. She doesn't seem to mind.","She pushes her spectacles up her nose.","She looks about her, at everything."]},
+  school:[{no:[],txt:"She's still thinking about school."},{no:[],txt:"Her mind's on her class."}],
+  rocks:[{no:['indoors'],txt:"She's picked up a stone. She looks at both sides of it."},{no:[],txt:"She's still thinking about rocks."}],
+  words:[{no:[],txt:"She's got her pencil out again."},{no:[],txt:"She's thinking about something she's read."}],
+  house:[{no:[],txt:"She's still thinking about Mrs. Abernathy's."},{no:[],txt:"She sighs, the way she does about the boarding house."}],
+  mind:[{no:[],txt:"She's quiet for a moment. You can see her working something out."},{no:[],txt:"She thinks about that with her head on one side."}],
+  you:[{no:[],txt:"She looks at you over her spectacles."},{no:[],txt:"She considers you."}]},
+ pauses:[
+  {no:['away'],txt:"She writes something down."},
+  {no:['away'],txt:"She dries her hands on her skirt."},
+  {no:['away'],txt:"She looks out at the lake."},
+  {no:['here'],txt:"Neither of you says anything for a minute. She doesn't seem to mind."},
+  {no:['here'],txt:"She pushes her spectacles up her nose."},
+  {no:['here'],txt:"She looks about her, at everything."}],
  points:{
-  books:{about:['words'],txt:"“I always ask people what they read,” says Clara. “It saves such a lot of time.” You get to talking about books."},
-  clothes:{about:['house','you'],txt:"“I own two dresses,” says Clara. “It makes mornings very simple.” You get to talking about clothes, and what people wear in this town."},
-  food:{about:['house'],txt:"“It was mutton again last night,” says Clara. You get to talking about food."},
-  home:{about:['house','you'],txt:"“I've had the same room for two years,” says Clara. “I know every creak in it.” You get to talking about home."},
-  evenings:{about:['school'],txt:"“I mark slates till ten, most nights,” says Clara. You get to talking about evenings out."},
-  parks:{about:['rocks'],txt:"“I'd be out of doors all day, if they'd let me,” says Clara. You get to talking about the city’s parks."}}
+  books:{no:[],about:['words'],txt:"“I always ask people what they read,” says Clara. “It saves such a lot of time.” You get to talking about books."},
+  clothes:{no:[],about:['house','you'],txt:"“I own two dresses,” says Clara. “It makes mornings very simple.” You get to talking about clothes, and what people wear in this town."},
+  food:{no:[],about:['house'],txt:"“It was mutton again last night,” says Clara. You get to talking about food."},
+  home:{no:[],about:['house','you'],txt:"“I've had the same room for two years,” says Clara. “I know every creak in it.” You get to talking about home."},
+  evenings:{no:[],about:['school'],txt:"“I mark slates till ten, most nights,” says Clara. You get to talking about evenings out."},
+  parks:{no:[],about:['rocks'],txt:"“I'd be out of doors all day, if they'd let me,” says Clara. You get to talking about the city’s parks."}}
 };
 /* What happens at each place she might go with you. */
 THERE.clara={
@@ -546,10 +551,10 @@ VIEWS.clara={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.clara={
- h:["“You're agreeable to look at,” says Clara. “But I'd be a poor scientist if I stopped there.”","“I find you handsome,” Clara says. “It's a nuisance. It keeps getting in the way of finding out what you think.”"],
- c:["“You talk to me sensibly,” says Clara. “I'm not certain yet that you'd go on doing it once you'd got what you came for.”","“I like the way you ask things,” she says. “I'm still waiting to see whether you mind the answers.”"],
- f:["“You're very funny,” says Clara. “I can't always tell when you've stopped. I'd like to be sure you take some things seriously.”","“I laugh a good deal around you,” Clara says, frowning. “It isn't evidence. I wish it were.”"],
- none:["“I haven't enough to go on,” says Clara. “A name and an opinion about the weather. You must see that.”"]
+ h:[{no:[],txt:"“You're agreeable to look at,” says Clara. “But I'd be a poor scientist if I stopped there.”"},{no:[],txt:"“I find you handsome,” Clara says. “It's a nuisance. It keeps getting in the way of finding out what you think.”"}],
+ c:[{no:[],txt:"“You talk to me sensibly,” says Clara. “I'm not certain yet that you'd go on doing it once you'd got what you came for.”"},{no:[],txt:"“I like the way you ask things,” she says. “I'm still waiting to see whether you mind the answers.”"}],
+ f:[{no:[],txt:"“You're very funny,” says Clara. “I can't always tell when you've stopped. I'd like to be sure you take some things seriously.”"},{no:[],txt:"“I laugh a good deal around you,” Clara says, frowning. “It isn't evidence. I wish it were.”"}],
+ none:[{no:[],txt:"“I haven't enough to go on,” says Clara. “A name and an opinion about the weather. You must see that.”"}]
 };
 const CLARA_LIBRARY=[
  {txt:"The reading room's nearly empty. Clara slides a book across the table and puts her finger on a paragraph. “Read that,” she whispers, “and tell me what's wrong with it.”",opts:[

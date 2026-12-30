@@ -21,7 +21,8 @@ function kissOption(id,sofar){
 }
 function partStage(id){
   const w=S.women[id],P=WOMEN[id];
-  return sofar=>({txt:`The ${['morning','afternoon','evening','evening'][S.blk]} is ending. ${P.first} lingers.`,opts:[
+  /* You're on her front step after calling on her, and on the way home from anywhere else. */
+  return (sofar,before)=>({at:before.at&&SETTING[before.at].includes('home')?'door':'street',txt:`The ${partOfDay()} is ending. ${P.first} lingers.`,opts:[
     {t:'Say goodbye warmly.',line:'goodbye_warm',r:'She squeezes your hand.'},
     kissOption(id,sofar),
     {t:noFamily(id)?'“I mean to ask you to marry me.”':'“I mean to ask your family for your hand.”',req:()=>!w.invited,tags:['lasting'],fx:w=>{w.invited=leaning(id)==='glad'},r:()=>saysToAsking(id)}]});

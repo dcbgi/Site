@@ -3,7 +3,7 @@
    whether a joke lands, and how she takes it, is in her own voice. */
 const JOKES={
  greta:[
-  {about:['bread'],txt:"A loaf comes out of the oven black on one side. Greta stares at it. “Don't. Say. Anything.”",opts:[
+  {about:['bread'],no:['away'],txt:"A loaf comes out of the oven black on one side. Greta stares at it. “Don't. Say. Anything.”",opts:[
     {line:'ill_take_that_one_i',to:'a',t:'“I’ll take that one. I like a loaf with character.”',chk:['hum',10],r:"She snorts so hard she has to put the peel down."},
     {line:'solemnly_remove_your_hat_for',to:'b',t:'Solemnly remove your hat for it.',chk:['hum',13],r:"“Ja, ja. A moment of silence.” She's biting her cheek."},
     {line:'say_nothing_as_ordered',to:'a',t:'Say nothing, as ordered.',r:"“Good. You learn.”"},
@@ -18,7 +18,7 @@ const JOKES={
      {line:'hide_coat',t:'Hide it under your coat.',chk:['ner',10],r:"Heinrich looks around, sniffs, and goes back up. The loaf is still hot. You don't make a sound until the door shuts."},
      {line:'hide_mine',t:'“It’s mine. I ordered it like that.”',r:"Heinrich looks at you for a long time. He goes back up. “He thinks you're an idiot,” says Greta. She's thrilled."},
      {line:'hide_tell',t:'“Just tell him.”',r:"She does. Heinrich shrugs. “I burned two yesterday,” he says. Greta is speechless."}]}}},
-  {about:['brothers'],txt:"“Fritz says you look like a man who's never kneaded anything in his life.”",opts:[
+  {about:['brothers'],no:['away'],txt:"“Fritz says you look like a man who's never kneaded anything in his life.”",opts:[
     {line:'tell_fritz_i_knead_plenty',to:'a',t:'“Tell Fritz I knead plenty. Mostly sleep.”',chk:['hum',11],r:"A groan, then a laugh she tries to swallow."},
     {line:'flex_an_arm_at_fritz',to:'a',t:'Flex an arm at Fritz through the window.',chk:['hum',13],r:"Fritz flexes back. Greta laughs at both of you."},
     {line:'hes_right',to:'b',t:'“He’s right.”',r:"“At least you're honest.”"},
@@ -34,7 +34,7 @@ const JOKES={
      {line:'prove_stuck',t:'Knead it, and get it stuck to both hands.',r:"She has to scrape you off with a knife. It takes a while. Neither of you is in a hurry."},
      {line:'prove_no',t:'“I’ll leave it to you.”',r:"“That's what Papa says too,” she says, and takes it back."}]}}}],
  nora:[
-  {about:['store','money'],txt:"A dowager sweeps out without buying. Nora waits until the door shuts. “Six pairs tried on. Six! I should charge her rent.”",opts:[
+  {about:['store','money'],no:['away'],txt:"A dowager sweeps out without buying. Nora waits until the door shuts. “Six pairs tried on. Six! I should charge her rent.”",opts:[
     {line:'glove_hour',to:'a',t:'“Start a tab: one glove-hour, four cents.”',chk:['hum',10],r:"She bites her lip so she won't laugh in front of the floorwalker."},
     {line:'dowager_walk',to:'a',t:'Do the dowager’s walk, nose in the air.',chk:['hum',13],r:"Nora has to duck behind the counter."},
     {line:'rich_people',to:'b',t:'“Rich people.”',r:"“Rich people,” she agrees darkly."},
@@ -49,7 +49,7 @@ const JOKES={
      {line:'sixboxes_red',t:'“Red. Like a new penny.”',chk:['cha',10],r:"She goes on putting the lids on. She's put the wrong lid on two of them."},
      {line:'sixboxes_do',t:'Do three of the boxes yourself.',r:"“Those are eights,” says Nora. “Those are eights as well. Give it here.” She's smiling, though."},
      {line:'sixboxes_job',t:'“That’s the job.”',r:"“It is,” she says. She shuts the last box rather hard."}]}}},
-  {about:['store'],txt:"“Tell me something funny. Quick. The floorwalker's in a mood and I'll die of it.”",opts:[
+  {about:['store'],no:['away'],txt:"“Tell me something funny. Quick. The floorwalker's in a mood and I'll die of it.”",opts:[
     {line:'alderman_goat',to:'a',t:'Tell her the one about the alderman and the goat.',chk:['hum',12],r:"She laughs out loud, then coughs to cover it."},
     {line:'mustache',to:'a',t:'“The floorwalker’s mustache. That’s the joke.”',chk:['hum',10],r:"“Stop. Stop it. He'll hear.”"},
     {line:'not_joker',to:'b',t:'“I’m not much of a joker.”',r:"“Well, learn.”"},
@@ -65,7 +65,7 @@ const JOKES={
      {line:'hatstand_guess',t:'“‘You stay here. I’ll go on ahead.’”',r:"“You KNEW it,” says Nora. “You let me ask!”"},
      {line:'hatstand_dont',t:'“Is this a long one?”',r:"“It is now,” she says."}]}}}],
  clara:[
-  {out:1,when:w=>hasNote(w,'debate'),no:['dance','races','show','opera'],about:['rocks'],txt:"Clara holds up a fossil. “Three hundred million years old. Older than the professor's opinions, if only just.”",opts:[
+  {when:w=>hasNote(w,'debate'),no:['dance','races','show','opera'],about:['rocks'],txt:"Clara holds up a fossil. “Three hundred million years old. Older than the professor's opinions, if only just.”",opts:[
     {line:'and_its_still_more_open',to:'a',t:'“And it’s still more open-minded than he is.”',chk:['hum',11],r:"She laughs before she can stop herself. “Don't encourage me.”"},
     {line:'ask_the_fossil_for_its',to:'a',t:'Ask the fossil for its opinion, very seriously.',chk:['hum',13],r:"She holds it to your ear. “It says you're ridiculous.”"},
     {line:'what_is_it_exactly',to:'b',tags:['asks'],note:['crinoids','Can talk about crinoids for ten minutes without a breath. It makes her happy.'],t:'“What is it, exactly?”',r:"Ten minutes on crinoids follow. She's happy."},
@@ -79,7 +79,7 @@ const JOKES={
      {line:'alive_feel',t:'Take off your glove and feel it.',r:"It's rough, and very cold. She watches you, and not the stone."},
      {line:'alive_days',t:'“What’s a bad day, for one of those?”',r:"“That one,” she says. “Evidently.”"},
      {line:'alive_stone',t:'“It’s a stone now.”',r:"“We'll all be a stone now,” says Clara. She puts it away."}]}}},
-  {out:1,no:[],about:['house','words'],txt:"“Mrs. Abernathy believes reading after dark ruins a woman's eyes. I've told her I'll go blind on my own schedule.”",opts:[
+  {no:[],about:['house','words'],txt:"“Mrs. Abernathy believes reading after dark ruins a woman's eyes. I've told her I'll go blind on my own schedule.”",opts:[
     {line:'bring_spectacles_for_the_spectacles',to:'a',t:'“Bring spectacles for the spectacles.”',chk:['hum',11],r:"She taps hers. “Already ahead of you.”"},
     {line:'read_to_her_shell_be',to:'a',t:'“Read to her. She’ll be asleep in a page.”',chk:['hum',12],r:"“Tried it. Darwin. Two paragraphs.”"},
     {line:'she_means_well',to:'b',t:'“She means well.”',r:"“They always do.”"},
@@ -95,7 +95,7 @@ const JOKES={
      {line:'grippe_tell',t:'“Did you ever thank her?”',r:"She thinks back. “I corrected her pronunciation,” she says. She looks ashamed. “I'll do it tonight.”"},
      {line:'grippe_soft',t:'“You like her.”',r:"“I'm used to her,” says Clara. “It's not the same. It's very nearly the same.”"}]}}}],
  eleanor:[
-  {when:()=>season()!==3,about:['mother','dares'],txt:"Eleanor's bicycle chain has come off again. She glares at it. “It's sabotage. Papa paid it to do this.”",opts:[
+  {when:()=>season()!==3,about:['mother','dares'],no:['away'],txt:"Eleanor's bicycle chain has come off again. She glares at it. “It's sabotage. Papa paid it to do this.”",opts:[
     {line:'then_its_the_best_employee',to:'a',t:'“Then it’s the best employee he has.”',chk:['hum',11],r:"She laughs and throws a glove at you."},
     {line:'interrogate_the_bicycle',to:'a',t:'Interrogate the bicycle.',chk:['hum',13],r:"“Who sent you?” She's laughing too hard to help."},
     {line:'fix_the_chain',to:'b',t:'Fix the chain.',r:"“Hm. Useful.”"},
@@ -110,7 +110,7 @@ const JOKES={
      {line:'scars_bishop',t:'“A bishop?”',r:"“He was very nice about it,” she says. “He'd gone right over the hedge.”"},
      {line:'scars_mine',t:'Show her one of yours.',r:"“OH, that's a good one,” says Eleanor enviously. She wants to know everything about it."},
      {line:'scars_careful',t:'“You’ll break your neck.”',r:"“I might,” she says. “I might be hit by a piano, too.”"}]}}},
-  {out:1,no:['indoors'],about:['mother'],txt:"“Mother says a lady never runs. I said a lady never misses the streetcar, either.”",opts:[
+  {no:['indoors'],about:['mother'],txt:"“Mother says a lady never runs. I said a lady never misses the streetcar, either.”",opts:[
     {line:'a_lady_never_runs_she',to:'a',t:'“A lady never runs. She arrives early, out of breath.”',chk:['hum',11],r:"“Exactly. Thank you.”"},
     {line:'we_should_race_to_the',to:'a',t:'“We should race to the next one.”',chk:['hum',12],r:"She's already gone. You lose."},
     {line:'your_mother_has_a_point',to:'b',t:'“Your mother has a point.”',r:"“Whose side are you on?”"},
@@ -126,7 +126,7 @@ const JOKES={
      {line:'swing_buy',t:'“Hang one in the garden. Don’t say anything.”',chk:['acu',11],r:"Eleanor's whole face goes soft. “And just see,” she says. “And just SEE. Oh, I do like you.”"},
      {line:'swing_grown',t:'“We all have to get off it sometime.”',r:"“WHY?” says Eleanor."}]}}}],
  vivienne:[
-  {out:1,no:['outdoors','ice','lecture','dance','show'],about:['company'],txt:"In the seats below, a gentleman has fallen asleep and is snoring through the soprano's aria.",opts:[
+  {no:['outdoors','ice','lecture','dance','show'],about:['company'],txt:"In the seats below, a gentleman has fallen asleep and is snoring through the soprano's aria.",opts:[
     {line:'hes_the_only_honest_critic',to:'a',t:'“He’s the only honest critic in the house.”',chk:['hum',12],r:"The corner of her mouth moves. For her, that's a roar."},
     {line:'hum_along_with_the_snore',to:'a',t:'Hum along with the snore, softly.',chk:['hum',14],r:"She covers her mouth with a glove. Her shoulders shake."},
     {line:'how_rude',to:'b',t:'“How rude.”',r:"“Quite.”"},
@@ -141,7 +141,7 @@ const JOKES={
      {line:'movefoot_do',t:'“Move both.”',r:"You hear it, very faintly, under the skirts. It's a dance step. Her face doesn't change at all."},
      {line:'movefoot_gone',t:'“You could be gone before they looked back.”',r:"She looks at the curtain at the back of the box, and you see her measure it. “Four steps,” says Vivienne. She stays. But she's got it by heart."},
      {line:'movefoot_mind',t:'“Do they really watch you?”',r:"“Look up,” she says. You do. There are eleven pairs of opera glasses, and they aren't pointed at the stage."}]}}},
-  {out:1,no:[],about:['company','house'],txt:"“Mother has invited a duke's nephew to dinner. He collects beetles. He brings them.”",opts:[
+  {no:[],about:['company','house'],txt:"“Mother has invited a duke's nephew to dinner. He collects beetles. He brings them.”",opts:[
     {line:'seat_him_beside_your_mother',to:'a',t:'“Seat him beside your mother. And the beetles beside him.”',chk:['hum',12],r:"“I may do exactly that.”"},
     {line:'does_he_ever_bring_the',to:'a',t:'“Does he ever bring the good beetles?”',chk:['hum',13],r:"For one moment she laughs properly, and is startled by it."},
     {line:'he_sounds_dull',to:'b',t:'“He sounds dull.”',r:"“He is a beetle with a title.”"},
@@ -157,7 +157,7 @@ const JOKES={
      {line:'pins_you',t:'“And how did you feel about the pins?”',chk:['cha',11],r:"She looks at you for a moment. “As one would,” she says, quietly. “If one had been brought up in a case.”"},
      {line:'pins_science',t:'“It’s how they study them.”',r:"“I'm sure that it's very instructive,” says Vivienne, “for one of them.”"}]}}}],
  hannah:[
-  {about:['you'],txt:"A coal heaver tells Hannah to smile more. She looks at him until he leaves.",opts:[
+  {about:['you'],no:['away'],txt:"A coal heaver tells Hannah to smile more. She looks at him until he leaves.",opts:[
     {line:'thats_the_most_frightening_thing',to:'a',t:'“That’s the most frightening thing I’ve seen in Chicago.”',chk:['hum',10],r:"“Good.” But she's smiling now."},
     {line:'practice_the_same_look_on',to:'a',t:'Practice the same look on a sack of coal.',chk:['hum',12],r:"“No. Eyebrows lower. Ja. Better.”"},
     {line:'he_shouldnt_have_said_that',to:'b',t:'“He shouldn’t have said that.”',r:"“No.”"},
@@ -172,7 +172,7 @@ const JOKES={
      {line:'sackfunny_is',t:'Look closely at the sack.',r:"“It's got a hole in it,” you say. She looks round. There's a line of coal all the way back to Archer Avenue, and four boys following. NOW she's laughing."},
      {line:'sackfunny_no',t:'“No. He just wanted something from you.”',r:"“Then he can pay for it,” she says. “It's a nickel. For you it's free.” It's quick, and it's a very good one."},
      {line:'sackfunny_mean',t:'“I’m sure he meant well.”',r:"“Then he can carry the sack,” says Hannah."}]}}},
-  {out:1,no:[],about:['home'],txt:"“Uncle Lars says Chicago winters are soft. He says in Sweden the snow has teeth.”",opts:[
+  {no:[],about:['home'],txt:"“Uncle Lars says Chicago winters are soft. He says in Sweden the snow has teeth.”",opts:[
     {line:'here_the_snow_has_lawyers',to:'a',t:'“Here the snow has lawyers.”',chk:['hum',12],r:"She doesn't laugh. Then, a minute later, she does."},
     {line:'does_the_snow_bite_swedes',to:'a',t:'“Does the snow bite Swedes or only visitors?”',chk:['hum',11],r:"“Only the ones who complain.”"},
     {line:'i_believe_him',to:'b',t:'“I believe him.”',r:"“So do I. He was bitten.”"},
@@ -188,7 +188,7 @@ const JOKES={
      {line:'faults_quiet',t:'“What did you say back?”',r:"She smiles a little. “‘Good night, Mother,’” says Hannah. “You didn't even have to shout it.”"},
      {line:'faults_cold',t:'“I’d sooner have a warm coat.”',r:"“You need the coat as well,” she says."}]}}}],
  maggie:[
-  {about:['him','fun'],txt:"Maggie, watching the waltz: “My late husband danced like a man fighting off bees. God rest him.”",opts:[
+  {about:['him','fun'],no:['away'],txt:"Maggie, watching the waltz: “My late husband danced like a man fighting off bees. God rest him.”",opts:[
     {line:'did_the_bees_win',to:'a',t:'“Did the bees win?”',chk:['hum',11],r:"She laughs, wicked and sudden. “In the end, the whiskey did.”"},
     {line:'dance_a_few_steps_like',to:'a',t:'Dance a few steps like a man fighting off bees.',chk:['hum',13],r:"She has to sit down."},
     {line:'im_sorry_for_your_loss',to:'b',t:'“I’m sorry for your loss.”',r:"“Don't be. I've had time.”"},
@@ -203,7 +203,7 @@ const JOKES={
      {line:'onlyarm_give',t:'Give her yours.',r:"She hangs on to it with both hands, and goes on watching. “It's a different one,” says Maggie after a while. She sounds as though that were all right."},
      {line:'onlyarm_other',t:'“I’ve got two.”',r:"“You're a rich man,” she says. She takes the nearer one."},
      {line:'onlyarm_time',t:'“It’ll get easier.”',r:"“They said it'd take a year,” says Maggie. “I must've started late.”"}]}}},
-  {out:1,no:['alone'],about:['tommy'],txt:"“Tommy wants to be a policeman. Or a pirate. He hasn't decided which pays better.”",opts:[
+  {no:['alone'],about:['tommy'],txt:"“Tommy wants to be a policeman. Or a pirate. He hasn't decided which pays better.”",opts:[
     {line:'in_this_city_same_job',to:'a',t:'“In this city? Same job, different hat.”',chk:['hum',11],r:"She laughs so hard the next couple stares."},
     {line:'pirate_better_pension',to:'a',t:'“Pirate. Better pension.”',chk:['hum',12],r:"“Don't tell him that. He'll start tonight.”"},
     {line:'policemans_steady_work',to:'b',t:'“Policeman’s steady work.”',r:"“That's what I tell him.”"},
@@ -219,7 +219,7 @@ const JOKES={
      {line:'hisname_who',t:'“Do they do that to you?”',chk:['cha',10],r:"“Not so much now,” says Maggie. “I went in and paid. Every shop on the street, a bit at a time. The butcher shook my hand.”"},
      {line:'hisname_pirate',t:'“They’d hide under it, if he’s a pirate.”',r:"“That'd do,” she says. “I'd settle for that.”"}]}}}],
  lillian:[
-  {out:1,no:['outdoors','watching','dance'],about:['society'],txt:"Lillian drops her spoon. Her laugh honks across the parlor. Every head turns. She goes scarlet.",opts:[
+  {no:['outdoors','watching','dance'],about:['society'],txt:"Lillian drops her spoon. Her laugh honks across the parlor. Every head turns. She goes scarlet.",opts:[
     {line:'honk_back_gravely_like_a',to:'a',t:'Honk back, gravely, like a reply.',chk:['hum',12],r:"She honks again, helplessly. So does a man at the next table."},
     {line:'ive_heard_geese_with_less',to:'a',t:'“I’ve heard geese with less style.”',chk:['hum',13],r:"“That's... almost a compliment.” She's laughing now."},
     {line:'pick_up_her_spoon',to:'b',t:'Pick up her spoon.',r:"“Thank you,” she whispers."},
@@ -234,7 +234,7 @@ const JOKES={
      {line:'onlyhush_break',t:'Knock over the sugar, loudly.',chk:['ner',10],r:"It goes everywhere. Nobody's looking at Lillian. She's looking at you, over all that sugar, as if the sun had come up in it."},
      {line:'onlyhush_fire',t:'“I’ll see if I can start one.”',r:"“There's a candle by the door,” she says. She's given it some thought. “And that lady's all net.”"},
      {line:'onlyhush_never',t:'“Nobody noticed.”',r:"“There's a man writing it down,” says Lillian. There is."}]}}},
-  {out:1,no:[],about:['yards'],txt:"“Papa wants me to marry a man who owns a railroad. I said I'd settle for one who owns a nice hat.”",opts:[
+  {no:[],about:['yards'],txt:"“Papa wants me to marry a man who owns a railroad. I said I'd settle for one who owns a nice hat.”",opts:[
     {line:'tip_your_hat_your_only',to:'a',t:'Tip your hat. Your only hat.',chk:['hum',11],r:"“It is a nice hat,” she says, honking."},
     {line:'railroads_are_overrated_hats_are',to:'a',t:'“Railroads are overrated. Hats are forever.”',chk:['hum',12],r:"“That's going on a sampler.”"},
     {line:'your_father_wants_the_best',to:'b',t:'“Your father wants the best for you.”',r:"“He wants the biggest for me. It's different.”"},
@@ -250,7 +250,7 @@ const JOKES={
      {line:'hoopfactory_still',t:'“Have you still got the factory?”',r:"“It does eight percent,” she says."},
      {line:'hoopfactory_most',t:'“Most girls would be glad of it.”',r:"“I WAS glad,” says Lillian. “I'm glad about everything. It's just such a lot to be glad about.”"}]}}}],
  addie:[
-  {about:['sums'],txt:"Addie closes the ledger. “The teller swears the bank's books balance. Which means someone, somewhere, is lying very carefully.”",opts:[
+  {about:['sums'],no:['away'],txt:"Addie closes the ledger. “The teller swears the bank's books balance. Which means someone, somewhere, is lying very carefully.”",opts:[
     {line:'should_i_confess_now_or',to:'a',t:'“Should I confess now or wait for the audit?”',chk:['hum',11],r:"“Now. It saves me paper.”"},
     {line:'my_books_balance_too_i',to:'a',t:'“My books balance too. I don’t have any.”',chk:['hum',12],r:"She laughs, properly, which she rarely does at the bank."},
     {line:'that_sounds_serious',to:'b',t:'“That sounds serious.”',r:"“It usually is.”"},
@@ -265,7 +265,7 @@ const JOKES={
      {line:'samenumber_only',t:'“The only thing?”',chk:['cha',10],r:"She runs her finger along the edge of the ledger. “I'm reviewing that,” she says."},
      {line:'samenumber_not',t:'“And when it doesn’t come out?”',r:"“Then it's my fault, and I can find it,” says Addie. “That's restful, too.”"},
      {line:'samenumber_dull',t:'“It sounds a bit dry.”',r:"“It's ink,” she says. “It has to be.”"}]}}},
-  {out:1,when:w=>w.called,no:[],about:['family','you'],txt:"“Mother has decided you're too thin. She's planning to correct it.”",opts:[
+  {when:w=>w.called,no:[],about:['family','you'],txt:"“Mother has decided you're too thin. She's planning to correct it.”",opts:[
     {line:'tell_her_i_surrender_in',to:'a',t:'“Tell her I surrender in advance.”',chk:['hum',10],r:"“She'll accept nothing less.”"},
     {line:'ill_start_training_today',to:'a',t:'“I’ll start training today.”',chk:['hum',12],r:"“Good. It's three courses and a pie.”"},
     {line:'thats_kind_of_her',to:'b',t:'“That’s kind of her.”',r:"“It is. It's also a threat.”"},
@@ -281,7 +281,7 @@ const JOKES={
      {line:'advertising_forward',t:'“What does it come to?”',r:"“I've never added it up,” says Addie. You look at her. She looks right back. “I have NOT,” she says. “It's the one thing.”"},
      {line:'advertising_cost',t:'“That’s no way to run a business.”',r:"“You should have seen the line,” she says."}]}}}],
  jo:[
-  {about:['stage'],txt:"Jo, still in stage paint: “The juggler dropped a club on the trombonist. Best laugh of the night, and it wasn't even in the act.”",opts:[
+  {about:['stage'],no:['away'],txt:"Jo, still in stage paint: “The juggler dropped a club on the trombonist. Best laugh of the night, and it wasn't even in the act.”",opts:[
     {line:'keep_it_in_charge_extra',to:'a',t:'“Keep it in. Charge extra.”',chk:['hum',11],r:"“That's what I said! The trombonist disagreed.”"},
     {line:'mime_the_trombonist_going_down',to:'a',t:'Mime the trombonist going down, very slowly.',chk:['hum',13],r:"She laughs so hard her greasepaint cracks."},
     {line:'is_he_all_right',to:'b',t:'“Is he all right?”',r:"“He'll live. His dignity won't.”"},
@@ -296,7 +296,7 @@ const JOKES={
      {line:'grapes_get',t:'“That’s the best medicine he’ll get.”',r:"“It's the only one,” says Jo. “I've seen a man with a broken leg ask to have the curtain held.” She looks at you as though you might do, after all."},
      {line:'grapes_you',t:'“Would you have?”',r:"“I HAVE,” she says. She lifts her fringe. There's a scar there. “Duluth. A sandbag. They stood on their seats.” She's as proud as anything."},
      {line:'grapes_mad',t:'“You’re all mad.”',r:"“Yes,” says Jo. “What's yours called?”"}]}}},
-  {out:1,no:['outdoors'],about:['stage'],txt:"“Critic in the Tribune called me ‘adequate.’ Adequate! I'll have it on my gravestone.”",opts:[
+  {no:['outdoors'],about:['stage'],txt:"“Critic in the Tribune called me ‘adequate.’ Adequate! I'll have it on my gravestone.”",opts:[
     {line:'here_lies_jo_she_was',to:'a',t:'“Here lies Jo. She was adequate. Then she wasn’t.”',chk:['hum',12],r:"“Oh, that's good. That's horrible. Write it down.”"},
     {line:'adequate_is_what_they_call',to:'a',t:'“Adequate is what they call genius they can’t afford.”',chk:['hum',13],r:"She points at you. “You. Stay.”"},
     {line:'he_doesnt_know_anything',to:'b',t:'“He doesn’t know anything.”',r:"“No. But he knows adjectives.”"},
@@ -312,7 +312,7 @@ const JOKES={
      {line:'seasoned_write',t:'“What would you have put?”',r:"That stops her. “‘She was there,’” she says finally. “‘You could tell that she was really there.’ That'd do me. I'd not need twelve lines.”"},
      {line:'seasoned_mean',t:'“I’m sure he meant it as a compliment.”',r:"“They always do,” says Jo. “You can feel it going in.”"}]}}}],
  isabel:[
-  {about:['horses'],txt:"Isabel's horse lips at your hat. “He likes you. That's not a compliment. He also likes the trash heap.”",opts:[
+  {about:['horses'],no:['away'],txt:"Isabel's horse lips at your hat. “He likes you. That's not a compliment. He also likes the trash heap.”",opts:[
     {line:'then_im_in_good_company',to:'a',t:'“Then I’m in good company.”',chk:['hum',11],r:"A short laugh. It seems to surprise her."},
     {line:'offer_the_horse_your_hat',to:'a',t:'Offer the horse your hat, formally.',chk:['hum',13],r:"The horse accepts. Isabel laughs out loud and has to retrieve it."},
     {line:'pat_the_horse',to:'b',t:'Pat the horse.',r:"“He bites. Not today, apparently.”"},
@@ -327,7 +327,7 @@ const JOKES={
      {line:'discussed_what',t:'“What did he say?”',r:"“He says that you smell of soap,” says Isabel, “and you've got something in your left pocket.” It's an apple. You'd forgotten it."},
      {line:'discussed_wait',t:'Stand there and be looked at.',r:"He takes a step, and he breathes out, all down your front. It's hot, and it's mostly grass. Isabel's hand has come away from the rein. “All right,” she says to him. “I thought so, too.”"},
      {line:'discussed_well',t:'“I’m more used to streetcars.”',r:"“He was frightened of those,” she says. “I told him that they can't help it.”"}]}}},
-  {out:1,no:[],about:['family','horses'],txt:"“Father's latest suitor for me came to the house in a carriage. Half a mile. In fine weather.”",opts:[
+  {no:[],about:['family','horses'],txt:"“Father's latest suitor for me came to the house in a carriage. Half a mile. In fine weather.”",opts:[
     {line:'a_brave_man_carriages_are',to:'a',t:'“A brave man. Carriages are very dangerous.”',chk:['hum',12],r:"“Lethal,” she agrees, dead serious, eyes laughing."},
     {line:'i_walked_uphill_both_ways',to:'a',t:'“I walked. Uphill. Both ways.”',chk:['hum',11],r:"“Chicago is flat.” “Not today.”"},
     {line:'some_men_dont_ride',to:'b',t:'“Some men don’t ride.”',r:"“Some men don't do anything.”"},

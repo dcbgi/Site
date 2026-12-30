@@ -8,12 +8,29 @@ const VENUES={park:{place:'park',open:'park',l:'a walk in Lincoln Park',days:[6]
  races:{place:'races',open:'races',l:'the races at Washington Park',days:[5],blks:[1],c:.5},
  show:{place:'theater',open:'theater',l:'vaudeville on State Street',days:[5],blks:[2],c:.5},
  opera:{place:'opera',open:'operashow',l:'the opera',days:[5],blks:[2],c:1.5}};
-/* What it's like at each outing, and at every other place she can be (WHEREABOUTS, systems/calendar.js):
-   indoors or outdoors; watching: something's on, so you keep your voice down; seated: you can't be on
-   your feet; alone: there's nobody else about. A subject says which of these it doesn't fit (`no`, see pickTopic). */
-const SETTING={park:['outdoors'],ice:['indoors','seated'],dawn:['outdoors','alone'],lecture:['indoors','seated','watching'],
- dance:['indoors'],dig:['outdoors','alone'],races:['outdoors'],show:['indoors','seated','watching'],opera:['indoors','seated','watching'],
- beer:['outdoors','seated'],library:['indoors','seated']};
+/* WHERE YOU ARE. What it's like at each outing (VENUES), at every other place she can be (WHEREABOUTS,
+   systems/calendar.js), and on the way there and back:
+     indoors or outdoors · seated or standing: you can't be on your feet, or you are
+     watching: something's on, so you keep your voice down · alone: there's nobody else about
+     home: you're calling on her, or at her table */
+const SETTING={park:['outdoors','standing'],ice:['indoors','seated'],dawn:['outdoors','standing','alone'],lecture:['indoors','seated','watching'],
+ dance:['indoors','standing'],dig:['outdoors','standing','alone'],races:['outdoors','standing'],show:['indoors','seated','watching'],opera:['indoors','seated','watching'],
+ beer:['outdoors','seated'],library:['indoors','seated'],
+ call:['home','indoors','seated'],dinner:['home','indoors','seated'],door:['home','outdoors','standing'],street:['outdoors','standing']};
+/* The same for where you usually find her. */
+const USUAL={greta:['indoors','standing'],nora:['indoors','standing'],clara:['park','outdoors','standing'],eleanor:['park','outdoors','standing'],
+ vivienne:['opera','indoors','seated'],hannah:['coal','outdoors','standing'],maggie:['dance','indoors','standing'],lillian:['ice','indoors','seated'],
+ addie:['indoors','standing'],jo:['indoors','standing'],isabel:['park','outdoors','standing']};
+const partOfDay=()=>['morning','afternoon','evening','evening'][S.blk];
+/* Everything that's true of where you are with her. at: a row of SETTING, or nothing at her usual place.
+     here: her usual place · away: anywhere else, which is home or out */
+const placeIs=(id,at)=>[partOfDay(),...(at?['away',SETTING[at].includes('home')?'home':'out',at,...SETTING[at]]:['here',...USUAL[id]])];
+/* THE ONE RULE FOR WHAT FITS WHERE. Anything that can come up in more than one place says where it doesn't
+   fit: no, a list of the words above. txt can be a list of versions, each with its own no, and the first that
+   fits is the one you get. Everything goes through these two: a subject, a short line, what she says to a gift,
+   a choice (scene-engine.js). */
+const fitsAt=(x,id,at)=>!(x.no||[]).some(w=>placeIs(id,at).includes(w))&&(!Array.isArray(x.txt)||x.txt.some(v=>fitsAt(v,id,at)));
+const wordsAt=(txt,id,at)=>Array.isArray(txt)?(txt.find(v=>fitsAt(v,id,at))||txt[txt.length-1]).txt:txt;
 /* Outings start at her door: you call for her, then travel and arrive together. */
 const CALL_FOR={greta:'above the bakery',nora:'at the Quinns’ in Bridgeport',clara:'at Mrs. Abernathy’s',eleanor:'at the Price house',
  vivienne:'at the Ashford mansion',hannah:'at her uncle’s house in Bridgeport',maggie:'at the Keane house in Bridgeport',lillian:'at the Shaw house',
@@ -40,9 +57,9 @@ function genericOut(id,venue){
   let left=false;const gone=()=>left;   // you went home early
   const at=V.on?VIEWS[id][venue][V.on()]:VIEWS[id][venue];
   const first={learn:['v_'+venue,`${note} ${V.l}.`],...at,opts:[...at.opts,
-     ...(how==='hated'?[{line:'gen_leave',t:'Suggest you leave early.',tags:['passing'],fx:()=>{left=true},r:'“Oh, thank heavens.” You talk on the way home instead.'}]:[])]};
+     ...(how==='hated'?[{line:'gen_leave',t:'Suggest you leave early.',goes:'street',tags:['passing'],fx:()=>{left=true},r:'“Oh, thank heavens.” You talk on the way home instead.'}]:[])]};
   return [
    opening,   // her own way of starting an outing, if she has one
    ...outingTalk(id,venue,first,{gone}),
-   giftStage(id),heartStage(id,venue),partStage(id)];
+   giftStage(id),heartStage(id),partStage(id)];
 }

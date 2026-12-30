@@ -1,6 +1,6 @@
 /* ---------- Hannah ---------- */
 const H_TOPICS=[
- {about:['words'],txt:"She's in the coal queue again, counting sacks under her breath. “Tjugo... tjugoett... tjugotvå...”",opts:[
+ {about:['words'],no:['away'],txt:"She's in the coal queue again, counting sacks under her breath. “Tjugo... tjugoett... tjugotvå...”",opts:[
    {line:'count_along_with_her_in',to:'a',t:'Count along with her in English.',r:"She switches to English to keep pace with you, competitive about it."},
    {line:'ask_her_to_teach_you',to:'a',tags:['asks'],note:['swedish1','Counts things under her breath, in Swedish. Taught me “ett, två, tre.” She was a strict teacher.'],t:'Ask her to teach you the numbers.',r:"“Ett. Två. Tre.” She corrects your accent four times. She enjoys it."},
    {line:'make_her_lose_count_on',to:'b',t:'Make her lose count on purpose.',chk:['hum',12],r:"She swats your arm without looking and starts over, muttering what is certainly a curse."},
@@ -14,7 +14,7 @@ const H_TOPICS=[
      {line:'lostit_count',t:'“I had twenty-two.”',chk:['acu',10],r:"She stares at you. “You were COUNTING?” she says. You were. It's twenty-two."},
      {line:'lostit_sorry',t:'“Sorry. I’ll carry one to make up.”',r:"She gives you two. “One's for the talking,” says Hannah."},
      {line:'lostit_lars',t:'“Who’d know, if it was one short?”',r:"“Uncle Lars weighs it,” she says. “In his hand. He's never wrong.”"}]}}},
- {about:['words'],txt:"She squints at the coal man. “That varmint is cheating on the weight, I reckon.”",opts:[
+ {about:['words'],no:['away'],txt:"She squints at the coal man. “That varmint is cheating on the weight, I reckon.”",opts:[
    {line:'laugh',to:'b',t:'Laugh.',r:"Her face goes red. “Is this not how Americans say it?”"},
    {line:'you_reckon_right',to:'a',t:'“You reckon right.”',r:"She looks delighted, like a student who got the answer."},
    {line:'call_out_the_coal_mans',to:'a',t:'Call out the coal man’s crooked scale.',chk:['ner',11],r:"The coal man adds four pounds, sulking. Hannah nods at you like a sheriff to her deputy."},
@@ -28,7 +28,8 @@ const H_TOPICS=[
      {line:'fourwords_far',t:'“You could run for mayor on that.”',r:"She counts them over on her fingers. “I'd leave out ‘please,’” says Hannah."},
      {line:'fourwords_hard',t:'“That took some nerve, coming with four words.”',r:"“I had a sandwich as well,” she says. Then she looks at you more seriously. “Yes. It did.”"},
      {line:'fourwords_say',t:'“You pick it up fast.”',r:"“I read slowly,” says Hannah. “It's not fast. It's only every day.”"}]}}},
- {out:"You've each bought a roll. Hannah eats hers with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",no:['indoors'],about:['home'],txt:"She's eating a roll with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”",opts:[
+ {no:['indoors'],about:['home'],txt:[{no:['away'],txt:"She's eating a roll with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”"},
+   {no:[],txt:"You've each bought a roll. Hannah eats hers with visible disappointment. “American bread is like eating a pillow. Except the German bakery. That one is acceptable.”"}],opts:[
    {line:'defend_american_bread',to:'b',t:'Defend American bread.',r:"She argues for five minutes, in two languages, and wins."},
    {line:'whats_swedish_bread_like',to:'a',tags:['asks'],note:['bread','Thinks American bread is “like eating a pillow.” Misses rye crispbread.'],t:'“What’s Swedish bread like?”',r:"She describes rye crispbread with the longing of an exile."},
    {line:'agree_completely',to:'a',t:'Agree completely.',r:"“Good. You have sense.”"},
@@ -42,7 +43,8 @@ const H_TOPICS=[
      {line:'nofight_birds',t:'““It’d sink a duck.””',r:"“It would,” she says, with grim satisfaction. “He'd come up again. He'd be angry.”"},
      {line:'nofight_buy',t:'“I’ll bring you a rye loaf from the German’s.”',r:"“You're a good man,” says Hannah. “Knock on it first. It should sound like a door.”"},
      {line:'nofight_eat',t:'“You still finished it.”',r:"“It was paid for,” she says."}]}}},
- {out:"You turn back to her and find her reading a letter. When she sees you she folds it away very fast.",when:w=>likes(w,'level6')&&!hasNote(w,'minnesota'),no:['watching','dance','races'],about:['home'],txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast.",opts:[
+ {when:w=>likes(w,'level6')&&!hasNote(w,'minnesota'),no:['watching','dance','races'],about:['home'],txt:[{no:['away'],txt:"She's sitting on a coal crate, reading a letter. When she sees you she folds it away very fast."},
+   {no:[],txt:"You turn back to her and find her reading a letter. When she sees you she folds it away very fast."}],opts:[
    {line:'ask_what_it_is',to:'b',t:'Ask what it is.',r:"“Nothing. From home.”"},
    {line:'say_nothing_sit_beside_her',to:'a',t:'Say nothing. Sit beside her.',r:"After a while she sighs, and doesn't put the letter away again."},
    {line:'bad_news',to:'a',tags:['asks'],note:['minnesota','Her father has promised her, by letter, to a farmer in Minnesota she has never met. She is meant to go in the spring.'],t:'“Bad news?”',chk:['cha',13],r:"She stares at nothing for a long time. “My father has found me a husband. In Minnesota. By post.” She laughs, not happily."},
@@ -56,11 +58,11 @@ const H_TOPICS=[
      {line:'folds_wobbly',t:'“Find a table with a wobble.”',r:"She looks at it. She does actually nearly smile. “It'd be the first use for it,” she says."},
      {line:'folds_here',t:'“Tell me on Thursday, then.”',r:"She nods several times. “Thursday,” says Hannah. “Maybe on Thursday.”"},
      {line:'folds_push',t:'“Come on. You can tell me.”',r:"“I CAN,” she says. “I can also not.”"}]}}},
- {out:1,no:[],about:['build','home'],txt:"Her knuckles are skinned raw. “The roof,” she explains. “Uncle Lars is too old and too proud. So I fixed it.”",opts:[
+ {no:[],about:['build','home'],txt:"Her knuckles are skinned raw. “The roof,” she explains. “Uncle Lars is too old and too proud. So I fixed it.”",opts:[
    {line:'you_fixed_a_roof',to:'b',t:'“You fixed a roof?”',r:"“With a hammer. Like a person.”"},
    {line:'show_me_sometime',to:'a',t:'“Show me sometime.”',r:"“If you hold the ladder and do not talk.”"},
    {line:'ever_thought_of_building_houses',to:'a',tags:['asks'],note:['build','Fixed her uncle’s roof herself. Wants to build houses.'],t:'“Ever thought of building houses?”',r:"She looks at you as if you've read her mind, and is suspicious of it."},
-   {line:'offer_to_carry_her_coal',to:'b',here:1,t:'Offer to carry her coal sacks home.',chk:['mig',11],r:"She lets you carry one. She carries three."}],
+   {line:'offer_to_carry_her_coal',to:'b',no:['away'],t:'Offer to carry her coal sacks home.',chk:['mig',11],r:"She lets you carry one. She carries three."}],
   tree:{
    a:{about:['build'],txt:"“From up there you can see the whole city,” says Hannah. “All of the roofs. Half of them are wrong. I lay awake. I wanted to go round with a ladder.”",opts:[
      {line:'allroofs_go',t:'“I’ve got a Sunday free.”',r:"She laughs, and then she sees that you mean it. “We'd start with the church,” she says. “It'd be polite.”"},
@@ -70,7 +72,7 @@ const H_TOPICS=[
      {line:'grandbarn_tell',t:'“So that’s where you get it.”',r:"“I thought that it was only me,” says Hannah. She looks at her skinned hands, as though they were somebody else's. She likes them."},
      {line:'grandbarn_stand',t:'“Is it still standing?”',r:"“It'll be standing when Sweden has gone,” she says."},
      {line:'grandbarn_hands',t:'“You should wear gloves for that.”',r:"“You can't feel the nail,” says Hannah."}]}}},
- {out:1,no:['indoors','outdoors'],about:['build'],txt:"“I have bought a door,” says Hannah. She is leaning on it. “It was cheap. There is no house for it yet.”",opts:[
+ {no:['away'],about:['build'],txt:"“I have bought a door,” says Hannah. She is leaning on it. “It was cheap. There is no house for it yet.”",opts:[
    {line:'door_good',to:'a',t:'Knock on it.',r:"She listens to it. “Oak,” she says. “You hear? The other doors in this city, they sound like boxes.”"},
    {line:'door_why',to:'b',tags:['asks'],note:['door','Bought an oak door. She hasn’t got a house to put it on yet.'],t:'“Why buy the door first?”',r:"“Because it was there on Monday,” says Hannah. “The house will also be somewhere. One thing at a time.”"},
    {line:'door_home',to:'a',t:'“How are you getting it home?”',r:"“I had it on my back until I met you,” she says. “Now I have it by one end.”"},
@@ -94,7 +96,7 @@ const H_TOPICS=[
      {line:'upright_help',t:'Find it a dry place, and prop it square.',r:"She checks it with a string and a stone. She looks up. “It is square,” says Hannah. She doesn't often sound surprised."},
      {line:'upright_handle',t:'“It wants a handle.”',r:"“I have the handle,” she says. It's been in her pocket. It's brass. She lets you hold it."},
      {line:'upright_visit',t:'“I’ll come by and knock.”',r:"“I will say ‘come in,’” says Hannah. “And you will come in, and be outside.”"}]}}},
- {out:1,no:['indoors'],about:['words'],txt:"Hannah has a piece of paper with English words on it. “This one,” she says. “‘Yonder.’ In the books they look at it all the time. Where is it?”",opts:[
+ {no:['indoors'],about:['words'],txt:"Hannah has a piece of paper with English words on it. “This one,” she says. “‘Yonder.’ In the books they look at it all the time. Where is it?”",opts:[
    {line:'yonder_point',to:'a',t:'Point west.',chk:['hum',10],r:"She looks along your arm for quite a long time. “There?” she says. “That is the gasworks.”"},
    {line:'yonder_far',to:'a',t:'“It’s wherever you’re looking and haven’t got to.”',r:"“Oh,” says Hannah. She writes it down, all of it. “That is a good word. We don't have that one.”"},
    {line:'yonder_list',to:'b',tags:['asks'],note:['wordlist','Keeps a list of English words she wants to understand.'],t:'“What else is on the list?”',r:"“‘Critter,’ ‘ornery’ and ‘whereas,’” she says. “The last is from a letter about the rent.”"},
@@ -118,7 +120,7 @@ const H_TOPICS=[
      {line:'goodword_dusk',t:'“‘Dusk.’”',r:"“Dusk,” she says. She says it twice more on the way. “It sounds like what it is. Like when you put down something soft.”"},
      {line:'goodword_shindig',t:'“‘Shindig.’”',r:"“You have made that up,” says Hannah. You haven't. She doesn't believe you until she's asked a policeman."},
      {line:'goodword_sweet',t:'“‘Sweetheart.’”',chk:['ner',11],r:"She writes it down slowly. “I have this one from volume six,” says Hannah. “I didn't know that people said it.”"}]}}},
- {out:1,no:[],about:['build'],txt:"“There is a stove at my uncle's that smokes,” says Hannah. “Nine years. He says it is how it is. I took it to pieces on Sunday. All of it. Now it's on the floor.”",opts:[
+ {no:[],about:['build'],txt:"“There is a stove at my uncle's that smokes,” says Hannah. “Nine years. He says it is how it is. I took it to pieces on Sunday. All of it. Now it's on the floor.”",opts:[
    {line:'stove_find',to:'a',t:'“Did you find what’s wrong?”',r:"“A bird,” she says. “A very old bird.” She moves her hand slowly downward, for the bird."},
    {line:'stove_left',to:'b',tags:['asks'],note:['stove','Takes things apart to find out what’s wrong with them.'],t:'“Will it go back together?”',r:"“There are thirty-one pieces,” says Hannah. “I've found places for thirty.”"},
    {line:'stove_lars',to:'a',t:'“What did Lars say?”',r:"“He came in from church,” she says. “He looked. He went back to church.”"},
@@ -142,7 +144,7 @@ const H_TOPICS=[
      {line:'blackhands_like',t:'“They look like they’ve been busy.”',r:"“They have,” she says. She doesn't put them behind her."},
      {line:'blackhands_show',t:'Hold yours up next to them.',r:"You compare. She wins on black, but you've got the better scar. She has to give you that."},
      {line:'blackhands_nose',t:'“It’s the nose I was wondering about.”',r:"She looks at the end of it. It makes her cross-eyed. “Since SUNDAY?” says Hannah."}]}}},
- {out:1,no:['watching','dance','races'],about:['words'],txt:"“In my book there's a woman with two pistols,” says Hannah. “She's called Hurricane Nell. She's cooking supper, and somebody comes. She doesn't put down the spoon.”",opts:[
+ {no:['watching','dance','races'],about:['words'],txt:"“In my book there's a woman with two pistols,” says Hannah. “She's called Hurricane Nell. She's cooking supper, and somebody comes. She doesn't put down the spoon.”",opts:[
    {line:'nell_spoon',to:'a',t:'“How does she shoot with a spoon?”',r:"“That is what I asked!” she says. “I tried it at home. It can't be done. You need three hands.”"},
    {line:'nell_you',to:'b',t:'“You’d get on with her.”',r:"“I'd tell her about the spoon,” says Hannah. But she's pleased."},
    {line:'nell_like',to:'b',tags:['asks'],note:['nell','Admires a woman in her books who has two pistols, and nobody asks her why.'],t:'“What do you like about her?”',r:"“That nobody asks her why,” she says. “She has a horse, and she goes. No one says, ‘Nell, where's your uncle?’”"},
@@ -166,7 +168,7 @@ const H_TOPICS=[
      {line:'overhill_hat',t:'“Take my hat off, and ask what’s for supper.”',r:"Hannah nods, slowly. “Then you'd live,” she says."},
      {line:'overhill_wood',t:'“See if she needs any wood chopping.”',r:"“Yes,” says Hannah. “With a pistol AND a spoon, she can't carry it.” She's looking at you very warmly."},
      {line:'overhill_run',t:'“Go back over the hill.”',r:"“They do that also,” she says. “They're not in the next volume.”"}]}}},
- {out:1,no:['watching','dance','dawn'],about:['home'],txt:"“My sister has had a baby,” says Hannah. “In September. I found it out today. It has already teeth.”",opts:[
+ {no:['watching','dance','dawn'],about:['home'],txt:"“My sister has had a baby,” says Hannah. “In September. I found it out today. It has already teeth.”",opts:[
    {line:'babyteeth_name',to:'a',t:'“Boy or girl?”',r:"“A girl. Hanna,” she says. “Without the last H. My sister says that it's cheaper.”"},
    {line:'babyteeth_far',to:'b',tags:['asks'],note:['sister','Has a sister in Sweden, with a baby called Hanna that she’s never seen.'],t:'“That must be hard, being so far off.”',r:"She doesn't answer for a bit. “It's how many days it is,” says Hannah. “When I'm happy, she has a cold already. And I don't know it.”"},
    {line:'babyteeth_good',to:'a',t:'“Congratulations, Aunt.”',r:"“Aunt,” she says. She tries standing like one."},
@@ -190,7 +192,7 @@ const H_TOPICS=[
      {line:'babyfoot_look',t:'Put your thumb beside it.',r:"It's just the size. You both look at it. “It'll have grown now,” says Hannah. But she leaves your thumb where it is."},
      {line:'babyfoot_boots',t:'“She’ll need boots.”',r:"“She'll need GOOD boots,” she says. “I know a man on the way to the post.”"},
      {line:'babyfoot_cold',t:'“Is it cold?”',r:"“It's my sister's,” says Hannah. “It's ice.”"}]}}},
- {out:1,no:[],about:['build'],txt:"“I'm building a pig house for the Kowalskis,” says Hannah. “It's a good one. It has a window. Mr. Kowalski said, ‘What does a pig want with a window?’”",opts:[
+ {no:[],about:['build'],txt:"“I'm building a pig house for the Kowalskis,” says Hannah. “It's a good one. It has a window. Mr. Kowalski said, ‘What does a pig want with a window?’”",opts:[
    {line:'pigwindow_look',to:'a',t:'“To look out of.”',r:"“THANK you,” she says. She hits you on the arm. It goes numb."},
    {line:'pigwindow_said',to:'a',t:'“What did you tell him?”',r:"“I told him, ‘What do YOU want with one?’” says Hannah. “He's still thinking.”"},
    {line:'pigwindow_pay',to:'b',tags:['asks'],note:['pighouse','Builds things for the neighbors. The Kowalskis’ pig has a window.'],t:'“Are they paying you?”',r:"“In pig,” she says. “Later.” She doesn't like to talk about it near the pig."},
@@ -214,7 +216,7 @@ const H_TOPICS=[
      {line:'pigevening_go',t:'“I’d like that.”',r:"“He'll have his chin on the sill,” says Hannah. “The sun is on his face then. He doesn't say anything. We also don't need to.”"},
      {line:'pigevening_curtains',t:'“He’ll be wanting curtains.”',r:"“He'd EAT them,” she says."},
      {line:'pigevening_proud',t:'“It’s a good house, Hannah.”',r:"“Ja,” says Hannah. It's hardly any sound at all. “It is.”"}]}}},
- {out:1,no:['seated'],about:['you'],txt:"“A man asked me to dance on Saturday,” says Hannah. “In Swedish Hall. He came up to here.” She shows you where. It's not very far up.",opts:[
+ {no:['seated'],about:['you'],txt:"“A man asked me to dance on Saturday,” says Hannah. “In Swedish Hall. He came up to here.” She shows you where. It's not very far up.",opts:[
    {line:'uptohere_did',to:'a',t:'“Did you dance with him?”',r:"“Of course,” she says. “He'd crossed the whole floor. That's a long way, for a man like that.”"},
    {line:'uptohere_top',to:'a',t:'“What could you see?”',r:"“A very clean parting,” says Hannah."},
    {line:'uptohere_worry',to:'b',t:'“Should I be jealous?”',r:"She studies you for some time. “You could try,” she says. “I'd like to see how it looks.”"},
@@ -238,7 +240,7 @@ const H_TOPICS=[
      {line:'thissmall_wave',t:'“You could have waved.”',r:"“I did,” she says. “I hit a man.”"},
      {line:'thissmall_bigger',t:'“Did I get bigger?”',r:"“You got the right size,” says Hannah. “It was just by the lamp post.”"},
      {line:'thissmall_watch',t:'“You watched me the whole way?”',r:"“There was nothing else on the street,” she says. There'd been a parade."}]}}},
- {out:1,no:['watching','dance','races','alone'],about:['build'],txt:"“I've been cheated,” says Hannah. “I went to buy a level, and the man sold me one that's crooked. A LEVEL. I've put it on eleven things. All of Chicago is not leaning.”",opts:[
+ {no:['watching','dance','races','alone'],about:['build'],txt:"“I've been cheated,” says Hannah. “I went to buy a level, and the man sold me one that's crooked. A LEVEL. I've put it on eleven things. All of Chicago is not leaning.”",opts:[
    {line:'crooked_back',to:'a',t:'“Let’s take it back.”',r:"“I went already,” she says. “I walked slowly, so that I'd be calm.” She doesn't look calm."},
    {line:'crooked_sure',to:'b',t:'“Are you sure it isn’t Chicago?”',chk:['hum',10],r:"Hannah looks at the street, with one eye shut. “It's possible,” she says. “I hadn't thought of that.”"},
    {line:'crooked_angry',to:'b',tags:['asks'],note:['level','Can’t forgive a tool, or a man, that doesn’t tell the truth.'],t:'“What makes you so angry about it?”',r:"“Because it's the one thing it does!” says Hannah. “It has one work. To tell you what's true.”"},
@@ -311,39 +313,44 @@ function hannahDate(d){
      {line:'potatoes_can_be_very_nice',t:'“Potatoes can be very nice.”',tags:['lasting'],fx:()=>{S.flags.hMinn=1},r:"She laughs so hard she has to sit down on the grass."},
      {line:'you_should_honor_your_fathers',t:'“You should honor your father’s wishes.”',tags:['lasting'],fx:()=>{S.flags.hMinn=1},r:"“Then you are no help at all.”"},
      {line:'what_do_you_want',t:'“What do you want?”',tags:['lasting'],fx:()=>{S.flags.hMinn=1},note:['stay','She doesn’t want Minnesota. She wants to stay, and build things.'],r:"No one has asked her that. “To stay,” she says slowly. “To build things. Houses. Here.”"}]}:null}),
-   giftStage('hannah'),heartStage('hannah','races'),partStage('hannah')];
+   giftStage('hannah'),heartStage('hannah'),partStage('hannah')];
 }
 
 /* What she's looking for, what she likes about you, turning you away, and how she takes
    an outing she has no scenes of her own for (see own-moments.js). */
 HEARTS.hannah={
- looking:{learn:['lookingfor',"Wants a man who’ll hold the other end of whatever she’s building."],txt:"“In the books the cowboy rides away,” Hannah says. “Always. She stands by the fence, and he rides away.” She frowns. “I used to think that was the good part. Now I think, who is going to help her with the fence?”",opts:[
-  {line:'look_i_would_id_hold_the',t:"“I would. I’d hold the posts.”",r:"She looks at your hands. She turns one over and nods. “You would,” she says."},
-  {line:'look_whats_wrong_with_the_fence',t:"“What’s wrong with the fence?”",r:"“Everything is wrong with the fence,” says Hannah, and tells you, for ten minutes. It's the happiest you've seen her all day."},
-  {line:'look_maybe_he_comes_back_in',t:"“Maybe he comes back in volume twelve.”",r:"She stops dead. “Do you think?” she says."},
-  {line:'look_you_wouldnt_want_a_man',t:"“You wouldn’t want a man underfoot anyway.”",r:"“No?” says Hannah. “You know this about me?”"}]},
- h:{note:"Likes my face, says it has weather in it.",txt:"“I will say a thing,” Hannah says. “You have a good face. It has been outside.” She nods. That's finished, then. Her neck is pink."},
- c:{note:"Likes that I talk to her like a person, not slowly.",txt:"“You talk to me in the same speed as other people,” Hannah says. “I noticed it the first week. I didn't say thank you. So. Thank you.”"},
- f:{note:"Likes that I make her laugh, even when it takes her a minute.",txt:"“I laughed in the coal queue,” Hannah says. “From something you told me on Sunday. It came late. They moved away from me.”"},
- answers:{more:"“No,” says Hannah. “It was in my head as one sentence, and I've used it.”",back:"You count them off on your fingers. She counts too, in Swedish, under her breath. “Åtta,” she says at the end. “Eight. That's many.”",head:"A silence. Then a snort like a horse. “NOW,” says Hannah, delighted. “He says now!”",shrug:"“Good,” says Hannah. “I also don't like to talk about it.”"}
+ looking:{learn:['lookingfor',"Wants a man who’ll hold the other end of whatever she’s building."],txt:[{no:[],txt:"“In the books the cowboy rides away,” Hannah says. “Always. She stands by the fence, and he rides away.” She frowns. “I used to think that was the good part. Now I think, who is going to help her with the fence?”"}],opts:[
+  {line:'look_i_would_id_hold_the',t:"“I would. I’d hold the posts.”",r:[{no:[],txt:"She looks at your hands. She turns one over and nods. “You would,” she says."}]},
+  {line:'look_whats_wrong_with_the_fence',t:"“What’s wrong with the fence?”",r:[{no:[],txt:"“Everything is wrong with the fence,” says Hannah, and tells you, for ten minutes. It's the happiest you've seen her all day."}]},
+  {line:'look_maybe_he_comes_back_in',t:"“Maybe he comes back in volume twelve.”",r:[{no:['seated'],txt:"She stops dead. “Do you think?” she says."},
+   {no:['standing'],txt:"She sits up straight. “Do you think?” she says."}]},
+  {line:'look_you_wouldnt_want_a_man',t:"“You wouldn’t want a man underfoot anyway.”",r:[{no:[],txt:"“No?” says Hannah. “You know this about me?”"}]}]},
+ h:{note:"Likes my face, says it has weather in it.",txt:[{no:[],txt:"“I will say a thing,” Hannah says. “You have a good face. It has been outside.” She nods. That's finished, then. Her neck is pink."}]},
+ c:{note:"Likes that I talk to her like a person, not slowly.",txt:[{no:[],txt:"“You talk to me in the same speed as other people,” Hannah says. “I noticed it the first week. I didn't say thank you. So. Thank you.”"}]},
+ f:{note:"Likes that I make her laugh, even when it takes her a minute.",txt:[{no:[],txt:"“I laughed in the coal queue,” Hannah says. “From something you told me on Sunday. It came late. They moved away from me.”"}]},
+ answers:{more:[{no:[],txt:"“No,” says Hannah. “It was in my head as one sentence, and I've used it.”"}],back:[{no:[],txt:"You count them off on your fingers. She counts too, in Swedish, under her breath. “Åtta,” she says at the end. “Eight. That's many.”"}],head:[{no:['watching'],txt:"A silence. Then a snort like a horse. “NOW,” says Hannah, delighted. “He says now!”"},
+   {no:[],txt:"A silence. Then a snort like a horse, behind her hand. “NOW,” whispers Hannah, delighted. “He says now!”"}],shrug:[{no:[],txt:"“Good,” says Hannah. “I also don't like to talk about it.”"}]}
 };
 /* How she gets from one subject to the next. build: what she makes. home: Sweden and Uncle Lars. words: English. you: you. */
 FLOW.hannah={
  links:{
-  build:["She looks at her hands.","She's thinking about something she's building."],
-  home:["She's still thinking about home.","She says something to herself in Swedish."],
-  words:["She moves her lips. She's trying a word over.","She's still thinking about words."],
-  you:["She looks down at you.","She looks you over, from your hat to your boots."]},
- pauses:{
-  here:["She moves up one place in the queue.","She shifts the sacks to her other arm."],
-  out:["She doesn't say anything for a while. With her it isn't a bad sign.","She looks up at something, and checks that it's straight."]},
+  build:[{no:[],txt:"She looks at her hands."},{no:[],txt:"She's thinking about something she's building."}],
+  home:[{no:[],txt:"She's still thinking about home."},{no:[],txt:"She says something to herself in Swedish."}],
+  words:[{no:[],txt:"She moves her lips. She's trying a word over."},{no:[],txt:"She's still thinking about words."}],
+  you:[{no:[],txt:"She looks down at you."},{no:[],txt:"She looks you over, from your hat to your boots."}]},
+ pauses:[
+  {no:['away'],txt:"She moves up one place in the queue."},
+  {no:['away'],txt:"She shifts the sacks to her other arm."},
+  {no:['here'],txt:"She doesn't say anything for a while. With her it isn't a bad sign."},
+  {no:['here','park','dawn','dig'],txt:"She looks up at something, and checks that it's straight."},
+  {no:['here'],txt:"She nods slowly. She has put that away somewhere."}],
  points:{
-  books:{about:['words'],txt:"“I'm learning to read faster,” says Hannah. “Now it's only slow.” You get to talking about books."},
-  clothes:{about:['you'],txt:"“Nothing in the shops is long enough,” says Hannah. “I sew a piece on.” You get to talking about clothes, and what people wear in this town."},
-  food:{about:['home'],txt:"“I cook for Lars,” says Hannah. “He says, ‘It's food.’” You get to talking about food."},
-  home:{about:['home','build'],txt:"“My room is under the roof,” says Hannah. “It's dry. I saw to that.” You get to talking about home."},
-  evenings:{about:['you'],txt:"“On Saturdays I wash my hands twice, and I go out,” says Hannah. You get to talking about evenings out."},
-  parks:{about:['build','home'],txt:"“I like to be where there are trees,” says Hannah. “I know what they are for.” You get to talking about the city’s parks."}}
+  books:{no:[],about:['words'],txt:"“I'm learning to read faster,” says Hannah. “Now it's only slow.” You get to talking about books."},
+  clothes:{no:[],about:['you'],txt:"“Nothing in the shops is long enough,” says Hannah. “I sew a piece on.” You get to talking about clothes, and what people wear in this town."},
+  food:{no:[],about:['home'],txt:"“I cook for Lars,” says Hannah. “He says, ‘It's food.’” You get to talking about food."},
+  home:{no:[],about:['home','build'],txt:"“My room is under the roof,” says Hannah. “It's dry. I saw to that.” You get to talking about home."},
+  evenings:{no:[],about:['you'],txt:"“On Saturdays I wash my hands twice, and I go out,” says Hannah. You get to talking about evenings out."},
+  parks:{no:[],about:['build','home'],txt:"“I like to be where there are trees,” says Hannah. “I know what they are for.” You get to talking about the city’s parks."}}
 };
 /* What happens at each place she might go with you. */
 THERE.hannah={
@@ -553,10 +560,10 @@ VIEWS.hannah={
 
 /* She isn't ready to say yes (notSure). */
 NOT_YET.hannah={
- h:["“You are good to look at,” Hannah says. “That does not tell me if you work.”","“Yes, the face is good,” says Hannah. “I have not seen you carry anything.”"],
- c:["“You talk nicely,” says Hannah. “I have known men who talked nicely and did not finish anything.”","“I like how you say things to me,” she says. “Now I wait to see you do one.”"],
- f:["“You are funny,” Hannah says, quite seriously. “I do not know what is under the funny. I will wait.”","“I laughed,” Hannah admits. “It is not the same as yes.”"],
- none:["“I do not know you,” says Hannah. “I know the man who sells coal better, and I do not like him.”"]
+ h:[{no:[],txt:"“You are good to look at,” Hannah says. “That does not tell me if you work.”"},{no:[],txt:"“Yes, the face is good,” says Hannah. “I have not seen you carry anything.”"}],
+ c:[{no:[],txt:"“You talk nicely,” says Hannah. “I have known men who talked nicely and did not finish anything.”"},{no:[],txt:"“I like how you say things to me,” she says. “Now I wait to see you do one.”"}],
+ f:[{no:[],txt:"“You are funny,” Hannah says, quite seriously. “I do not know what is under the funny. I will wait.”"},{no:[],txt:"“I laughed,” Hannah admits. “It is not the same as yes.”"}],
+ none:[{no:[],txt:"“I do not know you,” says Hannah. “I know the man who sells coal better, and I do not like him.”"}]
 };
 AWAY.hannah={where:()=>'Buys coal for her uncle at the coal yard, Tuesday and Thursday mornings.',
  learn:["english", "Her English is still coming. Hates it when people talk to her slowly."],

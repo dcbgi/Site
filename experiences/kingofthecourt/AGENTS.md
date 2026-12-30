@@ -94,10 +94,16 @@ ends the same way. A branch has to follow from every answer that leads to it. Ea
 happen there (`THERE`, in her file); what only fits one lecture is marked with its subject (`on`, `data/lectures.js`). Each moment of a longer talk counts for `TUNING.talk.share` of its row, so
 talking longer isn't an easier way to win her. Every woman has them. No two branches are the same.
 
-**Where a talk fits.** Every subject that can come up away from her usual place (`out`) says where it doesn't fit (`no`):
-the place, or what it's like there (`SETTING`, `v2/js/courting/outings.js`: indoors, outdoors, watching, seated,
-alone). `no:[]` means it fits them all. Read all of it, every branch, before you decide: what she's holding, what she does, who else is
-there, how loud it is. A new place needs its row in `SETTING`.
+**What fits where.** One rule, for everything that can come up in more than one place: a subject, the short lines between
+subjects, what she says to a gift, why she likes a thing, the moment she says she likes you, a choice. Each says where it
+doesn't fit (`no`), in the words of `placeIs` (`v2/js/courting/outings.js`): the place, what it's like there (`SETTING`,
+and `USUAL` for where you usually find her), the part of the day, `here` or `away` from her usual place, `home` or `out`.
+`no:[]` means it fits anywhere. Never leave it out, never decide by wording, and never check a place any other way.
+- A line is a list of versions, `[{no:[…],txt:"…"}]`. The first that fits is the one you get. If the first doesn't fit
+  everywhere, write another that does, in her voice. Never change the first to make it fit.
+- Read all of it, every branch, before you decide: what she's holding, what she does, whether she's on her feet, who else
+  is there, how loud it is.
+- Where you are is given once, to `runScene` (`at`). A new place needs its row in `SETTING`.
 
 **From one subject to the next.** Every subject says what it's `about`, and so does a branch that ends up somewhere
 else. The next subject shares one of those words if it can, and she gets to it in her own words (`FLOW`, in her
@@ -146,7 +152,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every line said to a family has a favor and a reason, in the allowed sizes | `tests/kingofthecourt.test.js` |
 | Her hand is only asked for at a dinner with her family, on a later day; whoever says no has a reason in her own words | `tests/kingofthecourt.test.js` |
 | Every answer in a longer talk leads somewhere, subjects split and come back around, and every place has at least three things happen | `tests/kingofthecourt.test.js` |
-| Every place says what it's like; every talk that can come up away from her usual place says where it doesn't fit, and she has enough of them everywhere. Whether it's right is for whoever writes it | `tests/kingofthecourt.test.js` |
+| Every place says what it's like; everything that can come up in more than one place says where it doesn't fit, and something fits wherever and whenever she can be. Whether a mark is right is for whoever writes it | `tests/kingofthecourt.test.js` |
 | No two branches of a woman's talks are the same; every subject says what it's about and she has words to get to it | `tests/kingofthecourt.test.js` |
 | Shared code never names a woman | `tests/kingofthecourt.test.js` |
 | Every place she goes has her words for it, and your own answers; she says who she is before you talk; some women are out on every holiday | `tests/kingofthecourt.test.js` |
@@ -161,6 +167,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every wedding and ending page fits its box | `tests/browser/endings.js` |
 | Every achievement is done by doing it, lasts into the next life, and is on its page | `tests/browser/achievements.js` |
 | Being out with several women, and calling it off, costs what its stage says and nothing else | `tests/browser/courtship.js` |
+| What comes up on the screen is the version that fits where you really are | `tests/browser/places.js` |
 | No life runs into errors, screens you can't leave, broken text or a page that scrolls | `tests/browser/lives.js` |
 
 Run `npm test` from the repo root. GitHub runs it on every change to `release` and `main`.
