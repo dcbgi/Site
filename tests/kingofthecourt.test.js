@@ -233,6 +233,15 @@ test("the gambling habit is kept in one place, and three walks past in a row bre
   expect(evening(true)).toEqual(["You’ve broken the habit", false]);
 });
 
+test("a board keeps what lands on the pile, and one that lands exactly keeps it all, however thin", () => {
+  const src = fs.readFileSync(path.join(JS, "minigames", "lumber.js"), "utf8"), { close } = ladder().dock[0].game;
+  const landing = new Function(`${src}; return landing;`)();
+  expect(landing(-30, 150, close)).toEqual({ left: 120, cut: 30 });
+  expect(landing(close, 150, close)).toEqual({ left: 150, cut: 0 });
+  expect(landing(close, 1, close)).toEqual({ left: 1, cut: 0 });
+  expect(landing(150, 150, close).left).toBe(0);
+});
+
 test("gambling is only ever a habit for someone who's trading heavily at the same time", () => {
   const src = fs.readFileSync(path.join(JS, "minigames", "gambling.js"), "utf8");
   const { gambling } = new Function(`${fs.readFileSync(path.join(JS, "data", "tuning.js"), "utf8")}; return TUNING;`)();

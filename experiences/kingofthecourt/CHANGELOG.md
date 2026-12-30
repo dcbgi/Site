@@ -2,8 +2,9 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: Stack the pile (2026-12-30, live)
 
+- The docks have a new lumber game in place of the old one: boards swing over a pile on a rope and you tap to drop them. Whatever hangs over the edge snaps off, so the next board is narrower. Sixteen boards is full pay.
 - Gambling on its own never becomes a habit. It only can while you're trading heavily too: three or more days on the trading floor in the last seven. A habit from before this is gone.
 
 ## King of the Court: Achievements (2026-12-30, live)

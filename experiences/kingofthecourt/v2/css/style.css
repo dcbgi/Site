@@ -128,10 +128,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .fight-punch.is-hit{color:var(--brass)}.fight-punch.is-hit::before,.fight-punch.is-hit::after{border-color:var(--brass)}
 @keyframes ripple{from{transform:scale(.15)}to{transform:scale(1)}}
 @keyframes fadeout{0%,45%{opacity:.85}100%{opacity:0}}
-/* the docks: a board across a man's back, and a barrow among the freight */
-.lumber-yard,.barrow-run{position:relative;height:min(38vh,250px);background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden}
-.lumber-yard svg{width:100%;height:100%;display:block}.lumber-yard .lumber-plank{fill:var(--line)}.lumber-yard .lumber-man{fill:var(--mut)}
-#bd{fill:var(--brass)}#bd.is-gone{fill:var(--acc)}
+/* the docks: a pile of boards, and a barrow among the freight */
+.lumber-yard{position:relative;display:block;width:100%;height:min(62vh,430px);padding:0;overflow:hidden;background:var(--bg);border:2px solid var(--line);border-radius:12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.lumber-yard svg{width:100%;height:100%;display:block}.lumber-ground{fill:var(--land)}.lumber-skid{fill:var(--line)}.lumber-cut{fill:var(--mut)}.lumber-rope{fill:none;stroke:var(--mut);stroke-width:2}
+.lumber-board{fill:var(--brass);stroke:var(--bg);stroke-width:1.5}.lumber-board.is-exact{animation:exact .5s ease-out}@keyframes exact{from{fill:var(--ink)}}
+.lumber-count{position:absolute;top:8px;right:14px;font-size:30px;line-height:1.2;color:var(--ink)}
 .hiring-work{display:block;height:min(9vh,58px);margin:4px auto 6px;fill:var(--brass)}.hiring-work .hiring-work-far{fill:var(--mut)}.hiring-work .hiring-work-hub{fill:var(--bg)}
 .hiring-gate{position:relative;height:min(30vh,190px);overflow:hidden;border-radius:12px;background:var(--bg);border:2px solid var(--line)}
 .hiring-card{position:absolute;inset:8px 14px;padding:10px 14px 0;display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;background:var(--pa);border:2px solid var(--brass);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
@@ -150,7 +151,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .hiring-ends{display:flex;justify-content:space-between;margin:8px 0 0;color:var(--mut)}
 .game-slider{position:relative;height:72px;margin-top:12px;border:1.5px solid var(--ink);border-radius:36px;background:linear-gradient(var(--line),var(--line)) center/80% 4px no-repeat var(--pa);touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .game-slider b{position:absolute;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--brass)}.game-slider.is-down{border-color:var(--brass)}
-.barrow-run{background:linear-gradient(90deg,transparent 33%,var(--line) 33% 33.6%,transparent 33.6% 66.4%,var(--line) 66.4% 67%,transparent 67%),var(--bg)}
+.barrow-run{position:relative;height:min(38vh,250px);border:2px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(90deg,transparent 33%,var(--line) 33% 33.6%,transparent 33.6% 66.4%,var(--line) 66.4% 67%,transparent 67%),var(--bg)}
 .barrow-run div{position:absolute;width:33.33%;height:17%}.barrow-run svg{display:block;width:100%;height:100%}
 .barrow-run .barrow-cart{top:71%;height:27%;}.barrow-cart svg{fill:var(--brass)}.barrow-cart .barrow-wheel,.barrow-cart .barrow-man{fill:var(--mut)}.barrow-cart .barrow-arm{fill:none;stroke:var(--mut);stroke-width:2.5}.barrow-cart.is-hit svg path{fill:var(--acc)}
 .barrow-freight svg{fill:var(--land);stroke:var(--ink);stroke-width:2}.barrow-freight.is-hit svg{stroke:var(--acc)}
