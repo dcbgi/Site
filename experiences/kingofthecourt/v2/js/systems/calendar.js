@@ -84,7 +84,10 @@ const shiftOf=(k,d=S.day)=>{const J={...SHIFTS[k],...((SHIFTS[k].promoted||[])[(
 const noShift=(k,d=S.day,blk)=>{const J=shiftOf(k,d);return whyNot({...WHEN[J.at],...(J.seasons?{seasons:J.seasons}:{}),blks:J.starts,say:{...WHEN[J.at].say,blk:J.say}},d,blk)};
 const expected=(k,d=S.day)=>{const J=shiftOf(k,d);return dayOf(d).working&&!noShift(k,d)&&(!J.expect||J.expect.includes(dayOf(d).day))};
 /* Is this part of that day inside a shift you're expected for? */
-const onShift=(k,d,blk)=>{const J=shiftOf(k,d);return expected(k,d)&&!J.once&&J.starts.some(s=>blk>=s&&blk<s+J.long)};
+const onShift=(k,d,blk)=>{const s=shiftSpan(k,d);return !!s&&!s.any&&blk>=s.from&&blk<s.from+s.parts};
+/* Where the shift you're expected for falls in a day: its first part, and how many it runs to.
+   any: it only takes one of them, whichever you like. */
+const shiftSpan=(k,d)=>{const J=shiftOf(k,d);return expected(k,d)?{from:J.starts[0],parts:J.once?J.starts.length:J.long,any:!!J.once}:null};
 
 /* Where each woman is, one row for each place. works: she's on the job, so she can't go out
    then. holiday: only that day, and then she's there instead of anywhere else. A place other

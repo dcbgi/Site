@@ -2,6 +2,10 @@
 
 Newest first.
 
+## Not merged yet
+
+- This week: a shift that takes two parts of the day is one long tag across both. The telegraph operator's shift, which can go in any one part of the day, is on it now too, as a long faded tag with a dotted border.
+
 ## King of the Court: Courting by the 1880s rules (2026-12-30, live)
 
 - Courting follows the etiquette books of the 1880s. You can take out as many women as you like, and nobody minds. Three outings running with the same woman, and nobody else, and you're courting her: from then on she minds hearing you were out with somebody else.

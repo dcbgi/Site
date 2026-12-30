@@ -21,12 +21,12 @@ function begin(){S=newState();S.startYear=nextStart;save();closeOv();
 function weekly(){
   if(!S||S.over||ovOpen)return;
   const start=S.day-wd(),SH={dock:'Docks',smithy:'Forge',clerk:'Store',bartend:'Bar',telegraph:'Telegraph'};
-  const cell=(d,b)=>{const out=[];
-    for(const k in S.hired)if(onShift(k,d,b))out.push(`<span class="week-tag week-work">${SH[k]}</span>`);
-    for(const x of S.dates)if(x.day===d&&x.blk===b)out.push(`<span class="week-tag week-date">${WOMEN[x.who].first}</span>`);
-    return out.join('')};
-  const rows=[...Array(7)].map((_,i)=>{const d=start+i,now=d===S.day;return `<tr class="${now?'is-today':''}${d<S.day?' is-past':''}"><th>${dayOf(d).name.slice(0,3)}${dayOf(d).holiday?`<small>${dayOf(d).holiday}</small>`:''}</th>${[0,1,2].map(b=>`<td class="${now&&b===S.blk?'is-current':''}">${cell(d,b)}</td>`).join('')}</tr>`}).join('');
-  const tel=S.hired.telegraph?`<p class="ui-muted">Telegraph operator: one shift a day, any time, Monday to Saturday, except holidays.</p>`:'';
+  /* One tag for one shift, as long as the shift is. */
+  const tag=(kind,t,from,parts=1,any)=>`<span class="week-tag ${kind}${parts>1?' is-long':''}${any?' is-any':''}" style="grid-column:${from+1}/span ${parts}">${t}</span>`;
+  const tags=d=>Object.keys(S.hired).map(k=>[k,shiftSpan(k,d)]).filter(([,s])=>s).map(([k,s])=>tag('week-work',SH[k],s.from,s.parts,s.any)).join('')
+    +S.dates.filter(x=>x.day===d).map(x=>tag('week-date',WOMEN[x.who].first,x.blk)).join('');
+  const rows=[...Array(7)].map((_,i)=>{const d=start+i,now=d===S.day;return `<tr class="${now?'is-today':''}${d<S.day?' is-past':''}"><th>${dayOf(d).name.slice(0,3)}${dayOf(d).holiday?`<small>${dayOf(d).holiday}</small>`:''}</th><td colspan="3"><div class="week-day">${now&&S.blk<3?`<i class="week-now" style="left:${S.blk*100/3}%"></i>`:''}${tags(d)}</div></td></tr>`}).join('');
+  const tel=Object.keys(S.hired).filter(k=>shiftOf(k).once).map(k=>`<p class="ui-muted">${jobTitle(k)}: one shift a day, any time, Monday to Saturday, except holidays.</p>`).join('');
   const miss=Object.keys(S.hired).filter(k=>S.miss[k]).map(k=>`${jobTitle(k)}: ${S.miss[k]} missed this season${lastChance(k)?` (one more and you're out)`:''}`).join(' · ');
   openOv(`<h2>This week</h2><p class="ui-muted">${today().seasonName} ${year()} · ${Object.keys(S.hired).length?Object.keys(S.hired).map(k=>jobTitle(k)).join(', '):'Unemployed'}</p>
   <table class="week-table"><thead><tr><th></th><th>Morning</th><th>Afternoon</th><th>Evening</th></tr></thead><tbody>${rows}</tbody></table>${tel}${miss?`<p class="ui-muted">${miss}</p>`:''}

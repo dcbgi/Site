@@ -17,10 +17,26 @@ const code = (f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 function calendar(day, blk = 0, more = {}) {
   const src = fs.readFileSync(path.join(JS, "systems", "calendar.js"), "utf8");
   const S = { day, blk, startYear: 1886, ...more };
-  return new Function("S", "WD", "SEAS", `${src}; return {dayOf, WHEN, whyNot, closed, noShift, expected, onShift, placeHours, SHIFTS, shiftOf};`)(
+  return new Function("S", "WD", "SEAS", `${src}; return {dayOf, WHEN, whyNot, closed, noShift, expected, onShift, shiftSpan, placeHours, SHIFTS, shiftOf};`)(
     S, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], ["Spring", "Summer", "Autumn", "Winter"]);
 }
 const HOLIDAYS = [4, 9, 17, 23];
+
+test("the week shows one long tag for a shift that takes several parts of the day", () => {
+  const D = new Function(`${read("data", "ladder.js")}; return LADDER;`)();
+  for (const job in D) D[job].forEach((_, r) => {
+    const C = calendar(1, 0, { rung: { [job]: r } });
+    for (let d = 0; d < 28; d++) {
+      const s = C.shiftSpan(job, d), J = C.shiftOf(job, d);
+      expect(!!s).toBe(C.expected(job, d));
+      if (!s) continue;
+      expect([s.parts, s.any]).toEqual(J.once ? [J.starts.length, true] : [J.long, false]);
+      expect(s.from + s.parts).toBeLessThanOrEqual(3);
+    }
+  });
+  expect(calendar(1).shiftSpan("dock", 1)).toEqual({ from: 0, parts: 2, any: false });
+  expect(calendar(1).shiftSpan("telegraph", 1)).toEqual({ from: 0, parts: 3, any: true });
+});
 
 test("only the calendar does date arithmetic", () => {
   const bad = files(JS).filter((f) => !f.endsWith("calendar.js") && !f.endsWith("words.js"))
