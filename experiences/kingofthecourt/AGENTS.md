@@ -139,6 +139,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
 | Every name follows the naming rules, is used, and means one thing | `tests/kingofthecourt.test.js` |
 | The page never scrolls | `tests/kingofthecourt.test.js` |
+| The main menu shows the latest live release | `tests/kingofthecourt.test.js` |
 | Confirm the request first; report against it | The written list in steps 1 and 4 of section 1 |
 | Existing saves keep working | `tests/browser/old-saves.js`. Changed what a save holds? Add one from the version before |
 | Every answer to a proposal, and its reason, is the one the tables give | `tests/browser/dinners.js` |
@@ -171,7 +172,8 @@ she likes. Show details only when the designer asks for them.
 
 ## 7. Getting changes out
 Work on a branch → `release` when the designer approves → `main` (the live site) only when they say
-so. Update `CHANGELOG.md` with every change. Undecided questions go in `docs/OPEN_DECISIONS.md`;
+so. Update `CHANGELOG.md` with every change. When it goes live, give its heading a short name and the date, and put
+the same two in `RELEASE` (`v2/js/data/release.js`): the main menu shows them. Undecided questions go in `docs/OPEN_DECISIONS.md`;
 decided but unbuilt work goes in `docs/PROPOSALS.md`.
 
 ## 8. Still to bring up to standard

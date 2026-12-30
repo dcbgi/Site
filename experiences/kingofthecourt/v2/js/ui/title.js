@@ -1,15 +1,16 @@
 /* ---------- title ---------- */
 /* The title shows the saved life's year, or the year a new life will start in. */
 let nextStart=null;
+const releaseDate=()=>new Date(RELEASE.date+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
 function title(){
   const sv=load();
   nextStart=1885+Math.floor(Math.random()*6);
   const yr=sv&&!sv.over?dayOf(sv.day,sv.startYear).year:nextStart;
   if(!S){const d=sv&&!sv.over?sv.day:0;$('#hDate').textContent=`${dayOf(d).name} · ${dayOf(d).seasonName} ${yr}`}
-  openOv(`<div class="title-page"><h1>King of the Court</h1><p class="title-subtitle">Chicago, ${yr}</p>
+  openOv(`<div class="title-page"><h1>King of the Court</h1><p class="title-subtitle">1880s dating simulation<br>Chicago, ${yr}</p>
    <div class="ui-actions">${sv&&!sv.over?`<button class="ui-action ui-primary" id="cont">Continue<small style="color:var(--ink)">${dayOf(sv.day).seasonName} ${yr}, ${fmt(sv.money)}</small></button>`:''}
    <button class="ui-action" id="new">New life</button></div>
-   <p class="ui-muted">Tap places on the map to work, shop and court. Greyed-out places have nothing open right now. Rent is due every Sunday: pay it at home. Food you buy lasts for days; run out and you go hungry. Seasons are one week long. Your notebook remembers what you learn — but you can't open it during a conversation.</p><p><a href="../../../index.html" style="color:var(--mut)">← Back to Home</a></p></div>`);
+   <p class="ui-muted">Latest release: ${RELEASE.name}<br>${releaseDate()}</p><p><a href="../../../index.html" style="color:var(--mut)">← Back to Home</a></p></div>`);
   if($('#cont'))$('#cont').onclick=()=>{S=fix(sv);logEvent('Loaded','the saved game');closeOv();resumeAnswer()};
   $('#new').onclick=begin;
 }

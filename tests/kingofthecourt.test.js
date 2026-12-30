@@ -470,6 +470,13 @@ describe("getting to know her", () => {
 
 /* A subject is a tree: what you say picks the branch, branches split again, and all of them come back around. */
 const LECTURES = new Function(`const S={day:0};${read("data", "lectures.js")}; return {LECTURES,on:(day)=>{S.day=day;return lectureOn()}};`)();
+test("the main menu shows the latest live release, by the name and date in the changelog", () => {
+  const RELEASE = new Function(`${read("data", "release.js")} return RELEASE;`)();
+  const [, name, date] = fs.readFileSync(path.join(JS, "..", "..", "CHANGELOG.md"), "utf8").match(/^## King of the Court: (.+) \((\d{4}-\d\d-\d\d), live\)$/m);
+  expect(RELEASE).toEqual({ name, date });
+  expect(read("ui", "title.js")).toMatch(/RELEASE\.name[^`]*releaseDate\(\)/);
+});
+
 describe("public lectures", () => {
   const week = (n) => LECTURES.on(n * 7 + 3), all = Object.keys(LECTURES.LECTURES);
   test("the subject is the same all week, changes every week, and they all come round", () => {
