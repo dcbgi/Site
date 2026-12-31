@@ -1,6 +1,6 @@
 /* What every browser check shares: open the real game in a phone-sized page, with made-up
    chance (so a failure happens again next time) and no waiting on timers. */
-const path = require("path");
+const path = require("path"), os = require("os");
 const GAME = process.env.GAME || path.join(__dirname, "..", "..", "v2", "index.html");
 
 /* Runs in the page before the game loads. */
@@ -38,7 +38,16 @@ const setUp = (seed) => {
 
 /* save: a saved life to find there; more: anything else the game keeps, by its key. They're put in place before the game loads: with every check running at
    once, the browser can lose what a page stored just before a reload. */
+/* As many games run at once as the machine has processors; the rest wait their turn. All at once on a small
+   machine, each gets so little of it that loading one takes over 30 seconds, and the check fails for that.
+   Close a page before opening another. */
+let free = Math.max(2, os.availableParallelism());
+const line = [];
+const turn = () => (free > 0 ? free-- : new Promise((go) => line.push(go)));
+const next = () => { const go = line.shift(); if (go) go(); else free++; };
+
 async function open(browser, seed = 1, save, more = {}) {
+  await turn();
   const context = await browser.newContext({ viewport: { width: 402, height: 670 } });
   const page = await context.newPage(), errors = [];
   page.on("pageerror", (e) => errors.push("error on the page: " + e.message.slice(0, 300)));
@@ -46,6 +55,6 @@ async function open(browser, seed = 1, save, more = {}) {
   const kept = { ...(save ? { chi1885v2: save } : {}), ...more };
   if (Object.keys(kept).length) await page.addInitScript((k) => { for (const key in k) localStorage.setItem(key, k[key]); }, kept);
   await page.goto("file://" + GAME);
-  return { page, errors, close: () => context.close() };
+  return { page, errors, close: async () => { await context.close(); next(); } };
 }
 module.exports = { open };
