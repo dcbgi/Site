@@ -69,8 +69,8 @@ test("every holiday has its own events at Turner Hall, day and evening, and you 
   const src = read("places", "turner-hall.js"), S = { day: 0 }, helped = [];
   for (const d of HOLIDAYS) {
     S.day = d;
-    const C = calendar(d), on = new Function("S", "TUNING", "rnd", "season", "year", "onPlace", "dayOf", "whyNot", "WHEN", `${src}; return turnerEvents();`)(
-      S, { turner: { priceFree: 0, priceConcert: 0.25, priceShow: 0.1 } }, Math.random, () => C.dayOf(d).season, () => 1887, () => {}, C.dayOf, C.whyNot, C.WHEN);
+    const C = calendar(d), on = new Function("S", "TUNING", "rnd", "shuffle", "season", "year", "onPlace", "dayOf", "whyNot", "WHEN", `${src}; return turnerEvents();`)(
+      S, { turner: { priceFree: 0, priceConcert: 0.25, priceShow: 0.1 } }, Math.random, SHUFFLE(), () => C.dayOf(d).season, () => 1887, () => {}, C.dayOf, C.whyNot, C.WHEN);
     const own = on.filter((e) => e.k === "holiday"), blks = own.map((e) => e.blk);
     expect([d, on.length - own.length, new Set(blks).size, blks.includes(2), blks.some((b) => b < 2)]).toEqual([d, 1, own.length, true, true]);
     for (const e of own) expect(!!(e.n && e.txt && e.c >= 0)).toBe(true);
@@ -128,7 +128,7 @@ test("a gang boss's crew is judged as a whole: the men even each other out, and 
 
 test("the superintendent's ships can always be brought in, and losing one costs little", () => {
   const src = fs.readFileSync(path.join(JS, "minigames", "berths.js"), "utf8"), G = ladder().dock[2].game;
-  const { shipLine, clearable } = new Function("rnd", `${src.slice(src.indexOf("const shipGap"), src.indexOf("/* One hull"))} return { shipLine, clearable };`)(Math.random);
+  const { shipLine, clearable } = new Function("rnd", "shuffle", `${src.slice(src.indexOf("const shipGap"), src.indexOf("/* One hull"))} return { shipLine, clearable };`)(Math.random, SHUFFLE());
   const missScore = new Function(`${fs.readFileSync(path.join(JS, "minigames", "shell.js"), "utf8").match(/const missScore=.*/)[0]} return missScore;`)();
   const pay = [0, 1, 2, 3, G.lost, 12].map((n) => missScore(n, G.lost));
   expect([pay[0], pay[4], pay[5]]).toEqual([1, 0, 0]);
@@ -162,7 +162,7 @@ test("every iron in the fire can be pulled out white hot, one at a time", () => 
 
 test("every piece on the anvil can be hammered to shape in time", () => {
   const src = fs.readFileSync(path.join(JS, "minigames", "shape.js"), "utf8"), G = ladder().smithy[1].game;
-  const { anvilWork, SHAPES } = new Function("rnd", `${src.slice(src.indexOf("const SHAPES"), src.indexOf("const BUMP"))} return { anvilWork, SHAPES };`)(Math.random);
+  const { anvilWork, SHAPES } = new Function("rnd", "shuffle", `${src.slice(src.indexOf("const SHAPES"), src.indexOf("const BUMP"))} return { anvilWork, SHAPES };`)(Math.random, SHUFFLE());
   for (const { spots } of Object.values(SHAPES)) {
     expect(spots.length).toBeGreaterThanOrEqual(Math.max(...G.pieces));
     // far enough apart for a thumb
@@ -886,8 +886,8 @@ test("only the boarding house has a basin and a paid bath; every other home has 
 
 test("Turner Hall has exactly one amateur night every week", () => {
   const src = fs.readFileSync(path.join(JS, "places", "turner-hall.js"), "utf8"), S = { day: 0 };
-  const week = new Function("S", "TUNING", "rnd", "season", "year", "onPlace", `${src}; return turnerWeek;`)(
-    S, { turner: {} }, Math.random, () => 0, () => 1887, () => {});
+  const week = new Function("S", "TUNING", "rnd", "shuffle", "season", "year", "onPlace", `${src}; return turnerWeek;`)(
+    S, { turner: {} }, Math.random, SHUFFLE(), () => 0, () => 1887, () => {});
   const days = new Set();
   for (S.day = 0; S.day < 7 * 200; S.day += 7) {
     const on = Object.entries(week()).filter(([, e]) => e.k === "amateur");
@@ -1037,4 +1037,27 @@ test("every woman waits for you as long as she would, not all the same", () => {
   const free = Object.values(TRAITS).filter((t) => t.notLooking).map((t) => t.waits), rest = Object.values(TRAITS).filter((t) => !t.notLooking).map((t) => t.waits);
   expect(free.length).toBeGreaterThan(0);
   expect(Math.min(...free)).toBeGreaterThan(Math.max(...rest));
+});
+
+const SHUFFLE = () => new Function("document", `${read("core", "config.js")}; return shuffle;`)({});
+
+test("there is one shuffle, it is fair, and nothing is mixed any other way", () => {
+  const coin = files(JS).filter((f) => !f.endsWith("words.js")).filter((f) => /sort\(\s*\(\)\s*=>/.test(code(f)));
+  const own = files(JS).filter((f) => !f.endsWith("config.js") && !f.endsWith("words.js")).filter((f) => /map\(\w+=>\[(rnd|Math\.random|roll)\(\),/.test(code(f)));
+  expect([coin, own]).toEqual([[], []]);
+  let a = 7; // the same made-up chance every time
+  const roll = () => ((a = (a * 16807) % 2147483647) / 2147483647), shuffle = SHUFFLE();
+  const deck = [...Array(52).keys()], runs = 20000, dealt = Array(52).fill(0);
+  for (let i = 0; i < runs; i++) for (const c of shuffle(deck, roll).slice(-5)) dealt[c]++;
+  expect(deck).toEqual([...Array(52).keys()]); // the list it was given is left alone
+  const fair = (runs * 5) / 52;
+  expect(dealt.filter((n) => Math.abs(n - fair) > fair * 0.12)).toEqual([]);
+});
+
+test("poker hands rank in the right order, and ace to five is the lowest straight", () => {
+  const { pkDeck, pkScore, pkBeat } = new Function("shuffle", `${read("minigames", "draw-poker.js")}; return { pkDeck, pkScore, pkBeat };`)(SHUFFLE());
+  expect([pkDeck().length, new Set(pkDeck()).size]).toEqual([52, 52]);
+  const ranked = ["2♠ 4♥ 6♦ 8♣ K♠", "2♠ 2♥ 6♦ 8♣ K♠", "2♠ 2♥ 6♦ 6♣ K♠", "2♠ 2♥ 2♦ 6♣ K♠", "A♠ 2♥ 3♦ 4♣ 5♠", "2♠ 3♥ 4♦ 5♣ 6♠", "T♠ J♥ Q♦ K♣ A♠",
+    "2♠ 4♠ 6♠ 8♠ K♠", "2♠ 2♥ 2♦ 6♣ 6♠", "2♠ 2♥ 2♦ 2♣ K♠", "A♠ 2♠ 3♠ 4♠ 5♠", "2♠ 3♠ 4♠ 5♠ 6♠"].map((h) => pkScore(h.split(" ")));
+  for (let i = 1; i < ranked.length; i++) expect([i, pkBeat(ranked[i], ranked[i - 1])]).toEqual([i, 1]);
 });

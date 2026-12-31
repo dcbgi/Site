@@ -58,6 +58,9 @@ To add a woman or a line, fill in the same tables. The tests say what's missing.
 you've done, and each stage's row in `STAGES` says what follows from it (whether she minds you being seen with
 somebody else, and how you call it off). Ask `stageWith(id)`; never work it out from outings or invitations.
 
+**Chance.** To put a list in a random order, use `shuffle` (`v2/js/core/config.js`). Sorting by a coin flip isn't a
+fair shuffle: things near the start stay near the start.
+
 **Checks.** There are two kinds. Both give back a named result, `{pass, outcome}`, and `follow(check,{pass,fail})`
 runs what comes next.
 - *Circumstance checks* (`v2/js/systems/circumstances.js`): can you do this, as things stand? Money, opening hours,
@@ -164,6 +167,7 @@ A rule that relies on someone remembering it isn't finished. When you add a rule
 | Every place she goes has her words for it, and your own answers; she says who she is before you talk; some women are out on every holiday | `tests/kingofthecourt.test.js` |
 | Theme colors only, no white | `tests/kingofthecourt.test.js` (old ones are counted; the count may only go down) |
 | Every name follows the naming rules, is used, and means one thing | `tests/kingofthecourt.test.js` |
+| Lists are only mixed with the one fair shuffle; poker hands rank in the right order | `tests/kingofthecourt.test.js` |
 | The page never scrolls | `tests/kingofthecourt.test.js` |
 | The main menu shows the latest live release | `tests/kingofthecourt.test.js` |
 | Confirm the request first; report against it | The written list in steps 1 and 4 of section 1 |

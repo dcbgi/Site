@@ -6,7 +6,7 @@ function mgFight(done){
   const F=TUNING.fight;let won=0,shift=0,met=false;
   mgShell('The back room','Three rounds. Ripples come up one at a time and are gone in a blink. Tap the <b>green</b> ones. Leave the <b>red</b> ones, marked ✕, alone. Land more hits than mistakes to win the round.',()=>round(0));
   const round=n=>{
-    const punches=[...Array(F.green).fill(1),...Array(F.red).fill(0)].sort(()=>Math.random()-.5);let i=0,hits=0,slips=0;
+    const punches=shuffle([...Array(F.green).fill(1),...Array(F.red).fill(0)]);let i=0,hits=0,slips=0;
     openOv(`<h2>Round ${n+1} of ${F.rounds}</h2><p id="ct">Hits 0 · Mistakes 0</p><div class="game-box fight-ring" id="ar"></div>`);
     const page=$('#ar'),next=()=>{
       if($('#ar')!==page)return;   // the screen has moved on

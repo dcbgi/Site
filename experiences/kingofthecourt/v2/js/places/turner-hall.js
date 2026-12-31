@@ -49,7 +49,7 @@ const electionSeason=()=>(season()===2&&year()%2===0)||(season()===0&&year()%2==
 function turnerWeek(){
   const wk=Math.floor(S.day/7);
   if(S.turner&&S.turner.wk===wk&&TURNER_FLOATING.every(d=>S.turner.ev[d]))return S.turner.ev;
-  const pool=Object.keys(TURNER_POOL).filter(k=>k!=='amateur'&&(!TURNER_POOL[k].elec||electionSeason())).sort(()=>rnd()-.5);
+  const pool=shuffle(Object.keys(TURNER_POOL).filter(k=>k!=='amateur'&&(!TURNER_POOL[k].elec||electionSeason())),rnd);
   pool.splice(Math.floor(rnd()*3),0,'amateur');   // lands in one of the first three places
   const ev={};TURNER_FLOATING.forEach((d,i)=>{ev[d]={k:pool[i],blk:d>=5?Math.floor(rnd()*3):2}});
   S.turner={wk,ev};return ev;

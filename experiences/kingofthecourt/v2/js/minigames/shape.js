@@ -11,14 +11,13 @@ const SHAPES={
     spots:[[65,23],[128,23],[190,23],[245,49],[260,114],[220,160],[150,167]]},
   axe:{body:'<path class="anvil-slab" d="M60 70H150C185 70 210 45 245 25Q275 100 245 175C210 155 185 130 150 130H60Z"/><path class="anvil-eye" d="M84 90h26v20H84z"/>',
     spots:[[78,70],[142,70],[205,49],[257,64],[257,136],[205,151],[142,130],[78,130]]}};
-const shuffled=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 /* The day's pieces: a shape, its bumps and the blows each takes, and the seconds there are for it. */
 function anvilWork(G,big){
   const names=Object.keys(SHAPES);let order=[];
-  while(order.length<G.pieces.length){const next=shuffled(names);if(next[0]!==order[order.length-1])order=order.concat(next)}
+  while(order.length<G.pieces.length){const next=shuffle(names,rnd);if(next[0]!==order[order.length-1])order=order.concat(next)}
   return G.pieces.map((n,k)=>{
     const move=G.move[0]+(G.move[1]-G.move[0])*k/(G.pieces.length-1);
-    const bumps=shuffled(SHAPES[order[k]].spots).slice(0,n).map(at=>({at,blows:1+Math.floor(rnd()*big)}));
+    const bumps=shuffle(SHAPES[order[k]].spots,rnd).slice(0,n).map(at=>({at,blows:1+Math.floor(rnd()*big)}));
     return {shape:order[k],bumps,time:G.look+bumps.reduce((t,b)=>t+move+G.hit*(b.blows-1),0)}});
 }
 const BUMP=[0,14,20,26];   // how far a bump sticks out, by the blows it still needs

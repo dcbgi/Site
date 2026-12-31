@@ -12,7 +12,7 @@ function mgMorse(){
     prices:dayPrices(),
     message:['SEND COAL','SELL WHEAT','BUY GRAIN','SHIP LATE','TRACK OUT','HOLD MAIL']}[G.send];
   mgShell('Telegraph office',`${{words:'Send each word',prices:'Send the grain and stock prices',message:'Send the message'}[G.send]} in Morse code. Tap <b>·</b> and <b>—</b> to match the code shown. A wrong tap restarts the letter. ${{words:`${Count(G.count)} words before the clock runs out.`,prices:'The papers are waiting, so be quick.',message:'One message, against the clock.'}[G.send]}`,()=>{
-    const words=[...SEND].sort(()=>Math.random()-.5).slice(0,G.count).flatMap(m=>m.split(' ')),N=words.length;let wi=0,li=0,buf='',miss=0,done=0;const T=G.time*(24+sk('acu')*3);const t0=performance.now();let raf;
+    const words=shuffle(SEND).slice(0,G.count).flatMap(m=>m.split(' ')),N=words.length;let wi=0,li=0,buf='',miss=0,done=0;const T=G.time*(24+sk('acu')*3);const t0=performance.now();let raf;
     openOv(`<h2>Telegraph office</h2><div class="game-timer"><b id="tm" style="width:100%"></b></div><div class="telegraph-word" id="wd"></div><div class="telegraph-code" id="cd"></div><p class="ui-muted" id="bf"></p><div class="telegraph-keys"><button id="dot">·</button><button id="dash">—</button></div>`);
     const draw=()=>{const w=words[wi];$('#wd').innerHTML=[...w].map((c,i)=>`<span class="${i===li?'is-current':''}">${c}</span>`).join('');$('#cd').textContent=MC[w[li]].replace(/\./g,'·').replace(/-/g,'—');$('#bf').textContent='Sent: '+(buf.replace(/\./g,'·').replace(/-/g,'—')||' ')+` · word ${wi+1} of ${N}`};
     const end=()=>{cancelAnimationFrame(raf);const q=Math.max(0,done/N-Math.min(.4,miss*.04));payout('telegraph',q)};

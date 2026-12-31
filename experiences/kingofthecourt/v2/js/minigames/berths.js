@@ -17,7 +17,7 @@ function clearable(line,G){
 }
 /* The day's ships in a random order, dealt again until the line-up can be cleared: a perfect day is always possible. */
 function shipLine(G){
-  const deal=()=>G.ships.flatMap((n,size)=>Array(n).fill(size)).map(s=>[rnd(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const deal=()=>shuffle(G.ships.flatMap((n,size)=>Array(n).fill(size)),rnd);
   let line=deal();while(!clearable(line,G))line=deal();return line;
 }
 const SLIPS=['Small','Medium','Large'],SHIP_CLASS=['ship-small','ship-medium','ship-large'];

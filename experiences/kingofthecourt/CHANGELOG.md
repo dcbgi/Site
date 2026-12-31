@@ -2,9 +2,11 @@
 
 Newest first.
 
-## Not merged yet
+## King of the Court: Better talks, fair shuffle (2026-12-31, live)
 
 - The other ten women's talks: every answer checked against what she says next, all the way to the end, the way Clara's were. The answers that didn't follow now lead somewhere that does, or have a small wording change.
+- One fair shuffle for everything that's put in a random order. In poker, every card now comes up as often as any other, and in a new life every woman is as likely to be there as any other. Lives already started keep the women they have.
+- Poker: A-2-3-4-5 is the lowest straight, not the highest.
 
 ## King of the Court: Clara's talks (2026-12-30, live)
 

@@ -2,14 +2,14 @@
    Three other players; best hand takes the pot. A game of judgment, so no luck roll. */
 const PK_R='23456789TJQKA',PK_S='♠♥♦♣';
 const isRed=c=>'♥♦'.includes(c[1]);
-function pkDeck(){const d=[];for(const r of PK_R)for(const s of PK_S)d.push(r+s);return d.sort(()=>Math.random()-.5)}
+function pkDeck(){const d=[];for(const r of PK_R)for(const s of PK_S)d.push(r+s);return shuffle(d)}
 /* Hand strength as a sortable array: [category, ranks...]. */
 function pkScore(h){
   const v=h.map(c=>PK_R.indexOf(c[0])).sort((a,b)=>b-a),cnt={};v.forEach(x=>cnt[x]=(cnt[x]||0)+1);
   const g=Object.entries(cnt).map(([r,n])=>[n,+r]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
-  const fl=h.every(c=>c[1]===h[0][1]),st=g.length===5&&(v[0]-v[4]===4||v.join()==='12,3,2,1,0');
+  const fl=h.every(c=>c[1]===h[0][1]),low=v.join()==='12,3,2,1,0',st=low||(g.length===5&&v[0]-v[4]===4);   // low: A-2-3-4-5, where the ace counts as a one
   const cat=st&&fl?8:g[0][0]===4?7:g[0][0]===3&&g[1][0]===2?6:fl?5:st?4:g[0][0]===3?3:g[0][0]===2&&g[1][0]===2?2:g[0][0]===2?1:0;
-  return [cat,...g.map(x=>x[1])];
+  return [cat,...(low?[3,2,1,0,-1]:g.map(x=>x[1]))];
 }
 const pkBeat=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)?1:-1}return 0};
 const PK_NAMES=['High card','A pair','Two pair','Three of a kind','A straight','A flush','A full house','Four of a kind','A straight flush'];

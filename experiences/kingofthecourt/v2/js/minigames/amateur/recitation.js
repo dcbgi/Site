@@ -3,7 +3,7 @@
    done(q): word length over the number of letters. */
 function mgRecitation(done){
   const V='aeiou',C='bcdfghlmnprstw';
-  const L=[...Array(3)].map(()=>V[Math.floor(Math.random()*5)]).concat([...Array(6)].map(()=>C[Math.floor(Math.random()*C.length)])).sort(()=>Math.random()-.5);
+  const L=shuffle([...Array(3)].map(()=>V[Math.floor(Math.random()*5)]).concat([...Array(6)].map(()=>C[Math.floor(Math.random()*C.length)])));
   mgShell('Recitation','Nine letters. Make the longest word you can in 30 seconds, then recite it. Tap a letter to add it, tap a box to take it back.',()=>{
     let used=[],raf,t0=performance.now(),ended=false;
     const valid=w=>WORDS.has(w)||(w.endsWith('s')&&WORDS.has(w.slice(0,-1)))||(w.endsWith('es')&&WORDS.has(w.slice(0,-2)))||(w.endsWith('ed')&&(WORDS.has(w.slice(0,-2))||WORDS.has(w.slice(0,-1))))||(w.endsWith('ing')&&(WORDS.has(w.slice(0,-3))||WORDS.has(w.slice(0,-3)+'e')));

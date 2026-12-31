@@ -27,9 +27,9 @@ function dockFace(strength){
 }
 
 function mgHiring(){
-  const G=step('dock').game,M=DOCK_MEN,ALL=Object.keys(M.stats),roll=(lo,hi)=>lo+Math.floor(rnd()*(hi-lo+1)),any=a=>a[Math.floor(rnd()*a.length)],mix=a=>a.map(x=>[rnd(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  const G=step('dock').game,M=DOCK_MEN,ALL=Object.keys(M.stats),roll=(lo,hi)=>lo+Math.floor(rnd()*(hi-lo+1)),any=a=>a[Math.floor(rnd()*a.length)];
   const J=M.jobs[any(Object.keys(M.jobs))],need=roll(...G.crew);
-  const names=mix(M.names),men=Array(4*need).fill().map((_,i)=>({name:names[i],...Object.fromEntries(ALL.map(t=>[t,any(M.spread)]))}));
+  const names=shuffle(M.names,rnd),men=Array(4*need).fill().map((_,i)=>({name:names[i],...Object.fromEntries(ALL.map(t=>[t,any(M.spread)]))}));
   mgShell('Hiring at the gate',`${J.say} You need <b>${Count(need).toLowerCase()} men</b>. Swipe right to hire a man, left to send him home. He won’t wait long, and he won’t come by twice.`,()=>{
     const crew=[];let i=0,over=false,left=0,all=1,last=performance.now();
     openOv(`<h2>${J.title}</h2><svg class="hiring-work" viewBox="0 0 200 60" aria-hidden="true">${J.pic}</svg><p id="ct"></p><div class="game-timer"><b id="tm"></b></div><div class="game-box hiring-gate" id="gt"></div><p class="hiring-ends"><span>← Send home</span><span>Hire →</span></p>`);
